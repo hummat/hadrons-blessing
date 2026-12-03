@@ -25,7 +25,7 @@ as-is:
   original `panel-strong` theme.
 - **BetterBots:** `data/exports/bot-weapon-recommendations.json` and
   `data/builds/bot/*.json` are in sync with `../BetterBots`'s
-  `bot_profiles.lua` as of the last commit.
+  `bot_profile_templates.lua` as of the last commit.
 
 What's open and parked: see [`docs/roadmap.md`](docs/roadmap.md). The main
 gaps are website bring-your-own-build import (`#6 Plan 4`), the compare-page

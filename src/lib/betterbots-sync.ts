@@ -1,6 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { assertValidCanonicalBuild } from "./build-shape.js";
+import { resolveClassDomain } from "./class-domain.js";
+import { loadItemTraitMap } from "./item-trait-map.js";
 import { loadJsonFile, REPO_ROOT } from "./load.js";
 import {
   parseLuaTable,
@@ -8,7 +10,7 @@ import {
   type LuaRef,
   type LuaValue,
 } from "./lua-data-reader.js";
-import { contextValueMatches, normalizeText } from "./normalize.js";
+import { contextValueMatches } from "./normalize.js";
 import { classifyKnownUnresolved } from "./non-canonical.js";
 import { loadGroundTruthRegistry } from "./registry.js";
 import type {
@@ -26,7 +28,7 @@ export const DEFAULT_BETTERBOTS_PROFILE_PATH = join(
   "scripts",
   "mods",
   "BetterBots",
-  "bot_profiles.lua",
+  "bot_profile_templates.lua",
 );
 export const DEFAULT_BOT_BUILD_DIR = join(REPO_ROOT, "data", "builds", "bot");
 export const DEFAULT_BOT_WEAPON_EXPORT_PATH = join(
@@ -47,6 +49,9 @@ export const BOT_BUILD_SLUGS = [
   "bot-zealot",
   "bot-psyker",
   "bot-ogryn",
+  "bot-psyker-dome",
+  "bot-adamant-charge",
+  "bot-adamant-drone",
 ] as const;
 
 const BETTERBOTS_SOURCE_URL = "https://github.com/hummat/BetterBots";
@@ -75,6 +80,7 @@ interface BetterBotsCurioTemplate {
   name: string;
   masterItemId: string | null;
   traits: BetterBotsItemOverride[];
+  perks: BetterBotsItemOverride[];
 }
 
 interface BetterBotsWeaponOverride {
@@ -137,10 +143,10 @@ interface RegistryContext {
   aliasesByEntityId: Map<string, AliasSchemaJson[]>;
   edgesByFromEntityId: Map<string, EdgeSchemaJson[]>;
   classManifestByClassInternal: Map<string, Map<string, ManifestEntry>>;
-  gadgetTraitsByInternalName: Map<string, EntityBaseSchemaJson>;
+  // Weapon perks, weapon blessings and curio traits share one internal-name space.
+  modifierByInternalName: Map<string, EntityBaseSchemaJson>;
+  traitByItemId: Map<string, string>;
   weaponByInternalName: Map<string, EntityBaseSchemaJson>;
-  weaponPerksBySlotAndNormalizedKey: Map<string, EntityBaseSchemaJson[]>;
-  weaponTraitsBySlotAndNormalizedKey: Map<string, EntityBaseSchemaJson[]>;
 }
 
 type ResolvedBuildSelection = BuildSelectionSchemaJson & {
@@ -148,14 +154,14 @@ type ResolvedBuildSelection = BuildSelectionSchemaJson & {
   resolution_status: "resolved";
 };
 
-interface BetterBotsTableFunction {
+interface BetterBotsHelperFunction {
   params: string[];
-  returnedTable: LuaValue;
+  returnedValue: LuaValue;
 }
 
 interface BetterBotsHelperContext {
   stringConstants: Map<string, string>;
-  tableFunctions: Map<string, BetterBotsTableFunction>;
+  helperFunctions: Map<string, BetterBotsHelperFunction>;
 }
 
 function asRecord(value: LuaValue, label: string): Record<string, LuaValue> {
@@ -217,11 +223,13 @@ function getEntityCalcTiers(entity: EntityBaseSchemaJson): Array<{
 }
 
 function findLuaTableLiteral(source: string, tableName: string): string {
-  const marker = `local ${tableName}`;
-  const markerIndex = source.indexOf(marker);
-  if (markerIndex === -1) {
-    throw new Error(`Could not find ${marker} in BetterBots source`);
+  // `local NAME = {` in older BetterBots, `M.NAME = {` since the templates moved to bot_profile_templates.lua.
+  const markerMatch = new RegExp(`(?:\\blocal\\s+|\\bM\\.)${tableName}\\s*=`).exec(source);
+  if (!markerMatch) {
+    throw new Error(`Could not find ${tableName} in BetterBots source`);
   }
+  const markerIndex = markerMatch.index;
+  const marker = markerMatch[0];
 
   const braceStart = source.indexOf("{", markerIndex + marker.length);
   if (braceStart === -1) {
@@ -314,7 +322,9 @@ function findLocalFunctionSignature(source: string, functionName: string): { par
   };
 }
 
-function findReturnedTableLiteral(source: string, functionName: string): { params: string[]; tableLiteral: string } | null {
+// BetterBots helpers are `local function NAME(params) return <expr> end`, where <expr> is a
+// table literal or a call to another helper (`_default_curio_entry` returns `_curio_entry(...)`).
+function findReturnedExpression(source: string, functionName: string): { params: string[]; expression: string } | null {
   const signature = findLocalFunctionSignature(source, functionName);
   if (!signature) {
     return null;
@@ -325,13 +335,9 @@ function findReturnedTableLiteral(source: string, functionName: string): { param
     return null;
   }
 
-  const braceStart = source.indexOf("{", returnIndex);
-  if (braceStart === -1) {
-    return null;
-  }
-
+  const start = returnIndex + "return".length;
   let depth = 0;
-  let i = braceStart;
+  let i = start;
   while (i < source.length) {
     const char = source[i];
 
@@ -358,16 +364,15 @@ function findReturnedTableLiteral(source: string, functionName: string): { param
       continue;
     }
 
-    if (char === "{") {
+    if (char === "{" || char === "(" || char === "[") {
       depth += 1;
-    } else if (char === "}") {
+    } else if (char === "}" || char === ")" || char === "]") {
       depth -= 1;
-      if (depth === 0) {
-        return {
-          params: signature.params,
-          tableLiteral: source.slice(braceStart, i + 1),
-        };
-      }
+    } else if (depth === 0 && /^end\b/.test(source.slice(i, i + 4)) && !/[A-Za-z0-9_]/.test(source[i - 1])) {
+      return {
+        params: signature.params,
+        expression: source.slice(start, i).trim(),
+      };
     }
 
     i += 1;
@@ -377,23 +382,24 @@ function findReturnedTableLiteral(source: string, functionName: string): { param
 }
 
 function buildBetterBotsHelperContext(source: string): BetterBotsHelperContext {
-  const tableFunctions = new Map<string, BetterBotsTableFunction>();
+  const helperFunctions = new Map<string, BetterBotsHelperFunction>();
 
-  for (const functionName of ["_trait_override", "_perk_override", "_default_curio_entry"]) {
-    const definition = findReturnedTableLiteral(source, functionName);
+  for (const functionName of ["_trait_override", "_perk_override", "_default_curio_entry", "_curio_entry"]) {
+    const definition = findReturnedExpression(source, functionName);
     if (!definition) {
       continue;
     }
 
-    tableFunctions.set(functionName, {
+    const [returnedValue] = parseLuaTable(`{ ${definition.expression} }`) as LuaValue[];
+    helperFunctions.set(functionName, {
       params: definition.params,
-      returnedTable: parseLuaTable(definition.tableLiteral),
+      returnedValue,
     });
   }
 
   return {
     stringConstants: extractLocalStringConstants(source),
-    tableFunctions,
+    helperFunctions,
   };
 }
 
@@ -418,19 +424,19 @@ function resolveBetterBotsHelperCall(
     }
   }
 
-  const tableFunction = context.tableFunctions.get(call.$call);
-  if (!tableFunction) {
+  const helperFunction = context.helperFunctions.get(call.$call);
+  if (!helperFunction) {
     return call;
   }
 
   const nextBindings = new Map(bindings);
-  for (const [index, param] of tableFunction.params.entries()) {
+  for (const [index, param] of helperFunction.params.entries()) {
     if (args[index] !== undefined) {
       nextBindings.set(param, args[index]);
     }
   }
 
-  return resolveBetterBotsLuaValue(structuredClone(tableFunction.returnedTable), context, nextBindings);
+  return resolveBetterBotsLuaValue(structuredClone(helperFunction.returnedValue), context, nextBindings);
 }
 
 function resolveBetterBotsLuaValue(
@@ -521,6 +527,7 @@ function parseCurios(value: LuaValue | undefined): BetterBotsCurioTemplate[] {
       name: asString(record.name, `curios[${index}].name`),
       masterItemId: typeof record.master_item_id === "string" ? record.master_item_id : null,
       traits: parseItemOverrides(record.traits),
+      perks: parseItemOverrides(record.perks),
     };
   });
 }
@@ -597,34 +604,18 @@ function loadRegistryContext(): RegistryContext {
     classManifestByClassInternal.get(entry.class)!.set(entry.internal_name, entry);
   }
 
-  const gadgetTraitsByInternalName = new Map<string, EntityBaseSchemaJson>();
+  const modifierByInternalName = new Map<string, EntityBaseSchemaJson>();
   const weaponByInternalName = new Map<string, EntityBaseSchemaJson>();
-  const weaponPerksBySlotAndNormalizedKey = new Map<string, EntityBaseSchemaJson[]>();
-  const weaponTraitsBySlotAndNormalizedKey = new Map<string, EntityBaseSchemaJson[]>();
 
   for (const entity of registry.entities) {
-    if (entity.kind === "gadget_trait" && typeof entity.internal_name === "string") {
-      gadgetTraitsByInternalName.set(entity.internal_name, entity);
+    if (typeof entity.internal_name !== "string") {
+      continue;
     }
 
-    if (entity.kind === "weapon" && typeof entity.internal_name === "string") {
+    if (entity.kind === "weapon") {
       weaponByInternalName.set(entity.internal_name, entity);
-    }
-
-    if (
-      (entity.kind === "weapon_perk" || entity.kind === "weapon_trait") &&
-      typeof entity.internal_name === "string"
-    ) {
-      const slot = getEntityAttributeString(entity, "slot") ?? "unknown";
-      const key = `${slot}:${normalizedInternalName(entity.internal_name)}`;
-      const targetMap = entity.kind === "weapon_perk"
-        ? weaponPerksBySlotAndNormalizedKey
-        : weaponTraitsBySlotAndNormalizedKey;
-
-      if (!targetMap.has(key)) {
-        targetMap.set(key, []);
-      }
-      targetMap.get(key)!.push(entity);
+    } else if (Object.hasOwn(MODIFIER_KINDS, entity.kind)) {
+      modifierByInternalName.set(entity.internal_name, entity);
     }
   }
 
@@ -633,41 +624,18 @@ function loadRegistryContext(): RegistryContext {
     aliasesByEntityId,
     edgesByFromEntityId,
     classManifestByClassInternal,
-    gadgetTraitsByInternalName,
+    modifierByInternalName,
+    traitByItemId: loadItemTraitMap(),
     weaponByInternalName,
-    weaponPerksBySlotAndNormalizedKey,
-    weaponTraitsBySlotAndNormalizedKey,
   };
 }
 
-function normalizedInternalName(value: string): string {
-  return normalizeText(value)
-    .split(" ")
-    .map((token) => TOKEN_NORMALIZATION[token] ?? token)
-    .join(" ");
-}
+type ModifierKind = "weapon_perk" | "weapon_trait" | "gadget_trait";
 
-const TOKEN_NORMALIZATION: Record<string, string> = {
-  increase: "increase",
-  increased: "increase",
-  reduce: "reduce",
-  reduced: "reduce",
-  armoured: "armored",
-  recieve: "receive",
-  recieves: "receive",
-  received: "receive",
-  targets: "target",
-};
-
-const BETTERBOTS_WEAPON_MODIFIER_ID_ALIASES: Partial<
-  Record<"weapon_perk" | "weapon_trait", Record<string, string[]>>
-> = {
-  weapon_perk: {
-    wield_increase_elite_enemy_damage: ["increase_damage_elites", "ranged_increase_damage_elites"],
-  },
-  weapon_trait: {
-    armor_rending_from_dot_burning: ["burned_targets_receive_rending_debuff"],
-  },
+const MODIFIER_KINDS: Record<ModifierKind, true> = {
+  weapon_perk: true,
+  weapon_trait: true,
+  gadget_trait: true,
 };
 
 const BETTERBOTS_INTERNAL_NAME_ALIASES: Record<string, Record<string, string>> = {
@@ -683,6 +651,7 @@ const ENTITY_DISPLAY_LABEL_OVERRIDES: Record<string, string> = {
   gadget_stamina_increase: "Max Stamina",
 };
 
+// Keyed by gadget trait template name.
 const BETTERBOTS_CURIO_RAW_LABELS: Record<string, string> = {
   gadget_cooldown_reduction: "+1-4% Combat Ability Regeneration",
   gadget_damage_reduction_vs_gunners: "+5-20% Damage Resistance (Gunners)",
@@ -694,8 +663,9 @@ function classDisplayName(className: string): string {
   return className.charAt(0).toUpperCase() + className.slice(1);
 }
 
+// Template keys are BetterBots slot values (`psyker`, `psyker_dome`, `adamant_charge`).
 function buildSlugForClass(className: string): string {
-  return `bot-${className}`;
+  return `bot-${className.replace(/_/g, "-")}`;
 }
 
 function entityDisplayLabel(
@@ -791,12 +761,13 @@ function requireEntity(entityId: string, registryContext: RegistryContext): Enti
 }
 
 function classSelection(
-  className: string,
+  archetype: string,
+  classDomain: string,
   registryContext: RegistryContext,
 ): ResolvedBuildSelection {
   return selectionFromEntity(
-    requireEntity(`shared.class.${className}`, registryContext),
-    { class: className, kind: "class" },
+    requireEntity(`shared.class.${archetype}`, registryContext),
+    { class: classDomain, kind: "class" },
     registryContext,
   );
 }
@@ -845,57 +816,33 @@ function resolveWeaponEntity(
   return entity;
 }
 
-function resolveSharedWeaponModifierEntity(
+// Item ids name a trait template, often under a different name: the catalog maps
+// content/items/traits/bespoke_thunderhammer_2h_p1/power_bonus_based_on_charge_time to
+// weapon_trait_bespoke_thunderhammer_2h_p1_windup_increases_power.
+function resolveModifierEntity(
   itemId: string,
-  slot: BetterBotsWeaponSlot,
+  kind: ModifierKind,
+  slot: string,
   registryContext: RegistryContext,
-  kind: "weapon_perk" | "weapon_trait",
 ): EntityBaseSchemaJson {
-  const folder = itemId.split("/").at(-2) ?? "";
-  const name = itemId.split("/").at(-1) ?? "";
-  const targetMap = kind === "weapon_perk"
-    ? registryContext.weaponPerksBySlotAndNormalizedKey
-    : registryContext.weaponTraitsBySlotAndNormalizedKey;
-  const trimmedFolder = folder.endsWith("_common") ? folder.slice(0, -"_common".length) : folder;
-  const suffixes = kind === "weapon_trait" ? ["", "_parent"] : [""];
-  const modifierNames = [name, ...(BETTERBOTS_WEAPON_MODIFIER_ID_ALIASES[kind]?.[name] ?? [])];
-
-  const candidateInternalNames = [
-    ...modifierNames.flatMap((modifierName) => suffixes.map((suffix) => `weapon_trait_${folder}_${modifierName}${suffix}`)),
-    ...(trimmedFolder !== folder
-      ? modifierNames.flatMap((modifierName) => suffixes.map((suffix) => `weapon_trait_${trimmedFolder}_${modifierName}${suffix}`))
-      : []),
-    ...modifierNames.flatMap((modifierName) => suffixes.map((suffix) => `weapon_trait_${modifierName}${suffix}`)),
-  ];
-  const candidateKeys = [
-    ...candidateInternalNames.flatMap((internalName) => [
-      `${slot}:${normalizedInternalName(internalName)}`,
-      `unknown:${normalizedInternalName(internalName)}`,
-    ]),
-  ];
-
-  const seen = new Set<string>();
-  const matches: EntityBaseSchemaJson[] = [];
-  for (const key of candidateKeys) {
-    for (const entity of targetMap.get(key) ?? []) {
-      if (seen.has(entity.id)) {
-        continue;
-      }
-      seen.add(entity.id);
-      matches.push(entity);
-    }
-    if (matches.length === 1) {
-      break;
-    }
-  }
-
-  if (matches.length !== 1) {
+  const traitName = registryContext.traitByItemId.get(itemId);
+  if (!traitName) {
     throw new Error(
-      `Expected one ${kind} entity for ${itemId} (${candidateKeys.join(" | ")}), found ${matches.length}`,
+      `${itemId} is not in the item trait map; rerun npm run item-traits:build after starting the current Darktide once`,
     );
   }
 
-  return matches[0];
+  const entity = registryContext.modifierByInternalName.get(traitName);
+  if (!entity || entity.kind !== kind) {
+    throw new Error(`No ${kind} entity for ${itemId} (trait template ${traitName})`);
+  }
+
+  const entitySlot = getEntityAttributeString(entity, "slot");
+  if (entitySlot !== null && entitySlot !== slot) {
+    throw new Error(`${itemId} is a ${entitySlot} ${kind}, not ${slot}`);
+  }
+
+  return entity;
 }
 
 function inferPerkValue(
@@ -931,7 +878,7 @@ function buildPerkSelection(
   override: BetterBotsItemOverride,
   registryContext: RegistryContext,
 ): ResolvedBuildSelection {
-  const entity = resolveSharedWeaponModifierEntity(override.id, slot, registryContext, "weapon_perk");
+  const entity = resolveModifierEntity(override.id, "weapon_perk", slot, registryContext);
   const context = { slot, kind: "weapon_perk" };
   const resolvedValue = inferPerkValue(entity, override.rarity);
 
@@ -974,7 +921,7 @@ function buildBlessingSelection(
   override: BetterBotsItemOverride,
   registryContext: RegistryContext,
 ): ResolvedBuildSelection {
-  const traitEntity = resolveSharedWeaponModifierEntity(override.id, slot, registryContext, "weapon_trait");
+  const traitEntity = resolveModifierEntity(override.id, "weapon_trait", slot, registryContext);
   const familyEdge = (registryContext.edgesByFromEntityId.get(traitEntity.id) ?? [])
     .find((edge) => edge.type === "instance_of" && edge.to_entity_id.startsWith("shared.name_family.blessing."));
   if (!familyEdge) {
@@ -1029,10 +976,7 @@ function buildCurioTraitSelection(
   override: BetterBotsItemOverride,
   registryContext: RegistryContext,
 ): ResolvedBuildSelection {
-  const entity = registryContext.gadgetTraitsByInternalName.get(override.id);
-  if (!entity) {
-    throw new Error(`Missing gadget_trait entity for ${override.id}`);
-  }
+  const entity = resolveModifierEntity(override.id, "gadget_trait", "curio", registryContext);
 
   const resolvedValue = inferPerkValue(entity, override.rarity);
   const selection = selectionFromEntity(
@@ -1048,10 +992,11 @@ function buildCurioTraitSelection(
       },
   );
 
-  if (BETTERBOTS_CURIO_RAW_LABELS[override.id]) {
+  const rawLabel = typeof entity.internal_name === "string" ? BETTERBOTS_CURIO_RAW_LABELS[entity.internal_name] : undefined;
+  if (rawLabel) {
     return {
       ...selection,
-      raw_label: BETTERBOTS_CURIO_RAW_LABELS[override.id],
+      raw_label: rawLabel,
     };
   }
 
@@ -1064,6 +1009,8 @@ function buildBotBuild(
   options: GenerateBetterBotsArtifactsOptions,
 ): CanonicalBuildSchemaJson {
   const className = profile.className;
+  // The class-side manifest is keyed by domain ("arbites"), the class entity by archetype ("adamant").
+  const classDomain = resolveClassDomain(`shared.class.${profile.archetype}`) ?? profile.archetype;
   let ability = null as ResolvedBuildSelection | null;
   let blitz = null as ResolvedBuildSelection | null;
   let aura = null as ResolvedBuildSelection | null;
@@ -1071,7 +1018,7 @@ function buildBotBuild(
   const talents: ResolvedBuildSelection[] = [];
 
   for (const internalName of profile.talents) {
-    const resolved = resolveClassSideSelection(className, internalName, registryContext);
+    const resolved = resolveClassSideSelection(classDomain, internalName, registryContext);
     if (resolved.slot === "ability") {
       ability = resolved.selection;
     } else if (resolved.slot === "blitz") {
@@ -1111,10 +1058,10 @@ function buildBotBuild(
 
   const curios: CanonicalBuildSchemaJson["curios"] = profile.curios.map((curio) => ({
     name: resolveCurioNameSelection(curio.name),
-    perks: curio.traits.map((trait) => buildCurioTraitSelection(trait, registryContext)),
+    perks: [...curio.traits, ...curio.perks].map((trait) => buildCurioTraitSelection(trait, registryContext)),
   }));
 
-  const title = `Bot ${classDisplayName(className)} - ${[
+  const title = `Bot ${classDisplayName(classDomain)} - ${[
     ability.raw_label,
     ...(keystone ? [keystone.raw_label] : []),
     ...weapons.map((weapon) => weapon.name.raw_label),
@@ -1123,7 +1070,7 @@ function buildBotBuild(
   const build: CanonicalBuildSchemaJson = {
     schema_version: 1,
     title,
-    class: classSelection(className, registryContext),
+    class: classSelection(profile.archetype, classDomain, registryContext),
     provenance: {
       source_kind: "curated",
       source_url: options.sourceUrl ?? BETTERBOTS_SOURCE_URL,

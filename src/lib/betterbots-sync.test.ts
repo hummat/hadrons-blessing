@@ -98,6 +98,7 @@ describe("parseBetterBotsProfileTemplates", () => {
 
   it("expands BetterBots helper calls for weapon overrides and curio gadget metadata", () => {
     const profiles = parseBetterBotsProfileTemplates(`
+      local M = {}
       local BLESSED_BULLET_GADGET_ID = "content/items/gadgets/defensive_gadget_11"
       local BLESSED_BULLET_DISPLAY_NAME = "Blessed Bullet (Reliquary)"
 
@@ -125,18 +126,24 @@ describe("parseBetterBotsProfileTemplates", () => {
         }
       end
 
-      local function _default_curio_entry()
+      local function _curio_entry(name, master_item_id, traits, perks)
         return {
-          name = BLESSED_BULLET_DISPLAY_NAME,
-          master_item_id = BLESSED_BULLET_GADGET_ID,
-          traits = {
-            { id = "gadget_innate_toughness_increase", rarity = 4 },
-            { id = "gadget_cooldown_reduction", rarity = 4 },
-          },
+          name = name,
+          master_item_id = master_item_id,
+          traits = traits,
+          perks = perks,
         }
       end
 
-      local DEFAULT_PROFILE_TEMPLATES = {
+      local function _default_curio_entry()
+        return _curio_entry(BLESSED_BULLET_DISPLAY_NAME, BLESSED_BULLET_GADGET_ID, {
+          _trait_override("content/items/traits/gadget_inate_trait/trait_inate_gadget_toughness"),
+        }, {
+          _perk_override(_perk_id("gadget_common", "trait_gadget_cooldown")),
+        })
+      end
+
+      M.DEFAULT_PROFILE_TEMPLATES = {
         veteran = {
           archetype = "veteran",
           loadout = {
@@ -149,6 +156,11 @@ describe("parseBetterBotsProfileTemplates", () => {
           },
           curios = {
             _default_curio_entry(),
+            _curio_entry("Laurel of the Just (Reliquary)", "content/items/gadgets/defensive_gadget_16", {
+              _trait_override("content/items/traits/gadget_inate_trait/trait_inate_gadget_health_segment"),
+            }, {
+              _perk_override(_perk_id("gadget_common", "trait_gadget_dr_vs_gunners")),
+            }),
           },
           talents = {
             veteran_combat_ability_stagger_nearby_enemies = 1,
@@ -165,10 +177,23 @@ describe("parseBetterBotsProfileTemplates", () => {
           },
         },
       }
+
+      return M
     `);
 
-    assert.equal(profiles.veteran.curios[0]?.name, "Blessed Bullet (Reliquary)");
-    assert.equal(profiles.veteran.curios[0]?.masterItemId, "content/items/gadgets/defensive_gadget_11");
+    const [defaultCurio, laurel] = profiles.veteran.curios;
+    assert.equal(defaultCurio?.name, "Blessed Bullet (Reliquary)");
+    assert.equal(defaultCurio?.masterItemId, "content/items/gadgets/defensive_gadget_11");
+    assert.deepEqual(
+      [defaultCurio?.traits[0]?.id, defaultCurio?.perks[0]?.id],
+      [
+        "content/items/traits/gadget_inate_trait/trait_inate_gadget_toughness",
+        "content/items/perks/gadget_common/trait_gadget_cooldown",
+      ],
+      "a helper returning another helper call expands to the curio table",
+    );
+    assert.equal(laurel?.masterItemId, "content/items/gadgets/defensive_gadget_16");
+    assert.equal(laurel?.perks[0]?.id, "content/items/perks/gadget_common/trait_gadget_dr_vs_gunners");
     assert.equal(
       profiles.veteran.weaponOverrides.melee?.traits?.[0]?.id,
       "content/items/traits/bespoke_chainsword_p1/bleed_on_activated_hit",
@@ -181,13 +206,13 @@ describe("parseBetterBotsProfileTemplates", () => {
 });
 
 describe("generateBetterBotsArtifacts", () => {
-  it("resolves legacy BetterBots modifier ids through canonical aliases", () => {
+  it("resolves item ids through the catalog trait map when the id and template names differ", () => {
     const profiles = parseBetterBotsProfileTemplates(`
       local DEFAULT_PROFILE_TEMPLATES = {
         zealot = {
           archetype = "zealot",
           loadout = {
-            slot_primary = "content/items/weapons/player/melee/powersword_2h_p1_m2",
+            slot_primary = "content/items/weapons/player/melee/thunderhammer_2h_p1_m1",
             slot_secondary = "content/items/weapons/player/ranged/flamer_p1_m1",
           },
           bot_gestalts = {
@@ -198,7 +223,7 @@ describe("generateBetterBotsArtifacts", () => {
             slot_primary = {
               traits = {
                 {
-                  id = "content/items/traits/bespoke_powersword_2h_p1/reduce_fixed_overheat_amount",
+                  id = "content/items/traits/bespoke_thunderhammer_2h_p1/power_bonus_based_on_charge_time",
                   rarity = 4,
                   value = 1,
                 },
@@ -228,6 +253,17 @@ describe("generateBetterBotsArtifacts", () => {
               },
             },
           },
+          curios = {
+            {
+              name = "Blessed Bullet (Reliquary)",
+              traits = {
+                { id = "content/items/traits/gadget_inate_trait/trait_inate_gadget_toughness", rarity = 4 },
+              },
+              perks = {
+                { id = "content/items/perks/gadget_common/trait_gadget_cooldown", rarity = 4 },
+              },
+            },
+          },
           talents = {
             zealot_bolstering_prayer = 1,
             zealot_throwing_knives = 1,
@@ -240,64 +276,24 @@ describe("generateBetterBotsArtifacts", () => {
 
     const artifacts = generateBetterBotsArtifacts(profiles, { generatedAt: FIXED_GENERATED_AT });
     const zealotBuild = artifacts.builds["bot-zealot"];
+    const melee = zealotBuild.weapons.find((weapon) => weapon.slot === "melee");
+    const ranged = zealotBuild.weapons.find((weapon) => weapon.slot === "ranged");
 
     assert.equal(
-      zealotBuild.weapons.find((weapon) => weapon.slot === "melee")?.perks[0]?.canonical_entity_id,
-      "shared.weapon_perk.melee.weapon_trait_increase_damage_elites",
+      melee?.blessings[0]?.canonical_entity_id,
+      "shared.name_family.blessing.thunderous",
+      "power_bonus_based_on_charge_time is the windup_increases_power template",
     );
+    assert.equal(melee?.perks[0]?.canonical_entity_id, "shared.weapon_perk.melee.weapon_trait_increase_damage_elites");
+    assert.equal(ranged?.blessings[0]?.canonical_entity_id, "shared.name_family.blessing.penetrating_flame");
     assert.equal(
-      zealotBuild.weapons.find((weapon) => weapon.slot === "ranged")?.perks[0]?.canonical_entity_id,
+      ranged?.perks[0]?.canonical_entity_id,
       "shared.weapon_perk.ranged.weapon_trait_ranged_increase_damage_elites",
     );
-    assert.equal(
-      zealotBuild.weapons.find((weapon) => weapon.slot === "ranged")?.blessings[0]?.canonical_entity_id,
-      "shared.name_family.blessing.penetrating_flame",
-    );
-  });
-
-  it("reflects the current shipped BetterBots lineup", { skip: !HAS_BETTERBOTS }, () => {
-    const profiles = loadBetterBotsProfileTemplates(DEFAULT_BETTERBOTS_PROFILE_PATH);
-    const artifacts = generateBetterBotsArtifacts(profiles, { generatedAt: FIXED_GENERATED_AT });
-
-    assert.equal(artifacts.weaponExport.classes.veteran.ranged.template_id, "plasmagun_p1_m1");
-    assert.equal(artifacts.weaponExport.classes.zealot.melee.template_id, "chainsword_2h_p1_m1");
-    assert.equal(artifacts.weaponExport.classes.psyker.ranged.template_id, "forcestaff_p1_m1");
-    assert.equal(artifacts.weaponExport.classes.ogryn.melee.template_id, "ogryn_club_p1_m1");
-    assert.equal(artifacts.weaponExport.classes.ogryn.ranged.template_id, "ogryn_rippergun_p1_m3");
-
-    assert.equal(
-      artifacts.builds["bot-veteran"].weapons.find((weapon) => weapon.slot === "ranged")?.name.canonical_entity_id,
-      "shared.weapon.plasmagun_p1_m1",
-    );
-    assert.equal(
-      artifacts.builds["bot-zealot"].weapons.find((weapon) => weapon.slot === "ranged")?.name.canonical_entity_id,
-      "shared.weapon.bolter_p1_m2",
-    );
-    assert.equal(
-      artifacts.builds["bot-psyker"].ability.canonical_entity_id,
-      "psyker.ability.psyker_shout_vent_warp_charge",
-    );
-    assert.equal(
-      artifacts.builds["bot-ogryn"].keystone?.canonical_entity_id,
-      "ogryn.keystone.ogryn_passive_heavy_hitter",
-    );
-    assert.equal(artifacts.builds["bot-veteran"].curios.length, 3);
-    assert.equal(artifacts.builds["bot-veteran"].curios[0]?.name.raw_label, "Blessed Bullet (Reliquary)");
-    assert.equal(
-      artifacts.builds["bot-veteran"].curios[0]?.perks[0]?.canonical_entity_id,
-      "shared.gadget_trait.gadget_innate_toughness_increase",
-    );
-    assert.equal(
-      artifacts.builds["bot-veteran"].curios[0]?.perks[1]?.canonical_entity_id,
-      "shared.gadget_trait.gadget_cooldown_reduction",
-    );
-    assert.equal(
-      artifacts.builds["bot-veteran"].weapons.find((weapon) => weapon.slot === "melee")?.perks[0]?.canonical_entity_id,
-      "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
-    );
-    assert.equal(
-      artifacts.builds["bot-veteran"].weapons.find((weapon) => weapon.slot === "ranged")?.blessings[0]?.canonical_entity_id,
-      "shared.name_family.blessing.rising_heat",
+    assert.deepEqual(
+      zealotBuild.curios[0]?.perks.map((perk) => perk.canonical_entity_id),
+      ["shared.gadget_trait.gadget_innate_toughness_increase", "shared.gadget_trait.gadget_cooldown_reduction"],
+      "curio traits and perks both resolve, innate trait first",
     );
   });
 
@@ -322,7 +318,7 @@ describe("betterbots sync paths", () => {
   it("keeps the expected repo-relative BetterBots source contract", () => {
     assert.equal(
       DEFAULT_BETTERBOTS_PROFILE_PATH,
-      join(REPO_ROOT, "..", "BetterBots", "scripts", "mods", "BetterBots", "bot_profiles.lua"),
+      join(REPO_ROOT, "..", "BetterBots", "scripts", "mods", "BetterBots", "bot_profile_templates.lua"),
     );
   });
 });

@@ -1,13 +1,57 @@
 {
-  "generated_at": "2026-04-22T17:35:46.026Z",
+  "generated_at": "2026-12-03T18:23:05.092Z",
   "schema_version": 1,
   "assumes": "betterbots",
   "classes": {
+    "adamant_charge": {
+      "melee": {
+        "template_id": "powermaul_shield_p1_m1",
+        "display_name": "Branx Mk VI Shock Maul and Suppression Shield",
+        "canonical_entity_id": "shared.weapon.powermaul_shield_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-adamant-charge"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_charge melee."
+      },
+      "ranged": {
+        "template_id": "shotgun_p1_m2",
+        "display_name": "Agripinaa Mk VII Combat Shotgun",
+        "canonical_entity_id": "shared.weapon.shotgun_p1_m2",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-adamant-charge"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_charge ranged."
+      }
+    },
+    "adamant_drone": {
+      "melee": {
+        "template_id": "powermaul_shield_p1_m1",
+        "display_name": "Branx Mk VI Shock Maul and Suppression Shield",
+        "canonical_entity_id": "shared.weapon.powermaul_shield_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-adamant-drone"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_drone melee."
+      },
+      "ranged": {
+        "template_id": "shotgun_p1_m2",
+        "display_name": "Agripinaa Mk VII Combat Shotgun",
+        "canonical_entity_id": "shared.weapon.shotgun_p1_m2",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-adamant-drone"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_drone ranged."
+      }
+    },
     "ogryn": {
       "melee": {
-        "template_id": "ogryn_club_p1_m1",
-        "display_name": "Brute-Brainer Mk III Latrine Shovel",
-        "canonical_entity_id": "shared.weapon.ogryn_club_p1_m1",
+        "template_id": "ogryn_club_p1_m3",
+        "display_name": "Brute-Brainer Mk V Latrine Shovel",
+        "canonical_entity_id": "shared.weapon.ogryn_club_p1_m3",
         "gestalt": "linesman",
         "source_builds": [
           "bot-ogryn"
@@ -15,9 +59,9 @@
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for ogryn melee."
       },
       "ranged": {
-        "template_id": "ogryn_rippergun_p1_m3",
-        "display_name": "Foe-Rend Mk VI Ripper Gun",
-        "canonical_entity_id": "shared.weapon.ogryn_rippergun_p1_m3",
+        "template_id": "ogryn_thumper_p1_m1",
+        "display_name": "Lorenz Mk V Kickback",
+        "canonical_entity_id": "shared.weapon.ogryn_thumper_p1_m1",
         "gestalt": "killshot",
         "source_builds": [
           "bot-ogryn"
@@ -27,9 +71,9 @@
     },
     "psyker": {
       "melee": {
-        "template_id": "combatsword_p3_m2",
-        "display_name": "Maccabian Mk IV Duelling Sword",
-        "canonical_entity_id": "shared.weapon.combatsword_p3_m2",
+        "template_id": "forcesword_2h_p1_m1",
+        "display_name": "Covenant Mk VI Blaze Force Greatsword",
+        "canonical_entity_id": "shared.weapon.forcesword_2h_p1_m1",
         "gestalt": "linesman",
         "source_builds": [
           "bot-psyker"
@@ -37,14 +81,36 @@
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker melee."
       },
       "ranged": {
-        "template_id": "forcestaff_p1_m1",
-        "display_name": "Equinox Mk III Voidblast Force Staff",
-        "canonical_entity_id": "shared.weapon.forcestaff_p1_m1",
+        "template_id": "lasgun_p3_m3",
+        "display_name": "Accatran Mk XIV Recon Lasgun",
+        "canonical_entity_id": "shared.weapon.lasgun_p3_m3",
         "gestalt": "killshot",
         "source_builds": [
           "bot-psyker"
         ],
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker ranged."
+      }
+    },
+    "psyker_dome": {
+      "melee": {
+        "template_id": "forcesword_2h_p1_m1",
+        "display_name": "Covenant Mk VI Blaze Force Greatsword",
+        "canonical_entity_id": "shared.weapon.forcesword_2h_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-psyker-dome"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker_dome melee."
+      },
+      "ranged": {
+        "template_id": "lasgun_p3_m3",
+        "display_name": "Accatran Mk XIV Recon Lasgun",
+        "canonical_entity_id": "shared.weapon.lasgun_p3_m3",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-psyker-dome"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker_dome ranged."
       }
     },
     "veteran": {
@@ -71,9 +137,9 @@
     },
     "zealot": {
       "melee": {
-        "template_id": "chainsword_2h_p1_m1",
-        "display_name": "Tigrus Mk III Heavy Eviscerator",
-        "canonical_entity_id": "shared.weapon.chainsword_2h_p1_m1",
+        "template_id": "thunderhammer_2h_p1_m1",
+        "display_name": "Crucis Mk II Thunder Hammer",
+        "canonical_entity_id": "shared.weapon.thunderhammer_2h_p1_m1",
         "gestalt": "linesman",
         "source_builds": [
           "bot-zealot"
@@ -81,9 +147,9 @@
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for zealot melee."
       },
       "ranged": {
-        "template_id": "bolter_p1_m2",
-        "display_name": "Locke Mk III Spearhead Boltgun",
-        "canonical_entity_id": "shared.weapon.bolter_p1_m2",
+        "template_id": "bolter_p1_m1",
+        "display_name": "Locke Mk IIb Spearhead Boltgun",
+        "canonical_entity_id": "shared.weapon.bolter_p1_m1",
         "gestalt": "killshot",
         "source_builds": [
           "bot-zealot"

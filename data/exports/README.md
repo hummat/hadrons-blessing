@@ -7,7 +7,7 @@ Checked-in JSON artifacts consumed by downstream projects (primarily BetterBots)
 **Primary:** Read files directly via filesystem (`../hadrons-blessing/data/exports/`).
 **Secondary:** Regenerate via CLI commands in this repo.
 
-Current BetterBots source of truth: `../BetterBots/scripts/mods/BetterBots/bot_profiles.lua` (`DEFAULT_PROFILE_TEMPLATES`).
+Current BetterBots source of truth: `../BetterBots/scripts/mods/BetterBots/bot_profile_templates.lua` (`DEFAULT_PROFILE_TEMPLATES`).
 
 ## Artifacts
 
@@ -21,8 +21,9 @@ Related checked-in fixtures:
 ## Staleness
 
 Each artifact has a `generated_at` timestamp. Regenerate after:
-- BetterBots profile changes in `bot_profiles.lua`
+- BetterBots profile changes in `bot_profile_templates.lua`
 - Entity data changes affecting the export/build resolution
+- New BetterBots blessing, perk or curio ids: start Darktide once so it caches the current item catalog, run `npm run item-traits:build`, then sync
 - Before any BetterBots release consuming the data
 
 ## Adding new exports
