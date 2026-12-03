@@ -41,6 +41,20 @@ export function detectSlot(luaSource: string) {
   return "melee";
 }
 
+// --- Trait series detection ---
+
+// A mark's blessing pool is the bespoke file its template requires. Some marks
+// pull a sibling p-series of their own family (ogryn_thumper_p1_m2 requires
+// weapon_traits_bespoke_ogryn_thumper_p2). Cross-family requires keep the
+// family default.
+export function detectTraitSeries(luaSource: string, family: string, pSeries: string) {
+  const fallback = `${family}_${pSeries}`;
+  const required = [...luaSource.matchAll(/weapon_traits\/weapon_traits_bespoke_(\w+?)_(p\d+)"/g)];
+  if (required.length !== 1) return fallback;
+  const [, requiredFamily, requiredPSeries] = required[0];
+  return requiredFamily === family ? `${requiredFamily}_${requiredPSeries}` : fallback;
+}
+
 // --- Entity ID builders ---
 
 export function weaponEntityId(internalName: string) { return `shared.weapon.${internalName}`; }
@@ -148,7 +162,8 @@ export function scanWeaponMarks(sourceRoot: string) {
       const luaSource = readFileSync(fullPath, "utf8");
       const slot = detectSlot(luaSource);
       const refPath = join(WEAPON_TEMPLATES_DIR, dirName, file);
-      results.push({ ...parsed, slot, refPath });
+      const traitSeries = detectTraitSeries(luaSource, parsed.family, parsed.pSeries);
+      results.push({ ...parsed, slot, traitSeries, refPath });
     }
   }
   return results;
@@ -164,7 +179,7 @@ export function scanBespokeTraits(sourceRoot: string, weaponMarks: AnyRecord[]) 
   const familySlotMap = new Map();
   if (weaponMarks) {
     for (const w of weaponMarks) {
-      familySlotMap.set(`${w.family}_${w.pSeries}`, w.slot);
+      familySlotMap.set(w.traitSeries, w.slot);
     }
   }
 
@@ -374,8 +389,7 @@ export async function expandEntityCoverage() {
   for (const w of weaponMarks) {
     const wId = weaponEntityId(w.internalName);
     if (!existingEntities.has(wId)) continue;
-    const key = `${w.family}_${w.pSeries}`;
-    const traits = bespokeByFamilyP.get(key) || [];
+    const traits = bespokeByFamilyP.get(w.traitSeries) || [];
     for (const t of traits) {
       // Resolve trait entity ID (check _parent variant too)
       let tId = traitEntityId(t.internalName);
@@ -478,7 +492,7 @@ export async function expandEntityCoverage() {
   for (const file of readdirSync(join(sourceRoot, BESPOKE_TRAITS_DIR)).filter(f => f.startsWith("weapon_traits_bespoke_")).sort()) {
     const parsed = parseBespokeFilename(file);
     if (!parsed) continue;
-    const hasWeapon = weaponMarks.some(w => w.family === parsed.family && w.pSeries === parsed.pSeries);
+    const hasWeapon = weaponMarks.some(w => w.traitSeries === `${parsed.family}_${parsed.pSeries}`);
     if (!hasWeapon) orphanBespoke.push(file);
   }
   if (orphanBespoke.length > 0) {

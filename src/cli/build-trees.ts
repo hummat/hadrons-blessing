@@ -18,6 +18,7 @@ const TREE_SPECS = [
   { outputKey: "psyker", domain: "psyker", luaRelPath: "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua" },
   { outputKey: "veteran", domain: "veteran", luaRelPath: "scripts/ui/views/talent_builder_view/layouts/veteran_tree.lua" },
   { outputKey: "zealot", domain: "zealot", luaRelPath: "scripts/ui/views/talent_builder_view/layouts/zealot_tree.lua" },
+  { outputKey: "skitarii", domain: "skitarii", luaRelPath: "scripts/ui/views/talent_builder_view/layouts/cryptic_tree.lua" },
 ] as const;
 const OUTPUT_ROOT = join(GENERATED_ROOT, "trees");
 const SHARED_STAT_NODES_PATH = join(REPO_ROOT, "data", "ground-truth", "entities", "shared-stat-nodes.json");

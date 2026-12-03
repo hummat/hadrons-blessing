@@ -1375,81 +1375,6 @@
     "notes": "Display name from GamesLantern build scrape (verified against GL talent tree)."
   },
   {
-    "text": "Dispense Justice",
-    "normalized_text": "dispense justice",
-    "candidate_entity_id": "arbites.talent_modifier.adamant_terminus_warrant_ranged",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-scrape",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "arbites"
-        }
-      ],
-      "prefer": [
-        {
-          "key": "kind",
-          "value": "talent_modifier"
-        }
-      ]
-    },
-    "rank_weight": 90,
-    "notes": "Display name from GamesLantern build scrape (verified against GL talent tree)."
-  },
-  {
-    "text": "Terminal Decree",
-    "normalized_text": "terminal decree",
-    "candidate_entity_id": "arbites.talent_modifier.adamant_terminus_warrant_melee",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-scrape",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "arbites"
-        }
-      ],
-      "prefer": [
-        {
-          "key": "kind",
-          "value": "talent_modifier"
-        }
-      ]
-    },
-    "rank_weight": 90,
-    "notes": "Display name from GamesLantern build scrape (verified against GL talent tree)."
-  },
-  {
-    "text": "Writ of Judgement",
-    "normalized_text": "writ of judgement",
-    "candidate_entity_id": "arbites.talent_modifier.adamant_terminus_warrant_improved",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-scrape",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "arbites"
-        }
-      ],
-      "prefer": [
-        {
-          "key": "kind",
-          "value": "talent_modifier"
-        }
-      ]
-    },
-    "rank_weight": 90,
-    "notes": "Display name from GamesLantern build scrape (verified against GL talent tree)."
-  },
-  {
     "text": "Efficient Killer",
     "normalized_text": "efficient killer",
     "candidate_entity_id": "arbites.talent_modifier.adamant_execution_order_crit",
@@ -1868,31 +1793,6 @@
         {
           "key": "kind",
           "value": "talent"
-        }
-      ]
-    },
-    "rank_weight": 90,
-    "notes": "Display name from GamesLantern build scrape (verified against GL talent tree)."
-  },
-  {
-    "text": "Obstinate",
-    "normalized_text": "obstinate",
-    "candidate_entity_id": "arbites.talent_modifier.adamant_terminus_warrant_upgrade",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-scrape",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "arbites"
-        }
-      ],
-      "prefer": [
-        {
-          "key": "kind",
-          "value": "talent_modifier"
         }
       ]
     },

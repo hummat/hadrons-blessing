@@ -10,14 +10,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 219
+        "line": 261
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 229
+        "line": 231
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "tactical",
       "group_name": null,
@@ -54,43 +54,19 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 912
+        "line": 1081
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 134
+        "line": 132
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability",
       "group_name": null,
       "tree_widget_name": "node_ba340289-3623-4920-b6cb-0a665eff8c0e",
       "exclusive_group": null
-    },
-    "calc": {}
-  },
-  {
-    "id": "psyker.ability.psyker_combat_ability_shout",
-    "kind": "ability",
-    "domain": "psyker",
-    "internal_name": "psyker_combat_ability_shout",
-    "loc_key": "loc_talent_psyker_2_combat",
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 114
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": null,
-      "group_name": null,
-      "tree_widget_name": null,
-      "exclusive_group": null,
-      "base_selection": true
     },
     "calc": {}
   },
@@ -105,14 +81,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 412
+        "line": 489
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
         "line": 37
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability",
       "group_name": null,
@@ -149,14 +125,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 291
+        "line": 347
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 200
+        "line": 199
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "tactical",
       "group_name": null,
@@ -204,30 +180,6 @@
     }
   },
   {
-    "id": "psyker.ability.psyker_grenade_smite",
-    "kind": "ability",
-    "domain": "psyker",
-    "internal_name": "psyker_grenade_smite",
-    "loc_key": "loc_ability_psyker_smite",
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 189
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": null,
-      "group_name": null,
-      "tree_widget_name": null,
-      "exclusive_group": null,
-      "base_selection": true
-    },
-    "calc": {}
-  },
-  {
     "id": "psyker.ability.psyker_grenade_throwing_knives",
     "kind": "ability",
     "domain": "psyker",
@@ -238,14 +190,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 245
+        "line": 292
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 158
+        "line": 155
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "tactical",
       "group_name": null,
@@ -270,14 +222,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 387
+        "line": 459
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 315
+        "line": 317
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability",
       "group_name": null,
@@ -285,48 +237,6 @@
       "exclusive_group": null
     },
     "calc": {}
-  },
-  {
-    "id": "psyker.aura.psyker_aura_ability_cooldown",
-    "kind": "aura",
-    "domain": "psyker",
-    "internal_name": "psyker_aura_ability_cooldown",
-    "loc_key": "loc_talent_psyker_aura_reduced_ability_cooldown",
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 849
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": null,
-      "group_name": null,
-      "tree_widget_name": null,
-      "exclusive_group": null,
-      "base_selection": true
-    },
-    "calc": {
-      "effects": [
-        {
-          "stat": "ability_cooldown_modifier",
-          "magnitude": -0.075,
-          "magnitude_expr": null,
-          "magnitude_min": null,
-          "magnitude_max": null,
-          "condition": null,
-          "trigger": null,
-          "type": "stat_buff"
-        }
-      ],
-      "buff_template_names": [
-        "psyker_aura_ability_cooldown"
-      ],
-      "class_name": "buff",
-      "max_stacks": null
-    }
   },
   {
     "id": "psyker.aura.psyker_aura_crit_chance_aura",
@@ -339,14 +249,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 563
+        "line": 668
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 890
+        "line": 891
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "aura",
       "group_name": null,
@@ -384,14 +294,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 319
+        "line": 379
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 925
+        "line": 926
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "aura",
       "group_name": null,
@@ -429,14 +339,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 364
+        "line": 431
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 868
+        "line": 869
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "aura",
       "group_name": null,
@@ -446,7 +356,7 @@
     "calc": {
       "effects": [
         {
-          "stat": "ability_cooldown_modifier",
+          "stat": "combat_ability_resource_cost_per_use_modifier",
           "magnitude": -0.1,
           "magnitude_expr": null,
           "magnitude_min": null,
@@ -474,14 +384,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1146
+        "line": 1302
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 615
+        "line": 616
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone",
       "group_name": null,
@@ -506,14 +416,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1122
+        "line": 1272
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1948
+        "line": 1953
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone",
       "group_name": null,
@@ -538,14 +448,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1097
+        "line": 1241
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 409
+        "line": 410
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone",
       "group_name": null,
@@ -583,6 +493,35 @@
     }
   },
   {
+    "id": "psyker.talent_modifier.psyker_2_tier_3_name_2",
+    "kind": "talent_modifier",
+    "domain": "psyker",
+    "internal_name": "psyker_2_tier_3_name_2",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
+        "line": 724
+      }
+    ],
+    "source_snapshot_id": "darktide-source.e46b892",
+    "attributes": {
+      "tree_type": "ability_modifier",
+      "tree_widget_name": "node_25cef95d-234f-4299-a964-2ca42056cb5a",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "psyker_aura_cooldown_reduction_on_elite_kill"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null
+    }
+  },
+  {
     "id": "psyker.talent_modifier.psyker_ability_increase_brain_burst_speed",
     "kind": "talent_modifier",
     "domain": "psyker",
@@ -593,14 +532,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 345
+        "line": 408
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1866
+        "line": 1873
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "tactical_modifier",
       "group_name": null,
@@ -625,14 +564,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1377
+        "line": 1579
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1397
+        "line": 1398
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -658,14 +597,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 962
+        "line": 1139
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1604
+        "line": 1611
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -685,14 +624,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1783
+        "line": 1955
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2510
+        "line": 2515
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "tactical_modifier",
       "group_name": null,
@@ -717,14 +656,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 708
+        "line": 833
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 818
+        "line": 819
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "tactical_modifier",
       "group_name": null,
@@ -744,14 +683,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 463
+        "line": 548
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 375
+        "line": 376
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -771,14 +710,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1251
+        "line": 1429
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1783
+        "line": 1790
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -798,14 +737,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1232
+        "line": 1406
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1725
+        "line": 1732
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -825,14 +764,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1336
+        "line": 1530
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1330
+        "line": 1331
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -852,14 +791,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1210
+        "line": 1380
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1745
+        "line": 1752
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -884,14 +823,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1398
+        "line": 1604
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1669
+        "line": 1676
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -924,14 +863,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1314
+        "line": 1504
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2130
+        "line": 2135
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -951,14 +890,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1273
+        "line": 1455
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2094
+        "line": 2099
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -978,14 +917,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1295
+        "line": 1481
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2176
+        "line": 2181
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1005,14 +944,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1421
+        "line": 1631
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2212
+        "line": 2217
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1032,14 +971,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 525
+        "line": 622
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 560
+        "line": 561
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1076,14 +1015,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 686
+        "line": 807
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 488
+        "line": 489
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1130,14 +1069,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1586
+        "line": 1716
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 520
+        "line": 521
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1157,14 +1096,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 503
+        "line": 596
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 581
+        "line": 582
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1184,14 +1123,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1170
+        "line": 1332
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1252
+        "line": 1253
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1228,14 +1167,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1004
+        "line": 1112
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1895
+        "line": 1902
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1273,14 +1212,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 939
+        "line": 1189
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1350
+        "line": 1351
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1310,14 +1249,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 440
+        "line": 521
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 264
+        "line": 266
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1342,14 +1281,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 200
+        "line": 238
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1701
+        "line": 1708
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "tactical_modifier",
       "group_name": null,
@@ -1374,14 +1313,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 982
+        "line": 1163
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1923
+        "line": 1929
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1401,14 +1340,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 544
+        "line": 645
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 737
+        "line": 738
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "tactical_modifier",
       "group_name": null,
@@ -1418,8 +1357,8 @@
     "calc": {
       "effects": [
         {
-          "stat": "grenade_ability_cooldown_modifier",
-          "magnitude": -0.3,
+          "stat": "grenade_ability_resource_regen_modifier",
+          "magnitude": 0.3,
           "magnitude_expr": null,
           "magnitude_min": null,
           "magnitude_max": null,
@@ -1445,14 +1384,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 272
+        "line": 323
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 721
+        "line": 722
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "tactical_modifier",
       "group_name": null,
@@ -1499,14 +1438,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1190
+        "line": 1356
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 943
+        "line": 944
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1526,14 +1465,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1356
+        "line": 1554
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1843
+        "line": 1850
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1558,14 +1497,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 483
+        "line": 572
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1813
+        "line": 1820
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1580,246 +1519,6 @@
     }
   },
   {
-    "id": "psyker.talent.base_crit_chance_node_buff_low_1",
-    "kind": "talent",
-    "domain": "psyker",
-    "internal_name": "base_crit_chance_node_buff_low_1",
-    "loc_key": null,
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1957
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": "stat",
-      "group_name": null,
-      "tree_widget_name": "node_c48ce8da-ed42-4327-9db7-a4b6533e431a",
-      "exclusive_group": null
-    },
-    "calc": {
-      "effects": [
-        {
-          "stat": "critical_strike_chance",
-          "magnitude": 0.05,
-          "magnitude_expr": null,
-          "magnitude_min": null,
-          "magnitude_max": null,
-          "condition": null,
-          "trigger": null,
-          "type": "stat_buff"
-        }
-      ],
-      "buff_template_names": [
-        "player_crit_chance_node_buff_low_1"
-      ],
-      "class_name": "buff"
-    }
-  },
-  {
-    "id": "psyker.talent.base_melee_damage_node_buff_medium_4",
-    "kind": "talent",
-    "domain": "psyker",
-    "internal_name": "base_melee_damage_node_buff_medium_4",
-    "loc_key": null,
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1072
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": "stat",
-      "group_name": null,
-      "tree_widget_name": "node_3f52126e-dbc7-492b-912d-26e4cc53a80e",
-      "exclusive_group": null
-    },
-    "calc": {
-      "effects": [
-        {
-          "stat": "melee_damage",
-          "magnitude": 0.1,
-          "magnitude_expr": null,
-          "magnitude_min": null,
-          "magnitude_max": null,
-          "condition": null,
-          "trigger": null,
-          "type": "stat_buff"
-        }
-      ],
-      "buff_template_names": [
-        "player_melee_damage_node_buff_medium_4"
-      ],
-      "class_name": "buff"
-    }
-  },
-  {
-    "id": "psyker.talent.base_movement_speed_node_buff_low_1",
-    "kind": "talent",
-    "domain": "psyker",
-    "internal_name": "base_movement_speed_node_buff_low_1",
-    "loc_key": null,
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1466
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": "stat",
-      "group_name": null,
-      "tree_widget_name": "node_3f08eb1a-09e8-4213-ab90-84032e51f7ae",
-      "exclusive_group": null
-    },
-    "calc": {
-      "effects": [
-        {
-          "stat": "movement_speed",
-          "magnitude": 0.05,
-          "magnitude_expr": null,
-          "magnitude_min": null,
-          "magnitude_max": null,
-          "condition": null,
-          "trigger": null,
-          "type": "stat_buff"
-        }
-      ],
-      "buff_template_names": [
-        "player_movement_speed_node_buff_low_1"
-      ],
-      "class_name": "buff"
-    }
-  },
-  {
-    "id": "psyker.talent.base_ranged_damage_node_buff_medium_4",
-    "kind": "talent",
-    "domain": "psyker",
-    "internal_name": "base_ranged_damage_node_buff_medium_4",
-    "loc_key": null,
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1047
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": "stat",
-      "group_name": null,
-      "tree_widget_name": "node_15ffb139-928c-406e-a4b5-71c9d5bebadc",
-      "exclusive_group": null
-    },
-    "calc": {
-      "effects": [
-        {
-          "stat": "ranged_damage",
-          "magnitude": 0.1,
-          "magnitude_expr": null,
-          "magnitude_min": null,
-          "magnitude_max": null,
-          "condition": null,
-          "trigger": null,
-          "type": "stat_buff"
-        }
-      ],
-      "buff_template_names": [
-        "player_ranged_damage_node_buff_medium_4"
-      ],
-      "class_name": "buff"
-    }
-  },
-  {
-    "id": "psyker.talent.base_stamina_node_buff_low_1",
-    "kind": "talent",
-    "domain": "psyker",
-    "internal_name": "base_stamina_node_buff_low_1",
-    "loc_key": null,
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1441
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": "stat",
-      "group_name": null,
-      "tree_widget_name": "node_bad7157a-70c9-4b5a-80c5-c4930b8c16d8",
-      "exclusive_group": null
-    },
-    "calc": {
-      "effects": [
-        {
-          "stat": "stamina_modifier",
-          "magnitude": 1,
-          "magnitude_expr": null,
-          "magnitude_min": null,
-          "magnitude_max": null,
-          "condition": null,
-          "trigger": null,
-          "type": "stat_buff"
-        }
-      ],
-      "buff_template_names": [
-        "player_stamina_node_buff_low_1"
-      ],
-      "class_name": "buff"
-    }
-  },
-  {
-    "id": "psyker.talent.base_toughness_damage_reduction_node_buff_low_4",
-    "kind": "talent",
-    "domain": "psyker",
-    "internal_name": "base_toughness_damage_reduction_node_buff_low_4",
-    "loc_key": null,
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1540
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": "stat",
-      "group_name": null,
-      "tree_widget_name": "node_8f13724d-f213-4559-969e-74dcf1053468",
-      "exclusive_group": null
-    },
-    "calc": {
-      "effects": [
-        {
-          "stat": "toughness_damage_taken_modifier",
-          "magnitude": -0.05,
-          "magnitude_expr": null,
-          "magnitude_min": null,
-          "magnitude_max": null,
-          "condition": null,
-          "trigger": null,
-          "type": "stat_buff"
-        }
-      ],
-      "buff_template_names": [
-        "player_toughness_damage_reduction_node_buff_low_4"
-      ],
-      "class_name": "buff"
-    }
-  },
-  {
     "id": "psyker.talent.base_toughness_damage_reduction_node_buff_medium_1",
     "kind": "talent",
     "domain": "psyker",
@@ -1830,10 +1529,10 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1513
+        "line": 1686
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "stat",
       "group_name": null,
@@ -1870,10 +1569,10 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1489
+        "line": 1655
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "stat",
       "group_name": null,
@@ -1910,10 +1609,10 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1023
+        "line": 1212
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "stat",
       "group_name": null,
@@ -1940,80 +1639,6 @@
     }
   },
   {
-    "id": "psyker.talent.base_warp_charge_node_buff_medium_3",
-    "kind": "talent",
-    "domain": "psyker",
-    "internal_name": "base_warp_charge_node_buff_medium_3",
-    "loc_key": null,
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1563
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": "stat",
-      "group_name": null,
-      "tree_widget_name": "node_50f4db9f-a576-43cf-b4a3-a96996f103a6",
-      "exclusive_group": null
-    },
-    "calc": {
-      "effects": [
-        {
-          "stat": "warp_charge_amount",
-          "magnitude": 0.9,
-          "magnitude_expr": null,
-          "magnitude_min": null,
-          "magnitude_max": null,
-          "condition": null,
-          "trigger": null,
-          "type": "stat_buff"
-        }
-      ],
-      "buff_template_names": [
-        "player_warp_charge_node_buff_medium_3"
-      ],
-      "class_name": "buff"
-    }
-  },
-  {
-    "id": "psyker.talent.psyker_2_tier_3_name_2",
-    "kind": "talent",
-    "domain": "psyker",
-    "internal_name": "psyker_2_tier_3_name_2",
-    "loc_key": "loc_talent_psyker_elite_kills_give_combat_ability_cd_coherency",
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 614
-      },
-      {
-        "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1413
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": "default",
-      "group_name": null,
-      "tree_widget_name": "node_25cef95d-234f-4299-a964-2ca42056cb5a",
-      "exclusive_group": null
-    },
-    "calc": {
-      "buff_template_names": [
-        "psyker_aura_cooldown_reduction_on_elite_kill"
-      ],
-      "class_name": "buff",
-      "max_stacks": 1,
-      "duration": null
-    }
-  },
-  {
     "id": "psyker.talent.psyker_alternative_peril_explosion",
     "kind": "talent",
     "domain": "psyker",
@@ -2024,14 +1649,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1802
+        "line": 1978
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2659
+        "line": 2759
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2088,14 +1713,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 888
+        "line": 1053
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1549
+        "line": 1550
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2132,14 +1757,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 147
+        "line": 177
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 460
+        "line": 461
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2176,14 +1801,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1628
+        "line": 1768
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2255
+        "line": 2260
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2220,14 +1845,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 863
+        "line": 1025
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1374
+        "line": 1375
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2264,14 +1889,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 175
+        "line": 209
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1191
+        "line": 1192
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2296,14 +1921,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 101
+        "line": 124
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1485
+        "line": 1486
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": "psyker_1",
@@ -2328,14 +1953,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 818
+        "line": 971
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1235
+        "line": 1236
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2372,14 +1997,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1892
+        "line": 2088
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2597
+        "line": 2602
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2416,14 +2041,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1871
+        "line": 2061
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2583
+        "line": 2588
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2460,14 +2085,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1915
+        "line": 1850
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2644
+        "line": 2744
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2504,14 +2129,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 749
+        "line": 914
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1463
+        "line": 1464
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2537,14 +2162,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 123
+        "line": 149
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1286
+        "line": 1287
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2575,14 +2200,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1822
+        "line": 2003
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2685
+        "line": 2785
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2631,14 +2256,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1847
+        "line": 2033
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2521
+        "line": 2526
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2677,14 +2302,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 840
+        "line": 998
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1071
+        "line": 1072
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2710,14 +2335,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 772
+        "line": 887
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1514
+        "line": 1515
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2754,6 +2379,65 @@
     }
   },
   {
+    "id": "psyker.talent.psyker_increased_blitz_damage",
+    "kind": "talent",
+    "domain": "psyker",
+    "internal_name": "psyker_increased_blitz_damage",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
+        "line": 2194
+      }
+    ],
+    "source_snapshot_id": "darktide-source.e46b892",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_c63246bc-9c76-437f-be2a-c8072ecc474b",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "smite_damage",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "chain_lightning_damage",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "psyker_throwing_knives_damage_multiplier",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "psyker_increased_blitz_damage"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
     "id": "psyker.talent.psyker_increased_vent_speed",
     "kind": "talent",
     "domain": "psyker",
@@ -2764,14 +2448,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 794
+        "line": 942
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1055
+        "line": 1056
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2798,6 +2482,45 @@
     }
   },
   {
+    "id": "psyker.talent.psyker_increased_warp_damage",
+    "kind": "talent",
+    "domain": "psyker",
+    "internal_name": "psyker_increased_warp_damage",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
+        "line": 1875
+      }
+    ],
+    "source_snapshot_id": "darktide-source.e46b892",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_1a3b8fd0-026d-4a46-b89e-6c1889f85a78",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "warp_damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "psyker_increased_warp_damage"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
     "id": "psyker.talent.psyker_killing_enemy_with_warpfire_boosts",
     "kind": "talent",
     "domain": "psyker",
@@ -2808,14 +2531,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1654
+        "line": 1795
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2316
+        "line": 2321
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2840,14 +2563,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 664
+        "line": 781
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1093
+        "line": 1094
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2872,14 +2595,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1606
+        "line": 1740
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2232
+        "line": 2237
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2916,14 +2639,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1676
+        "line": 1822
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2288
+        "line": 2293
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2951,38 +2674,6 @@
     }
   },
   {
-    "id": "psyker.talent.psyker_ranged_crits_vent",
-    "kind": "talent",
-    "domain": "psyker",
-    "internal_name": "psyker_ranged_crits_vent",
-    "loc_key": "loc_talent_psyker_ranged_crits_vent",
-    "ui_name": null,
-    "status": "source_backed",
-    "refs": [
-      {
-        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1740
-      },
-      {
-        "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2459
-      }
-    ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
-    "attributes": {
-      "tree_type": "default",
-      "group_name": null,
-      "tree_widget_name": "node_237fc277-fe42-473b-aeda-70d82fc2d9e8",
-      "exclusive_group": null
-    },
-    "calc": {
-      "buff_template_names": [
-        "psyker_ranged_crits_vent"
-      ],
-      "class_name": "proc_buff"
-    }
-  },
-  {
     "id": "psyker.talent.psyker_reload_speed_warp_charge",
     "kind": "talent",
     "domain": "psyker",
@@ -2993,14 +2684,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1762
+        "line": 1929
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2486
+        "line": 2491
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3037,14 +2728,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 588
+        "line": 696
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1685
+        "line": 1692
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3064,14 +2755,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1937
+        "line": 2142
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2619
+        "line": 2719
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3128,14 +2819,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 78
+        "line": 97
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1031
+        "line": 1032
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": "psyker_1",
@@ -3162,14 +2853,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 55
+        "line": 70
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 979
+        "line": 980
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": "psyker_1",
@@ -3196,14 +2887,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 33
+        "line": 44
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 963
+        "line": 964
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": "psyker_1",
@@ -3229,14 +2920,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 643
+        "line": 753
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1593
+        "line": 1594
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3264,6 +2955,16 @@
           "condition": null,
           "trigger": null,
           "type": "stat_buff"
+        },
+        {
+          "stat": "movement_speed",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
         }
       ],
       "buff_template_names": [
@@ -3283,14 +2984,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1720
+        "line": 2169
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2359
+        "line": 2364
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3327,14 +3028,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 727
+        "line": 856
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 1565
+        "line": 1566
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3371,14 +3072,14 @@
     "refs": [
       {
         "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
-        "line": 1700
+        "line": 2115
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/psyker_talents.lua",
-        "line": 2380
+        "line": 2385
       }
     ],
-    "source_snapshot_id": "darktide-source.fd8bcc4",
+    "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3412,6 +3113,33 @@
         "psyker_warp_glass_cannon"
       ],
       "class_name": "buff"
+    }
+  },
+  {
+    "id": "psyker.talent.psyker_weapon_attacks_peril_equilibrium",
+    "kind": "talent",
+    "domain": "psyker",
+    "internal_name": "psyker_weapon_attacks_peril_equilibrium",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
+        "line": 1901
+      }
+    ],
+    "source_snapshot_id": "darktide-source.e46b892",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_237fc277-fe42-473b-aeda-70d82fc2d9e8",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "psyker_weapon_attacks_peril_equilibrium"
+      ],
+      "class_name": "proc_buff"
     }
   }
 ]

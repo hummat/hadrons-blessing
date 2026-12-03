@@ -12,6 +12,7 @@ import { runCliMain } from "../lib/cli.js";
 const DOMAIN_MAP = {
   adamant: "arbites",
   broker: "hive_scum",
+  cryptic: "skitarii",
   ogryn: "ogryn",
   psyker: "psyker",
   veteran: "veteran",

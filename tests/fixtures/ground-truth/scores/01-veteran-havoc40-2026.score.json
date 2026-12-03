@@ -3,7 +3,7 @@
   "class": "veteran",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 28,
+  "composite_score": 27,
   "letter_grade": "B",
   "weapons": [
     {
@@ -159,110 +159,109 @@
         "orphaned_blessings": 0
       },
       "explanations": [
-        "Blessings with synergy edges: extended_activation_duration_on_chained_attacks, rising_heat, gets_hot, increase_power_on_kill",
+        "Blessings with synergy edges: Power Cycler, Rising Heat, Gets Hot!, Slaughterer",
         "2 blessing-blessing edge(s) +0.5"
       ]
     },
     "talent_coherence": {
-      "score": 4,
+      "score": 5,
       "breakdown": {
         "talent_edges": 26,
         "talent_count": 27,
-        "measurable_talent_count": 18,
-        "edges_per_talent": 1.444,
-        "graph_isolated_count": 1,
-        "concentration": 0.05,
-        "penalties": -0.5,
+        "measurable_talent_count": 17,
+        "edges_per_talent": 1.529,
+        "graph_isolated_count": 0,
+        "concentration": 0.04,
+        "penalties": 0,
         "bonuses": 0
       },
       "explanations": [
-        "1 measurable talent(s) participate in no synergy edges (-0.5 each)",
-        "9 talent(s) without calc data excluded from isolation penalty"
+        "10 talent(s) without calc data excluded from isolation penalty"
       ]
     },
     "breakpoint_relevance": {
-      "score": 3,
+      "score": 1,
       "breakdown": [
         {
           "label": "One-shot Rager head",
           "met": false,
-          "best_htk": 2,
+          "best_htk": 26,
           "max_hits": 1,
           "weight": "high"
         },
         {
           "label": "Two-hit Rager body",
           "met": false,
-          "best_htk": 4,
+          "best_htk": 53,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 7,
+          "best_htk": 103,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "One-shot Trapper",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 10,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Hound",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 6,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Bomber body",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 10,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Horde one-shot body",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 9,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Three-hit Mauler",
           "met": false,
-          "best_htk": 4,
+          "best_htk": 59,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
-          "met": true,
-          "best_htk": 2,
+          "met": false,
+          "best_htk": 27,
           "max_hits": 2,
           "weight": "low"
         },
         {
           "label": "One-shot Sniper",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 6,
           "max_hits": 1,
           "weight": "low"
         }
       ],
       "explanations": [
-        "6/10 breakpoints met (weighted 10/20)",
+        "0/10 breakpoints met (weighted 0/20)",
         "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
       ]
     },
     "role_coverage": {
       "score": 4,
       "breakdown": {
-        "active_families": 8,
+        "active_families": 7,
         "total_families": 11,
         "coverage_gaps": [],
         "slot_balance_ratio": 0.9375
@@ -278,22 +277,22 @@
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 2,
-            "auric_htk": 3,
+            "damnation_htk": 26,
+            "auric_htk": 34,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 4,
-            "auric_htk": 5,
+            "damnation_htk": 53,
+            "auric_htk": 71,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 7,
-            "auric_htk": 9,
+            "damnation_htk": 103,
+            "auric_htk": 137,
             "damnation_met": false,
             "auric_met": false
           }
@@ -306,19 +305,19 @@
     "survivability": {
       "score": 2,
       "breakdown": {
-        "score_index": 1.31,
-        "effective_hp_ratio": 1.124,
-        "state_toughness_ratio": 1.495,
-        "recovery_ratio": 1.496,
-        "effective_hp": 449.5,
-        "baseline_effective_hp": 400,
+        "score_index": 1.402,
+        "effective_hp_ratio": 1.179,
+        "state_toughness_ratio": 1.625,
+        "recovery_ratio": 1.625,
+        "effective_hp": 495,
+        "baseline_effective_hp": 420,
         "coherency_one_ally_ratio": 1,
-        "melee_kill_recovery_ratio": 1.496
+        "melee_kill_recovery_ratio": 1.625
       },
       "explanations": [
-        "Effective HP x1.12 vs class baseline",
-        "Movement toughness x1.50 from dodge/slide states",
-        "Recovery x1.50 from coherency or melee-kill sustain"
+        "Effective HP x1.18 vs class baseline",
+        "Movement toughness x1.63 from dodge/slide states",
+        "Recovery x1.63 from coherency or melee-kill sustain"
       ]
     }
   },

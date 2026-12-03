@@ -89,6 +89,11 @@ const DOMAIN_EXPECTATIONS: DomainExpectation[] = [
     expected_kinds: ["ability", "aura", "keystone", "talent", "talent_modifier", "tree_node"],
     notes: "Class-side slot coverage complete; tree edges extracted.",
   },
+  {
+    domain: "skitarii",
+    expected_kinds: ["ability", "aura", "keystone", "talent", "talent_modifier", "tree_node"],
+    notes: "Class-side slot coverage complete; tree edges extracted.",
+  },
 ];
 
 // ---------------------------------------------------------------------------

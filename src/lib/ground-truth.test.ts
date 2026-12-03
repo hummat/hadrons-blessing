@@ -755,11 +755,13 @@ describe("resolveQuery", () => {
 
   it("resolves the first source-backed veteran talent batch from the live sample build", async () => {
     for (const [query, expectedEntityId] of [
-      ["Grenade Tinkerer", "veteran.talent.veteran_improved_grenades"],
+      // 1.13 moved these three into modifier nodes
+      // (scripts/ui/views/talent_builder_view/layouts/veteran_tree.lua:977,1003,1117).
+      ["Grenade Tinkerer", "veteran.talent_modifier.veteran_improved_grenades"],
       ["Born Leader", "veteran.talent.veteran_allies_in_coherency_share_toughness_gain"],
-      ["Tactical Awareness", "veteran.talent.veteran_elite_kills_reduce_cooldown"],
+      ["Tactical Awareness", "veteran.talent_modifier.veteran_elite_kills_reduce_cooldown"],
       ["Confirmed Kill", "veteran.talent.veteran_elite_kills_replenish_toughness"],
-      ["Demolition Stockpile", "veteran.talent.veteran_replenish_grenades"],
+      ["Demolition Stockpile", "veteran.talent_modifier.veteran_replenish_grenades"],
       ["Superiority Complex", "veteran.talent.veteran_increase_damage_vs_elites"],
       ["Close Order Drill", "veteran.talent.veteran_reduced_toughness_damage_in_coherency"],
       ["Iron Will", "veteran.talent.veteran_tdr_on_high_toughness"],

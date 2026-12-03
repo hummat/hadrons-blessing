@@ -565,8 +565,10 @@ describe("stagger-settings.json", { skip: !HAS_SOURCE && "requires GROUND_TRUTH_
     assert.ok(settings);
   });
 
-  it("has 14 stagger types", () => {
-    assert.equal(settings.stagger_types.length, 14);
+  it("has 15 stagger types", () => {
+    // 1.13 added shield_explosion (scripts/settings/damage/stagger_settings.lua:4).
+    assert.equal(settings.stagger_types.length, 15);
+    assert.ok(settings.stagger_types.includes("shield_explosion"));
     assert.ok(settings.stagger_types.includes("light"));
     assert.ok(settings.stagger_types.includes("explosion"));
     assert.ok(settings.stagger_types.includes("companion_push"));

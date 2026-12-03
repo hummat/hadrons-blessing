@@ -1,0 +1,62 @@
+{
+  "class": "psyker",
+  "difficulty": "damnation",
+  "base": {
+    "health": 150,
+    "wounds": 2,
+    "toughness": 75,
+    "stamina": 1
+  },
+  "dr_sources": [
+    {
+      "source_entity": "shared.stat_node.toughness_damage_reduction",
+      "stat": "toughness_damage_taken_modifier",
+      "value": -0.1,
+      "type": "stat_buff",
+      "condition": null
+    },
+    {
+      "source_entity": "shared.stat_node.toughness_damage_reduction",
+      "stat": "toughness_damage_taken_modifier",
+      "value": -0.1,
+      "type": "stat_buff",
+      "condition": null
+    }
+  ],
+  "total_dr": 0.2,
+  "max_toughness": 136.5,
+  "effective_toughness": 170.63,
+  "health_pool": 300,
+  "effective_hp": 470.63,
+  "max_health_modifier": 0,
+  "state_modifiers": {
+    "dodging": {
+      "tdr": 0.5,
+      "damage_multiplier": 0.4,
+      "effective_toughness": 341.25
+    },
+    "sliding": {
+      "tdr": 0.5,
+      "damage_multiplier": 0.4,
+      "effective_toughness": 341.25
+    },
+    "sprinting": {
+      "tdr": 0,
+      "damage_multiplier": 0.8,
+      "effective_toughness": 170.63
+    }
+  },
+  "toughness_regen": {
+    "base_rate": 5,
+    "modified_rate": 5,
+    "delay_seconds": 3,
+    "coherency": {
+      "solo": 0,
+      "one_ally": 2.5,
+      "two_allies": 3.75,
+      "three_allies": 5
+    },
+    "melee_kill_recovery_percent": 0.05,
+    "melee_kill_recovery": 6.83
+  }
+}

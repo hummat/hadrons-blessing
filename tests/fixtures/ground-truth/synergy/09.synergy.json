@@ -206,18 +206,6 @@
       "type": "stat_alignment",
       "selections": [
         "psyker.keystone.psyker_passive_souls_from_elite_kills",
-        "shared.stat_node.critical_chance_boost"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "psyker.keystone.psyker_passive_souls_from_elite_kills",
         "shared.name_family.blessing.chained_hits_increases_melee_cleave"
       ],
       "families": [
@@ -434,18 +422,6 @@
       "type": "stat_alignment",
       "selections": [
         "psyker.talent.psyker_damage_based_on_warp_charge",
-        "shared.stat_node.critical_chance_boost"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "psyker.talent.psyker_damage_based_on_warp_charge",
         "shared.name_family.blessing.chained_hits_increases_melee_cleave"
       ],
       "families": [
@@ -578,30 +554,6 @@
       "type": "stat_alignment",
       "selections": [
         "psyker.talent.psyker_cleave_from_peril",
-        "shared.stat_node.melee_damage_boost"
-      ],
-      "families": [
-        "melee_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "psyker.talent.psyker_cleave_from_peril",
-        "shared.stat_node.critical_chance_boost"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "psyker.talent.psyker_cleave_from_peril",
         "shared.name_family.blessing.chained_hits_increases_melee_cleave"
       ],
       "families": [
@@ -729,126 +681,6 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the toughness family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.melee_damage_boost",
-        "shared.name_family.blessing.chained_hits_increases_melee_cleave"
-      ],
-      "families": [
-        "melee_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the melee_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.critical_chance_boost",
-        "shared.name_family.blessing.chained_hits_increases_melee_cleave"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.critical_chance_boost",
-        "shared.name_family.blessing.warp_charge_power_bonus"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.critical_chance_boost",
-        "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.critical_chance_boost",
-        "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.critical_chance_boost",
-        "shared.name_family.blessing.blaze_away"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.critical_chance_boost",
-        "shared.name_family.blessing.warp_nexus"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.critical_chance_boost",
-        "shared.name_family.blessing.warp_nexus"
-      ],
-      "families": [
-        "crit"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the crit family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.critical_chance_boost",
-        "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.critical_chance_boost",
-        "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the general_offense family"
     },
     {
       "type": "stat_alignment",
@@ -1205,7 +1037,7 @@
     "family_profile": {
       "toughness": {
         "count": 7,
-        "total_magnitude": 16.8,
+        "total_magnitude": 16.75,
         "selections": [
           "psyker.ability.psyker_combat_ability_stance",
           "psyker.keystone.psyker_passive_souls_from_elite_kills",
@@ -1235,13 +1067,12 @@
         ]
       },
       "general_offense": {
-        "count": 12,
-        "total_magnitude": 1.72,
+        "count": 11,
+        "total_magnitude": 1.67,
         "selections": [
           "psyker.keystone.psyker_passive_souls_from_elite_kills",
           "psyker.talent.psyker_damage_based_on_warp_charge",
           "psyker.talent.psyker_cleave_from_peril",
-          "shared.stat_node.critical_chance_boost",
           "shared.name_family.blessing.chained_hits_increases_melee_cleave",
           "shared.name_family.blessing.warp_charge_power_bonus",
           "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
@@ -1253,33 +1084,17 @@
         ]
       },
       "melee_offense": {
-        "count": 3,
-        "total_magnitude": 0.5,
+        "count": 2,
+        "total_magnitude": 0.4,
         "selections": [
           "psyker.talent.psyker_cleave_from_peril",
-          "shared.stat_node.melee_damage_boost",
           "shared.name_family.blessing.chained_hits_increases_melee_cleave"
         ]
       },
-      "ranged_offense": {
-        "count": 1,
-        "total_magnitude": 0.1,
-        "selections": [
-          "shared.stat_node.ranged_damage_boost"
-        ]
-      },
-      "stamina": {
-        "count": 1,
-        "total_magnitude": 1,
-        "selections": [
-          "shared.stat_node.stamina_boost"
-        ]
-      },
       "crit": {
-        "count": 2,
-        "total_magnitude": 0.12,
+        "count": 1,
+        "total_magnitude": 0.07,
         "selections": [
-          "shared.stat_node.critical_chance_boost",
           "shared.name_family.blessing.warp_nexus"
         ]
       }
@@ -1291,15 +1106,14 @@
           "melee_offense",
           "crit"
         ],
-        "strength": 13
+        "strength": 11
       },
       "ranged": {
         "families": [
           "general_offense",
-          "ranged_offense",
           "crit"
         ],
-        "strength": 13
+        "strength": 11
       }
     },
     "build_identity": [
@@ -1308,7 +1122,7 @@
       "warp_resource"
     ],
     "coverage_gaps": [],
-    "concentration": 0.11
+    "concentration": 0.12
   },
   "_resolvedIds": [
     "psyker.ability.psyker_combat_ability_stance",
@@ -1322,7 +1136,7 @@
     "psyker.talent.psyker_crits_empower_next_attack",
     "psyker.talent_modifier.psyker_smite_on_hit",
     "psyker.talent.psyker_spread_warpfire_on_kill",
-    "psyker.talent.psyker_2_tier_3_name_2",
+    "psyker.talent_modifier.psyker_2_tier_3_name_2",
     "psyker.talent_modifier.psyker_overcharge_reduced_warp_charge",
     "psyker.talent.psyker_warp_charge_reduces_toughness_damage_taken",
     "psyker.talent.psyker_dodge_after_crits",
@@ -1366,10 +1180,6 @@
     "shared.stat_node.toughness_damage_reduction",
     "psyker.talent.psyker_cleave_from_peril",
     "shared.stat_node.toughness_boost",
-    "shared.stat_node.ranged_damage_boost",
-    "shared.stat_node.melee_damage_boost",
-    "shared.stat_node.stamina_boost",
-    "shared.stat_node.critical_chance_boost",
     "shared.name_family.blessing.chained_hits_increases_melee_cleave",
     "shared.name_family.blessing.warp_charge_power_bonus",
     "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
@@ -1382,13 +1192,144 @@
     "shared.gadget_trait.gadget_toughness_regen_delay",
     "shared.gadget_trait.gadget_cooldown_reduction"
   ],
+  "_selectionLabelsById": {
+    "shared.class.psyker": [
+      "psyker"
+    ],
+    "psyker.ability.psyker_combat_ability_stance": [
+      "Scrier's Gaze"
+    ],
+    "psyker.ability.psyker_brain_burst_improved": [
+      "Brain Rupture"
+    ],
+    "psyker.aura.psyker_cooldown_aura_improved": [
+      "Seers Presence"
+    ],
+    "psyker.keystone.psyker_passive_souls_from_elite_kills": [
+      "Warp Siphon"
+    ],
+    "psyker.talent.psyker_toughness_on_warp_kill": [
+      "Soulstealer"
+    ],
+    "psyker.talent.psyker_toughness_on_vent": [
+      "Quietude"
+    ],
+    "psyker.talent.psyker_crits_regen_toughness_movement_speed": [
+      "Mettle"
+    ],
+    "psyker.talent.psyker_elite_kills_add_warpfire": [
+      "Perilous Combustion"
+    ],
+    "psyker.talent.psyker_crits_empower_next_attack": [
+      "Perfect Timing"
+    ],
+    "psyker.talent_modifier.psyker_smite_on_hit": [
+      "Kinetic Flayer"
+    ],
+    "psyker.talent.psyker_spread_warpfire_on_kill": [
+      "Wildfire"
+    ],
+    "psyker.talent_modifier.psyker_2_tier_3_name_2": [
+      "Psykinetic's Aura"
+    ],
+    "psyker.talent_modifier.psyker_overcharge_reduced_warp_charge": [
+      "Reality Anchor"
+    ],
+    "psyker.talent.psyker_warp_charge_reduces_toughness_damage_taken": [
+      "One With the Warp"
+    ],
+    "psyker.talent.psyker_dodge_after_crits": [
+      "Empathic Evasion"
+    ],
+    "psyker.talent.psyker_increased_vent_speed": [
+      "Solidity"
+    ],
+    "psyker.talent.psyker_damage_based_on_warp_charge": [
+      "Warp Rider"
+    ],
+    "psyker.talent_modifier.psyker_aura_souls_on_kill": [
+      "Psychic Vampire"
+    ],
+    "psyker.talent_modifier.psyker_increased_max_souls": [
+      "Warp Battery"
+    ],
+    "shared.stat_node.toughness_damage_reduction": [
+      "Toughness Damage Reduction 12",
+      "Toughness Damage Reduction 4"
+    ],
+    "psyker.talent_modifier.psyker_overcharge_stance_infinite_casting": [
+      "Warp Unbound"
+    ],
+    "psyker.talent.psyker_cleave_from_peril": [
+      "Warp Splitting"
+    ],
+    "psyker.talent.psyker_killing_enemy_with_warpfire_boosts": [
+      "Souldrinker"
+    ],
+    "shared.stat_node.toughness_boost": [
+      "Toughness Boost 4",
+      "Toughness Boost 5"
+    ],
+    "shared.stat_node.ranged_damage_boost": [
+      "Ranged Damage Boost 3"
+    ],
+    "shared.stat_node.melee_damage_boost": [
+      "Melee Damage Boost 10"
+    ],
+    "shared.stat_node.stamina_boost": [
+      "Stamina Boost"
+    ],
+    "shared.stat_node.critical_chance_boost": [
+      "Critical Chance Boost 3"
+    ],
+    "shared.weapon.forcesword_2h_p1_m1": [
+      "Covenant Mk VI Blaze Force Greatsword"
+    ],
+    "shared.name_family.blessing.chained_hits_increases_melee_cleave": [
+      "Wrath"
+    ],
+    "shared.name_family.blessing.warp_charge_power_bonus": [
+      "Unstable Power"
+    ],
+    "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage": [
+      "10-25% Damage (Carapace Armoured Enemies)"
+    ],
+    "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage": [
+      "10-25% Damage (Flak Armoured Enemies)"
+    ],
+    "shared.weapon.forcestaff_p2_m1": [
+      "Rifthaven Mk II Inferno Force Staff"
+    ],
+    "shared.name_family.blessing.blaze_away": [
+      "Blaze Away"
+    ],
+    "shared.name_family.blessing.warp_nexus": [
+      "Warp Nexus"
+    ],
+    "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage": [
+      "10-25% Damage (Infested Enemies)"
+    ],
+    "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage": [
+      "10-25% Damage (Unyielding Enemies)"
+    ],
+    "shared.gadget_trait.gadget_toughness_increase": [
+      "+13-17% Toughness",
+      "+2-5% Toughness"
+    ],
+    "shared.gadget_trait.gadget_toughness_regen_delay": [
+      "+7.5-30% Toughness Regeneration Speed"
+    ],
+    "shared.gadget_trait.gadget_cooldown_reduction": [
+      "+1-4% Combat Ability Regeneration"
+    ]
+  },
   "metadata": {
     "entities_analyzed": 52,
-    "unique_entities_with_calc": 27,
-    "unique_entities_with_linked_source": 37,
-    "entities_without_calc": 12,
+    "unique_entities_with_calc": 23,
+    "unique_entities_with_linked_source": 33,
+    "entities_without_calc": 16,
     "opaque_conditions": 0,
-    "calc_coverage_pct": 0.69,
-    "linked_coverage_pct": 0.95
+    "calc_coverage_pct": 0.59,
+    "linked_coverage_pct": 0.85
   }
 }

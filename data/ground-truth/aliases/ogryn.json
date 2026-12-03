@@ -150,31 +150,6 @@
     "notes": "Display name from GamesLantern build scrape (verified against GL talent tree)."
   },
   {
-    "text": "Towering Presence",
-    "normalized_text": "towering presence",
-    "candidate_entity_id": "ogryn.talent.ogryn_coherency_radius_increase",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "automated",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "ogryn"
-        }
-      ],
-      "prefer": [
-        {
-          "key": "kind",
-          "value": "talent"
-        }
-      ]
-    },
-    "rank_weight": 80,
-    "notes": "Display name from GamesLantern build scrape (verified against GL talent tree)."
-  },
-  {
     "text": "Bonebreakers Aura",
     "normalized_text": "bonebreakers aura",
     "candidate_entity_id": "ogryn.aura.ogryn_melee_damage_coherency_improved",
@@ -3547,30 +3522,6 @@
     "text": "Too Stubborn to Die",
     "normalized_text": "too stubborn to die",
     "candidate_entity_id": "ogryn.talent.ogryn_toughness_on_low_health",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-class-tree",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "ogryn"
-        },
-        {
-          "key": "kind",
-          "value": "talent"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Generated from https://darktide.gameslantern.com/builds/9db0be3e-de16-4f01-909c-bac073ae5dec/bonktide-havoc-40-by-nrgaa"
-  },
-  {
-    "text": "Towering Presence",
-    "normalized_text": "towering presence",
-    "candidate_entity_id": "ogryn.talent.ogryn_coherency_radius_increase",
     "alias_kind": "gameslantern_name",
     "match_mode": "fuzzy_allowed",
     "provenance": "gl-class-tree",

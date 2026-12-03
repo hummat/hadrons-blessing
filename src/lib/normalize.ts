@@ -32,6 +32,10 @@ function normalizeClassContextValue(input: string): string {
     return "hive scum";
   }
 
+  if (normalized === "cryptic" || normalized === "skitarii") {
+    return "skitarii";
+  }
+
   return normalized;
 }
 

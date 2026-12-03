@@ -2,7 +2,7 @@
   {
     "text": "Psykinetic's Aura",
     "normalized_text": "psykinetic s aura",
-    "candidate_entity_id": "psyker.talent.psyker_2_tier_3_name_2",
+    "candidate_entity_id": "psyker.talent_modifier.psyker_2_tier_3_name_2",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
     "provenance": "gl-scrape",
@@ -1374,31 +1374,6 @@
     "notes": "Display name from GamesLantern build scrape (verified against GL talent tree)."
   },
   {
-    "text": "Tranquility Through Slaughter",
-    "normalized_text": "tranquility through slaughter",
-    "candidate_entity_id": "psyker.talent.psyker_ranged_crits_vent",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-scrape",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "psyker"
-        }
-      ],
-      "prefer": [
-        {
-          "key": "kind",
-          "value": "talent"
-        }
-      ]
-    },
-    "rank_weight": 90,
-    "notes": "Display name from GamesLantern build scrape (verified against GL talent tree)."
-  },
-  {
     "text": "Inner Tranquility",
     "normalized_text": "inner tranquility",
     "candidate_entity_id": "psyker.talent_modifier.psyker_reduced_warp_charge_cost_and_venting_speed",
@@ -2693,30 +2668,6 @@
     "notes": "Generated from https://darktide.gameslantern.com/builds/a0f2b9ef-b175-48f2-a040-94dca8d8c469/psyker-build-2026"
   },
   {
-    "text": "Psykinetic's Aura",
-    "normalized_text": "psykinetic s aura",
-    "candidate_entity_id": "psyker.talent.psyker_2_tier_3_name_2",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-class-tree",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "psyker"
-        },
-        {
-          "key": "kind",
-          "value": "talent"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Generated from https://darktide.gameslantern.com/builds/a0f2b9ef-b175-48f2-a040-94dca8d8c469/psyker-build-2026"
-  },
-  {
     "text": "Puppet Master",
     "normalized_text": "puppet master",
     "candidate_entity_id": "psyker.talent.psyker_coherency_aura_size_increase",
@@ -2840,30 +2791,6 @@
     "text": "Surety of Arms",
     "normalized_text": "surety of arms",
     "candidate_entity_id": "psyker.talent.psyker_reload_speed_warp_charge",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-class-tree",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "psyker"
-        },
-        {
-          "key": "kind",
-          "value": "talent"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Generated from https://darktide.gameslantern.com/builds/a0f2b9ef-b175-48f2-a040-94dca8d8c469/psyker-build-2026"
-  },
-  {
-    "text": "Tranquility Through Slaughter",
-    "normalized_text": "tranquility through slaughter",
-    "candidate_entity_id": "psyker.talent.psyker_ranged_crits_vent",
     "alias_kind": "gameslantern_name",
     "match_mode": "fuzzy_allowed",
     "provenance": "gl-class-tree",
@@ -3752,6 +3679,30 @@
     "text": "Warp Unbound",
     "normalized_text": "warp unbound",
     "candidate_entity_id": "psyker.talent_modifier.psyker_overcharge_stance_infinite_casting",
+    "alias_kind": "gameslantern_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "gl-class-tree",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "class",
+          "value": "psyker"
+        },
+        {
+          "key": "kind",
+          "value": "talent"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 140,
+    "notes": "Generated from https://darktide.gameslantern.com/builds/a0f2b9ef-b175-48f2-a040-94dca8d8c469/psyker-build-2026"
+  },
+  {
+    "text": "Psykinetic's Aura",
+    "normalized_text": "psykinetic s aura",
+    "candidate_entity_id": "psyker.talent_modifier.psyker_2_tier_3_name_2",
     "alias_kind": "gameslantern_name",
     "match_mode": "fuzzy_allowed",
     "provenance": "gl-class-tree",

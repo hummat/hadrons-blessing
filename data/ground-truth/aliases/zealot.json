@@ -247,7 +247,7 @@
   {
     "text": "Until Death",
     "normalized_text": "until death",
-    "candidate_entity_id": "zealot.talent.zealot_resist_death",
+    "candidate_entity_id": "zealot.keystone.zealot_resist_death",
     "alias_kind": "gameslantern_name",
     "match_mode": "fuzzy_allowed",
     "provenance": "gl-class-tree",
@@ -320,7 +320,7 @@
   {
     "text": "Holy Revenant",
     "normalized_text": "holy revenant",
-    "candidate_entity_id": "zealot.talent.zealot_resist_death_healing",
+    "candidate_entity_id": "zealot.talent_modifier.zealot_resist_death_heal",
     "alias_kind": "gameslantern_name",
     "match_mode": "fuzzy_allowed",
     "provenance": "gl-class-tree",
@@ -1509,30 +1509,6 @@
     "notes": "Generated from https://darktide.gameslantern.com/builds/9ede2ba5-850b-41d0-9325-4f42cddf9836/spicys-meta-havoc-40-zealot"
   },
   {
-    "text": "Blood Redemption",
-    "normalized_text": "blood redemption",
-    "candidate_entity_id": "zealot.talent.zealot_more_toughness_on_melee",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-class-tree",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "zealot"
-        },
-        {
-          "key": "kind",
-          "value": "talent"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Generated from https://darktide.gameslantern.com/builds/9ede2ba5-850b-41d0-9325-4f42cddf9836/spicys-meta-havoc-40-zealot"
-  },
-  {
     "text": "Immolation Grenade",
     "normalized_text": "immolation grenade",
     "candidate_entity_id": "zealot.ability.zealot_flame_grenade",
@@ -1919,54 +1895,6 @@
     "notes": "Generated from https://darktide.gameslantern.com/builds/9ede2ba5-850b-41d0-9325-4f42cddf9836/spicys-meta-havoc-40-zealot"
   },
   {
-    "text": "Grievous Wounds",
-    "normalized_text": "grievous wounds",
-    "candidate_entity_id": "zealot.talent.zealot_increased_stagger_on_weakspot_melee",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-class-tree",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "zealot"
-        },
-        {
-          "key": "kind",
-          "value": "talent"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Generated from https://darktide.gameslantern.com/builds/9ede2ba5-850b-41d0-9325-4f42cddf9836/spicys-meta-havoc-40-zealot"
-  },
-  {
-    "text": "Impassible",
-    "normalized_text": "impassible",
-    "candidate_entity_id": "zealot.talent.zealot_block_dodging_synergy",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-class-tree",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "zealot"
-        },
-        {
-          "key": "kind",
-          "value": "talent"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Generated from https://darktide.gameslantern.com/builds/9ede2ba5-850b-41d0-9325-4f42cddf9836/spicys-meta-havoc-40-zealot"
-  },
-  {
     "text": "No Respite",
     "normalized_text": "no respite",
     "candidate_entity_id": "zealot.talent.zealot_melee_crits_restore_stamina",
@@ -1993,7 +1921,7 @@
   {
     "text": "Out of Pocket",
     "normalized_text": "out of pocket",
-    "candidate_entity_id": "zealot.talent.zealot_reload_from_backstab",
+    "candidate_entity_id": "zealot.talent.zealot_reload_from_melee",
     "alias_kind": "gameslantern_name",
     "match_mode": "fuzzy_allowed",
     "provenance": "gl-class-tree",
@@ -2018,30 +1946,6 @@
     "text": "Punish Impiety",
     "normalized_text": "punish impiety",
     "candidate_entity_id": "zealot.talent.zealot_push_attacks_attack_speed",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "gl-class-tree",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "class",
-          "value": "zealot"
-        },
-        {
-          "key": "kind",
-          "value": "talent"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Generated from https://darktide.gameslantern.com/builds/9ede2ba5-850b-41d0-9325-4f42cddf9836/spicys-meta-havoc-40-zealot"
-  },
-  {
-    "text": "Punishment",
-    "normalized_text": "punishment",
-    "candidate_entity_id": "zealot.talent.zealot_multi_hits_grant_impact_and_uninterruptible",
     "alias_kind": "gameslantern_name",
     "match_mode": "fuzzy_allowed",
     "provenance": "gl-class-tree",
@@ -2161,7 +2065,7 @@
   {
     "text": "The Voice of Terra",
     "normalized_text": "the voice of terra",
-    "candidate_entity_id": "zealot.talent.zealot_toughness_on_ranged_kill",
+    "candidate_entity_id": "zealot.talent.zealot_toughness_while_shooting",
     "alias_kind": "gameslantern_name",
     "match_mode": "fuzzy_allowed",
     "provenance": "gl-class-tree",
@@ -2397,8 +2301,7 @@
     },
     "rank_weight": 140,
     "notes": "Generated from https://darktide.gameslantern.com/builds/9ede2ba5-850b-41d0-9325-4f42cddf9836/spicys-meta-havoc-40-zealot"
-  }
-  ,
+  },
   {
     "text": "Retributor's Stance",
     "normalized_text": "retributor s stance",

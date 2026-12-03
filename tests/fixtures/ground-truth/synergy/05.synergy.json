@@ -50,18 +50,6 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.keystone.zealot_fanatic_rage",
-        "shared.stat_node.toughness_boost"
-      ],
-      "families": [
-        "toughness"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.keystone.zealot_fanatic_rage",
         "zealot.talent.zealot_revive_speed"
       ],
       "families": [
@@ -81,50 +69,6 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the toughness family"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "zealot.talent.zealot_crits_apply_bleed",
-        "zealot.talent.zealot_crits_reduce_toughness_damage"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_crits_apply_bleed",
-        "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge"
-      ],
-      "families": [
-        "crit"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the crit family"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "zealot.talent.zealot_crits_apply_bleed",
-        "zealot.talent.zealot_hits_grant_stacking_damage"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_crits_apply_bleed",
-        "shared.name_family.blessing.cranial_grounding"
-      ],
-      "families": [
-        "crit"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the crit family"
     },
     {
       "type": "stat_alignment",
@@ -584,18 +528,6 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.talent.zealot_crits_reduce_toughness_damage",
-        "shared.stat_node.toughness_boost"
-      ],
-      "families": [
-        "toughness"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_crits_reduce_toughness_damage",
         "zealot.talent.zealot_revive_speed"
       ],
       "families": [
@@ -762,6 +694,18 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.talent.zealot_damage_boosts_movement",
+        "zealot.talent.zealot_attack_speed"
+      ],
+      "families": [
+        "mobility"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the mobility family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_damage_boosts_movement",
         "zealot.talent.zealot_revive_speed"
       ],
       "families": [
@@ -834,6 +778,18 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.talent.zealot_attack_speed",
+        "zealot.talent.zealot_revive_speed"
+      ],
+      "families": [
+        "mobility"
+      ],
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the mobility family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_attack_speed",
         "zealot.talent.zealot_offensive_vs_many"
       ],
       "families": [
@@ -882,18 +838,6 @@
       "type": "stat_alignment",
       "selections": [
         "shared.stat_node.toughness_damage_reduction",
-        "shared.stat_node.toughness_boost"
-      ],
-      "families": [
-        "toughness"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.toughness_damage_reduction",
         "zealot.talent.zealot_revive_speed"
       ],
       "families": [
@@ -906,30 +850,6 @@
       "type": "stat_alignment",
       "selections": [
         "shared.stat_node.toughness_damage_reduction",
-        "shared.gadget_trait.gadget_toughness_increase"
-      ],
-      "families": [
-        "toughness"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.toughness_boost",
-        "zealot.talent.zealot_revive_speed"
-      ],
-      "families": [
-        "toughness"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.toughness_boost",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -1585,24 +1505,14 @@
         ]
       },
       "toughness": {
-        "count": 6,
-        "total_magnitude": 17.15,
+        "count": 5,
+        "total_magnitude": 2.15,
         "selections": [
           "zealot.keystone.zealot_fanatic_rage",
           "zealot.talent.zealot_crits_reduce_toughness_damage",
           "shared.stat_node.toughness_damage_reduction",
-          "shared.stat_node.toughness_boost",
           "zealot.talent.zealot_revive_speed",
           "shared.gadget_trait.gadget_toughness_increase"
-        ]
-      },
-      "crit": {
-        "count": 3,
-        "total_magnitude": 0.64,
-        "selections": [
-          "zealot.talent.zealot_crits_apply_bleed",
-          "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge",
-          "shared.name_family.blessing.cranial_grounding"
         ]
       },
       "general_offense": {
@@ -1625,11 +1535,20 @@
           "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage"
         ]
       },
-      "mobility": {
+      "crit": {
         "count": 2,
-        "total_magnitude": 0.25,
+        "total_magnitude": 0.54,
+        "selections": [
+          "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge",
+          "shared.name_family.blessing.cranial_grounding"
+        ]
+      },
+      "mobility": {
+        "count": 3,
+        "total_magnitude": 0.3,
         "selections": [
           "zealot.talent.zealot_damage_boosts_movement",
+          "zealot.talent.zealot_attack_speed",
           "zealot.talent.zealot_revive_speed"
         ]
       },
@@ -1681,19 +1600,19 @@
     "slot_balance": {
       "melee": {
         "families": [
-          "crit",
           "general_offense",
+          "crit",
           "melee_offense"
         ],
-        "strength": 18
+        "strength": 17
       },
       "ranged": {
         "families": [
-          "crit",
           "general_offense",
+          "crit",
           "ranged_offense"
         ],
-        "strength": 16
+        "strength": 15
       }
     },
     "build_identity": [
@@ -1701,7 +1620,9 @@
       "toughness",
       "damage_reduction"
     ],
-    "coverage_gaps": [],
+    "coverage_gaps": [
+      "crit_chance_source"
+    ],
     "concentration": 0.09
   },
   "_resolvedIds": [
@@ -1716,9 +1637,9 @@
     "zealot.talent.zealot_crits_reduce_toughness_damage",
     "zealot.talent.zealot_toughness_on_dodge",
     "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge",
-    "zealot.talent.zealot_resist_death",
+    "zealot.keystone.zealot_resist_death",
     "zealot.talent_modifier.zealot_channel_grants_damage",
-    "zealot.talent.zealot_resist_death_healing",
+    "zealot.talent_modifier.zealot_resist_death_heal",
     "zealot.talent.zealot_damage_boosts_movement",
     "zealot.talent.zealot_reduced_damage_after_dodge",
     "zealot.talent.zealot_attack_speed",
@@ -1754,7 +1675,6 @@
   "_entitiesWithCalcIds": [
     "zealot.ability.zealot_throwing_knives",
     "zealot.keystone.zealot_fanatic_rage",
-    "zealot.talent.zealot_crits_apply_bleed",
     "zealot.talent.zealot_backstab_damage",
     "zealot.talent.zealot_increased_damage_vs_resilient",
     "zealot.talent.zealot_increase_ranged_close_damage",
@@ -1766,7 +1686,6 @@
     "zealot.talent.zealot_hits_grant_stacking_damage",
     "shared.stat_node.melee_damage_boost",
     "shared.stat_node.toughness_damage_reduction",
-    "shared.stat_node.toughness_boost",
     "zealot.talent.zealot_revive_speed",
     "zealot.talent.zealot_damage_vs_elites",
     "zealot.talent.zealot_elite_kills_empowers",
@@ -1786,13 +1705,156 @@
     "shared.gadget_trait.gadget_health_increase",
     "shared.gadget_trait.gadget_stamina_regeneration"
   ],
+  "_selectionLabelsById": {
+    "shared.class.zealot": [
+      "zealot"
+    ],
+    "zealot.ability.zealot_bolstering_prayer": [
+      "Chorus of Spiritual Fortitude"
+    ],
+    "zealot.ability.zealot_throwing_knives": [
+      "Blades of Faith"
+    ],
+    "zealot.aura.zealot_corruption_healing_coherency_improved": [
+      "Beacon of Purity"
+    ],
+    "zealot.keystone.zealot_fanatic_rage": [
+      "Blazing Piety"
+    ],
+    "zealot.talent.zealot_crits_apply_bleed": [
+      "Scourge"
+    ],
+    "zealot.talent.zealot_backstab_damage": [
+      "Backstabber"
+    ],
+    "zealot.talent.zealot_increased_damage_vs_resilient": [
+      "Purge the Unclean"
+    ],
+    "zealot.talent.zealot_increase_ranged_close_damage": [
+      "Anoint in Blood"
+    ],
+    "zealot.talent.zealot_crits_reduce_toughness_damage": [
+      "Enduring Faith"
+    ],
+    "zealot.talent.zealot_toughness_on_dodge": [
+      "Second Wind"
+    ],
+    "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge": [
+      "Duellist"
+    ],
+    "zealot.keystone.zealot_resist_death": [
+      "Until Death"
+    ],
+    "zealot.talent_modifier.zealot_channel_grants_damage": [
+      "Ecclesiarchs Call"
+    ],
+    "zealot.talent_modifier.zealot_resist_death_heal": [
+      "Holy Revenant"
+    ],
+    "zealot.talent.zealot_damage_boosts_movement": [
+      "Thy Wrath Be Swift"
+    ],
+    "zealot.talent.zealot_reduced_damage_after_dodge": [
+      "Good Balance"
+    ],
+    "zealot.talent.zealot_attack_speed": [
+      "Faithful Frenzy"
+    ],
+    "zealot.talent.zealot_hits_grant_stacking_damage": [
+      "Sustained Assault"
+    ],
+    "zealot.talent_modifier.zealot_crits_grant_cd": [
+      "Invocation of Death"
+    ],
+    "zealot.talent_modifier.zealot_fanatic_rage_toughness_on_max": [
+      "Stalwart"
+    ],
+    "zealot.talent_modifier.zealot_fanatic_rage_improved": [
+      "Righteous Warrior"
+    ],
+    "zealot.talent_modifier.zealot_shared_fanatic_rage": [
+      "Infectious Zeal"
+    ],
+    "shared.stat_node.melee_damage_boost": [
+      "Melee Damage Boost 2",
+      "Melee Damage Boost 8"
+    ],
+    "shared.stat_node.toughness_damage_reduction": [
+      "Toughness Damage Reduction 2"
+    ],
+    "shared.stat_node.toughness_boost": [
+      "Toughness Boost"
+    ],
+    "zealot.talent.zealot_revive_speed": [
+      "Providence"
+    ],
+    "zealot.talent.zealot_damage_vs_elites": [
+      "Abolish Blasphemers"
+    ],
+    "zealot.talent.zealot_elite_kills_empowers": [
+      "Prime Target"
+    ],
+    "zealot.talent.zealot_offensive_vs_many": [
+      "Against the Odds"
+    ],
+    "shared.weapon.powersword_2h_p1_m1": [
+      "Munitorum Mk X Relic Blade"
+    ],
+    "shared.name_family.blessing.heatsink": [
+      "Heatsink"
+    ],
+    "shared.name_family.blessing.cranial_grounding": [
+      "Cranial Grounding"
+    ],
+    "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage": [
+      "10-25% Damage (Carapace Armoured Enemies)"
+    ],
+    "shared.weapon_perk.melee.weapon_trait_increase_damage_elites": [
+      "4-10% Melee Damage (Elites)"
+    ],
+    "shared.weapon.flamer_p1_m1": [
+      "Artemia Mk III Purgation Flamer"
+    ],
+    "shared.name_family.blessing.blaze_away": [
+      "Blaze Away"
+    ],
+    "shared.name_family.blessing.penetrating_flame": [
+      "Penetrating Flame"
+    ],
+    "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_super_armor_damage": [
+      "10-25% Damage (Carapace Armoured Enemies)"
+    ],
+    "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage": [
+      "10-25% Damage (Flak Armoured Enemies)"
+    ],
+    "shared.gadget_trait.gadget_toughness_increase": [
+      "+13-17% Toughness",
+      "+2-5% Toughness"
+    ],
+    "shared.gadget_trait.gadget_cooldown_reduction": [
+      "+1-4% Combat Ability Regeneration"
+    ],
+    "shared.gadget_trait.gadget_block_cost_reduction": [
+      "+6-12% Block Efficiency"
+    ],
+    "shared.gadget_trait.gadget_damage_reduction_vs_gunners": [
+      "+5-20% Damage Resistance (Gunners)"
+    ],
+    "shared.gadget_trait.gadget_health_increase": [
+      "+17-21% Max Health",
+      "+2-5% Health"
+    ],
+    "shared.gadget_trait.gadget_stamina_regeneration": [
+      "+6-12% Stamina Regeneration"
+    ]
+  },
   "metadata": {
     "entities_analyzed": 52,
-    "unique_entities_with_calc": 33,
-    "unique_entities_with_linked_source": 38,
-    "entities_without_calc": 10,
+    "unique_entities_with_calc": 31,
+    "unique_entities_with_linked_source": 37,
+    "entities_without_calc": 12,
     "opaque_conditions": 0,
-    "calc_coverage_pct": 0.77,
-    "linked_coverage_pct": 0.88
+    "calc_coverage_pct": 0.72,
+    "linked_coverage_pct": 0.86
   }
 }

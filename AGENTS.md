@@ -26,7 +26,9 @@ make check                                           # reads from .source-root
 make test                                            # or set env: GROUND_TRUTH_SOURCE_ROOT=... npm test
 ```
 
-Local path: `/run/media/matthias/1274B04B74B032F9/git/Darktide-Source-Code`
+Current pin: `darktide-source.e46b892` (game version 1.13.4, recorded in `data/ground-truth/source-snapshots/manifest.json`). Local clean checkout: `~/git/Darktide-Source-Code/.worktrees/hb-pin-1.13.4` (a detached worktree of `../Darktide-Source-Code` at `e46b892`).
+
+Classes: seven class domains. Engine archetype names map to HB domains as `adamant` → `arbites`, `broker` → `hive_scum`, `cryptic` → `skitarii`; the other four share their archetype name.
 
 Never hardcode the source root. The Makefile reads `.source-root` as a fallback; the env var always takes precedence. Tests that require it are skipped when neither is set. Source-backed commands now also require the pinned checkout to have a clean tracked git worktree; local edits in `Darktide-Source-Code` invalidate the snapshot contract.
 
@@ -163,6 +165,12 @@ Shared cross-class entities use `shared` as domain: `shared.weapon.autogun_p1_m1
 **Residual fixture unresolveds:** none in the canonical 27-build fixture set. The last three unresolved entries were scrape-parser mistakes where the GL weapon perk string `Increase Ranged Critical Strike Chance by 2-5%` was misfiled into blessing slots; that extractor bug is fixed.
 
 **Weapons with a single scraped perk (5 fixtures):** builds 03, 08, 11, 16 (ranged) and 21 (melee) each carry only one weapon perk, even though the live GL pages list two. The surviving perks are well-formed and resolve cleanly; the second row was dropped during scraping. The scoring pipeline handles missing perks correctly — it just understates perk coverage for these builds. Requires a re-scrape to confirm whether the extractor mis-classified the second row or GL itself omitted it.
+
+**Skitarii (`skitarii` / archetype `cryptic`):** entities, tree DAG, tree edges, buff calc, and class base stats are source-generated. There are no Games Lantern aliases, no classification-registry slugs, and no build fixtures yet, and every Skitarii `ui_name` is null. English names need either a GL scrape (`gl:scrape`, `gl-class-tree:build`) or an in-game localization dump.
+
+**Talent nodes removed by the 1.13.x trees:** class-side entities whose tree node no longer exists at `e46b892` were removed together with their edges and aliases. Fixture selections moved to the new ids for the 7 nodes that changed kind (for example `veteran.talent.veteran_extra_grenade` → `veteran.talent_modifier.veteran_extra_grenade`) and for 3 zealot renames that kept their `display_name` key. Build 06's `Blood Redemption` and `Punishment` have no 1.13.4 node; they are `non_canonical` and registered in `non-canonical/known-unresolved.json`.
+
+**Stat nodes overcounted in pre-1.13 fixtures:** 1.13 removed most `base_*` stat nodes from the class trees (zealot, veteran and psyker keep 3 each, ogryn 1). The build fixtures were scraped before that, so 90 stat-node selections across 27 builds pick a `shared.stat_node.*` family that the class tree no longer has, or pick it more often than the tree offers. These selections still resolve, so audits stay clean, but scores for those fixtures overcount stat nodes until the builds are re-scraped. The damage calculator maps the Nth pick of a stat node to the Nth matching class talent in name order, so the excess picks add no damage.
 
 ## Known Scoring/Calculator Limitations
 

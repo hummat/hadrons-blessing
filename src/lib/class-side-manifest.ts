@@ -22,6 +22,7 @@ const LAYOUTS_DIR = "scripts/ui/views/talent_builder_view/layouts";
 const SUPPORTED_LAYOUTS = [
   { className: "arbites", layoutFile: "adamant_tree.lua" },
   { className: "hive_scum", layoutFile: "broker_tree.lua" },
+  { className: "skitarii", layoutFile: "cryptic_tree.lua" },
   { className: "ogryn", layoutFile: "ogryn_tree.lua" },
   { className: "psyker", layoutFile: "psyker_tree.lua" },
   { className: "veteran", layoutFile: "veteran_tree.lua" },

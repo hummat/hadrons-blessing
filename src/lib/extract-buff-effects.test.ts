@@ -114,9 +114,11 @@ describe("effects:build pipeline", () => {
 
     assert.ok(aura, "Expected to find veteran ammo aura");
     assert.ok(
+      // 1.13 lowered ammo_replenishment_percent_improved from 0.01 to 0.005
+      // (scripts/settings/talent/talent_settings_veteran.lua:107).
       aura.calc.effects.some((effect) =>
         effect.stat === "ammo_replenishment_percent"
-        && effect.magnitude === 0.01
+        && effect.magnitude === 0.005
         && effect.trigger === "on_minion_death"
       ),
       "Expected procedural ammo aura to emit ammo_replenishment_percent",
@@ -224,7 +226,9 @@ describe("effects:build pipeline", () => {
     assert.ok(keystone, "Expected to find broker chemical dependency keystone");
     const stats = new Set((keystone.calc.effects ?? []).map((effect) => effect.stat));
     assert.ok(
-      stats.has("combat_ability_cooldown_regen_modifier"),
+      // 1.13 renamed the stat to combat_ability_resource_regen_modifier
+      // (scripts/settings/buff/archetype_buff_templates/broker_buff_templates.lua:3540).
+      stats.has("combat_ability_resource_regen_modifier"),
       "Expected chemical dependency to inherit stack buff effects",
     );
     assert.ok(

@@ -200,7 +200,7 @@ export function triggerTargetChain(selA: SynergySelection, selB: SynergySelectio
 
 const RESOURCE_PRODUCERS: Record<string, { stats: string[] }> = {
   warp_charge: { stats: ["warp_charge_amount", "max_souls", "vent_warp_charge_speed", "warp_charge_dissipation_multiplier"] },
-  grenade: { stats: ["extra_max_amount_of_grenades", "extra_grenade_throw_chance", "grenade_ability_cooldown_modifier"] },
+  grenade: { stats: ["extra_max_amount_of_grenades", "extra_grenade_throw_chance", "grenade_ability_resource_regen_modifier"] },
   stamina: { stats: ["stamina_modifier", "stamina_regeneration_modifier"] },
 };
 

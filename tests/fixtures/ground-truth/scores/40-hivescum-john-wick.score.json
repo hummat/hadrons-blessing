@@ -1,0 +1,324 @@
+{
+  "title": "Crackhead John Wick build",
+  "class": "hive scum",
+  "perk_optimality": 5,
+  "curio_efficiency": 4,
+  "composite_score": 27,
+  "letter_grade": "B",
+  "weapons": [
+    {
+      "name": "Improvised Mk I Shivs",
+      "slot": "melee",
+      "canonical_entity_id": "shared.weapon.dual_shivs_p1_m1",
+      "internal_name": "dual_shivs_p1_m1",
+      "weapon_family": "dual_shivs",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Carapace)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Uncanny Strike",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_dual_shivs_p1_stacking_rending_on_weakspot_parent"
+          },
+          {
+            "name": "Precognition",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_dual_shivs_p1_dodge_grants_finesse_bonus"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Branx MkVIII Dual Stub Pistols",
+      "slot": "ranged",
+      "canonical_entity_id": "shared.weapon.dual_stubpistols_p1_m1",
+      "internal_name": "dual_stubpistols_p1_m1",
+      "weapon_family": "dual_stubpistols",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Flak Armoured)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Critical Hit Chance",
+            "tier": 4,
+            "value": 0.05
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Speedload",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_dual_stubpistols_p1_reload_speed_on_slide"
+          },
+          {
+            "name": "Run 'n' Gun",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_dual_stubpistols_p1_hipfire_while_sprinting"
+          }
+        ]
+      }
+    }
+  ],
+  "curios": {
+    "score": 4,
+    "perks": [
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "DR vs Gunners",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "DR vs Gunners",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "DR vs Gunners",
+        "tier": 4,
+        "rating": "optimal"
+      }
+    ]
+  },
+  "qualitative": {
+    "blessing_synergy": {
+      "score": 5,
+      "breakdown": {
+        "blessing_edges": 37,
+        "blessing_count": 4,
+        "edges_per_blessing": 9.25,
+        "blessing_blessing_edges": 4,
+        "orphaned_blessings": 0
+      },
+      "explanations": [
+        "Blessings with synergy edges: Speedload, Run 'n' Gun, Uncanny Strike, Precognition",
+        "4 blessing-blessing edge(s) +0.5"
+      ]
+    },
+    "talent_coherence": {
+      "score": 4,
+      "breakdown": {
+        "talent_edges": 26,
+        "talent_count": 35,
+        "measurable_talent_count": 18,
+        "edges_per_talent": 1.444,
+        "graph_isolated_count": 0,
+        "concentration": 0.06,
+        "penalties": 0,
+        "bonuses": 0
+      },
+      "explanations": [
+        "17 talent(s) without calc data excluded from isolation penalty"
+      ]
+    },
+    "breakpoint_relevance": {
+      "score": 1,
+      "breakdown": [
+        {
+          "label": "One-shot Rager head",
+          "met": false,
+          "best_htk": 6,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Rager body",
+          "met": false,
+          "best_htk": 10,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Crusher",
+          "met": false,
+          "best_htk": 16,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Trapper",
+          "met": false,
+          "best_htk": 3,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Hound",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Bomber body",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Horde one-shot body",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Three-hit Mauler",
+          "met": false,
+          "best_htk": 9,
+          "max_hits": 3,
+          "weight": "low"
+        },
+        {
+          "label": "Two-hit Bulwark",
+          "met": false,
+          "best_htk": 14,
+          "max_hits": 2,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Sniper",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "low"
+        }
+      ],
+      "explanations": [
+        "0/10 breakpoints met (weighted 0/20)",
+        "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
+      ]
+    },
+    "role_coverage": {
+      "score": 5,
+      "breakdown": {
+        "active_families": 9,
+        "total_families": 11,
+        "coverage_gaps": [],
+        "slot_balance_ratio": 0.9333333333333333
+      },
+      "explanations": []
+    },
+    "difficulty_scaling": {
+      "score": 1,
+      "breakdown": {
+        "auric_met": 0,
+        "damnation_met": 0,
+        "total": 3,
+        "per_entry": [
+          {
+            "label": "One-shot Rager head",
+            "damnation_htk": 6,
+            "auric_htk": 8,
+            "damnation_met": false,
+            "auric_met": false
+          },
+          {
+            "label": "Two-hit Rager body",
+            "damnation_htk": 10,
+            "auric_htk": 13,
+            "damnation_met": false,
+            "auric_met": false
+          },
+          {
+            "label": "Two-hit Crusher",
+            "damnation_htk": 16,
+            "auric_htk": 21,
+            "damnation_met": false,
+            "auric_met": false
+          }
+        ]
+      },
+      "explanations": [
+        "High-priority: 0/3 at damnation, 0/3 at auric"
+      ]
+    },
+    "survivability": {
+      "score": 2,
+      "breakdown": {
+        "score_index": 1.244,
+        "effective_hp_ratio": 1.188,
+        "state_toughness_ratio": 1.3,
+        "recovery_ratio": 1.3,
+        "effective_hp": 475,
+        "baseline_effective_hp": 400,
+        "coherency_one_ally_ratio": 1,
+        "melee_kill_recovery_ratio": 1.3
+      },
+      "explanations": [
+        "Effective HP x1.19 vs class baseline",
+        "Movement toughness x1.30 from dodge/slide states",
+        "Recovery x1.30 from coherency or melee-kill sustain"
+      ]
+    }
+  },
+  "bot_flags": [
+    "BOT:NO_DODGE",
+    "BOT:AIM_DEPENDENT",
+    "BOT:ABILITY_OK"
+  ]
+}

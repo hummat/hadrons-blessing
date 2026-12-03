@@ -36,7 +36,8 @@ describe("loadClassBaseStats", () => {
   it("veteran has expected base stats", () => {
     const data = loadClassBaseStats();
     assert.equal(data.classes.veteran.base_health, 150);
-    assert.equal(data.classes.veteran.base_toughness, 100);
+    // 1.13: scripts/settings/toughness/archetype_toughness_templates.lua:12 (max = 120).
+    assert.equal(data.classes.veteran.base_toughness, 120);
   });
 });
 
@@ -558,16 +559,18 @@ describe("computeSurvivability (mock build)", () => {
       difficulty: "damnation",
     });
 
+    // 1.13 raised zealot toughness to 125
+    // (scripts/settings/toughness/archetype_toughness_templates.lua:51).
     assert.equal(result.class, "zealot");
     assert.equal(result.difficulty, "damnation");
     assert.equal(result.base.health, 200);
     assert.equal(result.base.wounds, 2);
-    assert.equal(result.base.toughness, 100);
+    assert.equal(result.base.toughness, 125);
     assert.equal(result.total_dr, 0);
-    assert.equal(result.max_toughness, 100);
-    assert.equal(result.effective_toughness, 100);
+    assert.equal(result.max_toughness, 125);
+    assert.equal(result.effective_toughness, 125);
     assert.equal(result.health_pool, 400);
-    assert.equal(result.effective_hp, 500);
+    assert.equal(result.effective_hp, 525);
   });
 
   it("has state modifiers for zealot", () => {
@@ -580,7 +583,7 @@ describe("computeSurvivability (mock build)", () => {
     approx(result.state_modifiers.dodging.tdr, 0.5);
     approx(result.state_modifiers.sliding.tdr, 0.5);
     approx(result.state_modifiers.sprinting.tdr, 0.5);
-    approx(result.state_modifiers.dodging.effective_toughness, 200);
+    approx(result.state_modifiers.dodging.effective_toughness, 250);
   });
 
   it("has toughness regen data", () => {
@@ -628,11 +631,11 @@ describe("computeSurvivability (integration)", { skip: !HAS_SOURCE && "requires 
     assert.equal(result.class, "zealot");
     assert.equal(result.difficulty, "damnation");
     assert.equal(result.base.health, 200);
-    assert.equal(result.base.toughness, 100);
+    assert.equal(result.base.toughness, 125);
     assert.equal(result.base.wounds, 2);
 
     // Build 04 has curio toughness perks — should have toughness_bonus > 0
-    assert.ok(result.max_toughness > 100, `max toughness should exceed base (got ${result.max_toughness})`);
+    assert.ok(result.max_toughness > 125, `max toughness should exceed base (got ${result.max_toughness})`);
 
     // Should have DR sources (build has TDR talent)
     assert.ok(result.dr_sources.length > 0, "should have DR sources");
@@ -670,7 +673,8 @@ describe("computeSurvivability (integration)", { skip: !HAS_SOURCE && "requires 
 
     assert.equal(result.class, "ogryn");
     assert.equal(result.base.health, 300);
-    assert.equal(result.base.toughness, 75);
+    // 1.13: scripts/settings/toughness/archetype_toughness_templates.lua:70 (max = 125).
+    assert.equal(result.base.toughness, 125);
     assert.equal(result.base.wounds, 3); // ogryn has 3 wounds on damnation
 
     // Ogryn should have higher health pool due to more health and wounds

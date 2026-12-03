@@ -1,6 +1,7 @@
 const CLASS_DOMAIN_BY_INTERNAL_NAME: Record<string, string> = {
   adamant: "arbites",
   broker: "hive_scum",
+  cryptic: "skitarii",
   ogryn: "ogryn",
   psyker: "psyker",
   veteran: "veteran",

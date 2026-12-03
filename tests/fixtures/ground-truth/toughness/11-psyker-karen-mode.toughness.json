@@ -11,39 +11,39 @@
     {
       "source_entity": "shared.stat_node.toughness_damage_reduction",
       "stat": "toughness_damage_taken_modifier",
-      "value": -0.05,
+      "value": -0.1,
       "type": "stat_buff",
       "condition": null
     },
     {
       "source_entity": "shared.stat_node.toughness_damage_reduction",
       "stat": "toughness_damage_taken_modifier",
-      "value": -0.05,
+      "value": -0.1,
       "type": "stat_buff",
       "condition": null
     }
   ],
-  "total_dr": 0.1,
+  "total_dr": 0.2,
   "max_toughness": 120.75,
-  "effective_toughness": 134.17,
+  "effective_toughness": 150.94,
   "health_pool": 300,
-  "effective_hp": 434.17,
+  "effective_hp": 450.94,
   "max_health_modifier": 0,
   "state_modifiers": {
     "dodging": {
       "tdr": 0.5,
-      "damage_multiplier": 0.45,
-      "effective_toughness": 268.33
+      "damage_multiplier": 0.4,
+      "effective_toughness": 301.88
     },
     "sliding": {
       "tdr": 0.5,
-      "damage_multiplier": 0.45,
-      "effective_toughness": 268.33
+      "damage_multiplier": 0.4,
+      "effective_toughness": 301.88
     },
     "sprinting": {
       "tdr": 0,
-      "damage_multiplier": 0.9,
-      "effective_toughness": 134.17
+      "damage_multiplier": 0.8,
+      "effective_toughness": 150.94
     }
   },
   "toughness_regen": {

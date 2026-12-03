@@ -62,6 +62,7 @@
   --cls-ogryn:   oklch(68% 0.12 140);
   --cls-arbites: oklch(66% 0.12 240);
   --cls-scum:    oklch(66% 0.10 90);
+  --cls-skitarii: oklch(64% 0.14 350);
 
   --hb-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
 }
@@ -451,6 +452,7 @@ body {
 .class-chip.arbites { color: var(--cls-arbites); }
 .class-chip.scum,
 .class-chip.hive-scum { color: var(--cls-scum); }
+.class-chip.skitarii { color: var(--cls-skitarii); }
 
 .stamp-chip {
   display: inline-flex; align-items: center; gap: 6px;

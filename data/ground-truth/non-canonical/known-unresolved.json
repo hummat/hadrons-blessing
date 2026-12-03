@@ -313,5 +313,35 @@
       "prefer": []
     },
     "notes": "Games Lantern scrape drops the concrete curio variant suffix. Runtime catalog exposes concrete items as Wayfarer's Seal (Caged|Casket|Reliquary), so the bare label is structurally ambiguous."
+  },
+  {
+    "text": "Blood Redemption",
+    "normalized_text": "blood redemption",
+    "non_canonical_kind": "known_unresolved",
+    "provenance": "darktide-source.e46b892",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        { "key": "class", "value": "zealot" },
+        { "key": "kind", "value": "talent" }
+      ],
+      "prefer": []
+    },
+    "notes": "Removed talent. zealot_more_toughness_on_melee (display key loc_talent_zealot_toughness_on_melee_kill) is still defined in zealot_talents.lua:2841, but 1.13 dropped its node from zealot_tree.lua, so it is no longer selectable."
+  },
+  {
+    "text": "Punishment",
+    "normalized_text": "punishment",
+    "non_canonical_kind": "known_unresolved",
+    "provenance": "darktide-source.e46b892",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        { "key": "class", "value": "zealot" },
+        { "key": "kind", "value": "talent" }
+      ],
+      "prefer": []
+    },
+    "notes": "Removed talent. zealot_multi_hits_grant_impact_and_uninterruptible (display key loc_talent_zealot_multi_hits_increase_impact) is still defined in zealot_talents.lua:1522, but 1.13 dropped its node from zealot_tree.lua, so it is no longer selectable."
   }
 ]

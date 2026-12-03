@@ -14,7 +14,7 @@
   let sortDesc = $state(true);
   let selectedBuilds = $state<string[]>([]);
 
-  const CLASSES = ["veteran", "zealot", "psyker", "ogryn", "arbites", "hive scum"];
+  const CLASSES = ["veteran", "zealot", "psyker", "ogryn", "arbites", "hive scum", "skitarii"];
   const GRADES = ["S", "A", "B", "C", "D"];
 
   const HEADER_ABBR: Record<string, string> = {

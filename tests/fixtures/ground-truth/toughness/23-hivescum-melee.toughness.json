@@ -4,7 +4,7 @@
   "base": {
     "health": 150,
     "wounds": 2,
-    "toughness": 75,
+    "toughness": 100,
     "stamina": 3
   },
   "dr_sources": [
@@ -17,26 +17,26 @@
     }
   ],
   "total_dr": 0,
-  "max_toughness": 93.75,
-  "effective_toughness": 93.75,
+  "max_toughness": 125,
+  "effective_toughness": 125,
   "health_pool": 345,
-  "effective_hp": 438.75,
+  "effective_hp": 470,
   "max_health_modifier": 0.15,
   "state_modifiers": {
     "dodging": {
       "tdr": 0,
       "damage_multiplier": 1,
-      "effective_toughness": 93.75
+      "effective_toughness": 125
     },
     "sliding": {
       "tdr": 0.5,
       "damage_multiplier": 0.5,
-      "effective_toughness": 187.5
+      "effective_toughness": 250
     },
     "sprinting": {
       "tdr": 0,
       "damage_multiplier": 1,
-      "effective_toughness": 93.75
+      "effective_toughness": 125
     }
   },
   "toughness_regen": {
@@ -50,6 +50,6 @@
       "three_allies": 5
     },
     "melee_kill_recovery_percent": 0.05,
-    "melee_kill_recovery": 4.69
+    "melee_kill_recovery": 6.25
   }
 }

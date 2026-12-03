@@ -113,6 +113,9 @@ describe("Task 2: Damage Pipeline Sanity", { skip: !hasGeneratedData && "no gene
     const HIGH_HP_BREED_PATTERNS = [
       "captain", "beast_of_nurgle", "chaos_spawn", "daemonhost",
       "plague_ogryn", "mutant", "chaos_ogryn",
+      // 1.13 added this boss (is_boss = true at
+      // scripts/settings/breed/breeds/renegade/renegade_wizard_breed.lua:49).
+      "renegade_wizard",
     ];
     const isBoss = (breedId) =>
       HIGH_HP_BREED_PATTERNS.some((p) => breedId.includes(p));
@@ -128,8 +131,14 @@ describe("Task 2: Damage Pipeline Sanity", { skip: !hasGeneratedData && "no gene
               if (entry.hitsToKill > 200) {
                 countOver200++;
               }
-              // Hard-fail threshold: >1000 for non-boss breeds signals a pipeline bug
-              if (entry.hitsToKill > 1000 && !isBoss(entry.breed_id)) {
+              // Hard-fail threshold: >1000 for non-boss breeds signals a pipeline bug.
+              // Hits the armor negates (e.g. lasgun or force-sword lights into
+              // carapace) legitimately deal ~1 damage, so their HTK is no signal.
+              if (
+                entry.hitsToKill > 1000 &&
+                !isBoss(entry.breed_id) &&
+                entry.damageEfficiency !== "negated"
+              ) {
                 trulyImplausible.push(
                   `${file} → ${weapon.entityId} → ${action.type}/${action.profileId} → ${scenarioName} → ${entry.breed_id}/${entry.difficulty}: HTK=${entry.hitsToKill}`,
                 );

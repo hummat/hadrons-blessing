@@ -38,7 +38,9 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "lunge_distance", "toughness_melee_replenish",
     "melee_critical_strike_damage", "melee_heavy_damage",
     "melee_fully_charged_damage", "melee_weakspot_damage_vs_bleeding",
-    "melee_weakspot_damage_vs_toxin_status",
+    "melee_weakspot_damage_vs_toxin_status", "melee_rending_multiplier",
+    "chain_lightning_powermaul_max_jumps", "chain_lightning_powermaul_max_radius",
+    "chain_lightning_powermaul_max_angle",
   ],
   ranged_offense: [
     "ranged_damage", "ranged_attack_speed", "ranged_damage_far",
@@ -59,6 +61,8 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "charge_up_time", "ammo_replenishment_percent", "ammo_to_clip_on_crit",
     "overheat_immediate_reduction", "force_staff_single_target_damage",
     "force_staff_secondary_damage",
+    "chain_lightning_arc_rifle_max_jumps", "chain_lightning_arc_rifle_max_radius",
+    "chain_lightning_arc_rifle_max_angle",
   ],
   general_offense: [
     "damage", "power_level_modifier", "rending_multiplier",
@@ -82,6 +86,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "stagger_count_damage", "stagger_weakspot_reduction_modifier",
     "stagger_burning_reduction_modifier", "rending_vs_staggered_multiplier",
     "weakspot_power_level_modifier", "damage_taken_modifier",
+    "damage_vs_burning",
   ],
   crit: [
     "critical_strike_chance", "critical_strike_damage",
@@ -96,6 +101,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "toughness_replenish_multiplier", "toughness_regen_rate_modifier",
     "toughness_melee_replenish", "toughness_extra_regen_rate",
     "toughness_regen_delay_multiplier", "toughness_regen_percent",
+    "toughness_bonus_flat",
   ],
   damage_reduction: [
     "damage_taken_multiplier", "corruption_taken_multiplier",
@@ -136,6 +142,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "warp_charge_dissipation_multiplier", "vent_warp_charge_speed",
     "vent_warp_charge_decrease_movement_reduction",
     "warp_attacks_rending_multiplier", "smite_damage_multiplier",
+    "warp_damage", "smite_damage", "chain_lightning_damage",
     "chain_lightning_max_jumps", "chain_lightning_max_radius",
     "chain_lightning_max_angle", "chain_lightning_staff_max_jumps",
     "psyker_smite_max_hit_mass_attack_modifier",
@@ -143,7 +150,8 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "warp_damage_taken_multiplier",
   ],
   grenade: [
-    "extra_max_amount_of_grenades", "grenade_ability_cooldown_modifier",
+    "extra_max_amount_of_grenades", "grenade_ability_resource_regen_modifier",
+    "psyker_throwing_knives_damage_multiplier",
     "extra_grenade_throw_chance", "frag_damage",
     "explosion_radius_modifier_frag", "krak_damage",
     "smoke_fog_duration_modifier", "explosion_radius_modifier_shock",
@@ -157,11 +165,14 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
   utility: [
     "coherency_radius_modifier", "wield_speed", "revive_speed_modifier",
     "assist_speed_modifier",
-    "combat_ability_cooldown_modifier", "ability_cooldown_modifier",
+    // 1.13 replaced the *_cooldown_* stats with the ability resource system
+    // (scripts/settings/buff/buff_settings.lua:734,742,839).
+    "combat_ability_resource_cost_per_use_modifier",
+    "combat_ability_resource_regen_modifier",
     "ability_extra_charges", "shout_radius_modifier",
     "companion_damage_modifier", "companion_damage_vs_elites",
     "companion_damage_vs_special", "companion_damage_vs_ranged",
-    "combat_ability_cooldown_regen_modifier", "ammo_replenishment_percent",
+    "ammo_replenishment_percent",
     "threat_weight_multiplier", "weapon_special_max_activations",
   ],
 };

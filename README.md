@@ -12,10 +12,13 @@ as-is:
 - **Engine:** entity resolution, synergy model, 8-dimension scoring,
   damage / stagger / cleave / toughness calculators, build audit / browse /
   compare. Full test suite green (~1115 tests, 0 failures).
-- **Data:** 42 canonical build fixtures (all 6 classes), 2255 resolved /
-  0 unresolved / 126 non_canonical selections. Entity corpus and generated
-  artifacts are pinned to the `Aussiemon/Darktide-Source-Code` snapshot in
-  `.source-root`.
+- **Data:** 42 canonical build fixtures (six classes; no Skitarii fixtures
+  yet), 2253 resolved /
+  0 unresolved / 128 non_canonical selections. Entity corpus and generated
+  artifacts are pinned to the `Aussiemon/Darktide-Source-Code` snapshot
+  `e46b892` (game version 1.13.4), recorded in
+  `data/ground-truth/source-snapshots/manifest.json`. `.source-root` must point
+  at a clean checkout of that revision.
 - **CLI:** `hb analyze` installed from the release tarball runs the full
   pipeline on a Games Lantern URL, a canonical build JSON, or a raw scrape.
   Normal flows do not require `GROUND_TRUTH_SOURCE_ROOT`.
@@ -149,20 +152,22 @@ Notes:
 
 ## Coverage snapshot
 
-Current entity coverage (1376 total: 768 non-tree + 608 tree_node):
+Current entity coverage at `darktide-source.e46b892` (2964 total: 2281 non-tree + 683 tree_node):
 
 | Domain    | Entities | Tree Nodes | Aliases | Edges | Notes |
 |-----------|----------|------------|---------|-------|-------|
-| Shared    | 200 | — | 134 | 76 | weapons, weapon perks, curio perks, blessing families, stat nodes, classes, buffs |
-| Psyker    | 89 | 111 | 76 | 255 | full tree DAG with exclusive_with edges |
-| Ogryn     | 85 | 108 | 85 | 240 | tree DAG (9 edges skipped — missing talent entities) |
-| Arbites   | 82 | 110 | — | 259 | tree DAG (5 edges skipped) |
-| Hive Scum | 103 | 83 | — | 236 | tree DAG (5 edges skipped) |
-| Zealot    | 57 | 89 | 57 | 210 | tree DAG (24 edges skipped) |
-| Veteran   | 43 | 107 | 44 | 211 | tree DAG (40 edges skipped) |
+| Shared    | 1102 | — | 292 | 2082 | weapons, weapon traits, weapon perks, curio perks, blessing families, stat nodes, classes, buffs |
+| Psyker    | 260 | 106 | 152 | 302 | full tree DAG with exclusive_with edges |
+| Ogryn     | 263 | 97 | 171 | 294 | tree DAG |
+| Arbites   | 267 | 109 | 161 | 335 | tree DAG |
+| Hive Scum | 253 | 83 | 173 | 309 | tree DAG + stimm lattice |
+| Skitarii  | 281 | 101 | — | 369 | tree DAG; no GL aliases or display names yet |
+| Zealot    | 248 | 91 | 96 | 291 | tree DAG |
+| Veteran   | 237 | 96 | 81 | 307 | tree DAG |
 
-Tree edges are generated from Lua source via `npm run edges:build`. Skipped edges reference
-talent entities not yet in ground-truth — they appear automatically as entity coverage grows.
+Entity counts include each domain's buff entities. Tree edges are generated from Lua
+source via `npm run edges:build`; `belongs_to_tree_node` edges for talents without a
+ground-truth entity are skipped (none are skipped at this snapshot).
 
 All 42 build fixtures are stored in canonical build shape, including the
 original cross-class corpus plus three extra Zealot additions, three extra
@@ -170,10 +175,12 @@ Veteran additions, three extra Psyker additions, three extra Ogryn additions,
 three extra Arbites additions, and three extra Hive Scum additions
 re-extracted from live Games Lantern pages with full talent trees.
 
-Audit totals across all 42 fixtures: **2255 resolved / 0 unresolved / 126
+Audit totals across all 42 fixtures: **2253 resolved / 0 unresolved / 128
 non_canonical / 0 ambiguous**. The checked-in fixture set no longer has any
-`unresolved` selections. The `non_canonical` bucket in the fixtures is now six
-curio cosmetic base labels whose concrete runtime variants are collapsed by the
+`unresolved` selections. Two `non_canonical` selections are build 06's
+`Blood Redemption` and `Punishment`, talents the 1.13 zealot tree removed. The
+rest are six curio cosmetic base labels whose concrete runtime variants are
+collapsed by the
 Games Lantern scrape: `Blessed Bullet`, `Gilded Inquisitorial Rosette`,
 `Gilded Mandible`, `Guardian Nocturnus`, `Laurel of the Righteous`, and
 `Scrap of Scripture`. The live dump helper in `tools/darktide-mods/curio_dump/`

@@ -262,6 +262,8 @@ const BUILD_CLASSIFICATION_REGISTRY: Record<string, ClassRegistry> = {
     "vultures-push": { slot: "talents", kind: "talent_modifier" },
   },
   "hive scum": {},
+  // GL slugs for Skitarii talents are not yet scraped; source-type classification applies.
+  skitarii: {},
 };
 
 function normalizeClassName(className: string | null | undefined): string {
@@ -282,6 +284,10 @@ function registryForClass(
 
   if (normalized === "hive scum" || normalized === "hive" || normalized === "hive_scum") {
     return classificationRegistry.broker ?? classificationRegistry["hive scum"] ?? {};
+  }
+
+  if (normalized === "cryptic") {
+    return classificationRegistry.skitarii ?? {};
   }
 
   return classificationRegistry[normalized] ?? {};

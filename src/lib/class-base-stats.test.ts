@@ -20,8 +20,8 @@ describe("class-base-stats.json structure", () => {
     assert.match(data.source_snapshot_id, /^darktide-source\./);
   });
 
-  it("has all six classes", () => {
-    const expected = ["veteran", "zealot", "psyker", "ogryn", "adamant", "broker"];
+  it("has all seven classes", () => {
+    const expected = ["veteran", "zealot", "psyker", "ogryn", "adamant", "broker", "cryptic"];
     for (const cls of expected) {
       assert.ok(data.classes[cls], `missing class: ${cls}`);
     }
@@ -89,7 +89,7 @@ describe("class-base-stats.json structure", () => {
   });
 
   it("ogryn has strictly more wounds than human classes at each difficulty", () => {
-    const humanClasses = ["veteran", "zealot", "psyker", "adamant", "broker"];
+    const humanClasses = ["veteran", "zealot", "psyker", "adamant", "broker", "cryptic"];
     const ogrynWounds = data.classes.ogryn.wounds_by_difficulty;
     for (const cls of humanClasses) {
       const humanWounds = data.classes[cls].wounds_by_difficulty;
@@ -137,8 +137,8 @@ describe("toughness_regen structure", () => {
 });
 
 describe("state_damage_modifiers structure", () => {
-  it("has entries for all six classes", () => {
-    const expected = ["veteran", "zealot", "psyker", "ogryn", "adamant", "broker"];
+  it("has entries for all seven classes", () => {
+    const expected = ["veteran", "zealot", "psyker", "ogryn", "adamant", "broker", "cryptic"];
     for (const cls of expected) {
       assert.ok(data.state_damage_modifiers[cls], `missing state_damage_modifiers for ${cls}`);
     }
@@ -184,8 +184,8 @@ describe("spot-check known values", () => {
     assert.equal(data.classes.zealot.base_health, 200);
   });
 
-  it("veteran base toughness is 100", () => {
-    assert.equal(data.classes.veteran.base_toughness, 100);
+  it("veteran base toughness is 120", () => {
+    assert.equal(data.classes.veteran.base_toughness, 120);
   });
 
   it("psyker base toughness is 75", () => {

@@ -150,14 +150,15 @@ describe("parseLuaTree", () => {
 describe("parseLuaTree with real source files", () => {
   const sourceRoot = resolveSourceRoot();
 
-  it("parses psyker_tree.lua and yields 87 nodes", { skip: !sourceRoot }, () => {
+  it("parses psyker_tree.lua and yields 82 nodes", { skip: !sourceRoot }, () => {
     const luaPath = join(
       sourceRoot,
       "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua",
     );
     const luaSource = readFileSync(luaPath, "utf8");
     const nodes = parseLuaTree(luaSource);
-    assert.equal(nodes.length, 87, `Expected 87 nodes, got ${nodes.length}`);
+    // 1.13 reworked the psyker tree from 87 to 82 nodes.
+    assert.equal(nodes.length, 82, `Expected 82 nodes, got ${nodes.length}`);
   });
 
   it("finds a start node in veteran_tree.lua", { skip: !sourceRoot }, () => {
@@ -558,7 +559,13 @@ return {
 // -- Task 4: Psyker golden comparison tests --------------------------------
 
 const PSYKER_LUA_REL = "scripts/ui/views/talent_builder_view/layouts/psyker_tree.lua";
-const PSYKER_SNAPSHOT = "darktide-source.fd8bcc4";
+// The committed shards carry the pinned snapshot id from the manifest.
+const PSYKER_SNAPSHOT: string = JSON.parse(
+  readFileSync(
+    join(REPO_ROOT, "data", "ground-truth", "source-snapshots", "manifest.json"),
+    "utf8",
+  ),
+).id;
 
 describe("psyker golden comparison", () => {
   it("reproduces existing hand-authored psyker edges", { skip: !SOURCE_ROOT }, () => {

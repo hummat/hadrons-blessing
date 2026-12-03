@@ -121,7 +121,7 @@ describe("buildClassSideManifest", () => {
 
     assert.deepEqual(
       [...classes].sort(),
-      ["arbites", "hive_scum", "ogryn", "psyker", "veteran", "zealot"],
+      ["arbites", "hive_scum", "ogryn", "psyker", "skitarii", "veteran", "zealot"],
     );
     assert.equal(
       manifest.some((entry) => entry.entity_id === "veteran.ability.veteran_grenade_apply_bleed"),

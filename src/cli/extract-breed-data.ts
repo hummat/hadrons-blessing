@@ -581,7 +581,8 @@ export function parseStaggerTypeTable(luaSource: string, tableName: string) {
 
 /**
  * Parse the tags table from a breed file.
- * Tags are structured as `tags = { elite = true, melee = true, ... }`.
+ * Tags are structured as `tags = { elite = true, ... }` or, since 1.13,
+ * `tags = { [breed_tags.elite] = true, ... }`.
  *
  * @param {string} luaSource
  * @returns {string[]}
@@ -591,7 +592,7 @@ export function parseTags(luaSource: string) {
   if (!tagsMatch) return [];
 
   const tags = [];
-  const tagRe = /(\w+)\s*=\s*true/g;
+  const tagRe = /(?:\[\s*\w+\.)?(\w+)\s*\]?\s*=\s*true/g;
   let m;
   while ((m = tagRe.exec(tagsMatch[1])) !== null) {
     tags.push(m[1]);
