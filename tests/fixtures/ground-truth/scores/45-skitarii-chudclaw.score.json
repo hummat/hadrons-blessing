@@ -1,0 +1,220 @@
+{
+  "title": "CHUDCLAW",
+  "class": "skitarii",
+  "perk_optimality": 5,
+  "curio_efficiency": 4,
+  "composite_score": 28,
+  "letter_grade": "B",
+  "weapons": [
+    {
+      "name": "Branx Mk XI Paired Transonic Blades",
+      "slot": "melee",
+      "canonical_entity_id": "shared.weapon.transonic_sword_transonic_knife_p1_m1",
+      "internal_name": "transonic_sword_transonic_knife_p1_m1",
+      "weapon_family": "transonic_sword_transonic_knife_p1",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Carapace)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Unyielding)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": false,
+        "blessings": [
+          {
+            "name": "Shred",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_transonic_sword_transonic_knife_p1_chained_hits_increases_crit_chance"
+          },
+          {
+            "name": "Superiority",
+            "known": false,
+            "internal": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "Branx Mk XI Phosphor Blast Pistol",
+      "slot": "ranged",
+      "canonical_entity_id": "shared.weapon.phosphor_pistol_p1_m1",
+      "internal_name": "phosphor_pistol_p1_m1",
+      "weapon_family": "phosphor_pistol_p1",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Unyielding)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Maniacs)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Infernus",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_phosphor_pistol_p1_burninating_on_crit"
+          },
+          {
+            "name": "Crucian Roulette",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_phosphor_pistol_p1_crit_chance_based_on_ammo_left"
+          }
+        ]
+      }
+    }
+  ],
+  "curios": {
+    "score": 4,
+    "perks": [
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Stamina Regeneration",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Stamina Regeneration",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Stamina Regeneration",
+        "tier": 4,
+        "rating": "good"
+      }
+    ]
+  },
+  "qualitative": {
+    "blessing_synergy": {
+      "score": 5,
+      "breakdown": {
+        "blessing_edges": 16,
+        "blessing_count": 4,
+        "edges_per_blessing": 4,
+        "blessing_blessing_edges": 4,
+        "orphaned_blessings": 1
+      },
+      "explanations": [
+        "Blessings with synergy edges: Shred, Superiority, Crucian Roulette",
+        "4 blessing-blessing edge(s) +0.5",
+        "1 blessing(s) participate in no synergy edges (-1 each)"
+      ]
+    },
+    "talent_coherence": {
+      "score": 2,
+      "breakdown": {
+        "talent_edges": 0,
+        "talent_count": 28,
+        "measurable_talent_count": 0,
+        "edges_per_talent": 0,
+        "graph_isolated_count": 0,
+        "concentration": 0.2,
+        "penalties": 0,
+        "bonuses": 0.5
+      },
+      "explanations": [
+        "High stat concentration (0.200) +0.5",
+        "28 talent(s) without calc data excluded from isolation penalty"
+      ]
+    },
+    "breakpoint_relevance": null,
+    "role_coverage": {
+      "score": 3,
+      "breakdown": {
+        "active_families": 6,
+        "total_families": 11,
+        "coverage_gaps": [],
+        "slot_balance_ratio": 1
+      },
+      "explanations": []
+    },
+    "difficulty_scaling": null,
+    "survivability": {
+      "score": 2,
+      "breakdown": {
+        "score_index": 1.188,
+        "effective_hp_ratio": 1.075,
+        "state_toughness_ratio": 1.3,
+        "recovery_ratio": 1.3,
+        "effective_hp": 430,
+        "baseline_effective_hp": 400,
+        "coherency_one_ally_ratio": 1,
+        "melee_kill_recovery_ratio": 1.3
+      },
+      "explanations": [
+        "Effective HP x1.07 vs class baseline",
+        "Movement toughness x1.30 from dodge/slide states",
+        "Recovery x1.30 from coherency or melee-kill sustain"
+      ]
+    }
+  },
+  "bot_flags": [
+    "BOT:NO_WEAKSPOT",
+    "BOT:AIM_DEPENDENT",
+    "BOT:ABILITY_OK"
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "title": "The Alpha Primus (v5)",
+  "class": "skitarii",
+  "perk_optimality": 5,
+  "curio_efficiency": 4,
+  "composite_score": 28,
+  "letter_grade": "B",
+  "weapons": [
+    {
+      "name": "Branx Mk XI Paired Transonic Blades",
+      "slot": "melee",
+      "canonical_entity_id": "shared.weapon.transonic_sword_transonic_knife_p1_m1",
+      "internal_name": "transonic_sword_transonic_knife_p1_m1",
+      "weapon_family": "transonic_sword_transonic_knife_p1",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Carapace)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Unyielding)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Riposte",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_transonic_sword_transonic_knife_p1_dodge_grants_critical_strike_chance"
+          },
+          {
+            "name": "Shred",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_transonic_sword_transonic_knife_p1_chained_hits_increases_crit_chance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Branx Mk XI Phosphor Blast Pistol",
+      "slot": "ranged",
+      "canonical_entity_id": "shared.weapon.phosphor_pistol_p1_m1",
+      "internal_name": "phosphor_pistol_p1_m1",
+      "weapon_family": "phosphor_pistol_p1",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Flak Armoured)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Unyielding)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Man-Stopper",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_phosphor_pistol_p1_cleave_on_crit"
+          },
+          {
+            "name": "Surgical",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_phosphor_pistol_p1_crit_chance_based_on_aim_time"
+          }
+        ]
+      }
+    }
+  ],
+  "curios": {
+    "score": 4,
+    "perks": [
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "DR vs Gunners",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Revive Speed",
+        "tier": 3,
+        "rating": "good"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "DR vs Gunners",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Revive Speed",
+        "tier": 3,
+        "rating": "good"
+      },
+      {
+        "name": "Max Stamina",
+        "tier": 4,
+        "rating": "neutral"
+      },
+      {
+        "name": "Stamina Regeneration",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Revive Speed",
+        "tier": 3,
+        "rating": "good"
+      }
+    ]
+  },
+  "qualitative": {
+    "blessing_synergy": {
+      "score": 5,
+      "breakdown": {
+        "blessing_edges": 18,
+        "blessing_count": 4,
+        "edges_per_blessing": 4.5,
+        "blessing_blessing_edges": 6,
+        "orphaned_blessings": 1
+      },
+      "explanations": [
+        "Blessings with synergy edges: Riposte, Shred, Surgical",
+        "6 blessing-blessing edge(s) +0.5",
+        "1 blessing(s) participate in no synergy edges (-1 each)"
+      ]
+    },
+    "talent_coherence": {
+      "score": 2,
+      "breakdown": {
+        "talent_edges": 0,
+        "talent_count": 28,
+        "measurable_talent_count": 0,
+        "edges_per_talent": 0,
+        "graph_isolated_count": 0,
+        "concentration": 0.09,
+        "penalties": 0,
+        "bonuses": 0.5
+      },
+      "explanations": [
+        "High stat concentration (0.090) +0.5",
+        "28 talent(s) without calc data excluded from isolation penalty"
+      ]
+    },
+    "breakpoint_relevance": null,
+    "role_coverage": {
+      "score": 4,
+      "breakdown": {
+        "active_families": 7,
+        "total_families": 11,
+        "coverage_gaps": [],
+        "slot_balance_ratio": 0.875
+      },
+      "explanations": []
+    },
+    "difficulty_scaling": null,
+    "survivability": {
+      "score": 1,
+      "breakdown": {
+        "score_index": 1.081,
+        "effective_hp_ratio": 1.063,
+        "state_toughness_ratio": 1.1,
+        "recovery_ratio": 1.1,
+        "effective_hp": 425,
+        "baseline_effective_hp": 400,
+        "coherency_one_ally_ratio": 1,
+        "melee_kill_recovery_ratio": 1.1
+      },
+      "explanations": [
+        "Effective HP x1.06 vs class baseline",
+        "Movement toughness x1.10 from dodge/slide states",
+        "Recovery x1.10 from coherency or melee-kill sustain"
+      ]
+    }
+  },
+  "bot_flags": [
+    "BOT:NO_DODGE",
+    "BOT:NO_WEAKSPOT",
+    "BOT:NO_BLOCK_TIMING",
+    "BOT:AIM_DEPENDENT",
+    "BOT:ABILITY_OK"
+  ]
+}

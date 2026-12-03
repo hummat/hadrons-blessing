@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T18:23:05.092Z",
+  "generated_at": "2026-12-03T20:08:19.498Z",
   "schema_version": 1,
   "assumes": "betterbots",
   "classes": {
@@ -45,6 +45,94 @@
           "bot-adamant-drone"
         ],
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_drone ranged."
+      }
+    },
+    "broker_rage": {
+      "melee": {
+        "template_id": "saw_p1_m1",
+        "display_name": "Chirurgeon's Mk IV Bone Saw",
+        "canonical_entity_id": "shared.weapon.saw_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-broker-rage"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_rage melee."
+      },
+      "ranged": {
+        "template_id": "dual_stubpistols_p1_m1",
+        "display_name": "Branx MkVIII Dual Stub Pistols",
+        "canonical_entity_id": "shared.weapon.dual_stubpistols_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-broker-rage"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_rage ranged."
+      }
+    },
+    "broker_stimm": {
+      "melee": {
+        "template_id": "saw_p1_m1",
+        "display_name": "Chirurgeon's Mk IV Bone Saw",
+        "canonical_entity_id": "shared.weapon.saw_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-broker-stimm"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_stimm melee."
+      },
+      "ranged": {
+        "template_id": "needlepistol_p1_m2",
+        "display_name": "Branx MKII Needle Pistol",
+        "canonical_entity_id": "shared.weapon.needlepistol_p1_m2",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-broker-stimm"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_stimm ranged."
+      }
+    },
+    "cryptic_chordclaw": {
+      "melee": {
+        "template_id": "transonic_sword_transonic_knife_p1_m1",
+        "display_name": "Branx Mk XI Paired Transonic Blades",
+        "canonical_entity_id": "shared.weapon.transonic_sword_transonic_knife_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-cryptic-chordclaw"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for cryptic_chordclaw melee."
+      },
+      "ranged": {
+        "template_id": "phosphor_pistol_p1_m1",
+        "display_name": "Branx Mk XI Phosphor Blast Pistol",
+        "canonical_entity_id": "shared.weapon.phosphor_pistol_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-cryptic-chordclaw"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for cryptic_chordclaw ranged."
+      }
+    },
+    "cryptic_discharge": {
+      "melee": {
+        "template_id": "powermaul_p3_m1",
+        "display_name": "Branx Mk III Arc Maul",
+        "canonical_entity_id": "shared.weapon.powermaul_p3_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-cryptic-discharge"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for cryptic_discharge melee."
+      },
+      "ranged": {
+        "template_id": "arc_rifle_p1_m1",
+        "display_name": "Branx Mk IV Arc Rifle",
+        "canonical_entity_id": "shared.weapon.arc_rifle_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-cryptic-discharge"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for cryptic_discharge ranged."
       }
     },
     "ogryn": {

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "title": "Bot Veteran - Voice of Command + Focus Target + Achlys Mk VI Power Sword + M35 Magnacore Mk II Plasma Gun",
+  "title": "Bot Veteran - Voice of Command + Focus Target! + Achlys Mk VI Power Sword + M35 Magnacore Mk II Plasma Gun",
   "class": {
-    "raw_label": "veteran",
+    "raw_label": "Veteran",
     "canonical_entity_id": "shared.class.veteran",
     "resolution_status": "resolved"
   },
@@ -10,7 +10,7 @@
     "source_kind": "curated",
     "source_url": "https://github.com/hummat/BetterBots",
     "author": "BetterBots",
-    "scraped_at": "2026-12-03T18:23:05.092Z"
+    "scraped_at": "2026-12-03T20:08:19.498Z"
   },
   "ability": {
     "raw_label": "Voice of Command",
@@ -18,7 +18,7 @@
     "resolution_status": "resolved"
   },
   "blitz": {
-    "raw_label": "veteran_krak_grenade",
+    "raw_label": "Krak Grenade",
     "canonical_entity_id": "veteran.ability.veteran_krak_grenade",
     "resolution_status": "resolved"
   },
@@ -28,13 +28,13 @@
     "resolution_status": "resolved"
   },
   "keystone": {
-    "raw_label": "Focus Target",
+    "raw_label": "Focus Target!",
     "canonical_entity_id": "veteran.keystone.veteran_improved_tag",
     "resolution_status": "resolved"
   },
   "talents": [
     {
-      "raw_label": "Out For Blood",
+      "raw_label": "Out for Blood",
       "canonical_entity_id": "veteran.talent.veteran_all_kills_replenish_toughness",
       "resolution_status": "resolved"
     },
@@ -60,7 +60,7 @@
     },
     {
       "raw_label": "Grenadier",
-      "canonical_entity_id": "veteran.talent.veteran_extra_grenade",
+      "canonical_entity_id": "veteran.talent_modifier.veteran_extra_grenade",
       "resolution_status": "resolved"
     },
     {
@@ -105,21 +105,21 @@
     },
     {
       "raw_label": "Grenade Tinkerer",
-      "canonical_entity_id": "veteran.talent.veteran_improved_grenades",
+      "canonical_entity_id": "veteran.talent_modifier.veteran_improved_grenades",
       "resolution_status": "resolved"
     },
     {
       "raw_label": "Demolition Stockpile",
-      "canonical_entity_id": "veteran.talent.veteran_replenish_grenades",
+      "canonical_entity_id": "veteran.talent_modifier.veteran_replenish_grenades",
       "resolution_status": "resolved"
     },
     {
       "raw_label": "Tactical Awareness",
-      "canonical_entity_id": "veteran.talent.veteran_elite_kills_reduce_cooldown",
+      "canonical_entity_id": "veteran.talent_modifier.veteran_elite_kills_reduce_cooldown",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Bring It Down",
+      "raw_label": "Bring it Down!",
       "canonical_entity_id": "veteran.talent.veteran_big_game_hunter",
       "resolution_status": "resolved"
     },
@@ -129,33 +129,23 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "veteran_combat_ability_increase_and_restore_toughness_to_coherency",
+      "raw_label": "Duty and Honour",
       "canonical_entity_id": "veteran.talent_modifier.veteran_combat_ability_increase_and_restore_toughness_to_coherency",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "veteran_improved_tag_more_damage",
+      "raw_label": "Focused Fire",
       "canonical_entity_id": "veteran.talent_modifier.veteran_improved_tag_more_damage",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "veteran_improved_tag_dead_coherency_bonus",
+      "raw_label": "Redirect Fire!",
       "canonical_entity_id": "veteran.talent_modifier.veteran_improved_tag_dead_coherency_bonus",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "base_toughness_node_buff_low_5",
-      "canonical_entity_id": "veteran.talent.base_toughness_node_buff_low_5",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "base_stamina_node_buff_low_2",
-      "canonical_entity_id": "veteran.talent.base_stamina_node_buff_low_2",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "base_toughness_node_buff_medium_1",
-      "canonical_entity_id": "veteran.talent.base_toughness_node_buff_medium_1",
+      "raw_label": "Rending Strikes",
+      "canonical_entity_id": "veteran.talent.veteran_rending_bonus",
       "resolution_status": "resolved"
     },
     {
@@ -164,8 +154,13 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "base_melee_damage_node_buff_high_1",
-      "canonical_entity_id": "veteran.talent.base_melee_damage_node_buff_high_1",
+      "raw_label": "base_toughness_damage_reduction_node_buff_medium_1",
+      "canonical_entity_id": "veteran.talent.base_toughness_damage_reduction_node_buff_medium_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_melee_damage_node_buff_high_2",
+      "canonical_entity_id": "veteran.talent.base_melee_damage_node_buff_high_2",
       "resolution_status": "resolved"
     }
   ],

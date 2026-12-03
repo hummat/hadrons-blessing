@@ -262,8 +262,58 @@ const BUILD_CLASSIFICATION_REGISTRY: Record<string, ClassRegistry> = {
     "vultures-push": { slot: "talents", kind: "talent_modifier" },
   },
   "hive scum": {},
-  // GL slugs for Skitarii talents are not yet scraped; source-type classification applies.
-  skitarii: {},
+  skitarii: {
+    // Abilities (source type: ability)
+    "advanced-combat-doctrines": { slot: "ability", kind: "ability" },
+    "chordclaw-strike": { slot: "ability", kind: "ability" },
+    "voltaic-emitter": { slot: "ability", kind: "ability" },
+    // Ability modifiers (source type: ability_modifier) -> talents
+    "axial-slash": { slot: "talents", kind: "talent_modifier" },
+    "calculated-priority": { slot: "talents", kind: "talent_modifier" },
+    "piercing-sight": { slot: "talents", kind: "talent_modifier" },
+    "probing-strikes": { slot: "talents", kind: "talent_modifier" },
+    "restoration-protocol": { slot: "talents", kind: "talent_modifier" },
+    "satiated-steel": { slot: "talents", kind: "talent_modifier" },
+    "slice-and-dice": { slot: "talents", kind: "talent_modifier" },
+    "voltaic-arcs": { slot: "talents", kind: "talent_modifier" },
+    "voltaic-motivator": { slot: "talents", kind: "talent_modifier" },
+    "voltaic-overcharge": { slot: "talents", kind: "talent_modifier" },
+    "writ-of-ammunition-enumeration": { slot: "talents", kind: "talent_modifier" },
+    // Blitz (source type: tactical)
+    "arc-grenades": { slot: "blitz", kind: "blitz" },
+    "artificer-servo-skull": { slot: "blitz", kind: "blitz" },
+    "integrated-refraction-emitter": { slot: "blitz", kind: "blitz" },
+    // Blitz modifiers (source type: tactical_modifier) -> talents
+    "enhanced-arc-grenades": { slot: "talents", kind: "talent_modifier" },
+    "kinetic-repulsion": { slot: "talents", kind: "talent_modifier" },
+    "medicae-servo-skull": { slot: "talents", kind: "talent_modifier" },
+    "noospheric-command": { slot: "talents", kind: "talent_modifier" },
+    "overcharged-arc-grenades": { slot: "talents", kind: "talent_modifier" },
+    "overcharged-refraction-emitter": { slot: "talents", kind: "talent_modifier" },
+    "purgator-servo-skull": { slot: "talents", kind: "talent_modifier" },
+    "voltaic-resistance": { slot: "talents", kind: "talent_modifier" },
+    // Auras (source type: aura)
+    "ammunition-deposit": { slot: "aura", kind: "aura" },
+    "foe-render-creed": { slot: "aura", kind: "aura" },
+    "resurgence": { slot: "aura", kind: "aura" },
+    // Keystones (source type: keystone)
+    "flensing-protocols": { slot: "keystone", kind: "keystone" },
+    "power-overload": { slot: "keystone", kind: "keystone" },
+    "redline-capacitors": { slot: "keystone", kind: "keystone" },
+    // Keystone modifiers (source type: keystone_modifier) -> talents
+    "advanced-power-management": { slot: "talents", kind: "talent_modifier" },
+    "capacitory-limit-override": { slot: "talents", kind: "talent_modifier" },
+    "critical-power-overload": { slot: "talents", kind: "talent_modifier" },
+    "enhanced-capacitance-protocols": { slot: "talents", kind: "talent_modifier" },
+    "higher-purpose": { slot: "talents", kind: "talent_modifier" },
+    "honed-dissector": { slot: "talents", kind: "talent_modifier" },
+    "invigorating-overload": { slot: "talents", kind: "talent_modifier" },
+    "powerdrive": { slot: "talents", kind: "talent_modifier" },
+    "resource-optimisation-canticles": { slot: "talents", kind: "talent_modifier" },
+    "servo-sinew-surge": { slot: "talents", kind: "talent_modifier" },
+    "static-capacitor-drain": { slot: "talents", kind: "talent_modifier" },
+    "surge-extension": { slot: "talents", kind: "talent_modifier" },
+  },
 };
 
 function normalizeClassName(className: string | null | undefined): string {

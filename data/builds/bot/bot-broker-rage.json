@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "title": "Bot Hive Scum - Rampage + Chemical Dependency + Chirurgeon's Mk IV Bone Saw + Branx MkVIII Dual Stub Pistols",
+  "class": {
+    "raw_label": "Hive Scum",
+    "canonical_entity_id": "shared.class.broker",
+    "resolution_status": "resolved"
+  },
+  "provenance": {
+    "source_kind": "curated",
+    "source_url": "https://github.com/hummat/BetterBots",
+    "author": "BetterBots",
+    "scraped_at": "2026-12-03T20:08:19.498Z"
+  },
+  "ability": {
+    "raw_label": "Rampage",
+    "canonical_entity_id": "hive_scum.ability.broker_ability_punk_rage",
+    "resolution_status": "resolved"
+  },
+  "blitz": {
+    "raw_label": "Chem Grenade",
+    "canonical_entity_id": "hive_scum.ability.broker_blitz_tox_grenade",
+    "resolution_status": "resolved"
+  },
+  "aura": {
+    "raw_label": "Anarchist",
+    "canonical_entity_id": "hive_scum.aura.broker_coherency_anarchist",
+    "resolution_status": "resolved"
+  },
+  "keystone": {
+    "raw_label": "Chemical Dependency",
+    "canonical_entity_id": "hive_scum.keystone.broker_keystone_chemical_dependency",
+    "resolution_status": "resolved"
+  },
+  "talents": [
+    {
+      "raw_label": "Precision Violence",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_restore_toughness_on_weakspot_kill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Swift Endurance",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_stamina_grants_atk_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Tis but a Scratch",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_replenish_toughness_on_ranged_toughness_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Hive City Brawler",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_dr_damage_tradeoff_on_stamina",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Battering Strikes",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_melee_cleave_on_melee_kill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Sample Collector",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_stimm_cd_on_kill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Extra Pouches",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_increased_blitz_ammo",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Coated Weaponry",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_melee_attacks_apply_toxin",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Hyper-Critical",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_melee_crit_instakill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Punching Above One's Weight",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_damage_vs_elites_monsters",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Blessed Stimms",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_stimm_cleanse_on_kill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Burst of Energy",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_stun_immunity_on_toughness_broken",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Pickpocket",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_low_ammo_regen",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Street Tough",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_knockback_on_taking_melee_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Splash Damage",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_toxin_spread_on_kills",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Toxic Renewal",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_replenish_toughness_while_toxined_enemies_in_proximity",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Toxin Mania",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_damage_after_toxined_enemies",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Cheap Shots",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_damage_vs_heavy_staggered",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Chem Enhanced",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_keystone_chemical_dependency_sub_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Chem Fortified",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_keystone_chemical_dependency_sub_2",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Pulverising Strikes",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_ability_punk_rage_sub_2",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Boiling Blood",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_ability_punk_rage_sub_4",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_toughness_node_buff_medium_1",
+      "canonical_entity_id": "hive_scum.talent.base_toughness_node_buff_medium_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_crit_chance_node_buff_low_1",
+      "canonical_entity_id": "hive_scum.talent.base_crit_chance_node_buff_low_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_melee_damage_node_buff_medium_1",
+      "canonical_entity_id": "hive_scum.talent.base_melee_damage_node_buff_medium_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_toxin_power_boost_1",
+      "canonical_entity_id": "hive_scum.talent.base_toxin_power_boost_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Wildfire I",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Wildfire Ii",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_2",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Wildfire Iii",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_3",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Fury I",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_4b",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Fury Ii",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_5b",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Kalma I",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_concentration_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Kalma Ii",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_concentration_2",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Kalma Iii",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_concentration_3",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Spur I",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_celerity_1",
+      "resolution_status": "resolved"
+    }
+  ],
+  "weapons": [
+    {
+      "slot": "melee",
+      "name": {
+        "raw_label": "Chirurgeon's Mk IV Bone Saw",
+        "canonical_entity_id": "shared.weapon.saw_p1_m1",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "+25% Damage (Unyielding)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_resistant_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+25% Damage (Flak Armoured)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Decimator",
+          "canonical_entity_id": "shared.name_family.blessing.decimator",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Shock & Awe",
+          "canonical_entity_id": "shared.name_family.blessing.shock_and_awe",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "slot": "ranged",
+      "name": {
+        "raw_label": "Branx MkVIII Dual Stub Pistols",
+        "canonical_entity_id": "shared.weapon.dual_stubpistols_p1_m1",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "+25% Damage (Flak Armoured)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+25% Damage (Maniacs)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Pinning Fire",
+          "canonical_entity_id": "shared.name_family.blessing.pinning_fire",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Run 'n' Gun",
+          "canonical_entity_id": "shared.name_family.blessing.run_n_gun",
+          "resolution_status": "resolved"
+        }
+      ]
+    }
+  ],
+  "curios": [
+    {
+      "name": {
+        "raw_label": "Gilded Inquisitorial Rosette (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "Max Stamina",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Revive Speed",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+6-12% Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Scrap of Scripture (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "Max Stamina",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Revive Speed",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Laurel of the Righteous (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "+13-17% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Health",
+          "canonical_entity_id": "shared.gadget_trait.gadget_health_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Revive Speed",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "resolution_status": "resolved"
+        }
+      ]
+    }
+  ]
+}

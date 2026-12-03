@@ -52,6 +52,10 @@ export const BOT_BUILD_SLUGS = [
   "bot-psyker-dome",
   "bot-adamant-charge",
   "bot-adamant-drone",
+  "bot-broker-rage",
+  "bot-broker-stimm",
+  "bot-cryptic-discharge",
+  "bot-cryptic-chordclaw",
 ] as const;
 
 const BETTERBOTS_SOURCE_URL = "https://github.com/hummat/BetterBots";
@@ -660,7 +664,10 @@ const BETTERBOTS_CURIO_RAW_LABELS: Record<string, string> = {
 };
 
 function classDisplayName(className: string): string {
-  return className.charAt(0).toUpperCase() + className.slice(1);
+  return className
+    .split("_")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 }
 
 // Template keys are BetterBots slot values (`psyker`, `psyker_dome`, `adamant_charge`).

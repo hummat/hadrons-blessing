@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "title": "Bot Zealot - Fury Of The Faithful + Martyrdom + Crucis Mk II Thunder Hammer + Locke Mk IIb Spearhead Boltgun",
+  "title": "Bot Zealot - Fury of the Faithful + Until Death + Crucis Mk II Thunder Hammer + Locke Mk IIb Spearhead Boltgun",
   "class": {
-    "raw_label": "zealot",
+    "raw_label": "Zealot",
     "canonical_entity_id": "shared.class.zealot",
     "resolution_status": "resolved"
   },
@@ -10,15 +10,15 @@
     "source_kind": "curated",
     "source_url": "https://github.com/hummat/BetterBots",
     "author": "BetterBots",
-    "scraped_at": "2026-12-03T18:23:05.092Z"
+    "scraped_at": "2026-12-03T20:08:19.498Z"
   },
   "ability": {
-    "raw_label": "Fury Of The Faithful",
+    "raw_label": "Fury of the Faithful",
     "canonical_entity_id": "zealot.ability.zealot_attack_speed_post_ability",
     "resolution_status": "resolved"
   },
   "blitz": {
-    "raw_label": "zealot_flame_grenade",
+    "raw_label": "Immolation Grenade",
     "canonical_entity_id": "zealot.ability.zealot_flame_grenade",
     "resolution_status": "resolved"
   },
@@ -28,23 +28,18 @@
     "resolution_status": "resolved"
   },
   "keystone": {
-    "raw_label": "Martyrdom",
-    "canonical_entity_id": "zealot.keystone.zealot_martyrdom",
+    "raw_label": "Until Death",
+    "canonical_entity_id": "zealot.keystone.zealot_resist_death",
     "resolution_status": "resolved"
   },
   "talents": [
-    {
-      "raw_label": "Until Death",
-      "canonical_entity_id": "zealot.talent.zealot_resist_death",
-      "resolution_status": "resolved"
-    },
     {
       "raw_label": "Disdain",
       "canonical_entity_id": "zealot.talent.zealot_multi_hits_increase_damage",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Purge The Unclean",
+      "raw_label": "Purge the Unclean",
       "canonical_entity_id": "zealot.talent.zealot_increased_damage_vs_resilient",
       "resolution_status": "resolved"
     },
@@ -99,22 +94,22 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "zealot_martyrdom_grants_toughness",
+      "raw_label": "I Shall Not Fall",
       "canonical_entity_id": "zealot.talent_modifier.zealot_martyrdom_grants_toughness",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "zealot_martyrdom_grants_attack_speed",
+      "raw_label": "Maniac",
       "canonical_entity_id": "zealot.talent_modifier.zealot_martyrdom_grants_attack_speed",
       "resolution_status": "resolved"
     },
     {
       "raw_label": "Holy Revenant",
-      "canonical_entity_id": "zealot.talent.zealot_resist_death_healing",
+      "canonical_entity_id": "zealot.talent_modifier.zealot_resist_death_heal",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "zealot_fotf_refund_cooldown",
+      "raw_label": "Unrelenting Fury",
       "canonical_entity_id": "zealot.talent_modifier.zealot_fotf_refund_cooldown",
       "resolution_status": "resolved"
     },
@@ -124,7 +119,7 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "zealot_martyrdom_toughness_modifier",
+      "raw_label": "Restorative Verses",
       "canonical_entity_id": "zealot.talent_modifier.zealot_martyrdom_toughness_modifier",
       "resolution_status": "resolved"
     },
@@ -139,8 +134,13 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Against The Odds",
+      "raw_label": "Against the Odds",
       "canonical_entity_id": "zealot.talent.zealot_offensive_vs_many",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Prime Target",
+      "canonical_entity_id": "zealot.talent.zealot_elite_kills_empowers",
       "resolution_status": "resolved"
     },
     {
@@ -156,11 +156,6 @@
     {
       "raw_label": "base_melee_damage_node_buff_medium_4",
       "canonical_entity_id": "zealot.talent.base_melee_damage_node_buff_medium_4",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "base_toughness_node_buff_medium_2",
-      "canonical_entity_id": "zealot.talent.base_toughness_node_buff_medium_2",
       "resolution_status": "resolved"
     }
   ],
@@ -259,7 +254,7 @@
       },
       "perks": [
         {
-          "raw_label": "+1 Wound(s)",
+          "raw_label": "Survivor",
           "canonical_entity_id": "shared.gadget_trait.gadget_innate_max_wounds_increase",
           "resolution_status": "resolved"
         },
@@ -288,7 +283,7 @@
       },
       "perks": [
         {
-          "raw_label": "+1 Wound(s)",
+          "raw_label": "Survivor",
           "canonical_entity_id": "shared.gadget_trait.gadget_innate_max_wounds_increase",
           "resolution_status": "resolved"
         },

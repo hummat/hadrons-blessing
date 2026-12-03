@@ -19,14 +19,17 @@ export interface ClassSideManifestEntry extends ClassifiedClassSideNode {
 }
 
 const LAYOUTS_DIR = "scripts/ui/views/talent_builder_view/layouts";
+// The Hive Scum stimm tree is a second, class-side tree with its own builder view.
+const BROKER_STIMM_LAYOUTS_DIR = "scripts/ui/views/broker_stimm_builder_view/layouts";
 const SUPPORTED_LAYOUTS = [
-  { className: "arbites", layoutFile: "adamant_tree.lua" },
-  { className: "hive_scum", layoutFile: "broker_tree.lua" },
-  { className: "skitarii", layoutFile: "cryptic_tree.lua" },
-  { className: "ogryn", layoutFile: "ogryn_tree.lua" },
-  { className: "psyker", layoutFile: "psyker_tree.lua" },
-  { className: "veteran", layoutFile: "veteran_tree.lua" },
-  { className: "zealot", layoutFile: "zealot_tree.lua" },
+  { className: "arbites", layoutsDir: LAYOUTS_DIR, layoutFile: "adamant_tree.lua" },
+  { className: "hive_scum", layoutsDir: LAYOUTS_DIR, layoutFile: "broker_tree.lua" },
+  { className: "hive_scum", layoutsDir: BROKER_STIMM_LAYOUTS_DIR, layoutFile: "broker_stimm_tree.lua" },
+  { className: "skitarii", layoutsDir: LAYOUTS_DIR, layoutFile: "cryptic_tree.lua" },
+  { className: "ogryn", layoutsDir: LAYOUTS_DIR, layoutFile: "ogryn_tree.lua" },
+  { className: "psyker", layoutsDir: LAYOUTS_DIR, layoutFile: "psyker_tree.lua" },
+  { className: "veteran", layoutsDir: LAYOUTS_DIR, layoutFile: "veteran_tree.lua" },
+  { className: "zealot", layoutsDir: LAYOUTS_DIR, layoutFile: "zealot_tree.lua" },
 ] as const;
 
 function slugFromInternalName(internalName: string): string {
@@ -93,9 +96,9 @@ function isSelectableNode(node: TreeNode): boolean {
 export function buildClassSideManifest(sourceRoot: string): ClassSideManifestEntry[] {
   const manifest: ClassSideManifestEntry[] = [];
 
-  for (const { className, layoutFile } of SUPPORTED_LAYOUTS) {
-    const layoutPath = join(sourceRoot, LAYOUTS_DIR, layoutFile);
-    const layoutRefPath = `${LAYOUTS_DIR}/${layoutFile}`;
+  for (const { className, layoutsDir, layoutFile } of SUPPORTED_LAYOUTS) {
+    const layoutPath = join(sourceRoot, layoutsDir, layoutFile);
+    const layoutRefPath = `${layoutsDir}/${layoutFile}`;
     const luaSource = readFileSync(layoutPath, "utf8");
     const nodes = parseLuaTree(luaSource);
     const selectableCount = nodes.filter(isSelectableNode).length;

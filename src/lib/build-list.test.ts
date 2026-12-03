@@ -16,7 +16,7 @@ describe("build-list", () => {
       for (const r of results) {
         assert.ok(r.file.endsWith(".json"), `file should end with .json: ${r.file}`);
         assert.ok(r.title.length > 0, `title should be non-empty: ${r.file}`);
-        assert.ok(["veteran", "zealot", "psyker", "ogryn", "arbites", "hive scum"].includes(r.class), `unknown class: ${r.class}`);
+        assert.ok(["veteran", "zealot", "psyker", "ogryn", "arbites", "hive scum", "skitarii"].includes(r.class), `unknown class: ${r.class}`);
         assert.ok(typeof r.scores.composite === "number", `composite should be number: ${r.file}`);
         assert.ok(["S", "A", "B", "C", "D"].includes(r.scores.grade), `invalid grade: ${r.scores.grade}`);
         assert.ok(r.scores.perk_optimality >= 1 && r.scores.perk_optimality <= 5, `perk_optimality out of range: ${r.file}`);

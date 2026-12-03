@@ -304,6 +304,7 @@ describe("generateBetterBotsArtifacts", () => {
     const checkedInExport = JSON.parse(readFileSync(DEFAULT_BOT_WEAPON_EXPORT_PATH, "utf8")) as Record<string, unknown>;
     checkedInExport.generated_at = FIXED_GENERATED_AT;
     assert.deepEqual(artifacts.weaponExport, checkedInExport);
+    assert.deepEqual(Object.keys(artifacts.builds).sort(), [...BOT_BUILD_SLUGS].sort(), "BOT_BUILD_SLUGS matches BetterBots templates");
 
     for (const slug of BOT_BUILD_SLUGS) {
       const checkedInBuild = normalizeGeneratedBuildFields(
