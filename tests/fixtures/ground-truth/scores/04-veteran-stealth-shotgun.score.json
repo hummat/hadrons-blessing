@@ -3,8 +3,8 @@
   "class": "veteran",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 29,
-  "letter_grade": "B",
+  "composite_score": 32,
+  "letter_grade": "A",
   "weapons": [
     {
       "name": "Achlys Mk VI Power Sword",
@@ -180,82 +180,82 @@
       ]
     },
     "breakpoint_relevance": {
-      "score": 1,
+      "score": 4,
       "breakdown": [
         {
           "label": "One-shot Rager head",
-          "met": false,
-          "best_htk": 19,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "high"
         },
         {
           "label": "Two-hit Rager body",
           "met": false,
-          "best_htk": 111,
+          "best_htk": 3,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 179,
+          "best_htk": 7,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "One-shot Trapper",
-          "met": false,
-          "best_htk": 7,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Hound",
-          "met": false,
-          "best_htk": 5,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Bomber body",
-          "met": false,
-          "best_htk": 7,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Horde one-shot body",
-          "met": false,
-          "best_htk": 6,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Three-hit Mauler",
           "met": false,
-          "best_htk": 102,
+          "best_htk": 4,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
-          "met": false,
-          "best_htk": 44,
+          "met": true,
+          "best_htk": 2,
           "max_hits": 2,
           "weight": "low"
         },
         {
           "label": "One-shot Sniper",
-          "met": false,
-          "best_htk": 5,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "low"
         }
       ],
       "explanations": [
-        "0/10 breakpoints met (weighted 0/20)",
-        "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
+        "7/10 breakpoints met (weighted 13/20)",
+        "Missed high-priority: Two-hit Rager body, Two-hit Crusher"
       ]
     },
     "role_coverage": {
@@ -272,34 +272,35 @@
       "score": 1,
       "breakdown": {
         "auric_met": 0,
-        "damnation_met": 0,
+        "damnation_met": 1,
         "total": 3,
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 19,
-            "auric_htk": 25,
-            "damnation_met": false,
+            "damnation_htk": 1,
+            "auric_htk": 2,
+            "damnation_met": true,
             "auric_met": false
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 111,
-            "auric_htk": 147,
+            "damnation_htk": 3,
+            "auric_htk": 4,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 179,
-            "auric_htk": 239,
+            "damnation_htk": 7,
+            "auric_htk": 10,
             "damnation_met": false,
             "auric_met": false
           }
         ]
       },
       "explanations": [
-        "High-priority: 0/3 at damnation, 0/3 at auric"
+        "High-priority: 1/3 at damnation, 0/3 at auric",
+        "Degrades at auric: One-shot Rager head"
       ]
     },
     "survivability": {

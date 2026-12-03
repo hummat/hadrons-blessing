@@ -3,8 +3,8 @@
   "class": "veteran",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 30,
-  "letter_grade": "B",
+  "composite_score": 37,
+  "letter_grade": "S",
   "weapons": [
     {
       "name": "Catachan Mk VI Combat Blade",
@@ -166,82 +166,81 @@
       ]
     },
     "breakpoint_relevance": {
-      "score": 1,
+      "score": 5,
       "breakdown": [
         {
           "label": "One-shot Rager head",
-          "met": false,
-          "best_htk": 17,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "high"
         },
         {
           "label": "Two-hit Rager body",
-          "met": false,
-          "best_htk": 22,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
-          "met": false,
-          "best_htk": 35,
+          "met": true,
+          "best_htk": 2,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "One-shot Trapper",
-          "met": false,
-          "best_htk": 6,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Hound",
-          "met": false,
-          "best_htk": 4,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Bomber body",
-          "met": false,
-          "best_htk": 7,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Horde one-shot body",
-          "met": false,
-          "best_htk": 6,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Three-hit Mauler",
-          "met": false,
-          "best_htk": 20,
+          "met": true,
+          "best_htk": 2,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
-          "met": false,
-          "best_htk": 15,
+          "met": true,
+          "best_htk": 2,
           "max_hits": 2,
           "weight": "low"
         },
         {
           "label": "One-shot Sniper",
-          "met": false,
-          "best_htk": 4,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "low"
         }
       ],
       "explanations": [
-        "0/10 breakpoints met (weighted 0/20)",
-        "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
+        "10/10 breakpoints met (weighted 20/20)"
       ]
     },
     "role_coverage": {
@@ -255,37 +254,38 @@
       "explanations": []
     },
     "difficulty_scaling": {
-      "score": 1,
+      "score": 4,
       "breakdown": {
-        "auric_met": 0,
-        "damnation_met": 0,
+        "auric_met": 2,
+        "damnation_met": 3,
         "total": 3,
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 17,
-            "auric_htk": 22,
-            "damnation_met": false,
-            "auric_met": false
+            "damnation_htk": 1,
+            "auric_htk": 1,
+            "damnation_met": true,
+            "auric_met": true
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 22,
-            "auric_htk": 29,
-            "damnation_met": false,
-            "auric_met": false
+            "damnation_htk": 1,
+            "auric_htk": 2,
+            "damnation_met": true,
+            "auric_met": true
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 35,
-            "auric_htk": 47,
-            "damnation_met": false,
+            "damnation_htk": 2,
+            "auric_htk": 3,
+            "damnation_met": true,
             "auric_met": false
           }
         ]
       },
       "explanations": [
-        "High-priority: 0/3 at damnation, 0/3 at auric"
+        "High-priority: 3/3 at damnation, 2/3 at auric",
+        "Degrades at auric: Two-hit Crusher"
       ]
     },
     "survivability": {

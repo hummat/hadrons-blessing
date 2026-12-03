@@ -77,7 +77,7 @@ describe("boostCurveMultiplier", () => {
 describe("stage 1: powerLevelToDamage", () => {
   // Source constants: MIN_POWER_LEVEL=0, MAX_POWER_LEVEL=10000
   // damage_output[armorType] = { min: 0, max: 20 } for all armor types
-  // percentage = clamp(attack_power_level, 0, 10000) / 10000
+  // percentage = attack_power_level / 10000, unclamped (power_level.lua:21-23)
   // base_damage = min + (max - min) * percentage
 
   const constants = {
@@ -93,15 +93,15 @@ describe("stage 1: powerLevelToDamage", () => {
   it("computes base damage for melee with power_distribution.attack=100", () => {
     // power_level=500, attack=100 (raw multiplier)
     // attack_power_level = 500 * 100 = 50000
-    // percentage = clamp(50000, 0, 10000) / 10000 = 1.0 (capped)
-    // damage = 0 + 20 * 1.0 = 20
+    // percentage = 50000 / 10000 = 5 (the engine does not clamp)
+    // damage = 0 + 20 * 5 = 100
     const result = powerLevelToDamage({
       powerLevel: 500,
       powerDistribution: { attack: 100 },
       armorType: "armored",
       constants,
     });
-    approx(result, 20);
+    approx(result, 100);
   });
 
   it("computes with small power distribution", () => {
@@ -126,19 +126,34 @@ describe("stage 1: powerLevelToDamage", () => {
       armorType: "unarmored",
       constants,
     });
-    approx(result, 20); // same as PL=500 default
+    approx(result, 100); // same as PL=500 default
   });
 
-  it("caps percentage at 1 for huge attack power levels", () => {
-    // attack=300, PL=500 → attack_pl = 150000, percentage = capped at 1
-    // damage = 20
+  it("does not cap the percentage for large attack power levels", () => {
+    // Engine-derived: lasgun_p1_m3_killshot has attack [175, 350]; at quality
+    // 0.8 that is 315. _power_level_scaled_damage (damage_calculation.lua:219-227)
+    // gives 0 + 20 * (500 * 315 / 10000) = 315 base damage on an unarmored target.
+    // A clamp to percentage 1 would return 20.
     const result = powerLevelToDamage({
       powerLevel: 500,
-      powerDistribution: { attack: 300 },
-      armorType: "armored",
+      powerDistribution: { attack: 315 },
+      armorType: "unarmored",
       constants,
     });
-    approx(result, 20);
+    approx(result, 315);
+  });
+
+  it("scales small impact multipliers by 50, not 250", () => {
+    // damage_profile.lua:441-443: multiplier < 2 scales by 250 for attack, 50 for impact
+    // impact 0.5 → 25, attack_power_level = 12500, percentage = 1.25, result = 25
+    const result = powerLevelToDamage({
+      powerLevel: 500,
+      powerDistribution: { attack: 0.5 },
+      armorType: "unarmored",
+      constants,
+      powerType: "impact",
+    });
+    approx(result, 25);
   });
 
   it("returns 0 with attack=0", () => {

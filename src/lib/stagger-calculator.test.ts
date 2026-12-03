@@ -234,16 +234,17 @@ describe("computeRawStaggerStrength", () => {
   };
 
   it("computes stagger strength from impact power", () => {
-    // impact=0.5 → powerMultiplier=0.5*250=125 (melee, between 0 and 2)
-    // attackPowerLevel = 500 * 125 = 62500 → clamped percentage = 1
-    // staggerStrength = 0 + 20 * 1 = 20
+    // impact=0.5 → powerMultiplier=0.5*50=25 (melee impact, between 0 and 2;
+    // damage_profile.lua:441-443)
+    // attackPowerLevel = 500 * 25 = 12500 → percentage 1.25 (unclamped)
+    // staggerStrength = 0 + 20 * 1.25 = 25
     const result = computeRawStaggerStrength({
       profile: { power_distribution: { attack: 100, impact: 0.5 } },
       armorType: "unarmored",
       constants,
       isRanged: false,
     });
-    approx(result, 20);
+    approx(result, 25);
   });
 
   it("returns 0 when no impact in power_distribution", () => {

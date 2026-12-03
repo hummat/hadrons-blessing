@@ -1,46 +1,16 @@
 {
   "domain": "ogryn",
   "source_file": "scripts/ui/views/talent_builder_view/layouts/ogryn_tree.lua",
-  "source_snapshot_id": "darktide-source.fd8bcc4",
+  "source_snapshot_id": "darktide-source.e46b892",
   "archetype_name": "ogryn",
-  "version": 23,
+  "version": 25,
   "node_points": 30,
   "talent_points": 30,
   "canvas": {
-    "width": 1795,
+    "width": 1885,
     "height": 2800
   },
   "nodes": [
-    {
-      "widget_name": "node_083e96ae-e6c6-4eb1-9225-d28ee308abff",
-      "entity_id": "ogryn.talent.base_toughness_node_buff_medium_1",
-      "selection_ids": [
-        "ogryn.talent.base_toughness_node_buff_medium_1",
-        "shared.stat_node.toughness_boost"
-      ],
-      "talent_internal_name": "base_toughness_node_buff_medium_1",
-      "type": "stat",
-      "group_name": null,
-      "x": 1054,
-      "y": 1954,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": "ogryn/ogryn_default_general_talent",
-      "gradient_color": null,
-      "children": [
-        "node_da691fd8-8833-4a20-a249-1289c8c8ced0",
-        "node_387adcbf-5a43-4004-b575-862acfb59183",
-        "node_cc251802-f60d-41bf-9528-7428fa11391b",
-        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac",
-        "node_60907136-b068-4b78-9e88-200e0abbf64f"
-      ],
-      "parents": [
-        "node_295a529f-6640-4b4e-aa0c-19f6cd527397",
-        "node_8d3ffc06-6e43-4888-bddb-adae115908fa",
-        "node_da691fd8-8833-4a20-a249-1289c8c8ced0",
-        "node_387adcbf-5a43-4004-b575-862acfb59183"
-      ]
-    },
     {
       "widget_name": "node_08929afd-e60d-457d-8006-b87c917647ff",
       "entity_id": "ogryn.talent.ogryn_windup_is_uninterruptible",
@@ -50,8 +20,8 @@
       "talent_internal_name": "ogryn_windup_is_uninterruptible",
       "type": "default",
       "group_name": null,
-      "x": 575,
-      "y": 2285,
+      "x": 575.0000161659112,
+      "y": 2194.999957179197,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_windup_is_uninterruptible",
@@ -59,32 +29,6 @@
       "children": [],
       "parents": [
         "node_27d9c0ef-dd49-4aaa-a921-1c334c824caf"
-      ]
-    },
-    {
-      "widget_name": "node_0966a3c3-55ef-4492-b3d1-7399663aeb55",
-      "entity_id": "ogryn.talent.base_reload_speed_node_buff_low_1",
-      "selection_ids": [
-        "ogryn.talent.base_reload_speed_node_buff_low_1",
-        "shared.stat_node.reload_boost"
-      ],
-      "talent_internal_name": "base_reload_speed_node_buff_low_1",
-      "type": "stat",
-      "group_name": null,
-      "x": 1414,
-      "y": 1534,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": null,
-      "gradient_color": null,
-      "children": [
-        "node_a68be7fb-c454-4cfd-9ab9-626b1facc88b",
-        "node_2b77018d-399b-4b87-bc1b-141e27a53e6a",
-        "node_eb153946-19bd-4e03-8dcd-7feb7be78e56"
-      ],
-      "parents": [
-        "node_2febaa70-bba7-407d-8b22-c1160bd4c271",
-        "node_1642abd3-b5d6-4332-83d0-aec599fd3dca"
       ]
     },
     {
@@ -96,8 +40,8 @@
       "talent_internal_name": "ogryn_heavy_hitter_max_stacks_improves_attack_speed",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 695,
-      "y": 2375,
+      "x": 695.0000161659112,
+      "y": 2285.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_max_stacks_improves_attack_speed",
@@ -111,28 +55,6 @@
       ]
     },
     {
-      "widget_name": "node_09e9b9b7-c1c8-4a9c-88eb-235ca27cc9e0",
-      "entity_id": "ogryn.talent.ogryn_coherency_radius_increase",
-      "selection_ids": [
-        "ogryn.talent.ogryn_coherency_radius_increase"
-      ],
-      "talent_internal_name": "ogryn_coherency_radius_increase",
-      "type": "default",
-      "group_name": null,
-      "x": 1325,
-      "y": 605,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": "ogryn/ogryn_coherency_radius_increase",
-      "gradient_color": null,
-      "children": [
-        "node_56c81af7-254e-43da-9b53-4a8e02d88748"
-      ],
-      "parents": [
-        "node_ac9221c9-6033-4a8d-99ca-2bd3b508bdba"
-      ]
-    },
-    {
       "widget_name": "node_0de9050d-5ec9-4a98-af4b-d05ce723892d",
       "entity_id": "ogryn.talent.ogryn_blocking_reduces_push_cost",
       "selection_ids": [
@@ -141,8 +63,8 @@
       "talent_internal_name": "ogryn_blocking_reduces_push_cost",
       "type": "default",
       "group_name": null,
-      "x": 935,
-      "y": 2165,
+      "x": 934.999974565552,
+      "y": 2075.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blocking_reduces_push_cost",
@@ -165,16 +87,13 @@
       "talent_internal_name": "ogryn_pushing_applies_brittleness",
       "type": "default",
       "group_name": null,
-      "x": 965,
-      "y": 1745,
+      "x": 934.9999784002142,
+      "y": 1745.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_pushing_applies_brittlenes",
       "gradient_color": null,
-      "children": [
-        "node_8da16e7f-a2a1-4400-9b7e-e6ea62d8e57d",
-        "node_8d3ffc06-6e43-4888-bddb-adae115908fa"
-      ],
+      "children": [],
       "parents": [
         "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457"
       ]
@@ -189,19 +108,17 @@
       "type": "ability",
       "group_name": "taunt",
       "x": 1029,
-      "y": 1329,
+      "y": 1359,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ability_taunt",
       "gradient_color": null,
       "children": [
-        "node_d21dd87f-c648-4250-8723-e931a8dfdeea",
-        "node_0966a3c3-55ef-4492-b3d1-7399663aeb55",
         "node_2f3d7564-5550-4782-bc81-919d31b686dd"
       ],
       "parents": [
-        "node_381a5d0b-75be-474b-a2a4-7f003de9e0f9",
-        "node_228dd214-e42e-40e7-a4b4-7aa427199190"
+        "node_8da16e7f-a2a1-4400-9b7e-e6ea62d8e57d",
+        "node_848294a5-dd6e-4636-8990-f059c331ebb3"
       ]
     },
     {
@@ -213,8 +130,8 @@
       "talent_internal_name": "ogryn_staggering_increases_damage",
       "type": "default",
       "group_name": null,
-      "x": 935,
-      "y": 2285,
+      "x": 934.999974565552,
+      "y": 2195.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_staggering_increases_damage",
@@ -236,8 +153,8 @@
       "talent_internal_name": "ogryn_blo_wield_speed",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 1355,
-      "y": 2465,
+      "x": 1355.000020552522,
+      "y": 2375.00000891816,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blo_wield_speed",
@@ -249,25 +166,25 @@
     },
     {
       "widget_name": "node_1af9b61a-cb71-4510-9513-f46c0d73a4b0",
-      "entity_id": "ogryn.talent.ogryn_movement_speed_after_ranged_kills",
+      "entity_id": "ogryn.talent.ogryn_increase_explosion_radius",
       "selection_ids": [
-        "ogryn.talent.ogryn_movement_speed_after_ranged_kills"
+        "ogryn.talent.ogryn_increase_explosion_radius"
       ],
-      "talent_internal_name": "ogryn_movement_speed_after_ranged_kills",
+      "talent_internal_name": "ogryn_increase_explosion_radius",
       "type": "default",
       "group_name": null,
-      "x": 1535,
-      "y": 2045,
+      "x": 1534.9999784002143,
+      "y": 1955.000004502572,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_movement_speed_after_ranged_kills",
+      "icon_key": "ogryn/ogryn_increase_explosion_radius",
       "gradient_color": null,
       "children": [
         "node_a99253af-4828-4f63-94ab-80b17442865b",
         "node_3f0606c3-a70e-461e-a487-031ef17650ba"
       ],
       "parents": [
-        "node_387adcbf-5a43-4004-b575-862acfb59183"
+        "node_a48230be-6330-4e03-871c-0a3881828604"
       ]
     },
     {
@@ -279,16 +196,13 @@
       "talent_internal_name": "ogryn_protect_allies",
       "type": "default",
       "group_name": null,
-      "x": 1145,
-      "y": 1744.9999953413437,
+      "x": 1174.9999784002143,
+      "y": 1745.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_protect_allies",
       "gradient_color": null,
-      "children": [
-        "node_8d3ffc06-6e43-4888-bddb-adae115908fa",
-        "node_abc9d2b7-97eb-4431-9596-61435a15bff7"
-      ],
+      "children": [],
       "parents": [
         "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457"
       ]
@@ -302,8 +216,8 @@
       "talent_internal_name": "ogryn_heavy_hitter_cleave",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 635,
-      "y": 2465,
+      "x": 635.0000161659112,
+      "y": 2375.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_cleave",
@@ -322,69 +236,41 @@
       "talent_internal_name": "ogryn_multi_heavy_toughness",
       "type": "default",
       "group_name": null,
-      "x": 1145,
-      "y": 575,
+      "x": 965,
+      "y": 605,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_multi_heavy_toughness",
       "gradient_color": null,
       "children": [
         "node_c098a845-0da1-470f-9701-7b5775768990",
-        "node_56c81af7-254e-43da-9b53-4a8e02d88748"
+        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608"
       ],
       "parents": [
-        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608",
-        "node_ac9221c9-6033-4a8d-99ca-2bd3b508bdba"
-      ]
-    },
-    {
-      "widget_name": "node_228dd214-e42e-40e7-a4b4-7aa427199190",
-      "entity_id": "ogryn.talent.base_toughness_damage_reduction_node_buff_low_5",
-      "selection_ids": [
-        "ogryn.talent.base_toughness_damage_reduction_node_buff_low_5",
-        "shared.stat_node.toughness_damage_reduction"
-      ],
-      "talent_internal_name": "base_toughness_damage_reduction_node_buff_low_5",
-      "type": "stat",
-      "group_name": null,
-      "x": 904,
-      "y": 1234,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": null,
-      "gradient_color": null,
-      "children": [
-        "node_3bdab07a-e8d9-4afb-8f66-71c94c9a546d",
-        "node_1642abd3-b5d6-4332-83d0-aec599fd3dca",
-        "node_381a5d0b-75be-474b-a2a4-7f003de9e0f9"
-      ],
-      "parents": [
-        "node_bbd8f036-4fd4-4438-bc14-bb08632c7b09",
-        "node_848294a5-dd6e-4636-8990-f059c331ebb3",
-        "node_381a5d0b-75be-474b-a2a4-7f003de9e0f9",
-        "node_ab33a2d5-d40f-4d6e-bb73-47f0b3994608"
+        "node_94f1d2a8-305c-4d75-bcc4-733a7ef4cd20",
+        "node_c3518d3e-c14f-453b-886b-5f8aac1c93c6"
       ]
     },
     {
       "widget_name": "node_242b8a28-11b1-4dd3-b008-591072dae869",
-      "entity_id": "ogryn.talent.ogryn_reload_speed_on_empty",
+      "entity_id": "ogryn.talent.ogryn_toughness_while_bracing",
       "selection_ids": [
-        "ogryn.talent.ogryn_reload_speed_on_empty"
+        "ogryn.talent.ogryn_toughness_while_bracing"
       ],
-      "talent_internal_name": "ogryn_reload_speed_on_empty",
+      "talent_internal_name": "ogryn_toughness_while_bracing",
       "type": "default",
       "group_name": null,
-      "x": 1355,
-      "y": 1115,
+      "x": 1115,
+      "y": 485,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_reload_speed_on_empty",
+      "icon_key": "ogryn/ogryn_toughness_while_bracing",
       "gradient_color": null,
       "children": [
-        "node_381a5d0b-75be-474b-a2a4-7f003de9e0f9"
+        "node_ac9221c9-6033-4a8d-99ca-2bd3b508bdba"
       ],
       "parents": [
-        "node_dc6e3ffa-e5cb-4993-a914-04445d983656"
+        "node_42376ced-a18f-44da-9bea-a9553169afdd"
       ]
     },
     {
@@ -396,8 +282,8 @@
       "talent_internal_name": "ogryn_windup_reduces_damage_taken",
       "type": "default",
       "group_name": null,
-      "x": 575,
-      "y": 2165,
+      "x": 575.0000161659112,
+      "y": 2075.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_windup_reduces_damage_taken",
@@ -422,7 +308,7 @@
       "type": "tactical_modifier",
       "group_name": null,
       "x": 1357.5,
-      "y": 907.5,
+      "y": 967.5,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_big_box_of_hurt_more_bombs",
@@ -441,20 +327,21 @@
       "talent_internal_name": "ogryn_increased_ammo_reserve",
       "type": "default",
       "group_name": null,
-      "x": 1325,
-      "y": 1655,
+      "x": 1415,
+      "y": 1625,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_increased_ammo_reserve",
       "gradient_color": null,
       "children": [
+        "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457",
         "node_dfe735e6-ea36-4f63-9274-fe85bd09f32b",
         "node_eb153946-19bd-4e03-8dcd-7feb7be78e56",
-        "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457"
+        "node_a9fe859e-7658-4005-9c31-aa61e2d76638"
       ],
       "parents": [
-        "node_0966a3c3-55ef-4492-b3d1-7399663aeb55",
-        "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457"
+        "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457",
+        "node_2febaa70-bba7-407d-8b22-c1160bd4c271"
       ]
     },
     {
@@ -466,8 +353,8 @@
       "talent_internal_name": "ogryn_taunt_damage_taken_increase",
       "type": "ability_modifier",
       "group_name": null,
-      "x": 965,
-      "y": 1535,
+      "x": 965.0000219141943,
+      "y": 1535.0000314774027,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_taunt_damage_taken_increase",
@@ -487,15 +374,15 @@
       "type": "ability_modifier",
       "group_name": null,
       "x": 1055,
-      "y": 1475,
+      "y": 1505,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_taunt_restore_toughness",
       "gradient_color": null,
       "children": [
-        "node_7600d19e-f407-41d6-853d-2bcd13a7a9c8",
+        "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457",
         "node_2eef5b19-a13a-4f02-92f6-850ce20bb84f",
-        "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457"
+        "node_7600d19e-f407-41d6-853d-2bcd13a7a9c8"
       ],
       "parents": [
         "node_1642abd3-b5d6-4332-83d0-aec599fd3dca"
@@ -510,18 +397,18 @@
       "talent_internal_name": "ogryn_special_ammo",
       "type": "ability",
       "group_name": "speshul",
-      "x": 1299,
-      "y": 1329,
+      "x": 1389,
+      "y": 1419,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ability_speshul_ammo",
       "gradient_color": null,
       "children": [
         "node_3c6f836b-d499-4457-959c-8c519347d3c3",
-        "node_0966a3c3-55ef-4492-b3d1-7399663aeb55"
+        "node_2b77018d-399b-4b87-bc1b-141e27a53e6a"
       ],
       "parents": [
-        "node_381a5d0b-75be-474b-a2a4-7f003de9e0f9"
+        "node_8da16e7f-a2a1-4400-9b7e-e6ea62d8e57d"
       ]
     },
     {
@@ -533,8 +420,8 @@
       "talent_internal_name": "ogryn_knocked_allies_grant_damage_reduction",
       "type": "default",
       "group_name": null,
-      "x": 1175,
-      "y": 2285,
+      "x": 1174.999974565552,
+      "y": 2195.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_knocked_allies_grant_damage_reduction",
@@ -547,61 +434,6 @@
       ]
     },
     {
-      "widget_name": "node_381a5d0b-75be-474b-a2a4-7f003de9e0f9",
-      "entity_id": "ogryn.talent.base_toughness_node_buff_low_2",
-      "selection_ids": [
-        "ogryn.talent.base_toughness_node_buff_low_2",
-        "shared.stat_node.toughness_boost"
-      ],
-      "talent_internal_name": "base_toughness_node_buff_low_2",
-      "type": "stat",
-      "group_name": null,
-      "x": 1204,
-      "y": 1234,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": null,
-      "gradient_color": null,
-      "children": [
-        "node_2febaa70-bba7-407d-8b22-c1160bd4c271",
-        "node_1642abd3-b5d6-4332-83d0-aec599fd3dca",
-        "node_228dd214-e42e-40e7-a4b4-7aa427199190"
-      ],
-      "parents": [
-        "node_fda3d772-6d7d-4571-bf2b-80a14bbad5f9",
-        "node_242b8a28-11b1-4dd3-b008-591072dae869",
-        "node_228dd214-e42e-40e7-a4b4-7aa427199190",
-        "node_848294a5-dd6e-4636-8990-f059c331ebb3"
-      ]
-    },
-    {
-      "widget_name": "node_387adcbf-5a43-4004-b575-862acfb59183",
-      "entity_id": "ogryn.talent.base_ranged_damage_node_buff_medium_1",
-      "selection_ids": [
-        "ogryn.talent.base_ranged_damage_node_buff_medium_1",
-        "shared.stat_node.ranged_damage_boost"
-      ],
-      "talent_internal_name": "base_ranged_damage_node_buff_medium_1",
-      "type": "stat",
-      "group_name": null,
-      "x": 1414,
-      "y": 1954,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": "ogryn/ogryn_default_general_talent",
-      "gradient_color": null,
-      "children": [
-        "node_65087f4f-47f2-428b-8c72-a5120e1116ac",
-        "node_083e96ae-e6c6-4eb1-9225-d28ee308abff",
-        "node_87ca6136-03a7-45da-96b2-7ebd9e04f36a",
-        "node_1af9b61a-cb71-4510-9513-f46c0d73a4b0"
-      ],
-      "parents": [
-        "node_eb153946-19bd-4e03-8dcd-7feb7be78e56",
-        "node_083e96ae-e6c6-4eb1-9225-d28ee308abff"
-      ]
-    },
-    {
       "widget_name": "node_3bdab07a-e8d9-4afb-8f66-71c94c9a546d",
       "entity_id": "ogryn.ability.ogryn_longer_charge",
       "selection_ids": [
@@ -610,18 +442,20 @@
       "talent_internal_name": "ogryn_longer_charge",
       "type": "ability",
       "group_name": "charge",
-      "x": 759,
-      "y": 1329,
+      "x": 669,
+      "y": 1419,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_longer_charge",
       "gradient_color": null,
       "children": [
+        "node_82121611-7178-4ee6-827c-3a0b82f36d0e",
         "node_6639c593-e867-4ee5-9536-b01124b5aa53",
-        "node_d21dd87f-c648-4250-8723-e931a8dfdeea"
+        "node_c8dc2052-517d-42cf-84e5-ff8161b2f99f",
+        "node_b3d3d2eb-a57e-4c0e-bc45-5d0c41b94135"
       ],
       "parents": [
-        "node_228dd214-e42e-40e7-a4b4-7aa427199190"
+        "node_848294a5-dd6e-4636-8990-f059c331ebb3"
       ]
     },
     {
@@ -633,8 +467,8 @@
       "talent_internal_name": "ogryn_ranged_stance_toughness_regen",
       "type": "ability_modifier",
       "group_name": null,
-      "x": 1475,
-      "y": 1355,
+      "x": 1565,
+      "y": 1445,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ranged_stance_toughness_regen",
@@ -658,7 +492,7 @@
       "type": "tactical",
       "group_name": null,
       "x": 1340,
-      "y": 770,
+      "y": 830,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_box_explodes",
@@ -668,7 +502,7 @@
         "node_28631a03-da8c-4125-8151-10ac4db22fae"
       ],
       "parents": [
-        "node_56c81af7-254e-43da-9b53-4a8e02d88748"
+        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608"
       ]
     },
     {
@@ -680,8 +514,8 @@
       "talent_internal_name": "ogryn_kills_grant_crit_chance",
       "type": "default",
       "group_name": null,
-      "x": 1535,
-      "y": 2165,
+      "x": 1534.9999784002143,
+      "y": 2075.0000045025718,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_kills_grant_crit_chance",
@@ -705,19 +539,17 @@
       "talent_internal_name": "ogryn_melee_damage_coherency_improved",
       "type": "aura",
       "group_name": null,
-      "x": 680,
-      "y": 1730,
+      "x": 679.9999784002142,
+      "y": 1730.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_aura_intimidating_presence",
       "gradient_color": null,
       "children": [
-        "node_da691fd8-8833-4a20-a249-1289c8c8ced0"
+        "node_e7226bdd-5733-49a0-9b8a-d938c1526a3c"
       ],
       "parents": [
-        "node_82121611-7178-4ee6-827c-3a0b82f36d0e",
-        "node_d21dd87f-c648-4250-8723-e931a8dfdeea",
-        "node_61ced339-890a-4513-942d-0a003e0b1217"
+        "node_82121611-7178-4ee6-827c-3a0b82f36d0e"
       ]
     },
     {
@@ -727,16 +559,17 @@
       "talent_internal_name": null,
       "type": "start",
       "group_name": null,
-      "x": 1090,
-      "y": 400,
+      "x": 1035,
+      "y": 303,
       "cost": 0,
       "max_points": 1,
       "icon_key": "starting_points/starting_point_ogryn",
       "gradient_color": null,
       "children": [
-        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608",
-        "node_ac9221c9-6033-4a8d-99ca-2bd3b508bdba",
-        "node_e4d5b83c-4a0c-4080-9bfb-46f46fbbd8f3"
+        "node_94f1d2a8-305c-4d75-bcc4-733a7ef4cd20",
+        "node_c3518d3e-c14f-453b-886b-5f8aac1c93c6",
+        "node_242b8a28-11b1-4dd3-b008-591072dae869",
+        "node_dc6e3ffa-e5cb-4993-a914-04445d983656"
       ],
       "parents": []
     },
@@ -749,44 +582,41 @@
       "talent_internal_name": "ogryn_ally_movement_boost_on_ability",
       "type": "default",
       "group_name": null,
-      "x": 1175,
-      "y": 2165,
+      "x": 1174.999974565552,
+      "y": 2075.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ally_movement_boost_on_ability",
       "gradient_color": null,
       "children": [
-        "node_1fa7377f-2d7f-462f-9aec-e67d9efb69c6",
-        "node_a227c817-cf3d-4b45-a424-977d5c707f23",
         "node_a1ee7d5a-d620-416a-854a-96054870ed5d",
         "node_361c0f03-d3f0-47a9-8669-2f71f6c2b5a1"
       ],
       "parents": [
-        "node_a227c817-cf3d-4b45-a424-977d5c707f23",
         "node_cc251802-f60d-41bf-9528-7428fa11391b",
-        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac"
+        "node_abc9d2b7-97eb-4431-9596-61435a15bff7"
       ]
     },
     {
       "widget_name": "node_49ec4564-0c9a-4bb4-815e-b023b090d05d",
-      "entity_id": "ogryn.talent.ogryn_toughness_on_low_health",
+      "entity_id": "ogryn.talent.ogryn_fully_charged_attacks_gain_damage_and_stagger",
       "selection_ids": [
-        "ogryn.talent.ogryn_toughness_on_low_health"
+        "ogryn.talent.ogryn_fully_charged_attacks_gain_damage_and_stagger"
       ],
-      "talent_internal_name": "ogryn_toughness_on_low_health",
+      "talent_internal_name": "ogryn_fully_charged_attacks_gain_damage_and_stagger",
       "type": "default",
       "group_name": null,
-      "x": 575,
-      "y": 2045,
+      "x": 575.0000161659112,
+      "y": 1954.9999876967747,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_toughness_on_low_health",
+      "icon_key": "ogryn/ogryn_fully_charged_attacks_gain_damage_and_stagger",
       "gradient_color": null,
       "children": [
         "node_27d9c0ef-dd49-4aaa-a921-1c334c824caf"
       ],
       "parents": [
-        "node_da691fd8-8833-4a20-a249-1289c8c8ced0"
+        "node_e7226bdd-5733-49a0-9b8a-d938c1526a3c"
       ]
     },
     {
@@ -799,7 +629,7 @@
       "type": "tactical",
       "group_name": null,
       "x": 1040,
-      "y": 770,
+      "y": 830,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blitz_big_nade",
@@ -808,7 +638,7 @@
         "node_9d635d3a-59ef-4d38-96ac-51ab2c8828bf"
       ],
       "parents": [
-        "node_56c81af7-254e-43da-9b53-4a8e02d88748"
+        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608"
       ]
     },
     {
@@ -821,50 +651,22 @@
       "type": "default",
       "group_name": null,
       "x": 1055,
-      "y": 1655,
+      "y": 1625,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_melee_stagger",
       "gradient_color": null,
       "children": [
-        "node_1ea4b738-84ef-45d6-8a69-151d578944d5",
         "node_82121611-7178-4ee6-827c-3a0b82f36d0e",
         "node_2b77018d-399b-4b87-bc1b-141e27a53e6a",
         "node_11f1b2c0-3982-411e-b0fd-9f51ef609d6c",
-        "node_8d3ffc06-6e43-4888-bddb-adae115908fa"
+        "node_8d3ffc06-6e43-4888-bddb-adae115908fa",
+        "node_1ea4b738-84ef-45d6-8a69-151d578944d5"
       ],
       "parents": [
         "node_2f3d7564-5550-4782-bc81-919d31b686dd",
-        "node_2b77018d-399b-4b87-bc1b-141e27a53e6a",
-        "node_82121611-7178-4ee6-827c-3a0b82f36d0e"
-      ]
-    },
-    {
-      "widget_name": "node_56c81af7-254e-43da-9b53-4a8e02d88748",
-      "entity_id": "ogryn.talent.base_toughness_node_buff_medium_2",
-      "selection_ids": [
-        "ogryn.talent.base_toughness_node_buff_medium_2",
-        "shared.stat_node.toughness_boost"
-      ],
-      "talent_internal_name": "base_toughness_node_buff_medium_2",
-      "type": "stat",
-      "group_name": null,
-      "x": 1054,
-      "y": 664,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": "ogryn/ogryn_default_general_talent",
-      "gradient_color": null,
-      "children": [
-        "node_4b421360-1595-4f94-bcf1-e4a715b9dbca",
-        "node_3e19fd5d-9d22-4e5c-8981-be97b1de8854",
-        "node_e90b57a5-4f0f-461d-bc9c-c373fcd55243"
-      ],
-      "parents": [
-        "node_5e74a121-356d-454e-baca-0739626cbddd",
-        "node_219a7391-b6de-459c-83fd-631421d4f150",
-        "node_09e9b9b7-c1c8-4a9c-88eb-235ca27cc9e0",
-        "node_c3518d3e-c14f-453b-886b-5f8aac1c93c6"
+        "node_82121611-7178-4ee6-827c-3a0b82f36d0e",
+        "node_2b77018d-399b-4b87-bc1b-141e27a53e6a"
       ]
     },
     {
@@ -876,18 +678,17 @@
       "talent_internal_name": "ogryn_single_heavy_toughness",
       "type": "default",
       "group_name": null,
-      "x": 965,
-      "y": 575,
+      "x": 815,
+      "y": 605,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_single_heavy_toughness",
       "gradient_color": null,
       "children": [
-        "node_56c81af7-254e-43da-9b53-4a8e02d88748"
+        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608"
       ],
       "parents": [
-        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608",
-        "node_e4d5b83c-4a0c-4080-9bfb-46f46fbbd8f3"
+        "node_94f1d2a8-305c-4d75-bcc4-733a7ef4cd20"
       ]
     },
     {
@@ -899,8 +700,8 @@
       "talent_internal_name": "ogryn_blocking_ranged_taunts",
       "type": "default",
       "group_name": null,
-      "x": 935,
-      "y": 2045,
+      "x": 934.999974565552,
+      "y": 1955.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blocking_ranged_taunts",
@@ -909,7 +710,7 @@
         "node_0de9050d-5ec9-4a98-af4b-d05ce723892d"
       ],
       "parents": [
-        "node_083e96ae-e6c6-4eb1-9225-d28ee308abff"
+        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac"
       ]
     },
     {
@@ -921,18 +722,15 @@
       "talent_internal_name": "ogryn_melee_damage_after_heavy",
       "type": "default",
       "group_name": null,
-      "x": 605,
-      "y": 1655,
+      "x": 575.0000394353705,
+      "y": 1745.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_melee_damage_after_heavy",
       "gradient_color": null,
-      "children": [
-        "node_8f283711-065f-4147-af2b-ea22b8d6d9bf",
-        "node_3f7b629b-0f4b-4b74-9086-17b78f2a31c5"
-      ],
+      "children": [],
       "parents": [
-        "node_d21dd87f-c648-4250-8723-e931a8dfdeea"
+        "node_82121611-7178-4ee6-827c-3a0b82f36d0e"
       ]
     },
     {
@@ -944,17 +742,17 @@
       "talent_internal_name": "ogryn_multi_hits_grant_reload_speed",
       "type": "default",
       "group_name": null,
-      "x": 1295,
-      "y": 2045,
+      "x": 1295.0001004705268,
+      "y": 1955.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_multi_hits_grant_reload_speed",
       "gradient_color": null,
       "children": [
-        "node_a48230be-6330-4e03-871c-0a3881828604"
+        "node_a68be7fb-c454-4cfd-9ab9-626b1facc88b"
       ],
       "parents": [
-        "node_387adcbf-5a43-4004-b575-862acfb59183"
+        "node_a48230be-6330-4e03-871c-0a3881828604"
       ]
     },
     {
@@ -966,16 +764,13 @@
       "talent_internal_name": "ogryn_charge_toughness",
       "type": "ability_modifier",
       "group_name": null,
-      "x": 635,
-      "y": 1355,
+      "x": 545,
+      "y": 1445,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_charge_toughness",
       "gradient_color": null,
-      "children": [
-        "node_c8dc2052-517d-42cf-84e5-ff8161b2f99f",
-        "node_b3d3d2eb-a57e-4c0e-bc45-5d0c41b94135"
-      ],
+      "children": [],
       "parents": [
         "node_3bdab07a-e8d9-4afb-8f66-71c94c9a546d"
       ]
@@ -989,8 +784,8 @@
       "talent_internal_name": "ogryn_crit_damage_increase",
       "type": "default",
       "group_name": null,
-      "x": 1535,
-      "y": 2285,
+      "x": 1534.9999784002143,
+      "y": 2195.0000045025718,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_special_ammo_movement",
@@ -1009,8 +804,8 @@
       "talent_internal_name": "ogryn_replenish_rock_on_miss",
       "type": "tactical_modifier",
       "group_name": null,
-      "x": 755,
-      "y": 905,
+      "x": 757.5,
+      "y": 967.5,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_replenish_rock_on_miss",
@@ -1029,8 +824,8 @@
       "talent_internal_name": "ogryn_carapace_armor_add_stack_on_push",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 1145,
-      "y": 2465,
+      "x": 1145.0000161659113,
+      "y": 2375.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_carapace_armor_add_stack_on_push",
@@ -1049,8 +844,8 @@
       "talent_internal_name": "ogryn_taunt_staggers_reduce_cooldown",
       "type": "ability_modifier",
       "group_name": null,
-      "x": 1145,
-      "y": 1535,
+      "x": 1145.0000219141943,
+      "y": 1535.0000314774027,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_taunt_staggers_reduce_cooldown",
@@ -1069,8 +864,8 @@
       "talent_internal_name": "ogryn_blo_melee",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 1325,
-      "y": 2375,
+      "x": 1324.9999784002143,
+      "y": 2285.0000045025718,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blo_melee",
@@ -1089,20 +884,21 @@
       "talent_internal_name": "ogryn_weakspot_damage",
       "type": "default",
       "group_name": null,
-      "x": 785,
-      "y": 1655,
+      "x": 695,
+      "y": 1625,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_weakspot_damage",
       "gradient_color": null,
       "children": [
-        "node_3f7b629b-0f4b-4b74-9086-17b78f2a31c5",
         "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457",
+        "node_3f7b629b-0f4b-4b74-9086-17b78f2a31c5",
+        "node_61ced339-890a-4513-942d-0a003e0b1217",
         "node_950e1baa-f9b8-4d12-a913-514249d4f38a"
       ],
       "parents": [
-        "node_d21dd87f-c648-4250-8723-e931a8dfdeea",
-        "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457"
+        "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457",
+        "node_3bdab07a-e8d9-4afb-8f66-71c94c9a546d"
       ]
     },
     {
@@ -1114,44 +910,46 @@
       "talent_internal_name": "ogryn_damage_reduction_after_elite_kill",
       "type": "default",
       "group_name": null,
-      "x": 1055,
-      "y": 1115,
+      "x": 965,
+      "y": 1235,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_damage_reduction_after_elite_kill",
       "gradient_color": null,
       "children": [
-        "node_228dd214-e42e-40e7-a4b4-7aa427199190",
-        "node_381a5d0b-75be-474b-a2a4-7f003de9e0f9"
+        "node_3bdab07a-e8d9-4afb-8f66-71c94c9a546d",
+        "node_1642abd3-b5d6-4332-83d0-aec599fd3dca",
+        "node_8da16e7f-a2a1-4400-9b7e-e6ea62d8e57d"
       ],
       "parents": [
-        "node_94f1d2a8-305c-4d75-bcc4-733a7ef4cd20",
-        "node_dc6e3ffa-e5cb-4993-a914-04445d983656"
+        "node_bbd8f036-4fd4-4438-bc14-bb08632c7b09",
+        "node_ab33a2d5-d40f-4d6e-bb73-47f0b3994608",
+        "node_8da16e7f-a2a1-4400-9b7e-e6ea62d8e57d"
       ]
     },
     {
       "widget_name": "node_87ca6136-03a7-45da-96b2-7ebd9e04f36a",
-      "entity_id": "ogryn.talent.ogryn_bracing_reduces_damage_taken",
+      "entity_id": "ogryn.talent.ogryn_free_reload_after_ability",
       "selection_ids": [
-        "ogryn.talent.ogryn_bracing_reduces_damage_taken"
+        "ogryn.talent.ogryn_free_reload_after_ability"
       ],
-      "talent_internal_name": "ogryn_bracing_reduces_damage_taken",
+      "talent_internal_name": "ogryn_free_reload_after_ability",
       "type": "default",
       "group_name": null,
-      "x": 1415,
-      "y": 2075,
+      "x": 1415.0001004705268,
+      "y": 1985.000004502572,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_bracing_reduces_damage_taken",
+      "icon_key": "ogryn/ogryn_found_some_more",
       "gradient_color": null,
       "children": [
-        "node_a48230be-6330-4e03-871c-0a3881828604",
         "node_a99253af-4828-4f63-94ab-80b17442865b",
         "node_e64ae2d0-e20a-486a-8cf6-9208cb9dd9e6",
-        "node_3f0606c3-a70e-461e-a487-031ef17650ba"
+        "node_3f0606c3-a70e-461e-a487-031ef17650ba",
+        "node_a68be7fb-c454-4cfd-9ab9-626b1facc88b"
       ],
       "parents": [
-        "node_387adcbf-5a43-4004-b575-862acfb59183"
+        "node_a48230be-6330-4e03-871c-0a3881828604"
       ]
     },
     {
@@ -1163,8 +961,8 @@
       "talent_internal_name": "ogryn_passive_heavy_hitter",
       "type": "keystone",
       "group_name": null,
-      "x": 680,
-      "y": 2240,
+      "x": 680.0000161659112,
+      "y": 2149.999957179197,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_keystone_heavy_hitter",
@@ -1190,39 +988,43 @@
       "talent_internal_name": "ogryn_toughness_regen_aura",
       "type": "aura",
       "group_name": null,
-      "x": 1040,
-      "y": 1820,
+      "x": 1039.9999784002143,
+      "y": 1730.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_aura_stay_close",
       "gradient_color": null,
       "children": [
-        "node_083e96ae-e6c6-4eb1-9225-d28ee308abff"
+        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac"
       ],
       "parents": [
-        "node_1ea4b738-84ef-45d6-8a69-151d578944d5",
-        "node_11f1b2c0-3982-411e-b0fd-9f51ef609d6c",
         "node_4cf8d6e2-c191-4c71-b49e-f1d1b84cb457"
       ]
     },
     {
       "widget_name": "node_8da16e7f-a2a1-4400-9b7e-e6ea62d8e57d",
-      "entity_id": "ogryn.talent.ogryn_corruption_resistance",
+      "entity_id": "ogryn.talent.ogryn_ranged_damage_immunity",
       "selection_ids": [
-        "ogryn.talent.ogryn_corruption_resistance"
+        "ogryn.talent.ogryn_ranged_damage_immunity"
       ],
-      "talent_internal_name": "ogryn_corruption_resistance",
+      "talent_internal_name": "ogryn_ranged_damage_immunity",
       "type": "default",
       "group_name": null,
-      "x": 935,
-      "y": 1865,
+      "x": 1145,
+      "y": 1235,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_corruption_resistance",
+      "icon_key": "ogryn/ogryn_movement_boost_on_ranged_damage",
       "gradient_color": null,
-      "children": [],
+      "children": [
+        "node_1642abd3-b5d6-4332-83d0-aec599fd3dca",
+        "node_2febaa70-bba7-407d-8b22-c1160bd4c271",
+        "node_848294a5-dd6e-4636-8990-f059c331ebb3"
+      ],
       "parents": [
-        "node_11f1b2c0-3982-411e-b0fd-9f51ef609d6c"
+        "node_f0ccd932-4fd0-4f73-a020-fc4cb666b60f",
+        "node_fda3d772-6d7d-4571-bf2b-80a14bbad5f9",
+        "node_848294a5-dd6e-4636-8990-f059c331ebb3"
       ]
     },
     {
@@ -1234,8 +1036,8 @@
       "talent_internal_name": "ogryn_leadbelcher_crits",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 1505,
-      "y": 2375,
+      "x": 1505.000020552522,
+      "y": 2285.00000891816,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_leadbelcher_crits",
@@ -1247,22 +1049,24 @@
     },
     {
       "widget_name": "node_8f283711-065f-4147-af2b-ea22b8d6d9bf",
-      "entity_id": "ogryn.talent.ogryn_fully_charged_attacks_gain_damage_and_stagger",
+      "entity_id": "ogryn.talent.ogryn_toughness_on_low_health",
       "selection_ids": [
-        "ogryn.talent.ogryn_fully_charged_attacks_gain_damage_and_stagger"
+        "ogryn.talent.ogryn_toughness_on_low_health"
       ],
-      "talent_internal_name": "ogryn_fully_charged_attacks_gain_damage_and_stagger",
+      "talent_internal_name": "ogryn_toughness_on_low_health",
       "type": "default",
       "group_name": null,
-      "x": 575,
-      "y": 1775,
+      "x": 815.0000161659112,
+      "y": 1954.9999876967747,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_fully_charged_attacks_gain_damage_and_stagger",
+      "icon_key": "ogryn/ogryn_toughness_on_low_health",
       "gradient_color": null,
-      "children": [],
+      "children": [
+        "node_fffcae3d-430c-4955-98ba-098c7eb9d71b"
+      ],
       "parents": [
-        "node_61ced339-890a-4513-942d-0a003e0b1217"
+        "node_e7226bdd-5733-49a0-9b8a-d938c1526a3c"
       ]
     },
     {
@@ -1274,8 +1078,8 @@
       "talent_internal_name": "ogryn_heavy_hitter_stagger",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 755,
-      "y": 2465,
+      "x": 754.999955130755,
+      "y": 2375.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_light_attacks_refresh",
@@ -1294,8 +1098,8 @@
       "talent_internal_name": "ogryn_carapace_armor",
       "type": "keystone",
       "group_name": null,
-      "x": 1040,
-      "y": 2360,
+      "x": 1040.0000161659113,
+      "y": 2270.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_keystone_carapace_armor",
@@ -1307,7 +1111,6 @@
       ],
       "parents": [
         "node_57d68853-98ea-4767-ba0b-d2a17f863c23",
-        "node_1fa7377f-2d7f-462f-9aec-e67d9efb69c6",
         "node_a1ee7d5a-d620-416a-854a-96054870ed5d",
         "node_361c0f03-d3f0-47a9-8669-2f71f6c2b5a1",
         "node_19bc7a64-5626-472e-9a1c-90f412545e96"
@@ -1322,19 +1125,18 @@
       "talent_internal_name": "ogryn_targets_recieve_damage_taken_increase_debuff",
       "type": "default",
       "group_name": null,
-      "x": 905,
-      "y": 995,
+      "x": 875,
+      "y": 485,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_targets_recieve_damage_taken_increase_debuff",
       "gradient_color": null,
       "children": [
-        "node_bbd8f036-4fd4-4438-bc14-bb08632c7b09",
-        "node_848294a5-dd6e-4636-8990-f059c331ebb3",
-        "node_ab33a2d5-d40f-4d6e-bb73-47f0b3994608"
+        "node_5e74a121-356d-454e-baca-0739626cbddd",
+        "node_219a7391-b6de-459c-83fd-631421d4f150"
       ],
       "parents": [
-        "node_9d635d3a-59ef-4d38-96ac-51ab2c8828bf"
+        "node_42376ced-a18f-44da-9bea-a9553169afdd"
       ]
     },
     {
@@ -1346,8 +1148,8 @@
       "talent_internal_name": "ogryn_heavy_bleeds",
       "type": "default",
       "group_name": null,
-      "x": 815,
-      "y": 1775,
+      "x": 815.0000394353705,
+      "y": 1745.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_bleeds",
@@ -1368,14 +1170,16 @@
       "type": "stat",
       "group_name": null,
       "x": 1054,
-      "y": 904,
+      "y": 964,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_default_general_talent",
+      "icon_key": "talents/circular_small_frame",
       "gradient_color": null,
       "children": [
-        "node_94f1d2a8-305c-4d75-bcc4-733a7ef4cd20",
-        "node_dc6e3ffa-e5cb-4993-a914-04445d983656"
+        "node_ab33a2d5-d40f-4d6e-bb73-47f0b3994608",
+        "node_fda3d772-6d7d-4571-bf2b-80a14bbad5f9",
+        "node_f0ccd932-4fd0-4f73-a020-fc4cb666b60f",
+        "node_bbd8f036-4fd4-4438-bc14-bb08632c7b09"
       ],
       "parents": [
         "node_3e19fd5d-9d22-4e5c-8981-be97b1de8854",
@@ -1392,8 +1196,8 @@
       "talent_internal_name": "ogryn_damage_taken_by_all_increases_strength_tdr",
       "type": "default",
       "group_name": null,
-      "x": 1055,
-      "y": 2255,
+      "x": 1054.999974565552,
+      "y": 2165.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_stamina_restores_toughness",
@@ -1416,43 +1220,46 @@
       "talent_internal_name": "ogryn_reloading_grants_damage",
       "type": "default",
       "group_name": null,
-      "x": 1295,
-      "y": 2165,
+      "x": 1415.0000966358646,
+      "y": 1865.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_reloading_grants_damage",
       "gradient_color": null,
       "children": [
-        "node_b8096b53-1713-464f-83f5-ea40310afd3b",
         "node_a99253af-4828-4f63-94ab-80b17442865b",
+        "node_65087f4f-47f2-428b-8c72-a5120e1116ac",
+        "node_87ca6136-03a7-45da-96b2-7ebd9e04f36a",
+        "node_1af9b61a-cb71-4510-9513-f46c0d73a4b0",
+        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac"
+      ],
+      "parents": [
+        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac",
+        "node_eb153946-19bd-4e03-8dcd-7feb7be78e56"
+      ]
+    },
+    {
+      "widget_name": "node_a68be7fb-c454-4cfd-9ab9-626b1facc88b",
+      "entity_id": "ogryn.talent.ogryn_movement_speed_after_ranged_kills",
+      "selection_ids": [
+        "ogryn.talent.ogryn_movement_speed_after_ranged_kills"
+      ],
+      "talent_internal_name": "ogryn_movement_speed_after_ranged_kills",
+      "type": "default",
+      "group_name": null,
+      "x": 1295.0001004705268,
+      "y": 2075.0000045025718,
+      "cost": 1,
+      "max_points": 1,
+      "icon_key": "ogryn/ogryn_movement_speed_after_ranged_kills",
+      "gradient_color": null,
+      "children": [
+        "node_b8096b53-1713-464f-83f5-ea40310afd3b",
         "node_e64ae2d0-e20a-486a-8cf6-9208cb9dd9e6"
       ],
       "parents": [
         "node_65087f4f-47f2-428b-8c72-a5120e1116ac",
         "node_87ca6136-03a7-45da-96b2-7ebd9e04f36a"
-      ]
-    },
-    {
-      "widget_name": "node_a68be7fb-c454-4cfd-9ab9-626b1facc88b",
-      "entity_id": "ogryn.talent.ogryn_increase_explosion_radius",
-      "selection_ids": [
-        "ogryn.talent.ogryn_increase_explosion_radius"
-      ],
-      "talent_internal_name": "ogryn_increase_explosion_radius",
-      "type": "default",
-      "group_name": null,
-      "x": 1505,
-      "y": 1655,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": "ogryn/ogryn_increase_explosion_radius",
-      "gradient_color": null,
-      "children": [
-        "node_a9fe859e-7658-4005-9c31-aa61e2d76638",
-        "node_eb153946-19bd-4e03-8dcd-7feb7be78e56"
-      ],
-      "parents": [
-        "node_0966a3c3-55ef-4492-b3d1-7399663aeb55"
       ]
     },
     {
@@ -1464,8 +1271,8 @@
       "talent_internal_name": "ogryn_carapace_armor_trigger_on_zero_stacks",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 965,
-      "y": 2465,
+      "x": 965.0000161659112,
+      "y": 2375.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_carapace_armor_trigger_on_zero_stacks",
@@ -1484,15 +1291,15 @@
       "talent_internal_name": "ogryn_explosions_burn",
       "type": "default",
       "group_name": null,
-      "x": 1535,
-      "y": 1775,
+      "x": 1534.9999784002143,
+      "y": 1745.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_explosions_burn",
       "gradient_color": null,
       "children": [],
       "parents": [
-        "node_a68be7fb-c454-4cfd-9ab9-626b1facc88b"
+        "node_2b77018d-399b-4b87-bc1b-141e27a53e6a"
       ]
     },
     {
@@ -1504,18 +1311,20 @@
       "talent_internal_name": "ogryn_damage_reduction_on_high_stamina",
       "type": "default",
       "group_name": null,
-      "x": 755,
-      "y": 1114.999986668946,
+      "x": 965,
+      "y": 1115,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_damage_reduction_on_high_stamina",
       "gradient_color": null,
       "children": [
-        "node_228dd214-e42e-40e7-a4b4-7aa427199190"
+        "node_bbd8f036-4fd4-4438-bc14-bb08632c7b09",
+        "node_848294a5-dd6e-4636-8990-f059c331ebb3"
       ],
       "parents": [
         "node_b7dd1da9-16a1-4a3d-b1d2-121338107a34",
-        "node_94f1d2a8-305c-4d75-bcc4-733a7ef4cd20"
+        "node_9d635d3a-59ef-4d38-96ac-51ab2c8828bf",
+        "node_bbd8f036-4fd4-4438-bc14-bb08632c7b09"
       ]
     },
     {
@@ -1527,38 +1336,40 @@
       "talent_internal_name": "ogryn_block_all_attacks",
       "type": "default",
       "group_name": null,
-      "x": 1175,
-      "y": 1865,
+      "x": 1174.999974565552,
+      "y": 1955.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_block_all_attacks",
       "gradient_color": null,
-      "children": [],
+      "children": [
+        "node_439226f9-4126-4a4c-9a7e-58850b64f4c1"
+      ],
       "parents": [
-        "node_1ea4b738-84ef-45d6-8a69-151d578944d5"
+        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac"
       ]
     },
     {
       "widget_name": "node_ac9221c9-6033-4a8d-99ca-2bd3b508bdba",
-      "entity_id": "ogryn.talent.ogryn_toughness_while_bracing",
+      "entity_id": "ogryn.talent.ogryn_reload_speed_on_empty",
       "selection_ids": [
-        "ogryn.talent.ogryn_toughness_while_bracing"
+        "ogryn.talent.ogryn_reload_speed_on_empty"
       ],
-      "talent_internal_name": "ogryn_toughness_while_bracing",
+      "talent_internal_name": "ogryn_reload_speed_on_empty",
       "type": "default",
       "group_name": null,
-      "x": 1265,
-      "y": 455,
+      "x": 1145,
+      "y": 605,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_toughness_while_bracing",
+      "icon_key": "ogryn/ogryn_reload_speed_on_empty",
       "gradient_color": null,
       "children": [
-        "node_09e9b9b7-c1c8-4a9c-88eb-235ca27cc9e0",
-        "node_219a7391-b6de-459c-83fd-631421d4f150"
+        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608"
       ],
       "parents": [
-        "node_42376ced-a18f-44da-9bea-a9553169afdd"
+        "node_242b8a28-11b1-4dd3-b008-591072dae869",
+        "node_dc6e3ffa-e5cb-4993-a914-04445d983656"
       ]
     },
     {
@@ -1570,15 +1381,15 @@
       "talent_internal_name": "ogryn_charge_trample",
       "type": "ability_modifier",
       "group_name": null,
-      "x": 515,
-      "y": 1355,
+      "x": 785,
+      "y": 1535,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ability_charge_trample",
       "gradient_color": null,
       "children": [],
       "parents": [
-        "node_6639c593-e867-4ee5-9536-b01124b5aa53"
+        "node_3bdab07a-e8d9-4afb-8f66-71c94c9a546d"
       ]
     },
     {
@@ -1590,37 +1401,43 @@
       "talent_internal_name": "ogryn_ally_elite_kills_grant_cooldown",
       "type": "default",
       "group_name": null,
-      "x": 1175,
-      "y": 2045,
+      "x": 1054.999974565552,
+      "y": 1865.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ally_elite_kills_grant_cooldown",
       "gradient_color": null,
       "children": [
-        "node_439226f9-4126-4a4c-9a7e-58850b64f4c1"
+        "node_60907136-b068-4b78-9e88-200e0abbf64f",
+        "node_cc251802-f60d-41bf-9528-7428fa11391b",
+        "node_abc9d2b7-97eb-4431-9596-61435a15bff7",
+        "node_e7226bdd-5733-49a0-9b8a-d938c1526a3c",
+        "node_a48230be-6330-4e03-871c-0a3881828604"
       ],
       "parents": [
-        "node_083e96ae-e6c6-4eb1-9225-d28ee308abff"
+        "node_e7226bdd-5733-49a0-9b8a-d938c1526a3c",
+        "node_a48230be-6330-4e03-871c-0a3881828604",
+        "node_8d3ffc06-6e43-4888-bddb-adae115908fa"
       ]
     },
     {
       "widget_name": "node_b8096b53-1713-464f-83f5-ea40310afd3b",
-      "entity_id": "ogryn.talent.ogryn_ranged_improves_melee",
+      "entity_id": "ogryn.talent.ogryn_melee_improves_ranged",
       "selection_ids": [
-        "ogryn.talent.ogryn_ranged_improves_melee"
+        "ogryn.talent.ogryn_melee_improves_ranged"
       ],
-      "talent_internal_name": "ogryn_ranged_improves_melee",
+      "talent_internal_name": "ogryn_melee_improves_ranged",
       "type": "default",
       "group_name": null,
-      "x": 1295,
-      "y": 2285,
+      "x": 1295.0001004705268,
+      "y": 2195.0000045025718,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_ranged_improves_melee",
+      "icon_key": "ogryn/ogryn_melee_improves_ranged",
       "gradient_color": null,
       "children": [],
       "parents": [
-        "node_a48230be-6330-4e03-871c-0a3881828604"
+        "node_a68be7fb-c454-4cfd-9ab9-626b1facc88b"
       ]
     },
     {
@@ -1632,17 +1449,19 @@
       "talent_internal_name": "ogryn_melee_attacks_give_mtdr",
       "type": "default",
       "group_name": null,
-      "x": 905,
+      "x": 815,
       "y": 1115,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_melee_attacks_give_mtdr",
       "gradient_color": null,
       "children": [
-        "node_228dd214-e42e-40e7-a4b4-7aa427199190"
+        "node_848294a5-dd6e-4636-8990-f059c331ebb3",
+        "node_ab33a2d5-d40f-4d6e-bb73-47f0b3994608"
       ],
       "parents": [
-        "node_94f1d2a8-305c-4d75-bcc4-733a7ef4cd20"
+        "node_ab33a2d5-d40f-4d6e-bb73-47f0b3994608",
+        "node_9d635d3a-59ef-4d38-96ac-51ab2c8828bf"
       ]
     },
     {
@@ -1654,17 +1473,17 @@
       "talent_internal_name": "ogryn_more_hits_more_damage",
       "type": "default",
       "group_name": null,
-      "x": 785,
-      "y": 605,
+      "x": 995,
+      "y": 485,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_more_hits_more_damage",
       "gradient_color": null,
       "children": [
-        "node_56c81af7-254e-43da-9b53-4a8e02d88748"
+        "node_219a7391-b6de-459c-83fd-631421d4f150"
       ],
       "parents": [
-        "node_e4d5b83c-4a0c-4080-9bfb-46f46fbbd8f3"
+        "node_42376ced-a18f-44da-9bea-a9553169afdd"
       ]
     },
     {
@@ -1676,8 +1495,8 @@
       "talent_internal_name": "ogryn_charge_applies_bleed",
       "type": "ability_modifier",
       "group_name": null,
-      "x": 575,
-      "y": 1445,
+      "x": 605,
+      "y": 1535,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_charge_applies_bleed",
@@ -1687,7 +1506,7 @@
         "node_551ce3b8-b10d-45e4-9aae-0e99775c11e5"
       ],
       "parents": [
-        "node_6639c593-e867-4ee5-9536-b01124b5aa53"
+        "node_3bdab07a-e8d9-4afb-8f66-71c94c9a546d"
       ]
     },
     {
@@ -1699,46 +1518,19 @@
       "talent_internal_name": "ogryn_wield_speed_increase",
       "type": "default",
       "group_name": null,
-      "x": 1055,
-      "y": 2075,
+      "x": 1054.999974565552,
+      "y": 1985.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_wield_speed_increase",
       "gradient_color": null,
       "children": [
         "node_439226f9-4126-4a4c-9a7e-58850b64f4c1",
-        "node_1fa7377f-2d7f-462f-9aec-e67d9efb69c6",
         "node_a1ee7d5a-d620-416a-854a-96054870ed5d",
         "node_0de9050d-5ec9-4a98-af4b-d05ce723892d"
       ],
       "parents": [
-        "node_083e96ae-e6c6-4eb1-9225-d28ee308abff"
-      ]
-    },
-    {
-      "widget_name": "node_d21dd87f-c648-4250-8723-e931a8dfdeea",
-      "entity_id": "ogryn.talent.base_armor_pen_node_buff_low_1",
-      "selection_ids": [
-        "ogryn.talent.base_armor_pen_node_buff_low_1",
-        "shared.stat_node.rending_boost"
-      ],
-      "talent_internal_name": "base_armor_pen_node_buff_low_1",
-      "type": "stat",
-      "group_name": null,
-      "x": 694,
-      "y": 1534,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": null,
-      "gradient_color": null,
-      "children": [
-        "node_82121611-7178-4ee6-827c-3a0b82f36d0e",
-        "node_3f7b629b-0f4b-4b74-9086-17b78f2a31c5",
-        "node_61ced339-890a-4513-942d-0a003e0b1217"
-      ],
-      "parents": [
-        "node_3bdab07a-e8d9-4afb-8f66-71c94c9a546d",
-        "node_1642abd3-b5d6-4332-83d0-aec599fd3dca"
+        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac"
       ]
     },
     {
@@ -1750,8 +1542,8 @@
       "talent_internal_name": "ogryn_special_ammo_armor_pen",
       "type": "ability_modifier",
       "group_name": null,
-      "x": 1595,
-      "y": 1355,
+      "x": 1685,
+      "y": 1445,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_special_ammo_armor_pen",
@@ -1770,8 +1562,8 @@
       "talent_internal_name": "ogryn_heavy_hitter_max_stacks_improves_toughness",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 785,
-      "y": 2375,
+      "x": 784.999955130755,
+      "y": 2285.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_max_stacks_improves_toughness",
@@ -1779,33 +1571,6 @@
       "children": [],
       "parents": [
         "node_894ba06e-9e23-480b-9674-a1f4df246824"
-      ]
-    },
-    {
-      "widget_name": "node_da691fd8-8833-4a20-a249-1289c8c8ced0",
-      "entity_id": "ogryn.talent.base_melee_damage_node_buff_medium_2",
-      "selection_ids": [
-        "ogryn.talent.base_melee_damage_node_buff_medium_2",
-        "shared.stat_node.melee_damage_boost"
-      ],
-      "talent_internal_name": "base_melee_damage_node_buff_medium_2",
-      "type": "stat",
-      "group_name": null,
-      "x": 694,
-      "y": 1954,
-      "cost": 1,
-      "max_points": 1,
-      "icon_key": "ogryn/ogryn_default_general_talent",
-      "gradient_color": null,
-      "children": [
-        "node_083e96ae-e6c6-4eb1-9225-d28ee308abff",
-        "node_49ec4564-0c9a-4bb4-815e-b023b090d05d",
-        "node_dd4eee73-3ed9-46e9-be35-e7e4860f0ed8",
-        "node_e7226bdd-5733-49a0-9b8a-d938c1526a3c"
-      ],
-      "parents": [
-        "node_3f7b629b-0f4b-4b74-9086-17b78f2a31c5",
-        "node_083e96ae-e6c6-4eb1-9225-d28ee308abff"
       ]
     },
     {
@@ -1817,23 +1582,18 @@
       "talent_internal_name": "ogryn_revenge_damage",
       "type": "default",
       "group_name": null,
-      "x": 1205,
-      "y": 995,
+      "x": 1235,
+      "y": 485,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_revenge_damage",
       "gradient_color": null,
       "children": [
-        "node_295a529f-6640-4b4e-aa0c-19f6cd527397",
-        "node_1fa7377f-2d7f-462f-9aec-e67d9efb69c6",
-        "node_a227c817-cf3d-4b45-a424-977d5c707f23",
-        "node_848294a5-dd6e-4636-8990-f059c331ebb3",
-        "node_fda3d772-6d7d-4571-bf2b-80a14bbad5f9",
-        "node_242b8a28-11b1-4dd3-b008-591072dae869"
+        "node_ac9221c9-6033-4a8d-99ca-2bd3b508bdba",
+        "node_e4d5b83c-4a0c-4080-9bfb-46f46fbbd8f3"
       ],
       "parents": [
-        "node_a227c817-cf3d-4b45-a424-977d5c707f23",
-        "node_9d635d3a-59ef-4d38-96ac-51ab2c8828bf"
+        "node_42376ced-a18f-44da-9bea-a9553169afdd"
       ]
     },
     {
@@ -1845,8 +1605,8 @@
       "talent_internal_name": "ogryn_nearby_bleeds_reduce_damage_taken",
       "type": "default",
       "group_name": null,
-      "x": 695,
-      "y": 2075,
+      "x": 695.0000161659112,
+      "y": 1985.0000182143528,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_nearby_bleeds_reduce_damage_taken",
@@ -1858,7 +1618,7 @@
         "node_894ba06e-9e23-480b-9674-a1f4df246824"
       ],
       "parents": [
-        "node_da691fd8-8833-4a20-a249-1289c8c8ced0"
+        "node_e7226bdd-5733-49a0-9b8a-d938c1526a3c"
       ]
     },
     {
@@ -1870,8 +1630,8 @@
       "talent_internal_name": "ogryn_drain_stamina_for_handling",
       "type": "default",
       "group_name": null,
-      "x": 1295,
-      "y": 1775,
+      "x": 1295.0001004705268,
+      "y": 1745.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_drain_stamina_for_handling",
@@ -1890,8 +1650,8 @@
       "talent_internal_name": "ogryn_blo_ally_ranged_buffs",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 1475,
-      "y": 2465,
+      "x": 1475.000020552522,
+      "y": 2375.00000891816,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blo_ally_ranged_buffs",
@@ -1910,8 +1670,8 @@
       "talent_internal_name": "ogryn_special_ammo_fire_shots",
       "type": "ability_modifier",
       "group_name": null,
-      "x": 1565,
-      "y": 1445,
+      "x": 1655,
+      "y": 1535,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_special_ammo_fire_shots",
@@ -1930,18 +1690,17 @@
       "talent_internal_name": "ogryn_increased_coherency_toughness",
       "type": "default",
       "group_name": null,
-      "x": 845,
-      "y": 455,
+      "x": 1295,
+      "y": 605,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_increased_coherency_toughness",
       "gradient_color": null,
       "children": [
-        "node_c3518d3e-c14f-453b-886b-5f8aac1c93c6",
-        "node_5e74a121-356d-454e-baca-0739626cbddd"
+        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608"
       ],
       "parents": [
-        "node_42376ced-a18f-44da-9bea-a9553169afdd"
+        "node_dc6e3ffa-e5cb-4993-a914-04445d983656"
       ]
     },
     {
@@ -1953,8 +1712,8 @@
       "talent_internal_name": "ogryn_leadbelcher_no_ammo_chance",
       "type": "keystone",
       "group_name": null,
-      "x": 1400,
-      "y": 2240,
+      "x": 1400.0001004705268,
+      "y": 2150.0000045025718,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_keystone_leadbelcher",
@@ -1968,8 +1727,8 @@
         "node_239bc3d0-b8b9-4d46-bb25-92e73e7ee495",
         "node_a99253af-4828-4f63-94ab-80b17442865b",
         "node_87ca6136-03a7-45da-96b2-7ebd9e04f36a",
-        "node_a48230be-6330-4e03-871c-0a3881828604",
-        "node_3f0606c3-a70e-461e-a487-031ef17650ba"
+        "node_3f0606c3-a70e-461e-a487-031ef17650ba",
+        "node_a68be7fb-c454-4cfd-9ab9-626b1facc88b"
       ]
     },
     {
@@ -1981,17 +1740,21 @@
       "talent_internal_name": "ogryn_stacking_attack_speed",
       "type": "default",
       "group_name": null,
-      "x": 815,
-      "y": 2045,
+      "x": 694.999974565552,
+      "y": 1865.000000115961,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_stacking_attack_speed",
       "gradient_color": null,
       "children": [
-        "node_fffcae3d-430c-4955-98ba-098c7eb9d71b"
+        "node_49ec4564-0c9a-4bb4-815e-b023b090d05d",
+        "node_dd4eee73-3ed9-46e9-be35-e7e4860f0ed8",
+        "node_8f283711-065f-4147-af2b-ea22b8d6d9bf",
+        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac"
       ],
       "parents": [
-        "node_da691fd8-8833-4a20-a249-1289c8c8ced0"
+        "node_b4cba785-e870-4ca2-86fb-380262f7a8ac",
+        "node_3f7b629b-0f4b-4b74-9086-17b78f2a31c5"
       ]
     },
     {
@@ -2004,7 +1767,7 @@
       "type": "tactical",
       "group_name": null,
       "x": 740,
-      "y": 770,
+      "y": 830,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blitz_big_friendly_rock",
@@ -2014,7 +1777,7 @@
         "node_9d635d3a-59ef-4d38-96ac-51ab2c8828bf"
       ],
       "parents": [
-        "node_56c81af7-254e-43da-9b53-4a8e02d88748"
+        "node_f92c86fb-b19e-47fa-81bc-a78a2d834608"
       ]
     },
     {
@@ -2026,20 +1789,18 @@
       "talent_internal_name": "ogryn_damage_vs_suppressed_coherency",
       "type": "aura",
       "group_name": null,
-      "x": 1400,
-      "y": 1730,
+      "x": 1400.0001004705268,
+      "y": 1730.000004502572,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_aura_bringing_big_guns",
       "gradient_color": null,
       "children": [
-        "node_387adcbf-5a43-4004-b575-862acfb59183"
+        "node_a48230be-6330-4e03-871c-0a3881828604"
       ],
       "parents": [
         "node_e0e49074-00b9-436a-869d-6fa7cf18e92c",
-        "node_0966a3c3-55ef-4492-b3d1-7399663aeb55",
-        "node_2b77018d-399b-4b87-bc1b-141e27a53e6a",
-        "node_a68be7fb-c454-4cfd-9ab9-626b1facc88b"
+        "node_2b77018d-399b-4b87-bc1b-141e27a53e6a"
       ]
     },
     {
@@ -2051,8 +1812,8 @@
       "talent_internal_name": "ogryn_leadbelcher_cooldown_reduction",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 1415,
-      "y": 2375,
+      "x": 1415.0001004705268,
+      "y": 2285.0000045025718,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_leadbelcher_cooldown_reduction",
@@ -2066,6 +1827,30 @@
       ]
     },
     {
+      "widget_name": "node_f0ccd932-4fd0-4f73-a020-fc4cb666b60f",
+      "entity_id": "ogryn.talent.ogryn_bracing_reduces_damage_taken",
+      "selection_ids": [
+        "ogryn.talent.ogryn_bracing_reduces_damage_taken"
+      ],
+      "talent_internal_name": "ogryn_bracing_reduces_damage_taken",
+      "type": "default",
+      "group_name": null,
+      "x": 1295,
+      "y": 1115,
+      "cost": 1,
+      "max_points": 1,
+      "icon_key": "ogryn/ogryn_bracing_reduces_damage_taken",
+      "gradient_color": null,
+      "children": [
+        "node_8da16e7f-a2a1-4400-9b7e-e6ea62d8e57d",
+        "node_fda3d772-6d7d-4571-bf2b-80a14bbad5f9"
+      ],
+      "parents": [
+        "node_fda3d772-6d7d-4571-bf2b-80a14bbad5f9",
+        "node_9d635d3a-59ef-4d38-96ac-51ab2c8828bf"
+      ]
+    },
+    {
       "widget_name": "node_f4b9c999-6d19-4a1a-b18e-6f448c4b689a",
       "entity_id": "ogryn.talent_modifier.ogryn_carapace_armor_more_toughness",
       "selection_ids": [
@@ -2074,8 +1859,8 @@
       "talent_internal_name": "ogryn_carapace_armor_more_toughness",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 1055,
-      "y": 2525,
+      "x": 1055.0000161659113,
+      "y": 2435.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_carapace_armor_more_toughness",
@@ -2095,33 +1880,37 @@
       "type": "default",
       "group_name": null,
       "x": 1055,
-      "y": 485,
+      "y": 725,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ogryn_killer",
       "gradient_color": null,
       "children": [
-        "node_5e74a121-356d-454e-baca-0739626cbddd",
-        "node_219a7391-b6de-459c-83fd-631421d4f150"
+        "node_e90b57a5-4f0f-461d-bc9c-c373fcd55243",
+        "node_4b421360-1595-4f94-bcf1-e4a715b9dbca",
+        "node_3e19fd5d-9d22-4e5c-8981-be97b1de8854"
       ],
       "parents": [
-        "node_42376ced-a18f-44da-9bea-a9553169afdd"
+        "node_ac9221c9-6033-4a8d-99ca-2bd3b508bdba",
+        "node_219a7391-b6de-459c-83fd-631421d4f150",
+        "node_e4d5b83c-4a0c-4080-9bfb-46f46fbbd8f3",
+        "node_5e74a121-356d-454e-baca-0739626cbddd"
       ]
     },
     {
       "widget_name": "node_fce211eb-69a1-47f3-a8c4-74589f2d1918",
-      "entity_id": "ogryn.talent.ogryn_melee_improves_ranged",
+      "entity_id": "ogryn.talent.ogryn_ranged_improves_melee",
       "selection_ids": [
-        "ogryn.talent.ogryn_melee_improves_ranged"
+        "ogryn.talent.ogryn_ranged_improves_melee"
       ],
-      "talent_internal_name": "ogryn_melee_improves_ranged",
+      "talent_internal_name": "ogryn_ranged_improves_melee",
       "type": "default",
       "group_name": null,
-      "x": 815,
-      "y": 2285,
+      "x": 815.0000161659112,
+      "y": 2194.999957179197,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_melee_improves_ranged",
+      "icon_key": "ogryn/ogryn_ranged_improves_melee",
       "gradient_color": null,
       "children": [],
       "parents": [
@@ -2130,24 +1919,26 @@
     },
     {
       "widget_name": "node_fda3d772-6d7d-4571-bf2b-80a14bbad5f9",
-      "entity_id": "ogryn.talent.ogryn_ranged_damage_immunity",
+      "entity_id": "ogryn.talent.ogryn_corruption_resistance",
       "selection_ids": [
-        "ogryn.talent.ogryn_ranged_damage_immunity"
+        "ogryn.talent.ogryn_corruption_resistance"
       ],
-      "talent_internal_name": "ogryn_ranged_damage_immunity",
+      "talent_internal_name": "ogryn_corruption_resistance",
       "type": "default",
       "group_name": null,
-      "x": 1205,
+      "x": 1145,
       "y": 1115,
       "cost": 1,
       "max_points": 1,
-      "icon_key": "ogryn/ogryn_movement_boost_on_ranged_damage",
+      "icon_key": "ogryn/ogryn_corruption_resistance",
       "gradient_color": null,
       "children": [
-        "node_381a5d0b-75be-474b-a2a4-7f003de9e0f9"
+        "node_f0ccd932-4fd0-4f73-a020-fc4cb666b60f",
+        "node_8da16e7f-a2a1-4400-9b7e-e6ea62d8e57d"
       ],
       "parents": [
-        "node_dc6e3ffa-e5cb-4993-a914-04445d983656"
+        "node_9d635d3a-59ef-4d38-96ac-51ab2c8828bf",
+        "node_f0ccd932-4fd0-4f73-a020-fc4cb666b60f"
       ]
     },
     {
@@ -2159,8 +1950,8 @@
       "talent_internal_name": "ogryn_heavy_hitter_tdr",
       "type": "keystone_modifier",
       "group_name": null,
-      "x": 605,
-      "y": 2375,
+      "x": 605.0000161659112,
+      "y": 2285.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_tdr",
@@ -2179,8 +1970,8 @@
       "talent_internal_name": "ogryn_rending_on_elite_kills",
       "type": "default",
       "group_name": null,
-      "x": 815,
-      "y": 2165,
+      "x": 815.0000161659112,
+      "y": 2075.000018214353,
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_rending_on_elite_kills",
@@ -2190,8 +1981,8 @@
         "node_894ba06e-9e23-480b-9674-a1f4df246824"
       ],
       "parents": [
-        "node_e7226bdd-5733-49a0-9b8a-d938c1526a3c",
-        "node_dd4eee73-3ed9-46e9-be35-e7e4860f0ed8"
+        "node_dd4eee73-3ed9-46e9-be35-e7e4860f0ed8",
+        "node_8f283711-065f-4147-af2b-ea22b8d6d9bf"
       ]
     }
   ]

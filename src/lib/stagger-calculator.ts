@@ -165,6 +165,9 @@ export function computeRawStaggerStrength({
     };
   }
 
+  // Engine: _calculate_stagger_strength (stagger_calculation.lua:67-93) uses
+  // stagger_strength_output, which matches damage_output (0..20 for every armor
+  // type, power_level_settings.lua), and the unclamped power-level percentage.
   return powerLevelToDamage({
     powerLevel: constants.default_power_level,
     powerDistribution: impactPd,
@@ -173,6 +176,7 @@ export function computeRawStaggerStrength({
     constants: constants as never,
     isRanged,
     dropoffScalar,
+    powerType: "impact",
   });
 }
 

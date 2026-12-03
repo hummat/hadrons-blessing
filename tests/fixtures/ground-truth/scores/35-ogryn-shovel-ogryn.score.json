@@ -3,8 +3,8 @@
   "class": "ogryn",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 28,
-  "letter_grade": "B",
+  "composite_score": 33,
+  "letter_grade": "A",
   "weapons": [
     {
       "name": "Brute-Brainer Mk III Latrine Shovel",
@@ -183,82 +183,82 @@
       ]
     },
     "breakpoint_relevance": {
-      "score": 1,
+      "score": 5,
       "breakdown": [
         {
           "label": "One-shot Rager head",
-          "met": false,
-          "best_htk": 11,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "high"
         },
         {
           "label": "Two-hit Rager body",
-          "met": false,
-          "best_htk": 26,
+          "met": true,
+          "best_htk": 2,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 61,
+          "best_htk": 4,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "One-shot Trapper",
-          "met": false,
-          "best_htk": 5,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Hound",
-          "met": false,
-          "best_htk": 3,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Bomber body",
-          "met": false,
-          "best_htk": 4,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Horde one-shot body",
-          "met": false,
-          "best_htk": 4,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Three-hit Mauler",
-          "met": false,
-          "best_htk": 35,
+          "met": true,
+          "best_htk": 3,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
-          "met": false,
-          "best_htk": 13,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 2,
           "weight": "low"
         },
         {
           "label": "One-shot Sniper",
-          "met": false,
-          "best_htk": 3,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "low"
         }
       ],
       "explanations": [
-        "0/10 breakpoints met (weighted 0/20)",
-        "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
+        "9/10 breakpoints met (weighted 17/20)",
+        "Missed high-priority: Two-hit Crusher"
       ]
     },
     "role_coverage": {
@@ -272,37 +272,38 @@
       "explanations": []
     },
     "difficulty_scaling": {
-      "score": 1,
+      "score": 2,
       "breakdown": {
-        "auric_met": 0,
-        "damnation_met": 0,
+        "auric_met": 1,
+        "damnation_met": 2,
         "total": 3,
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 11,
-            "auric_htk": 15,
-            "damnation_met": false,
-            "auric_met": false
+            "damnation_htk": 1,
+            "auric_htk": 1,
+            "damnation_met": true,
+            "auric_met": true
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 26,
-            "auric_htk": 35,
-            "damnation_met": false,
+            "damnation_htk": 2,
+            "auric_htk": 3,
+            "damnation_met": true,
             "auric_met": false
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 61,
-            "auric_htk": 81,
+            "damnation_htk": 4,
+            "auric_htk": 5,
             "damnation_met": false,
             "auric_met": false
           }
         ]
       },
       "explanations": [
-        "High-priority: 0/3 at damnation, 0/3 at auric"
+        "High-priority: 2/3 at damnation, 1/3 at auric",
+        "Degrades at auric: Two-hit Rager body"
       ]
     },
     "survivability": {

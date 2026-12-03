@@ -255,12 +255,17 @@ export interface PowerLevelToDamageParams {
   constants: CalculatorConstants;
   isRanged?: boolean;
   dropoffScalar?: number;
+  /** Power type of the distribution; small melee multipliers scale by 250 (attack) or 50 (impact). */
+  powerType?: "attack" | "impact";
 }
 
 /**
  * Converts power level + power distribution into base damage.
  *
- * Source: _power_level_scaled_damage (damage_calculation.lua:214-223)
+ * Source: _power_level_scaled_damage (damage_calculation.lua:219-227),
+ * _distribute_power_level_to_power_type (damage_profile.lua:386-446) and
+ * PowerLevel.power_level_percentage (power_level.lua:21-23). The percentage is
+ * not clamped: at power level 500 the result equals the power multiplier.
  */
 export function powerLevelToDamage({
   powerLevel,
@@ -270,6 +275,7 @@ export function powerLevelToDamage({
   constants,
   isRanged,
   dropoffScalar,
+  powerType = "attack",
 }: PowerLevelToDamageParams): number {
   const pl = powerLevel ?? constants.default_power_level;
   const minPL = constants.min_power_level ?? 0;
@@ -290,12 +296,12 @@ export function powerLevelToDamage({
     powerMultiplier = (powerDistribution.attack as number) ?? 0;
 
     if (dropoffScalar == null && powerMultiplier > 0 && powerMultiplier < 2) {
-      powerMultiplier = powerMultiplier * 250;
+      powerMultiplier = powerMultiplier * (powerType === "attack" ? 250 : 50);
     }
   }
 
   const attackPowerLevel = pl * powerMultiplier;
-  const percentage = clamp((attackPowerLevel - minPL) / plRange, 0, 1);
+  const percentage = (attackPowerLevel - minPL) / plRange;
 
   const dmgTable = constants.damage_output[armorType];
   if (!dmgTable) {

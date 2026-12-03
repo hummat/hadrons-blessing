@@ -3,8 +3,8 @@
   "class": "hive scum",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 26,
-  "letter_grade": "B",
+  "composite_score": 34,
+  "letter_grade": "A",
   "weapons": [
     {
       "name": "Orestes Mk IV Assault Chainaxe",
@@ -181,82 +181,81 @@
       ]
     },
     "breakpoint_relevance": {
-      "score": 1,
+      "score": 5,
       "breakdown": [
         {
           "label": "One-shot Rager head",
-          "met": false,
-          "best_htk": 4,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "high"
         },
         {
           "label": "Two-hit Rager body",
-          "met": false,
-          "best_htk": 13,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
-          "met": false,
-          "best_htk": 20,
+          "met": true,
+          "best_htk": 2,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "One-shot Trapper",
-          "met": false,
-          "best_htk": 3,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Hound",
-          "met": false,
-          "best_htk": 2,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "One-shot Bomber body",
-          "met": false,
-          "best_htk": 3,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Horde one-shot body",
-          "met": false,
-          "best_htk": 2,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Three-hit Mauler",
-          "met": false,
-          "best_htk": 12,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
-          "met": false,
-          "best_htk": 8,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 2,
           "weight": "low"
         },
         {
           "label": "One-shot Sniper",
-          "met": false,
-          "best_htk": 2,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "low"
         }
       ],
       "explanations": [
-        "0/10 breakpoints met (weighted 0/20)",
-        "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
+        "10/10 breakpoints met (weighted 20/20)"
       ]
     },
     "role_coverage": {
@@ -270,37 +269,37 @@
       "explanations": []
     },
     "difficulty_scaling": {
-      "score": 1,
+      "score": 5,
       "breakdown": {
-        "auric_met": 0,
-        "damnation_met": 0,
+        "auric_met": 3,
+        "damnation_met": 3,
         "total": 3,
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 4,
-            "auric_htk": 6,
-            "damnation_met": false,
-            "auric_met": false
+            "damnation_htk": 1,
+            "auric_htk": 1,
+            "damnation_met": true,
+            "auric_met": true
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 13,
-            "auric_htk": 17,
-            "damnation_met": false,
-            "auric_met": false
+            "damnation_htk": 1,
+            "auric_htk": 1,
+            "damnation_met": true,
+            "auric_met": true
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 20,
-            "auric_htk": 27,
-            "damnation_met": false,
-            "auric_met": false
+            "damnation_htk": 2,
+            "auric_htk": 2,
+            "damnation_met": true,
+            "auric_met": true
           }
         ]
       },
       "explanations": [
-        "High-priority: 0/3 at damnation, 0/3 at auric"
+        "High-priority: 3/3 at damnation, 3/3 at auric"
       ]
     },
     "survivability": {
