@@ -202,6 +202,10 @@ Shared cross-class entities use `shared` as domain: `shared.weapon.autogun_p1_m1
 
 All `refs` fields in entity and evidence records must point to real file:line in the source root. The index build validates these.
 
+### English names from the game
+
+The decompiled source has loc keys but no English strings. After a patch, install the `HbLocDump` mod from `tools/hb-loc-dump/` (see its README), start Darktide in English to the character-select screen, and it writes `<Darktide>/mods/HbLocDump/loc-dump.json`. `npm run build && npm run loc:apply -- <loc-dump.json>` (add `--dry-run` to preview) then fills null `ui_name` / `loc_key` on talents, abilities, auras, keystones, talent modifiers, classes, weapons, blessings, perks, curio traits and blessing name families. Weapons match the catalog item `content/items/weapons/player/.../<internal_name>`; traits match through `item-trait-map.json`. It never overwrites an existing `ui_name`, prints differing ones as conflicts, and lists unresolved entities with a reason. Rebuild the index afterwards (`npm run index:build`).
+
 ## Schemas
 
 All records are validated against JSON schemas in `data/ground-truth/schemas/`. Never add a field that isn't in the schema. Never add a record that violates schema invariants (e.g. `loc_key` aliases cannot use `match_mode: fuzzy_allowed`; `inferred_ui_name` status is rejected on canonical entities).
