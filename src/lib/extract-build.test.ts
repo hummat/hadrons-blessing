@@ -1,11 +1,49 @@
 import { describe, it } from "node:test";
 import { strict as assert } from "node:assert";
+import { readFileSync } from "node:fs";
 import {
+  extractBuildFromHtml,
   parseItemCardLines,
   postProcessTalentNodes,
   slugToName,
   validateRawScrape,
 } from "../cli/extract-build.js";
+
+describe("extractBuildFromHtml (saved Games Lantern page, SVG talent tree)", () => {
+  const url = "https://darktide.gameslantern.com/builds/a2118fdf-ca77-4118-b1da-50a382e9c59f/meta-voltaic-mauler";
+  const html = readFileSync(
+    new URL("../../tests/fixtures/gameslantern/meta-voltaic-mauler.html", import.meta.url),
+    "utf8",
+  );
+
+  it("extracts title, class, talents, weapons and curios", async () => {
+    const raw = await extractBuildFromHtml(html, url);
+
+    assert.equal(raw.url, url);
+    assert.equal(raw.title, "META Voltaic Mauler");
+    assert.equal(raw.author, "Wolfnacht");
+    assert.equal(raw.class, "skitarii");
+    assert.deepEqual(validateRawScrape(raw), []);
+
+    assert.equal(raw.talents.active.length, 30);
+    assert.equal(raw.talents.inactive.length, 67);
+    const keystone = raw.talents.active.find((t: { slug: string }) => t.slug === "power-overload");
+    assert.equal(keystone?.tier, "keystone");
+    assert.match(keystone?.icon ?? "", /cryptic_overload_keystone\.webp$/);
+    const ability = raw.talents.active.find((t: { slug: string }) => t.slug === "voltaic-emitter");
+    assert.equal(ability?.tier, "ability");
+
+    assert.deepEqual(
+      raw.weapons.map((w: { name: string; blessings: { name: string }[] }) => [w.name, w.blessings.map((b) => b.name)]),
+      [
+        ["Branx Mk III Arc Maul", ["Enhanced Voltaic Arcs", "Execution"]],
+        ["Branx Mk IV Arc Rifle", ["Enhanced Voltaic Arcs", "Dumdum"]],
+      ],
+    );
+    assert.equal(raw.curios.length, 3);
+    assert.match(raw.description, /\S/);
+  });
+});
 
 describe("slugToName", () => {
   it("keeps known special-case Games Lantern names readable", () => {
