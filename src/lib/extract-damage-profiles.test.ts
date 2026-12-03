@@ -296,10 +296,11 @@ describe("parseArmorTypeValues", () => {
     assert.equal(result.super_armor, 0.1);
   });
 
-  it("defaults unknown lerp to [1, 1] (neutral)", () => {
-    const block = `{ [armor_types.armored] = damage_lerp_values.nonexistent }`;
-    const result = parseArmorTypeValues(block, {});
-    assert.deepEqual(result.armored, [1, 1]);
+  it("leaves out entries whose lerp name is undefined (nil in Lua)", () => {
+    const block = `{ [armor_types.armored] = damage_lerp_values.nonexistent, [armor_types.unarmored] = damage_lerp_values.lerp_1 }`;
+    const result = parseArmorTypeValues(block, { lerp_1: [1, 1] });
+    assert.equal("armored" in result, false);
+    assert.deepEqual(result.unarmored, [1, 1]);
   });
 });
 

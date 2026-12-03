@@ -31,6 +31,7 @@ const GENERATED_DIR = join(
  * that contain weapon definition .lua files (not settings_templates, not utility files).
  */
 const WEAPON_FAMILIES = [
+  "arc_rifle",
   "autoguns",
   "autopistols",
   "bolters",
@@ -50,16 +51,19 @@ const WEAPON_FAMILIES = [
   "force_staffs",
   "force_swords",
   "force_swords_2h",
+  "galvanic_rifle",
   "grenadier_gauntlets",
   "lasguns",
   "laspistols",
   "luggables",
   "needlepistols",
   "ogryn_clubs",
+  "ogryn_hammers_2h",
   "ogryn_heavystubbers",
   "ogryn_pickaxes_2h",
   "ogryn_power_mauls",
   "ogryn_powermaul_slabshield",
+  "phosphor_pistol",
   "plasma_rifles",
   "power_mauls",
   "power_mauls_2h",
@@ -73,6 +77,9 @@ const WEAPON_FAMILIES = [
   "stub_pistols",
   "thumpers",
   "thunder_hammers_2h",
+  "transonic_knife",
+  "transonic_sword",
+  "transonic_sword_transonic_knife",
 ];
 
 if (isCliEntryPoint(import.meta.url)) {
@@ -1990,14 +1997,15 @@ function classifyAction(actionName: string, actionBlock = "") {
 export function parseArmorTypeValues(block: string, lerpValues: AnyRecord) {
   const result: AnyRecord = {};
 
-  // Match [armor_types.X] = damage_lerp_values.lerp_Y
+  // Match [armor_types.X] = damage_lerp_values.lerp_Y. A name missing from
+  // damage_lerp_values is nil in Lua, so the game falls through to the next
+  // ADM source (damage_profile.lua:192-203); leave the entry out to match.
+  // 1.13 profiles reference lerp_0_85 and lerp_1_0, which
+  // damage_profile_settings.lua:11 does not define.
   const lerpRe = /\[armor_types\.(\w+)\]\s*=\s*damage_lerp_values\.(\w+)/g;
   let m;
   while ((m = lerpRe.exec(block)) !== null) {
-    if (!lerpValues[m[2]]) {
-      console.warn(`Warning: unknown lerp value '${m[2]}' for armor type '${m[1]}', defaulting to [1, 1] (neutral)`);
-    }
-    result[m[1]] = lerpValues[m[2]] || [1, 1];
+    if (lerpValues[m[2]]) result[m[1]] = lerpValues[m[2]];
   }
 
   // Match [armor_types.X] = number (only if not already matched as lerp)
