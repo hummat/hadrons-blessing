@@ -22,6 +22,7 @@ import {
   summarizeBreakpoints,
   adaptBreed,
 } from "./damage-calculator.js";
+import { loadIndex } from "./synergy-model.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -233,6 +234,41 @@ describe("stage 2: calculateDamageBuff", () => {
       buffStack: { additive_sum: 1.5, multiplicative_product: 1.0, target_modifier: 1.0 },
     });
     approx(result, 15.0);
+  });
+
+  describe("with an attack context", () => {
+    const attack = (overrides = {}) => ({
+      profile: { melee_attack_strength: "light" },
+      isRanged: false,
+      breedTags: [],
+      targetIndex: 1,
+      distanceScalar: 0,
+      ...overrides,
+    });
+
+    it("adds breed-tag stats only against breeds with that tag", () => {
+      const buffStack = { additive_sum: 1, damage_vs_elites: 1.2, damage_vs_specials: 1.1 };
+      approx(calculateDamageBuff({ baseDamage: 10, buffStack, attack: attack({ breedTags: ["elite", "roamer"] }) }), 12);
+      approx(calculateDamageBuff({ baseDamage: 10, buffStack, attack: attack({ breedTags: ["horde"] }) }), 10);
+    });
+
+    it("adds melee_damage to melee hits and ranged_damage to ranged hits", () => {
+      const buffStack = { additive_sum: 1, melee_damage: 1.1, ranged_damage: 1.25 };
+      approx(calculateDamageBuff({ baseDamage: 10, buffStack, attack: attack() }), 11);
+      approx(calculateDamageBuff({ baseDamage: 10, buffStack, attack: attack({ profile: {}, isRanged: true }) }), 12.5);
+    });
+
+    it("adds first_target_melee_damage_modifier to the first target only", () => {
+      const buffStack = { first_target_melee_damage_modifier: 1.2 };
+      approx(calculateDamageBuff({ baseDamage: 10, buffStack, attack: attack() }), 12);
+      approx(calculateDamageBuff({ baseDamage: 10, buffStack, attack: attack({ targetIndex: 2 }) }), 10);
+    });
+
+    it("lerps damage_near to damage_far by the square root of the distance scalar", () => {
+      const buffStack = { damage_near: 1.2, damage_far: 1.0 };
+      approx(calculateDamageBuff({ baseDamage: 10, buffStack, attack: attack() }), 12);
+      approx(calculateDamageBuff({ baseDamage: 10, buffStack, attack: attack({ distanceScalar: 0.25 }) }), 11);
+    });
   });
 });
 
@@ -1119,7 +1155,7 @@ describe("assembleBuildBuffStack", () => {
           kind: "talent", domain: "zealot", internal_name: "base_toughness_node_buff_medium_2",
           calc: { effects: [{ stat: "toughness", magnitude: 15, type: "stat_buff" }] },
         }],
-        ["t.talent.dmg", { calc: { effects: [{ stat: "melee_damage", magnitude: 0.1, type: "stat_buff" }] } }],
+        ["t.talent.dmg", { calc: { effects: [{ stat: "damage", magnitude: 0.1, type: "stat_buff" }] } }],
       ]),
       edges: [],
     };
@@ -1139,7 +1175,7 @@ describe("assembleBuildBuffStack", () => {
   it("maps repeated stat-node picks onto the class's own tree nodes in name order", () => {
     const talent = (domain: string, name: string, magnitude: number) => [
       `${domain}.talent.${name}`,
-      { kind: "talent", domain, internal_name: name, calc: { effects: [{ stat: "melee_damage", magnitude, type: "stat_buff" }] } },
+      { kind: "talent", domain, internal_name: name, calc: { effects: [{ stat: "damage", magnitude, type: "stat_buff" }] } },
     ] as const;
     const mockIndex = {
       entities: new Map([
@@ -1295,10 +1331,10 @@ describe("assembleBuildBuffStack", () => {
     const stack = assembleBuildBuffStack(build, mockIndex, {});
     assert.equal(stack.additive_sum, 1);
     assert.equal(stack.multiplicative_product, 1);
-    assert.equal(stack.target_modifier, 1);
+    assert.equal(stack.target_modifier, undefined);
   });
 
-  it("treats 'active' and 'wielded' conditions as always-true", () => {
+  it("applies 'active' and slot-less 'wielded' conditions (is_item_slot_wielded without an item slot)", () => {
     const mockIndex = {
       entities: new Map([
         ["t.talent.a", { calc: { effects: [
@@ -1342,11 +1378,12 @@ describe("assembleBuildBuffStack", () => {
     assert.equal(stack.additive_sum, 1); // excluded
   });
 
-  it("accumulates multiplicative stats as product", () => {
+  it("keeps smite_damage_multiplier as a product and drops companion-only multipliers", () => {
     const mockIndex = {
       entities: new Map([
         ["t.talent.a", { calc: { effects: [
           { stat: "smite_damage_multiplier", magnitude: 0.2, type: "stat_buff" },
+          { stat: "smite_damage_multiplier", magnitude: 0.5, type: "stat_buff" },
         ] } }],
         ["t.talent.b", { calc: { effects: [
           { stat: "companion_damage_multiplier", magnitude: 0.3, type: "stat_buff" },
@@ -1363,30 +1400,94 @@ describe("assembleBuildBuffStack", () => {
       curios: [],
     };
     const stack = assembleBuildBuffStack(build, mockIndex, {});
-    // (1 + 0.2) * (1 + 0.3) = 1.2 * 1.3 = 1.56
-    approx(stack.multiplicative_product, 1.56);
+    // (1 + 0.2) * (1 + 0.5) = 1.8; smite attacks alone read it (damage_calculation.lua:507-512)
+    approx(stack.smite_damage_multiplier, 1.8);
+    assert.equal(stack.multiplicative_product, 1);
     assert.equal(stack.additive_sum, 1);
   });
 
-  it("accumulates target-side multipliers into target_modifier", () => {
+  it("never turns a build's own damage_taken_* buffs into a target modifier", () => {
+    // Arbites' adamant_staggers_reduce_damage_taken buffs the player's damage
+    // taken; only the target's stat_buffs feed damage_calculation.lua:590-611.
     const mockIndex = {
       entities: new Map([
         ["t.talent.a", { calc: { effects: [
-          { stat: "damage_taken_multiplier", magnitude: 0.15, type: "stat_buff" },
+          { stat: "damage_taken_multiplier", magnitude: 0.97, type: "stat_buff" },
+          { stat: "damage_taken_modifier", magnitude: 0.15, type: "stat_buff" },
         ] } }],
       ]),
       edges: [],
     };
     const build = {
-      talents: [
-        { canonical_entity_id: "t.talent.a", resolution_status: "resolved" },
-      ],
+      talents: [{ canonical_entity_id: "t.talent.a", resolution_status: "resolved" }],
       weapons: [],
       curios: [],
     };
     const stack = assembleBuildBuffStack(build, mockIndex, {});
-    approx(stack.target_modifier, 1.15);
+    assert.equal(calculateDamageBuff({ baseDamage: 10, buffStack: stack }), 10);
+  });
+
+  it("applies a weapon's 'wielded' perks and blessings only to that weapon", () => {
+    const mockIndex = {
+      entities: new Map([
+        ["s.perk.melee", { calc: { effects: [
+          { stat: "armored_damage", magnitude: 0.25, type: "conditional_stat_buff", condition: "wielded" },
+        ] } }],
+        ["s.perk.ranged", { calc: { effects: [
+          { stat: "berserker_damage", magnitude: 0.25, type: "conditional_stat_buff", condition: "wielded" },
+        ] } }],
+        ["s.blessing.melee", { calc: { effects: [
+          { stat: "damage", magnitude: 0.1, type: "conditional_stat_buff", condition: "wielded" },
+        ] } }],
+      ]),
+      edges: [],
+    };
+    const build = {
+      talents: [],
+      weapons: [
+        {
+          slot: "melee",
+          perks: [{ canonical_entity_id: "s.perk.melee", resolution_status: "resolved" }],
+          blessings: [{ canonical_entity_id: "s.blessing.melee", resolution_status: "resolved" }],
+        },
+        { slot: "ranged", perks: [{ canonical_entity_id: "s.perk.ranged", resolution_status: "resolved" }] },
+      ],
+      curios: [],
+    };
+    const melee = assembleBuildBuffStack(build, mockIndex, {}, 0);
+    approx(melee.armored_damage, 1.25);
+    approx(melee.additive_sum, 1.1);
+    assert.equal(melee.berserker_damage, undefined);
+
+    const ranged = assembleBuildBuffStack(build, mockIndex, {}, 1);
+    approx(ranged.berserker_damage, 1.25);
+    assert.equal(ranged.armored_damage, undefined);
+    assert.equal(ranged.additive_sum, 1);
+  });
+
+  it("applies no target-state damage_vs_* stats and keeps breed-tag stats for the hit to gate", () => {
+    const mockIndex = {
+      entities: new Map([
+        ["t.talent.a", { calc: { effects: [
+          { stat: "damage_vs_staggered", magnitude: 0.1, type: "stat_buff" },
+          { stat: "damage_vs_electrocuted", magnitude: 0.25, type: "stat_buff" },
+          { stat: "damage_vs_burning", magnitude: 0.2, type: "stat_buff" },
+          { stat: "damage_vs_elites", magnitude: 0.15, type: "stat_buff" },
+        ] } }],
+      ]),
+      edges: [],
+    };
+    const build = {
+      talents: [{ canonical_entity_id: "t.talent.a", resolution_status: "resolved" }],
+      weapons: [],
+      curios: [],
+    };
+    const stack = assembleBuildBuffStack(build, mockIndex, {});
     assert.equal(stack.additive_sum, 1);
+    assert.equal(stack.damage_vs_staggered, undefined);
+    assert.equal(stack.damage_vs_electrocuted, undefined);
+    assert.equal(stack.damage_vs_burning, undefined);
+    approx(stack.damage_vs_elites, 1.15);
   });
 
   it("collects weapon perk and blessing effects", () => {
@@ -1404,12 +1505,13 @@ describe("assembleBuildBuffStack", () => {
     const build = {
       talents: [],
       weapons: [{
+        slot: "melee",
         perks: [{ canonical_entity_id: "s.perk.a", resolution_status: "resolved" }],
         blessings: [{ canonical_entity_id: "s.blessing.b", resolution_status: "resolved" }],
       }],
       curios: [],
     };
-    const stack = assembleBuildBuffStack(build, mockIndex, {});
+    const stack = assembleBuildBuffStack(build, mockIndex, {}, 0);
     approx(stack.armored_damage, 1.1);
     approx(stack.additive_sum, 1.2);
   });
@@ -1737,7 +1839,6 @@ describe("assembleBuildBuffStack", () => {
     const stack = assembleBuildBuffStack(build, mockIndex, {});
     assert.equal(stack.additive_sum, 1);
     assert.equal(stack.multiplicative_product, 1);
-    assert.equal(stack.target_modifier, 1);
   });
 
   it("stacks multiple individual stats from different sources", () => {
@@ -2392,6 +2493,25 @@ describe("computeBreakpoints (integration)", { skip: !HAS_SOURCE && "requires GR
       }
     }
     console.log(`  [integration] Build 14 OK: ${matrix.weapons.length} weapons, ${matrix.weapons.reduce((n, w) => n + w.actions.length, 0)} actions`);
+  });
+
+  it("Build 19 bolt pistol vs rager head, aimed, damnation: 2 hits of ~1806", () => {
+    // Engine: 594 base x (1 + 0.2 keystone + 0.02 one adamant_stacking_damage stack)
+    // x ADM 1.246 x finesse 1.6 x berserker perk 1.25. The melee weapon's High
+    // Voltage and armored/super-armor perks, the aura's damage_vs_staggered
+    // and the player-side damage_taken_multiplier talent must not apply.
+    const build = JSON.parse(readFileSync(join(__dirname, "..", "..", "data", "builds", "19-arbites-arbitrator-meta.json"), "utf-8"));
+    const matrix = computeBreakpoints(build, loadIndex(), loadCalculatorData());
+    const boltPistol = matrix.weapons.find((w) => w.entityId.endsWith("boltpistol_p1_m1"));
+    assert.ok(boltPistol, "bolt pistol missing from matrix");
+    const hits = boltPistol.actions
+      .filter((a) => a.profileId === "default_boltpistol_damage")
+      .map((a) => a.scenarios.aimed.breeds.find((b) => b.breed_id === "renegade_berzerker" && b.difficulty === "damnation"));
+    assert.ok(hits.length > 0, "no default_boltpistol_damage action");
+    for (const hit of hits) {
+      approx(hit.damage, 1805.9, 0.5);
+      assert.equal(hit.hitsToKill, 2);
+    }
   });
 });
 

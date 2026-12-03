@@ -8,7 +8,8 @@
  *
  * Exports:
  *   extractEffects(parsedTemplate, talentSettingsMap, options?) -> calc object
- *   extractTiers(tierArray, settingsMap, options?) -> array of tier objects
+ *   extractTiers(tierArray, settingsMap, options?, baseTemplate?) -> array of tier objects
+ *   applyTraitTierOverride(baseTemplate, tier) -> template with the tier applied
  *   resolveTemplateChain(blocks, externalTemplates?) -> Map<name, resolvedTemplate>
  */
 
@@ -394,15 +395,19 @@ export function extractEffects(
 const TIER_METADATA_FIELDS = ["active_duration", "child_duration", "max_stacks", "duration"] as const;
 
 /**
- * Extract structured tier data from a blessing's per-tier array.
+ * Extract structured tier data from a blessing's or perk's per-tier array.
+ * With `baseTemplate`, each tier is applied to the buff template it overrides
+ * (see applyTraitTierOverride) so the template's conditions are kept.
  */
 export function extractTiers(
   tierArray: ParsedTemplate[],
   settingsMap: Map<string, number>,
   options: ExtractEffectsOptions = {},
+  baseTemplate?: ParsedTemplate,
 ): TierResult[] {
   return tierArray.map((tierObj) => {
-    const calc = extractEffects(tierObj, settingsMap, options);
+    const template = baseTemplate ? applyTraitTierOverride(baseTemplate, tierObj) : tierObj;
+    const calc = extractEffects(template, settingsMap, options);
     const tier: TierResult = { effects: calc.effects };
     for (const field of TIER_METADATA_FIELDS) {
       if (tierObj[field] !== undefined) {
@@ -411,6 +416,64 @@ export function extractTiers(
     }
     return tier;
   });
+}
+
+function isPlainRecord(value: unknown): value is Record<string, unknown> {
+  return value != null && typeof value === "object" && !Array.isArray(value);
+}
+
+function mergeRecursive(base: unknown, override: unknown): unknown {
+  if (!isPlainRecord(base) || !isPlainRecord(override)) return deepCopy(override);
+  const output: Record<string, unknown> = deepCopy(base);
+  for (const [key, value] of Object.entries(override)) {
+    output[key] = mergeRecursive(output[key], value);
+  }
+  return output;
+}
+
+/** Stat tables a tier replaces whole instead of merging into (buff.lua:742-743, 754-756, 782; proc_buff.lua:294-295). */
+const TIER_REPLACED_TABLES = [
+  "conditional_stat_buffs",
+  "proc_stat_buffs",
+  "lerped_stat_buffs",
+  "conditional_lerped_stat_buffs",
+] as const;
+
+/**
+ * Applies one weapon trait/perk tier to a buff template, the way the engine
+ * reads `template_override_data`:
+ * - the tables in TIER_REPLACED_TABLES replace the template's table;
+ * - tier `stat_buffs` values then replace the value of the same stat wherever
+ *   the template's stat tables define it: `stat_buffs`,
+ *   `conditional_stat_buffs` and `proc_stat_buffs` all go through
+ *   `_calculate_stat_buffs` (buff.lua:696-708, 735-746; proc_buff.lua:288-299).
+ *   A tier never adds a second copy of a conditional stat, the template's
+ *   condition still gates it, and a stat the template does not define is
+ *   ignored;
+ * - every other field merges recursively (table.merge_recursive, buff.lua:175).
+ * The same override also reaches child buffs whose parent is the trait buff
+ * (buff.lua:163), so callers apply it to those templates too.
+ */
+export function applyTraitTierOverride(baseTemplate: ParsedTemplate, tier: ParsedTemplate): ParsedTemplate {
+  const merged: ParsedTemplate = deepCopy(baseTemplate);
+  const replaced: ReadonlySet<string> = new Set(TIER_REPLACED_TABLES);
+  for (const [key, value] of Object.entries(tier)) {
+    if (key === "stat_buffs") continue;
+    merged[key] = replaced.has(key) ? deepCopy(value) : mergeRecursive(merged[key], value);
+  }
+
+  if (isPlainRecord(tier.stat_buffs)) {
+    const overrides = new Map(Object.entries(tier.stat_buffs).map(([key, value]) => [extractStatKey(key), value]));
+    for (const table of [merged.stat_buffs, merged.conditional_stat_buffs, merged.proc_stat_buffs]) {
+      if (!isPlainRecord(table)) continue;
+      for (const key of Object.keys(table)) {
+        const value = overrides.get(extractStatKey(key));
+        if (value !== undefined) table[key] = deepCopy(value);
+      }
+    }
+  }
+
+  return merged;
 }
 
 // -- Template chain resolution ------------------------------------------------

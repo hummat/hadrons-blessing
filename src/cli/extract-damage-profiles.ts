@@ -26,6 +26,19 @@ const GENERATED_DIR = join(
 );
 
 /**
+ * Profile flags that gate attacker damage stats in `_calculate_damage_buff`
+ * (damage_calculation.lua:245, 477-500, 516-519).
+ */
+const PROFILE_FLAGS = [
+  "weapon_special",
+  "force_weapon_damage",
+  "force_staff_primary",
+  "force_staff_secondary",
+  "force_staff_melee",
+  "chain_lightning",
+] as const;
+
+/**
  * Weapon template families and their directory names.
  * These are all subdirectories under scripts/settings/equipment/weapon_templates/
  * that contain weapon definition .lua files (not settings_templates, not utility files).
@@ -708,6 +721,10 @@ function parseLuaOverrideValue(value: string, lerpValues: AnyRecord): unknown {
     return damageTypeMatch[1];
   }
 
+  if (trimmed === "true" || trimmed === "false") {
+    return trimmed === "true";
+  }
+
   if (/^["'].*["']$/.test(trimmed)) {
     return stripLuaStringQuotes(trimmed);
   }
@@ -747,6 +764,11 @@ function applyProfileOverridePath(profile: AnyRecord, path: string[], value: unk
     return;
   }
 
+  if (PROFILE_FLAGS.includes(path[0] as (typeof PROFILE_FLAGS)[number]) && path.length === 1 && typeof value === "boolean") {
+    profile[path[0]] = value;
+    return;
+  }
+
   if (path[0] === "stagger_category" && typeof value === "string") {
     profile.stagger_category = value;
     return;
@@ -773,6 +795,14 @@ function applyProfileOverridePath(profile: AnyRecord, path: string[], value: unk
   if (path[0] === "targets" && path[1] === "default_target" && path[2] === "finesse_boost") {
     profile.finesse_boost = value;
   }
+}
+
+function parseProfileFlags(block: string): Record<string, true> {
+  const flags: Record<string, true> = {};
+  for (const flag of PROFILE_FLAGS) {
+    if (new RegExp(`(?:^|[\\s,{])${flag}\\s*=\\s*true\\b`, "m").test(block)) flags[flag] = true;
+  }
+  return flags;
 }
 
 /**
@@ -844,6 +874,7 @@ export function parseProfileBlock(id: string, block: string, sourceFile: string,
     finesse_boost: finesseBoost,
     cleave_distribution: cleaveDistribution,
     ranges,
+    ...parseProfileFlags(block),
   };
 }
 

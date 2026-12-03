@@ -317,16 +317,45 @@ export function powerLevelToDamage({
 export interface DamageBuffParams {
   baseDamage: number;
   buffStack: BuffStack;
+  /** Attack and target of this hit; without it only the ungated aggregates apply. */
+  attack?: DamageStatContext;
+}
+
+/** What `_calculate_damage_buff` checks before it counts a gated damage stat. */
+export interface DamageStatContext {
+  profile: DamageProfile;
+  isRanged: boolean;
+  /** Breed tags of the target (elite, special, horde, ogryn, monster, captain, ...). */
+  breedTags: readonly string[];
+  /** 1 for the first target a sweep hits (damage_calculation.lua:235). */
+  targetIndex: number;
+  /** clamp((distance - ranged_close) / (ranged_far - ranged_close), 0, 1) (damage_calculation.lua:290). */
+  distanceScalar: number;
 }
 
 /**
- * Applies the pre-assembled buff stack to base damage.
+ * Applies the buff stack to base damage. `additive_sum` and
+ * `multiplicative_product` always apply; with an attack context, so do the
+ * gated stats in DAMAGE_STAT_GATES whose gate the hit satisfies and the
+ * near/far distance lerp (damage_calculation.lua:284-293). `target_modifier`
+ * stands for target-side `damage_taken_*` buffs (damage_calculation.lua:590-611);
+ * build assembly never sets it.
  *
- * Source: _base_damage (damage_calculation.lua:563-591)
+ * Source: _base_damage (damage_calculation.lua:587-611)
  */
-export function calculateDamageBuff({ baseDamage, buffStack }: DamageBuffParams): number {
-  const additive = buffStack.additive_sum ?? 1;
-  const multiplicative = buffStack.multiplicative_product ?? 1;
+export function calculateDamageBuff({ baseDamage, buffStack, attack }: DamageBuffParams): number {
+  let additive = buffStack.additive_sum ?? 1;
+  let multiplicative = buffStack.multiplicative_product ?? 1;
+  if (attack) {
+    for (const [stat, gate] of DAMAGE_STAT_GATES) {
+      const value = buffStack[stat];
+      if (value !== undefined && gate(attack)) additive += value - 1;
+    }
+    const near = buffStack.damage_near ?? 1;
+    const far = (buffStack.damage_far ?? 1) + (attack.isRanged ? (buffStack.ranged_damage_far ?? 1) : 1) - 1;
+    additive += near + (far - near) * Math.sqrt(attack.distanceScalar) - 1;
+    if (attack.profile.damage_type === "smite") multiplicative *= buffStack.smite_damage_multiplier ?? 1;
+  }
   const target = buffStack.target_modifier ?? 1;
   return baseDamage * additive * multiplicative * target;
 }
@@ -655,6 +684,8 @@ export interface ComputeHitParams {
   buffStack?: BuffStack;
   quality?: number;
   distance?: number;
+  /** Position of the target in the sweep, 1 = first target (damage_calculation.lua:235). */
+  targetIndex?: number;
   chargeLevel?: number;
   constants: CalculatorConstants;
 }
@@ -671,6 +702,7 @@ export function computeHit({
   buffStack,
   quality,
   distance,
+  targetIndex,
   chargeLevel: _chargeLevel,
   constants,
 }: ComputeHitParams): HitResult {
@@ -678,6 +710,7 @@ export function computeHit({
   const _buffStack = buffStack ?? {};
   const _quality = quality ?? 0.8;
   const _distance = distance ?? 0;
+  const _targetIndex = targetIndex ?? 1;
 
   // Resolve effective armor type for this hitzone
   const hitZoneData: HitZoneData = (breed.hit_zones as Record<string, HitZoneData> | undefined)?.[hitZone] ?? {};
@@ -687,13 +720,12 @@ export function computeHit({
   // Determine if ranged
   const isRanged = !profile.melee_attack_strength;
 
-  // Compute dropoff scalar for ranged
-  let dropoffScalar: number | undefined;
-  if (isRanged) {
-    const close = constants.ranged_close ?? 12.5;
-    const far = constants.ranged_far ?? 30;
-    dropoffScalar = clamp((_distance - close) / (far - close), 0, 1);
-  }
+  // Distance scalar: drops ranged power off and lerps damage_near/damage_far
+  // for every attack (damage_calculation.lua:284-291).
+  const close = constants.ranged_close ?? 12.5;
+  const far = constants.ranged_far ?? 30;
+  const distanceScalar = clamp((_distance - close) / (far - close), 0, 1);
+  const dropoffScalar = isRanged ? distanceScalar : undefined;
 
   // Stage 1: Power level -> base damage
   const baseDamage = powerLevelToDamage({
@@ -707,7 +739,17 @@ export function computeHit({
   });
 
   // Stage 2: Buff multiplier
-  const buffedDamage = calculateDamageBuff({ baseDamage, buffStack: _buffStack });
+  const buffedDamage = calculateDamageBuff({
+    baseDamage,
+    buffStack: _buffStack,
+    attack: {
+      profile,
+      isRanged,
+      breedTags: (breed.tags as string[] | undefined) ?? [],
+      targetIndex: _targetIndex,
+      distanceScalar,
+    },
+  });
 
   // Stage 3: Armor damage modifier
   const adm = resolveArmorDamageModifier({
@@ -810,19 +852,13 @@ export function computeHit({
 
 // -- Buff Stack Assembly ------------------------------------------------------
 
-/** Stats whose magnitudes are multiplied together rather than summed. */
-const MULTIPLICATIVE_STATS = new Set([
-  "smite_damage_multiplier",
-  "companion_damage_multiplier",
-]);
-
-/** Target-side multiplier stats -- combined into target_modifier. */
-const TARGET_MULTIPLIER_STATS = new Set([
-  "damage_taken_modifier",
-  "damage_taken_multiplier",
-  "damage_taken_melee_multiplier",
-  "damage_taken_ranged_multiplier",
-]);
+/**
+ * Stats whose magnitudes are multiplied together rather than summed. Only
+ * smite attacks read `smite_damage_multiplier` (damage_calculation.lua:507-512);
+ * `companion_damage_multiplier` scales companion attacks only
+ * (damage_calculation.lua:268-269), which no weapon hit is.
+ */
+const MULTIPLICATIVE_STATS = new Set(["smite_damage_multiplier"]);
 
 /** Stats stored individually on the buff stack for specific pipeline stages. */
 const INDIVIDUAL_STATS = new Set([
@@ -837,59 +873,82 @@ const INDIVIDUAL_STATS = new Set([
   "disgustingly_resilient_damage",
 ]);
 
-/**
- * Attacker stats that `_calculate_damage_buff` sums into `damage_stat_buffs`
- * (damage_calculation.lua:239-530). Left out: stats scaled by runtime state
- * (`critical_strike_chance_to_damage_convert`, `stagger_count_damage`),
- * per-breed `damage_vs_<breed>` stats, damage-profile `stat_buffs`, and
- * companion-only stats. Any other stat (toughness, stamina, movement speed, ...)
- * plays no part in the damage formula and must not reach `additive_sum`.
- */
-const ADDITIVE_DAMAGE_STATS = new Set([
-  "damage",
-  "damage_near",
-  "damage_far",
-  "ranged_damage_far",
-  "melee_damage",
-  "first_target_melee_damage_modifier",
-  "melee_heavy_damage",
-  "melee_fully_charged_damage",
-  "ranged_damage",
-  "weapon_special_damage",
-  "fully_charged_damage",
-  "damage_vs_elites",
-  "melee_heavy_damage_vs_elites",
-  "damage_vs_specials",
-  "damage_vs_electrocuted",
-  "damage_vs_burning",
-  "damage_vs_bleeding",
-  "damage_vs_horde",
-  "damage_vs_healthy",
-  "damage_vs_ogryn",
-  "ranged_damage_vs_ogryn",
-  "damage_vs_ogryn_and_monsters",
-  "damage_vs_captains",
-  "ranged_damage_vs_captains",
-  "damage_vs_monsters",
-  "ranged_damage_vs_monsters",
-  "damage_vs_unaggroed",
-  "damage_vs_nonthreat",
-  "damage_vs_suppressed",
-  "damage_vs_staggered",
-  "damage_vs_heavy_staggered",
-  "damage_vs_medium_staggered",
-  "force_weapon_damage",
-  "psyker_throwing_knives_damage_multiplier",
-  "force_staff_single_target_damage",
-  "force_staff_secondary_damage",
-  "force_staff_melee_damage",
-  "shout_damage",
-  "smite_damage",
-  "chain_lightning_damage",
-  "warp_damage",
-  "finesse_ability_multiplier",
-  "ogryn_friendly_rock_damage_modifier",
+const hasTag = (c: DamageStatContext, tag: string) => c.breedTags.includes(tag);
+const isMeleeHit = (c: DamageStatContext) => !c.isRanged;
+const isHeavyMeleeHit = (c: DamageStatContext) => !c.isRanged && c.profile.melee_attack_strength === "heavy";
+
+/** DamageSettings.warp_damage_types (damage_settings.lua:31-46). */
+const WARP_DAMAGE_TYPES = new Set([
+  "biomancer_soul",
+  "electrocution",
+  "force_staff_bfg",
+  "force_staff_explosion",
+  "force_staff_single_target",
+  "force_sword_cleave",
+  "forcesword_force_slash_high",
+  "forcesword_force_slash_low",
+  "forcesword_force_slash_middle",
+  "psyker_biomancer_discharge",
+  "smite",
+  "throwing_knife",
+  "warp",
+  "warpfire",
 ]);
+
+/**
+ * Attacker stats `_calculate_damage_buff` adds to `damage_stat_buffs` only when
+ * the attack or target satisfies a gate (damage_calculation.lua:295-568).
+ * The buff stack keeps each as its own 1-based value; calculateDamageBuff adds
+ * the ones whose gate holds for the hit.
+ */
+const DAMAGE_STAT_GATES: ReadonlyMap<string, (c: DamageStatContext) => boolean> = new Map([
+  ["melee_damage", isMeleeHit], // l.295
+  ["first_target_melee_damage_modifier", (c) => isMeleeHit(c) && c.targetIndex === 1], // l.303
+  ["melee_heavy_damage", isHeavyMeleeHit], // l.307-308
+  ["ranged_damage", (c) => c.isRanged], // l.317
+  ["weapon_special_damage", (c) => c.profile.weapon_special === true], // l.321
+  ["damage_vs_elites", (c) => hasTag(c, "elite")], // l.334-335
+  ["melee_heavy_damage_vs_elites", (c) => isHeavyMeleeHit(c) && hasTag(c, "elite")], // l.339-340
+  ["damage_vs_specials", (c) => hasTag(c, "special")], // l.348-349
+  ["damage_vs_horde", (c) => hasTag(c, "horde")], // l.372-373
+  ["damage_vs_ogryn", (c) => hasTag(c, "ogryn")], // l.392-393
+  ["ranged_damage_vs_ogryn", (c) => c.isRanged && hasTag(c, "ogryn")], // l.394
+  ["damage_vs_ogryn_and_monsters", (c) => hasTag(c, "ogryn") || hasTag(c, "monster")], // l.398-399
+  ["damage_vs_captains", (c) => hasTag(c, "captain") || hasTag(c, "cultist_captain")], // l.403-404
+  ["ranged_damage_vs_captains", (c) => c.isRanged && (hasTag(c, "captain") || hasTag(c, "cultist_captain"))], // l.405
+  ["damage_vs_monsters", (c) => hasTag(c, "monster")], // l.409-410
+  ["ranged_damage_vs_monsters", (c) => c.isRanged && hasTag(c, "monster")], // l.411
+  ["force_weapon_damage", (c) => c.profile.force_weapon_damage === true], // l.477-478
+  ["psyker_throwing_knives_damage_multiplier", (c) => c.profile.damage_type === "throwing_knife"], // l.482-483
+  [
+    "force_staff_single_target_damage",
+    (c) => c.profile.force_staff_primary === true || c.profile.damage_type === "force_staff_single_target",
+  ], // l.487-488
+  ["force_staff_secondary_damage", (c) => c.profile.force_staff_secondary === true], // l.492-493
+  ["force_staff_melee_damage", (c) => c.profile.force_staff_melee === true], // l.497-498
+  ["smite_damage", (c) => c.profile.damage_type === "smite"], // l.507-508
+  ["chain_lightning_damage", (c) => c.profile.chain_lightning === true], // l.516-517
+  ["warp_damage", (c) => WARP_DAMAGE_TYPES.has(c.profile.damage_type as string)], // l.521-523
+  ["ogryn_friendly_rock_damage_modifier", (c) => c.profile.damage_type === "ogryn_friend_rock"], // l.567-568
+]);
+
+/** Near/far distance stats, lerped by calculateDamageBuff (damage_calculation.lua:284-291). */
+const DISTANCE_DAMAGE_STATS = new Set(["damage_near", "damage_far", "ranged_damage_far"]);
+
+/**
+ * Attacker damage stats deliberately left out of the buff stack because their
+ * gate is runtime or target state the breakpoint scenarios do not model
+ * (damage_calculation.lua:312-330, 357-368, 387-388, 417-470, 502-503, 527-528):
+ * target staggered / electrocuted / burning / bleeding / suppressed /
+ * unaggroed / not attacking the player / healthy, fully charged attacks,
+ * shouts and ability-only finesse. Also left out: per-breed
+ * `damage_vs_<breed>` stats, damage-profile `stat_buffs`, companion-only stats
+ * and target-side `damage_taken_*` stats, which buff the target's damage taken
+ * and only count when the target carries them (damage_calculation.lua:590-611).
+ * Any other stat (toughness, stamina, movement speed, ...) plays no part in
+ * the damage formula. Only `damage` (l.239) applies to every hit.
+ */
+const UNGATED_DAMAGE_STATS = new Set(["damage"]);
 
 function lastTierOrEffects(calc: EntityCalc | undefined): EntityCalcEffect[] | null {
   if (calc?.effects && calc.effects.length > 0) return calc.effects;
@@ -898,11 +957,24 @@ function lastTierOrEffects(calc: EntityCalc | undefined): EntityCalcEffect[] | n
 }
 
 /**
+ * Weapon slots behind one effect: the slot whose item carries it, if any,
+ * and the weapon the hit is computed for.
+ */
+interface WieldState {
+  /** Index into build.weapons of the item carrying the effect; null for talents, curios, ... */
+  sourceSlot: number | null;
+  /** Index into build.weapons of the weapon being computed; null when unknown. */
+  wieldedSlot: number | null;
+  wieldedIsRanged: boolean;
+}
+
+/**
  * Checks whether a conditional effect is active given the current flags.
  */
 function isConditionActive(
   condition: string | null | undefined,
   flags: ConditionFlags,
+  wield: WieldState,
 ): { active: boolean; scale?: number } {
   if (!condition) return { active: true };
 
@@ -928,6 +1000,14 @@ function isConditionActive(
     case "during_reload":
       return { active: flags.during_reload === true };
     case "wielded":
+      // is_item_slot_wielded: true for a buff without an item slot, else only
+      // while that slot is wielded (conditional_functions.lua:43-59).
+      return { active: wield.sourceSlot == null || wield.sourceSlot === wield.wieldedSlot };
+    case "not_wielded":
+      // is_item_slot_not_wielded negates it (conditional_functions.lua:62-64).
+      return { active: !(wield.sourceSlot == null || wield.sourceSlot === wield.wieldedSlot) };
+    case "slot_secondary":
+      return { active: wield.wieldedSlot != null && wield.wieldedIsRanged };
     case "active":
       return { active: true };
     case "unknown_condition":
@@ -938,64 +1018,50 @@ function isConditionActive(
 }
 
 /**
- * Assembles a buff stack from a canonical build, entity index, and scenario flags.
+ * Assembles a buff stack from a canonical build, entity index, and scenario
+ * flags, for the weapon at `wieldedSlot` (index into build.weapons). Weapon
+ * blessings and perks take the slot of the weapon that carries them; their
+ * "wielded" effects apply only while that weapon is the one computed.
+ * Without `wieldedSlot`, no weapon counts as wielded.
  */
-export function assembleBuildBuffStack(build: Build, index: EntityIndex, flags?: ConditionFlags): BuffStack {
+export function assembleBuildBuffStack(
+  build: Build,
+  index: EntityIndex,
+  flags?: ConditionFlags,
+  wieldedSlot?: number,
+): BuffStack {
   const _flags = flags ?? {};
   const entities = index.entities;
   const edges = index.edges ?? [];
   const classDomain = resolveClassDomain(build.class?.canonical_entity_id);
+  const weapons = build.weapons ?? [];
+  const wieldedWeapon = wieldedSlot != null ? weapons[wieldedSlot] : undefined;
+  const wield: WieldState = {
+    sourceSlot: null,
+    wieldedSlot: wieldedWeapon ? wieldedSlot! : null,
+    wieldedIsRanged: wieldedWeapon?.slot === "ranged",
+  };
 
-  // Step 1: Collect all resolved entity IDs
+  // Step 1: Collect all resolved entity IDs, with the weapon slot carrying them
   const entityIds: string[] = [];
+  const entitySlots: Array<number | null> = [];
+  const collect = (entry: BuildSlot | undefined, slot: number | null) => {
+    if (entry?.canonical_entity_id && entry.resolution_status === "resolved") {
+      entityIds.push(entry.canonical_entity_id);
+      entitySlots.push(slot);
+    }
+  };
 
   for (const field of ["ability", "blitz", "aura", "keystone"] as const) {
-    const slot = build[field] as BuildSlot | undefined;
-    if (
-      slot?.canonical_entity_id &&
-      slot.resolution_status === "resolved"
-    ) {
-      entityIds.push(slot.canonical_entity_id);
-    }
+    collect(build[field] as BuildSlot | undefined, null);
   }
-
-  for (const t of build.talents ?? []) {
-    if (
-      t.canonical_entity_id &&
-      t.resolution_status === "resolved"
-    ) {
-      entityIds.push(t.canonical_entity_id);
-    }
-  }
-
-  for (const w of build.weapons ?? []) {
-    for (const b of w.blessings ?? []) {
-      if (
-        b.canonical_entity_id &&
-        b.resolution_status === "resolved"
-      ) {
-        entityIds.push(b.canonical_entity_id);
-      }
-    }
-    for (const p of w.perks ?? []) {
-      if (
-        p.canonical_entity_id &&
-        p.resolution_status === "resolved"
-      ) {
-        entityIds.push(p.canonical_entity_id);
-      }
-    }
-  }
-
+  for (const t of build.talents ?? []) collect(t, null);
+  weapons.forEach((w, slot) => {
+    for (const b of w.blessings ?? []) collect(b, slot);
+    for (const p of w.perks ?? []) collect(p, slot);
+  });
   for (const c of build.curios ?? []) {
-    for (const p of c.perks ?? []) {
-      if (
-        p.canonical_entity_id &&
-        p.resolution_status === "resolved"
-      ) {
-        entityIds.push(p.canonical_entity_id);
-      }
-    }
+    for (const p of c.perks ?? []) collect(p, null);
   }
 
   // Build instance_of reverse index for name_family traversal
@@ -1010,15 +1076,14 @@ export function assembleBuildBuffStack(build: Build, index: EntityIndex, flags?:
 
   // Step 2-3: Look up effects, filter, accumulate
   let additiveSum = 0;
-  let multiplicativeProduct = 1;
-  let targetModifier = 1;
   const individualStats: Record<string, number> = {};
   const statNodeTalents = new Map<string, Entity[]>();
   const statNodePicks = new Map<string, number>();
 
-  for (const entityId of entityIds) {
+  for (const [i, entityId] of entityIds.entries()) {
     const entity = entities.get(entityId);
     if (!entity) continue;
+    wield.sourceSlot = entitySlots[i];
 
     let effects: EntityCalcEffect[] = [];
 
@@ -1070,7 +1135,7 @@ export function assembleBuildBuffStack(build: Build, index: EntityIndex, flags?:
       if (type === "stat_buff") {
         // Unconditional
       } else if (type === "conditional_stat_buff") {
-        const result = isConditionActive(condition, _flags);
+        const result = isConditionActive(condition, _flags, wield);
         if (!result.active) continue;
         if (result.scale != null) {
           effectiveMagnitude = magnitude! * result.scale;
@@ -1084,7 +1149,7 @@ export function assembleBuildBuffStack(build: Build, index: EntityIndex, flags?:
           effectiveMagnitude = magnitude_min + (magnitude_max - magnitude_min) * t;
         }
       } else if (type === "conditional_lerped_stat_buff") {
-        const result = isConditionActive(condition, _flags);
+        const result = isConditionActive(condition, _flags, wield);
         if (!result.active) continue;
         const { magnitude_min, magnitude_max } = effect;
         if (magnitude_min != null && magnitude_max != null) {
@@ -1097,13 +1162,11 @@ export function assembleBuildBuffStack(build: Build, index: EntityIndex, flags?:
         continue;
       }
 
-      if (INDIVIDUAL_STATS.has(stat)) {
+      if (INDIVIDUAL_STATS.has(stat) || DAMAGE_STAT_GATES.has(stat) || DISTANCE_DAMAGE_STATS.has(stat)) {
         individualStats[stat] = (individualStats[stat] ?? 1) + effectiveMagnitude;
       } else if (MULTIPLICATIVE_STATS.has(stat)) {
-        multiplicativeProduct *= 1 + effectiveMagnitude;
-      } else if (TARGET_MULTIPLIER_STATS.has(stat)) {
-        targetModifier *= 1 + effectiveMagnitude;
-      } else if (ADDITIVE_DAMAGE_STATS.has(stat)) {
+        individualStats[stat] = (individualStats[stat] ?? 1) * (1 + effectiveMagnitude);
+      } else if (UNGATED_DAMAGE_STATS.has(stat)) {
         additiveSum += effectiveMagnitude;
       }
     }
@@ -1111,8 +1174,7 @@ export function assembleBuildBuffStack(build: Build, index: EntityIndex, flags?:
 
   return {
     additive_sum: 1 + additiveSum,
-    multiplicative_product: multiplicativeProduct,
-    target_modifier: targetModifier,
+    multiplicative_product: 1,
     ...individualStats,
   };
 }
@@ -1256,11 +1318,6 @@ export function computeBreakpoints(build: Build, index: EntityIndex, calcData: C
 
   const breeds = calcData.breeds.map(adaptBreed);
 
-  const buffStacks: Record<string, BuffStack> = {};
-  for (const [name, flags] of Object.entries(SCENARIO_PRESETS)) {
-    buffStacks[name] = assembleBuildBuffStack(build, index, flags);
-  }
-
   const weaponResults: unknown[] = [];
   const rangedScenarioDistances = Object.fromEntries(
     Object.keys(SCENARIO_PRESETS).map((scenarioName) => [
@@ -1281,6 +1338,12 @@ export function computeBreakpoints(build: Build, index: EntityIndex, calcData: C
     const isRanged = isWeaponRanged(weapon, templateName);
 
     const actionResults: unknown[] = [];
+    // Weapon-slot buffs depend on which weapon is wielded, so each weapon gets
+    // its own stack per scenario.
+    const buffStacks: Record<string, BuffStack> = {};
+    for (const [name, flags] of Object.entries(SCENARIO_PRESETS)) {
+      buffStacks[name] = assembleBuildBuffStack(build, index, flags, slot);
+    }
 
     for (const [actionType, profileIds] of Object.entries(actionMap.actions)) {
       for (const profileId of profileIds) {

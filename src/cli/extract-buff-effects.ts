@@ -16,6 +16,7 @@ import { loadAllTalentSettings } from "../lib/talent-settings-parser.js";
 import { extractTemplateBlocks } from "../lib/lua-data-reader.js";
 import type { LuaValue, TemplateBlock } from "../lib/lua-data-reader.js";
 import {
+  applyTraitTierOverride,
   extractEffects,
   extractTiers,
   resolveTemplateChain,
@@ -279,12 +280,22 @@ await runCliMain("effects:build", async () => {
         let mergedMeta: AnyRecord = {};
         const buffTemplateNames = perkBuff.buffEntries.map((entry: AnyRecord) => entry.buffName);
 
-        for (const { tiers } of perkBuff.buffEntries) {
-          const extractedTiers = extractTiers(tiers, settingsMap, perkBuff.ctx);
+        for (const { buffName, tiers } of perkBuff.buffEntries) {
+          // Each tier overrides the perk's buff template, which carries the
+          // wield condition (e.g. weapon_perks_melee_buff_templates.lua:18-25).
+          const baseTemplate = resolvedTemplates.get(buffName);
+          const ctx = baseTemplate
+            ? resolvedTemplateContext.get(buffName) ?? EMPTY_TEMPLATE_CONTEXT
+            : perkBuff.ctx;
+          const extractedTiers = extractTiers(tiers, settingsMap, ctx, baseTemplate);
           mergeTierResults(mergedTiers, extractedTiers);
 
           const maxTierTemplate = tiers[tiers.length - 1];
-          const extracted = extractEffects(maxTierTemplate, settingsMap, perkBuff.ctx);
+          const extracted = extractEffects(
+            baseTemplate ? applyTraitTierOverride(baseTemplate, maxTierTemplate) : maxTierTemplate,
+            settingsMap,
+            ctx,
+          );
           mergedEffects.push(...(extracted.effects ?? []));
           for (const key of ["class_name", "max_stacks", "duration", "active_duration", "keywords"]) {
             if ((extracted as AnyRecord)[key] !== undefined) mergedMeta[key] = (extracted as AnyRecord)[key];
@@ -603,7 +614,7 @@ function buildSemanticTierResults(
   templateFileContext: Map<string, TemplateContext>,
 ): AnyRecord[] {
   return tierArray.map((tierObj) => {
-    const mergedTemplate = baseTemplate ? deepMergeRecords(baseTemplate, tierObj) : deepClone(tierObj);
+    const mergedTemplate = baseTemplate ? applyTraitTierOverride(baseTemplate, tierObj) : deepClone(tierObj);
     const calc = extractSemanticCalc(
       templateName,
       mergedTemplate,
@@ -611,6 +622,8 @@ function buildSemanticTierResults(
       ctx,
       resolvedTemplates,
       templateFileContext,
+      new Set<string>(),
+      tierObj,
     );
     const tier: AnyRecord = {
       effects: [...(calc.effects ?? [])],
@@ -632,6 +645,7 @@ function extractSemanticCalc(
   resolvedTemplates: Map<string, AnyRecord>,
   templateFileContext: Map<string, TemplateContext>,
   seen = new Set<string>(),
+  tierOverride: AnyRecord | null = null,
 ): AnyRecord {
   if (seen.has(templateName)) {
     return {};
@@ -662,14 +676,16 @@ function extractSemanticCalc(
       const childTemplateForCalc = template.overheat_reduction !== undefined && childTemplate.overheat_reduction === undefined
         ? { ...deepClone(childTemplate), overheat_reduction: template.overheat_reduction }
         : childTemplate;
+      // Child buffs of a trait buff read the trait's tier overrides too (buff.lua:163).
       const childCalc = extractSemanticCalc(
         childBuffName,
-        childTemplateForCalc,
+        tierOverride ? applyTraitTierOverride(childTemplateForCalc, tierOverride) : childTemplateForCalc,
         settingsMap,
         childCtx,
         resolvedTemplates,
         templateFileContext,
         nextSeen,
+        tierOverride,
       );
       mergeCalcResults(calc, { ...childCalc, effects: inheritEffectContext(childCalc.effects ?? [], { trigger }) });
     }
@@ -1103,25 +1119,8 @@ function asRecord(value: unknown): AnyRecord | null {
     : null;
 }
 
-function isPlainObject(value: unknown): value is AnyRecord {
-  return value != null && typeof value === "object" && !Array.isArray(value);
-}
-
 function deepClone<T>(value: T): T {
   return JSON.parse(JSON.stringify(value));
-}
-
-function deepMergeRecords(base: AnyRecord, override: AnyRecord): AnyRecord {
-  const output = deepClone(base);
-  for (const [key, value] of Object.entries(override)) {
-    const existing = output[key];
-    if (isPlainObject(existing) && isPlainObject(value)) {
-      output[key] = deepMergeRecords(existing, value);
-    } else {
-      output[key] = deepClone(value);
-    }
-  }
-  return output;
 }
 
 /**

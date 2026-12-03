@@ -285,9 +285,6 @@ export function computeCleaveMatrix(
     breedMap.set((b as Record<string, unknown>).id as string, adapted);
   }
 
-  // Pre-build buff stack (sustained scenario)
-  const buffStack = assembleBuildBuffStack(build as never, index as never, { health_state: "full" });
-
   const weaponResults: unknown[] = [];
 
   for (let slot = 0; slot < (build.weapons ?? []).length; slot++) {
@@ -301,6 +298,9 @@ export function computeCleaveMatrix(
     const templateName = entityId.split(".").pop()!;
     const actionMap = actionMapByTemplate.get(templateName);
     if (!actionMap) continue;
+
+    // Sustained-scenario stack for this weapon: its own slot is the wielded one.
+    const buffStack = assembleBuildBuffStack(build as never, index as never, { health_state: "full" }, slot);
 
     const actionResults: unknown[] = [];
 
@@ -340,7 +340,7 @@ export function computeCleaveMatrix(
           const result = simulateCleave({
             cleaveBudget,
             targets: resolvedTargets,
-            computeDamageForTarget: (target, _index) => {
+            computeDamageForTarget: (target, targetPosition) => {
               const hitResult = computeHit({
                 profile: profile as never,
                 hitZone: "torso",
@@ -350,6 +350,7 @@ export function computeCleaveMatrix(
                 buffStack,
                 quality,
                 distance: 0,
+                targetIndex: targetPosition + 1,
                 constants: calcData.constants as never,
               });
               return hitResult.damage;

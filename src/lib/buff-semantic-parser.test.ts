@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import { strict as assert } from "node:assert";
-import { extractEffects, extractTiers, resolveTemplateChain, extractTalentBuffLinks } from "./buff-semantic-parser.js";
+import { applyTraitTierOverride, extractEffects, extractTiers, resolveTemplateChain, extractTalentBuffLinks } from "./buff-semantic-parser.js";
 
 describe("extractEffects", () => {
   it("extracts flat stat_buffs with literal magnitudes", () => {
@@ -190,6 +190,37 @@ describe("extractTiers", () => {
     assert.equal(tiers[0].effects[0].type, "stat_buff");
     assert.equal(tiers[0].effects[1].type, "conditional_stat_buff");
     assert.equal(tiers[3].effects[1].magnitude, 0.15);
+  });
+
+  it("replaces the template's conditional value with the tier value instead of adding to it", () => {
+    // buff.lua:704-708, 742-746: a tier stat_buffs value overrides the same
+    // stat in the template's conditional_stat_buffs; the condition stays.
+    const baseTemplate = {
+      class_name: "buff",
+      conditional_stat_buffs: { "stat_buffs.damage_vs_electrocuted": 0.5 },
+      conditional_stat_buffs_func: { $ref: "ConditionalFunctions.is_item_slot_wielded" },
+    };
+    const tierData = [
+      { stat_buffs: { "stat_buffs.damage_vs_electrocuted": 0.1 } },
+      { stat_buffs: { "stat_buffs.damage_vs_electrocuted": 0.25 } },
+    ];
+    const tiers = extractTiers(tierData, new Map(), {}, baseTemplate);
+    assert.deepEqual(
+      tiers.map((tier) => tier.effects.map(({ stat, magnitude, type, condition }) => ({ stat, magnitude, type, condition }))),
+      [
+        [{ stat: "damage_vs_electrocuted", magnitude: 0.1, type: "conditional_stat_buff", condition: "wielded" }],
+        [{ stat: "damage_vs_electrocuted", magnitude: 0.25, type: "conditional_stat_buff", condition: "wielded" }],
+      ],
+    );
+  });
+
+  it("lets a tier's own conditional_stat_buffs table replace the template's", () => {
+    // stepped crit-on-ammo traits: the tier table drops the template's stat (buff.lua:742-743).
+    const merged = applyTraitTierOverride(
+      { conditional_stat_buffs: { "stat_buffs.ranged_critical_strike_chance": 0.05 } },
+      { conditional_stat_buffs: { "stat_buffs.critical_strike_chance": 0.0045 } },
+    );
+    assert.deepEqual(merged.conditional_stat_buffs, { "stat_buffs.critical_strike_chance": 0.0045 });
   });
 });
 

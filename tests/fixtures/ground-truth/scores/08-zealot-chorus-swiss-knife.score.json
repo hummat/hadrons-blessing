@@ -3,8 +3,8 @@
   "class": "zealot",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 32,
-  "letter_grade": "A",
+  "composite_score": 30,
+  "letter_grade": "B",
   "weapons": [
     {
       "name": "Catachan Mk VI Combat Blade",
@@ -182,33 +182,33 @@
       ]
     },
     "breakpoint_relevance": {
-      "score": 3,
+      "score": 1,
       "breakdown": [
         {
           "label": "One-shot Rager head",
           "met": false,
-          "best_htk": 2,
+          "best_htk": 5,
           "max_hits": 1,
           "weight": "high"
         },
         {
           "label": "Two-hit Rager body",
           "met": false,
-          "best_htk": 3,
+          "best_htk": 7,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 4,
+          "best_htk": 10,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "One-shot Trapper",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 2,
           "max_hits": 1,
           "weight": "medium"
         },
@@ -221,42 +221,42 @@
         },
         {
           "label": "One-shot Bomber body",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 2,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Horde one-shot body",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 2,
           "max_hits": 1,
           "weight": "medium"
         },
         {
           "label": "Three-hit Mauler",
-          "met": true,
-          "best_htk": 2,
+          "met": false,
+          "best_htk": 6,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
-          "met": true,
-          "best_htk": 2,
+          "met": false,
+          "best_htk": 7,
           "max_hits": 2,
           "weight": "low"
         },
         {
           "label": "One-shot Sniper",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 2,
           "max_hits": 1,
           "weight": "low"
         }
       ],
       "explanations": [
-        "7/10 breakpoints met (weighted 11/20)",
+        "1/10 breakpoints met (weighted 2/20)",
         "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
       ]
     },
@@ -279,22 +279,22 @@
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 2,
-            "auric_htk": 2,
+            "damnation_htk": 5,
+            "auric_htk": 6,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 3,
-            "auric_htk": 3,
+            "damnation_htk": 7,
+            "auric_htk": 9,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 4,
-            "auric_htk": 5,
+            "damnation_htk": 10,
+            "auric_htk": 14,
             "damnation_met": false,
             "auric_met": false
           }
