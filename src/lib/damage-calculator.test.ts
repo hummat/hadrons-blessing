@@ -1096,6 +1096,61 @@ describe("assembleBuildBuffStack", () => {
     approx(stack.additive_sum, 1.15);
   });
 
+  it("keeps non-damage stats such as flat toughness out of additive_sum", () => {
+    const mockIndex = {
+      entities: new Map([
+        ["shared.stat_node.toughness_boost", { kind: "stat_node", domain: "shared", internal_name: "base_toughness_node_buff" }],
+        ["zealot.talent.base_toughness_node_buff_medium_2", {
+          kind: "talent", domain: "zealot", internal_name: "base_toughness_node_buff_medium_2",
+          calc: { effects: [{ stat: "toughness", magnitude: 15, type: "stat_buff" }] },
+        }],
+        ["t.talent.dmg", { calc: { effects: [{ stat: "melee_damage", magnitude: 0.1, type: "stat_buff" }] } }],
+      ]),
+      edges: [],
+    };
+    const build = {
+      class: { canonical_entity_id: "shared.class.zealot", resolution_status: "resolved" },
+      talents: [
+        { canonical_entity_id: "shared.stat_node.toughness_boost", resolution_status: "resolved" },
+        { canonical_entity_id: "t.talent.dmg", resolution_status: "resolved" },
+      ],
+      weapons: [],
+      curios: [],
+    };
+    const stack = assembleBuildBuffStack(build, mockIndex, {});
+    approx(stack.additive_sum, 1.1);
+  });
+
+  it("maps repeated stat-node picks onto the class's own tree nodes in name order", () => {
+    const talent = (domain: string, name: string, magnitude: number) => [
+      `${domain}.talent.${name}`,
+      { kind: "talent", domain, internal_name: name, calc: { effects: [{ stat: "melee_damage", magnitude, type: "stat_buff" }] } },
+    ] as const;
+    const mockIndex = {
+      entities: new Map([
+        ["shared.stat_node.melee_damage_boost", { kind: "stat_node", domain: "shared", internal_name: "base_melee_damage_node_buff" }],
+        // Another class's node and a longer-named lookalike must never be picked.
+        talent("veteran", "base_melee_damage_node_buff_high_1", 1.0),
+        talent("zealot", "base_melee_damage_node_buffed_extra", 2.0),
+        // Inserted out of name order: medium_4 first, medium_1 second.
+        talent("zealot", "base_melee_damage_node_buff_medium_4", 0.04),
+        talent("zealot", "base_melee_damage_node_buff_medium_1", 0.01),
+      ]),
+      edges: [],
+    };
+    const pick = { canonical_entity_id: "shared.stat_node.melee_damage_boost", resolution_status: "resolved" };
+    const build = (picks: number) => ({
+      class: { canonical_entity_id: "shared.class.zealot", resolution_status: "resolved" },
+      talents: Array.from({ length: picks }, () => pick),
+      weapons: [],
+      curios: [],
+    });
+    approx(assembleBuildBuffStack(build(1), mockIndex, {}).additive_sum, 1.01);
+    approx(assembleBuildBuffStack(build(2), mockIndex, {}).additive_sum, 1.05);
+    // A third pick has no zealot node left to stand for.
+    approx(assembleBuildBuffStack(build(3), mockIndex, {}).additive_sum, 1.05);
+  });
+
   it("excludes conditional effects when flag is not set", () => {
     const mockIndex = {
       entities: new Map([

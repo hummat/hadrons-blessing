@@ -832,6 +832,66 @@ const INDIVIDUAL_STATS = new Set([
 ]);
 
 /**
+ * Attacker stats that `_calculate_damage_buff` sums into `damage_stat_buffs`
+ * (damage_calculation.lua:239-530). Left out: stats scaled by runtime state
+ * (`critical_strike_chance_to_damage_convert`, `stagger_count_damage`),
+ * per-breed `damage_vs_<breed>` stats, damage-profile `stat_buffs`, and
+ * companion-only stats. Any other stat (toughness, stamina, movement speed, ...)
+ * plays no part in the damage formula and must not reach `additive_sum`.
+ */
+const ADDITIVE_DAMAGE_STATS = new Set([
+  "damage",
+  "damage_near",
+  "damage_far",
+  "ranged_damage_far",
+  "melee_damage",
+  "first_target_melee_damage_modifier",
+  "melee_heavy_damage",
+  "melee_fully_charged_damage",
+  "ranged_damage",
+  "weapon_special_damage",
+  "fully_charged_damage",
+  "damage_vs_elites",
+  "melee_heavy_damage_vs_elites",
+  "damage_vs_specials",
+  "damage_vs_electrocuted",
+  "damage_vs_burning",
+  "damage_vs_bleeding",
+  "damage_vs_horde",
+  "damage_vs_healthy",
+  "damage_vs_ogryn",
+  "ranged_damage_vs_ogryn",
+  "damage_vs_ogryn_and_monsters",
+  "damage_vs_captains",
+  "ranged_damage_vs_captains",
+  "damage_vs_monsters",
+  "ranged_damage_vs_monsters",
+  "damage_vs_unaggroed",
+  "damage_vs_nonthreat",
+  "damage_vs_suppressed",
+  "damage_vs_staggered",
+  "damage_vs_heavy_staggered",
+  "damage_vs_medium_staggered",
+  "force_weapon_damage",
+  "psyker_throwing_knives_damage_multiplier",
+  "force_staff_single_target_damage",
+  "force_staff_secondary_damage",
+  "force_staff_melee_damage",
+  "shout_damage",
+  "smite_damage",
+  "chain_lightning_damage",
+  "warp_damage",
+  "finesse_ability_multiplier",
+  "ogryn_friendly_rock_damage_modifier",
+]);
+
+function lastTierOrEffects(calc: EntityCalc | undefined): EntityCalcEffect[] | null {
+  if (calc?.effects && calc.effects.length > 0) return calc.effects;
+  if (calc?.tiers && calc.tiers.length > 0) return calc.tiers[calc.tiers.length - 1].effects ?? [];
+  return null;
+}
+
+/**
  * Checks whether a conditional effect is active given the current flags.
  */
 function isConditionActive(
@@ -947,6 +1007,8 @@ export function assembleBuildBuffStack(build: Build, index: EntityIndex, flags?:
   let multiplicativeProduct = 1;
   let targetModifier = 1;
   const individualStats: Record<string, number> = {};
+  const statNodeTalents = new Map<string, Entity[]>();
+  const statNodePicks = new Map<string, number>();
 
   for (const entityId of entityIds) {
     const entity = entities.get(entityId);
@@ -973,24 +1035,22 @@ export function assembleBuildBuffStack(build: Build, index: EntityIndex, flags?:
         }
       }
     } else if (entity.kind === "stat_node" && entity.internal_name && classDomain) {
-      const prefix = entity.internal_name;
-      for (const [_id, e] of entities) {
-        if (
-          e.domain === classDomain &&
-          e.kind === "talent" &&
-          e.internal_name?.startsWith(prefix)
-        ) {
-          if (e.calc?.effects && e.calc.effects.length > 0) {
-            effects = e.calc.effects;
-            break;
-          }
-          if (e.calc?.tiers && e.calc.tiers.length > 0) {
-            const lastTier = e.calc.tiers[e.calc.tiers.length - 1];
-            effects = lastTier.effects ?? [];
-            break;
-          }
-        }
+      // A shared stat node stands for the class's own tree nodes whose talent
+      // name extends its prefix (e.g. base_toughness_node_buff ->
+      // base_toughness_node_buff_medium_2). The Nth pick of a stat node maps
+      // to the Nth such talent in name order; picks beyond what the class tree
+      // offers have no node and contribute nothing.
+      const prefix = `${entity.internal_name}_`;
+      let candidates = statNodeTalents.get(prefix);
+      if (!candidates) {
+        candidates = [...entities.values()]
+          .filter((e) => e.domain === classDomain && e.kind === "talent" && e.internal_name?.startsWith(prefix))
+          .sort((a, b) => (a.internal_name! < b.internal_name! ? -1 : a.internal_name! > b.internal_name! ? 1 : 0));
+        statNodeTalents.set(prefix, candidates);
       }
+      const pick = statNodePicks.get(prefix) ?? 0;
+      statNodePicks.set(prefix, pick + 1);
+      effects = lastTierOrEffects(candidates[pick]?.calc) ?? [];
     }
 
     for (const effect of effects) {
@@ -1037,7 +1097,7 @@ export function assembleBuildBuffStack(build: Build, index: EntityIndex, flags?:
         multiplicativeProduct *= 1 + effectiveMagnitude;
       } else if (TARGET_MULTIPLIER_STATS.has(stat)) {
         targetModifier *= 1 + effectiveMagnitude;
-      } else {
+      } else if (ADDITIVE_DAMAGE_STATS.has(stat)) {
         additiveSum += effectiveMagnitude;
       }
     }
