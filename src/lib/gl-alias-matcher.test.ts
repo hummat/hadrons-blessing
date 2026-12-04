@@ -187,7 +187,7 @@ describe("matchCorpusEntry", () => {
         normalized_label: "focused cooling",
         description: "+60% Heat generation on Critical Hit.",
         weapon_type_labels: ["Plasma Gun"],
-        expected: "shared.name_family.blessing.gets_hot",
+        expected: "shared.name_family.blessing.focused_cooling",
       },
       {
         raw_label: "Bladed Momentum",

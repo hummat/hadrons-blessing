@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import {
   extractBuildFromHtml,
   parseItemCardLines,
+  normalizeScrapedClass,
   postProcessTalentNodes,
   slugToName,
   validateRawScrape,
@@ -49,6 +50,15 @@ describe("slugToName", () => {
   it("keeps known special-case Games Lantern names readable", () => {
     assert.equal(slugToName("scriers-gaze"), "Scrier's Gaze");
     assert.equal(slugToName("marksmans-focus"), "Marksman's Focus");
+  });
+});
+
+describe("normalizeScrapedClass", () => {
+  it("drops the archetype suffix GL now puts in base-class model images", () => {
+    assert.equal(normalizeScrapedClass("zealot preacher"), "zealot");
+    assert.equal(normalizeScrapedClass("ogryn skullbreaker"), "ogryn");
+    assert.equal(normalizeScrapedClass("hive scum"), "hive scum");
+    assert.equal(normalizeScrapedClass("arbites"), "arbites");
   });
 });
 

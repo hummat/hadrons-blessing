@@ -1,9 +1,9 @@
 {
-  "title": "BONKtide Havoc 40 by NRGaa",
+  "title": "BONKtide [Cruncher&Branx] Havoc 40 by NRGaa",
   "class": "ogryn",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 30,
+  "composite_score": 29,
   "letter_grade": "B",
   "weapons": [
     {
@@ -45,17 +45,17 @@
       }
     },
     {
-      "name": "Achlys Mk II Heavy Stubber",
+      "name": "Foe-Rend Mk V Ripper Gun",
       "slot": "ranged",
-      "canonical_entity_id": "shared.weapon.ogryn_heavystubber_p2_m3",
-      "internal_name": "ogryn_heavystubber_p2_m3",
-      "weapon_family": "ogryn_heavystubber_p2",
+      "canonical_entity_id": "shared.weapon.ogryn_rippergun_p1_m2",
+      "internal_name": "ogryn_rippergun_p1_m2",
+      "weapon_family": "ogryn_rippergun_p1",
       "resolution_source": "ground_truth",
       "perks": {
         "score": 5,
         "perks": [
           {
-            "name": "Damage (Flak Armoured)",
+            "name": "Damage (Maniacs)",
             "tier": 4,
             "value": 0.25
           },
@@ -70,14 +70,14 @@
         "valid": true,
         "blessings": [
           {
-            "name": "Opening Salvo",
+            "name": "Blaze Away",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_ogryn_heavystubber_p2_power_bonus_on_first_shot"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_ogryn_rippergun_p1_power_bonus_on_continuous_fire"
           },
           {
-            "name": "Surgical",
+            "name": "Inspiring Barrage",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_ogryn_heavystubber_p2_crit_chance_based_on_aim_time"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_ogryn_rippergun_p1_toughness_on_continuous_fire"
           }
         ]
       }
@@ -117,9 +117,9 @@
         "rating": "optimal"
       },
       {
-        "name": "DR vs Gunners",
+        "name": "Combat Ability Regen",
         "tier": 4,
-        "rating": "optimal"
+        "rating": "good"
       },
       {
         "name": "Revive Speed",
@@ -127,19 +127,19 @@
         "rating": "good"
       },
       {
-        "name": "Toughness",
+        "name": "Health",
         "tier": 4,
-        "rating": "optimal"
-      },
-      {
-        "name": "Toughness",
-        "tier": 4,
-        "rating": "optimal"
+        "rating": "good"
       },
       {
         "name": "DR vs Gunners",
         "tier": 4,
         "rating": "optimal"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
       },
       {
         "name": "Revive Speed",
@@ -152,14 +152,14 @@
     "blessing_synergy": {
       "score": 5,
       "breakdown": {
-        "blessing_edges": 20,
+        "blessing_edges": 26,
         "blessing_count": 4,
-        "edges_per_blessing": 5,
+        "edges_per_blessing": 6.5,
         "blessing_blessing_edges": 1,
         "orphaned_blessings": 1
       },
       "explanations": [
-        "Blessings with synergy edges: Thrust, Headtaker, Surgical",
+        "Blessings with synergy edges: Thrust, Headtaker, Blaze Away",
         "1 blessing-blessing edge(s) +0.5",
         "1 blessing(s) participate in no synergy edges (-1 each)"
       ]
@@ -167,18 +167,18 @@
     "talent_coherence": {
       "score": 5,
       "breakdown": {
-        "talent_edges": 16,
-        "talent_count": 26,
-        "measurable_talent_count": 11,
-        "edges_per_talent": 1.455,
+        "talent_edges": 39,
+        "talent_count": 27,
+        "measurable_talent_count": 17,
+        "edges_per_talent": 2.294,
         "graph_isolated_count": 0,
-        "concentration": 0.1,
+        "concentration": 0.08,
         "penalties": 0,
         "bonuses": 0.5
       },
       "explanations": [
-        "High stat concentration (0.100) +0.5",
-        "15 talent(s) without calc data excluded from isolation penalty"
+        "High stat concentration (0.080) +0.5",
+        "10 talent(s) without calc data excluded from isolation penalty"
       ]
     },
     "breakpoint_relevance": {
@@ -261,12 +261,12 @@
       ]
     },
     "role_coverage": {
-      "score": 4,
+      "score": 3,
       "breakdown": {
-        "active_families": 7,
+        "active_families": 6,
         "total_families": 11,
         "coverage_gaps": [],
-        "slot_balance_ratio": 0.6875
+        "slot_balance_ratio": 0.6
       },
       "explanations": []
     },
@@ -308,19 +308,19 @@
     "survivability": {
       "score": 2,
       "breakdown": {
-        "score_index": 1.293,
-        "effective_hp_ratio": 1.085,
-        "state_toughness_ratio": 1.699,
-        "recovery_ratio": 1.301,
-        "effective_hp": 1112.42,
+        "score_index": 1.318,
+        "effective_hp_ratio": 1.141,
+        "state_toughness_ratio": 1.793,
+        "recovery_ratio": 1.2,
+        "effective_hp": 1169.08,
         "baseline_effective_hp": 1025,
         "coherency_one_ally_ratio": 1,
-        "melee_kill_recovery_ratio": 1.301
+        "melee_kill_recovery_ratio": 1.2
       },
       "explanations": [
-        "Effective HP x1.09 vs class baseline",
-        "Movement toughness x1.70 from dodge/slide states",
-        "Recovery x1.30 from coherency or melee-kill sustain"
+        "Effective HP x1.14 vs class baseline",
+        "Movement toughness x1.79 from dodge/slide states",
+        "Recovery x1.20 from coherency or melee-kill sustain"
       ]
     }
   },

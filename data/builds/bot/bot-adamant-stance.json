@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title": "Bot Arbites - Nuncio-Aquila + Unleashed Brutality + Branx Mk VI Shock Maul and Suppression Shield + Agripinaa Mk VII Combat Shotgun",
+  "title": "Bot Arbites - Castigator's Stance + Go Get 'Em! + Branx Mk III Arbites Shock Maul + Exaction Mk III Exterminator Shotgun",
   "class": {
     "raw_label": "Arbitrator",
     "canonical_entity_id": "shared.class.adamant",
@@ -10,16 +10,16 @@
     "source_kind": "curated",
     "source_url": "https://github.com/hummat/BetterBots",
     "author": "BetterBots",
-    "scraped_at": "2026-12-03T20:08:19.498Z"
+    "scraped_at": "2026-12-04T07:27:38.161Z"
   },
   "ability": {
-    "raw_label": "Nuncio-Aquila",
-    "canonical_entity_id": "arbites.ability.adamant_area_buff_drone_improved",
+    "raw_label": "Castigator's Stance",
+    "canonical_entity_id": "arbites.ability.adamant_stance",
     "resolution_status": "resolved"
   },
   "blitz": {
-    "raw_label": "Voltaic Shock Mine",
-    "canonical_entity_id": "arbites.ability.adamant_shock_mine",
+    "raw_label": "Remote Detonation",
+    "canonical_entity_id": "arbites.ability.adamant_whistle",
     "resolution_status": "resolved"
   },
   "aura": {
@@ -28,21 +28,11 @@
     "resolution_status": "resolved"
   },
   "keystone": {
-    "raw_label": "Unleashed Brutality",
-    "canonical_entity_id": "arbites.keystone.adamant_companion_focus_elite",
+    "raw_label": "Go Get 'Em!",
+    "canonical_entity_id": "arbites.keystone.adamant_companion_focus_ranged",
     "resolution_status": "resolved"
   },
   "talents": [
-    {
-      "raw_label": "Man and Cyber-Mastiff",
-      "canonical_entity_id": "arbites.talent.adamant_toughness_regen_near_companion",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Withering Fire",
-      "canonical_entity_id": "arbites.talent.adamant_damage_after_reloading",
-      "resolution_status": "resolved"
-    },
     {
       "raw_label": "Up Close",
       "canonical_entity_id": "arbites.talent.adamant_close_kills_restore_toughness",
@@ -54,23 +44,23 @@
       "resolution_status": "resolved"
     },
     {
+      "raw_label": "Voltaic Mandibles Augment",
+      "canonical_entity_id": "arbites.talent.adamant_dog_attacks_electrocute",
+      "resolution_status": "resolved"
+    },
+    {
       "raw_label": "Walk It Off",
       "canonical_entity_id": "arbites.talent.adamant_stamina_spent_replenish_toughness",
       "resolution_status": "resolved"
     },
     {
+      "raw_label": "True Grit",
+      "canonical_entity_id": "arbites.talent.adamant_limit_dmg_taken_from_hits",
+      "resolution_status": "resolved"
+    },
+    {
       "raw_label": "Arbitrator Armour",
       "canonical_entity_id": "arbites.talent.adamant_armor",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Ammo Belt",
-      "canonical_entity_id": "arbites.talent.adamant_ammo_belt",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Suppression Protocols",
-      "canonical_entity_id": "arbites.talent.adamant_hitting_multiple_gives_tdr",
       "resolution_status": "resolved"
     },
     {
@@ -94,13 +84,38 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Shield Plates",
-      "canonical_entity_id": "arbites.talent.adamant_shield_plates",
+      "raw_label": "Zealous Dedication",
+      "canonical_entity_id": "arbites.talent.adamant_crit_chance_on_kill",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Zealous Dedication",
-      "canonical_entity_id": "arbites.talent.adamant_crit_chance_on_kill",
+      "raw_label": "Prosecution Blow",
+      "canonical_entity_id": "arbites.talent.adamant_crits_rend",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "No Escape",
+      "canonical_entity_id": "arbites.talent.adamant_elite_special_kills_offensive_boost",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Weight of the Lex",
+      "canonical_entity_id": "arbites.talent.adamant_heavy_attacks_increase_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Street Smarts",
+      "canonical_entity_id": "arbites.talent.adamant_dodge_improvement",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Monstrosity Hunter",
+      "canonical_entity_id": "arbites.talent.adamant_monster_hunter",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "The Emperor's Fist",
+      "canonical_entity_id": "arbites.talent.adamant_first_melee_hit_increased_damage",
       "resolution_status": "resolved"
     },
     {
@@ -109,38 +124,23 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Suppression Force",
-      "canonical_entity_id": "arbites.talent.adamant_staggered_enemies_deal_less_damage",
-      "resolution_status": "resolved"
-    },
-    {
       "raw_label": "Concussive",
       "canonical_entity_id": "arbites.talent.adamant_melee_weakspot_hits_count_as_stagger",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Target the Weak",
-      "canonical_entity_id": "arbites.talent.adamant_staggering_enemies_take_more_damage",
+      "raw_label": "Canine Morale",
+      "canonical_entity_id": "arbites.talent.adamant_pinning_dog_kills_buff_allies",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Inspiring Recitation",
-      "canonical_entity_id": "arbites.talent_modifier.adamant_drone_buff_talent",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Fear of Justice",
-      "canonical_entity_id": "arbites.talent_modifier.adamant_drone_debuff_talent",
+      "raw_label": "Writ of Execution",
+      "canonical_entity_id": "arbites.talent_modifier.adamant_stance_elite_kills_stack_damage",
       "resolution_status": "resolved"
     },
     {
       "raw_label": "Malocator",
       "canonical_entity_id": "arbites.talent_modifier.adamant_execution_order_cdr",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "No Lenience",
-      "canonical_entity_id": "arbites.talent_modifier.adamant_execution_order_rending",
       "resolution_status": "resolved"
     },
     {
@@ -163,21 +163,11 @@
     {
       "slot": "melee",
       "name": {
-        "raw_label": "Branx Mk VI Shock Maul and Suppression Shield",
-        "canonical_entity_id": "shared.weapon.powermaul_shield_p1_m1",
+        "raw_label": "Branx Mk III Arbites Shock Maul",
+        "canonical_entity_id": "shared.weapon.powermaul_p2_m1",
         "resolution_status": "resolved"
       },
       "perks": [
-        {
-          "raw_label": "+25% Damage (Maniacs)",
-          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_berserker_damage",
-          "resolution_status": "resolved",
-          "value": {
-            "min": 0.25,
-            "max": 0.25,
-            "unit": "percent"
-          }
-        },
         {
           "raw_label": "+25% Damage (Carapace)",
           "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
@@ -187,17 +177,27 @@
             "max": 0.25,
             "unit": "percent"
           }
+        },
+        {
+          "raw_label": "+25% Damage (Unyielding)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_resistant_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
         }
       ],
       "blessings": [
         {
-          "raw_label": "High Voltage",
-          "canonical_entity_id": "shared.name_family.blessing.high_voltage",
+          "raw_label": "Execution",
+          "canonical_entity_id": "shared.name_family.blessing.execution",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Confident Strike",
-          "canonical_entity_id": "shared.name_family.blessing.confident_strike",
+          "raw_label": "High Voltage",
+          "canonical_entity_id": "shared.name_family.blessing.high_voltage",
           "resolution_status": "resolved"
         }
       ]
@@ -205,21 +205,11 @@
     {
       "slot": "ranged",
       "name": {
-        "raw_label": "Agripinaa Mk VII Combat Shotgun",
-        "canonical_entity_id": "shared.weapon.shotgun_p1_m2",
+        "raw_label": "Exaction Mk III Exterminator Shotgun",
+        "canonical_entity_id": "shared.weapon.shotgun_p4_m1",
         "resolution_status": "resolved"
       },
       "perks": [
-        {
-          "raw_label": "+25% Damage (Maniacs)",
-          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
-          "resolution_status": "resolved",
-          "value": {
-            "min": 0.25,
-            "max": 0.25,
-            "unit": "percent"
-          }
-        },
         {
           "raw_label": "+25% Damage (Flak Armoured)",
           "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
@@ -229,17 +219,27 @@
             "max": 0.25,
             "unit": "percent"
           }
+        },
+        {
+          "raw_label": "+25% Damage (Maniacs)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
         }
       ],
       "blessings": [
         {
-          "raw_label": "Full Bore",
-          "canonical_entity_id": "shared.name_family.blessing.full_bore",
+          "raw_label": "Deathspitter",
+          "canonical_entity_id": "shared.name_family.blessing.deathspitter",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Fire Frenzy",
-          "canonical_entity_id": "shared.name_family.blessing.fire_frenzy",
+          "raw_label": "Execution",
+          "canonical_entity_id": "shared.name_family.blessing.execution",
           "resolution_status": "resolved"
         }
       ]
@@ -264,13 +264,13 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "raw_label": "+6-12% Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+6-12% Stamina Regeneration",
-          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
+          "raw_label": "+6-12% Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
           "resolution_status": "resolved"
         }
       ]
@@ -293,13 +293,13 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "raw_label": "+6-12% Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+6-12% Stamina Regeneration",
-          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
           "resolution_status": "resolved"
         }
       ]
@@ -322,13 +322,13 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "raw_label": "+6-12% Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+6-12% Stamina Regeneration",
-          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
           "resolution_status": "resolved"
         }
       ]

@@ -232,10 +232,26 @@ describe("scoreBlessings", () => {
     const result = scoreBlessings(weapon);
     assert.ok(result.blessings[0].internal != null, "internal should be populated");
     assert.ok(
-      result.blessings[0].internal.includes("crit_chance_scaled_on_heat"),
-      `expected internal to contain crit_chance_scaled_on_heat, got ${result.blessings[0].internal}`
+      result.blessings[0].internal.includes("power_bonus_scaled_on_heat"),
+      `expected internal to contain power_bonus_scaled_on_heat, got ${result.blessings[0].internal}`
     );
   });
+
+  // GL names verified against https://darktide.gameslantern.com/blessings/gets-hot;
+  // traits in weapon_traits_bespoke_plasmagun_p1.lua:201,257,300 and
+  // weapon_traits_bespoke_boltpistol_p1.lua:128,428 (e46b892).
+  for (const [weaponName, blessingName, traitSuffix] of [
+    ["boltpistol_p1_m1", "Lethal Proximity", "weapon_trait_bespoke_boltpistol_p1_close_explosion"],
+    ["boltpistol_p1_m1", "Deadly Accurate", "weapon_trait_bespoke_boltpistol_p1_crit_weakspot_finesse"],
+    ["plasmagun_p1_m1", "Rising Heat", "weapon_trait_bespoke_plasmagun_p1_power_bonus_scaled_on_heat"],
+    ["plasmagun_p1_m1", "Gets Hot!", "weapon_trait_bespoke_plasmagun_p1_crit_chance_scaled_on_heat"],
+    ["plasmagun_p1_m1", "Focused Cooling", "weapon_trait_bespoke_plasmagun_p1_reduced_overheat_on_critical_strike"],
+  ]) {
+    it(`maps ${blessingName} on ${weaponName} to ${traitSuffix}`, () => {
+      const result = scoreBlessings({ name: weaponName, blessings: [{ name: blessingName, description: "..." }] });
+      assert.equal(result.blessings[0].internal?.split(".").pop(), traitSuffix);
+    });
+  }
 
   it("matches weapon internal names through ground-truth aliases", () => {
     const weapon = {

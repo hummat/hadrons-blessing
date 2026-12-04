@@ -10,7 +10,7 @@
     "source_kind": "gameslantern",
     "source_url": "https://darktide.gameslantern.com/builds/9ede2ba5-850b-41d0-9325-4f42cddf9836/spicys-meta-havoc-40-zealot",
     "author": "randomspicy",
-    "scraped_at": "2026-03-31T23:10:05.903Z"
+    "scraped_at": "2026-12-03T22:27:44.133Z"
   },
   "ability": {
     "raw_label": "Chorus of Spiritual Fortitude",
@@ -64,6 +64,11 @@
       "resolution_status": "resolved"
     },
     {
+      "raw_label": "Restoring Faith",
+      "canonical_entity_id": "zealot.talent.zealot_heal_part_of_damage_taken",
+      "resolution_status": "resolved"
+    },
+    {
       "raw_label": "Duellist",
       "canonical_entity_id": "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge",
       "resolution_status": "resolved"
@@ -76,16 +81,6 @@
     {
       "raw_label": "Ecclesiarchs Call",
       "canonical_entity_id": "zealot.talent_modifier.zealot_channel_grants_damage",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Holy Revenant",
-      "canonical_entity_id": "zealot.talent_modifier.zealot_resist_death_heal",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Thy Wrath Be Swift",
-      "canonical_entity_id": "zealot.talent.zealot_damage_boosts_movement",
       "resolution_status": "resolved"
     },
     {
@@ -124,23 +119,18 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Melee Damage Boost 2",
+      "raw_label": "Melee Damage Boost 0e0cbc5b",
       "canonical_entity_id": "shared.stat_node.melee_damage_boost",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Toughness Damage Reduction 2",
+      "raw_label": "Toughness Damage Reduction F19a0ccc",
       "canonical_entity_id": "shared.stat_node.toughness_damage_reduction",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Melee Damage Boost 8",
+      "raw_label": "Melee Damage Boost Cae861f3",
       "canonical_entity_id": "shared.stat_node.melee_damage_boost",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Toughness Boost",
-      "canonical_entity_id": "shared.stat_node.toughness_boost",
       "resolution_status": "resolved"
     },
     {
@@ -154,13 +144,23 @@
       "resolution_status": "resolved"
     },
     {
+      "raw_label": "Hubris",
+      "canonical_entity_id": "zealot.talent.zealot_weakspot_damage_reduction",
+      "resolution_status": "resolved"
+    },
+    {
       "raw_label": "Prime Target",
       "canonical_entity_id": "zealot.talent.zealot_elite_kills_empowers",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Against the Odds",
-      "canonical_entity_id": "zealot.talent.zealot_offensive_vs_many",
+      "raw_label": "Holy Revenant",
+      "canonical_entity_id": "zealot.talent_modifier.zealot_resist_death_heal",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Wait in Line",
+      "canonical_entity_id": "zealot.talent.zealot_reduced_damage_from_ranged",
       "resolution_status": "resolved"
     }
   ],

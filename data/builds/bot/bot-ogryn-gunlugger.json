@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "title": "Bot Ogryn - Point-Blank Barrage + Burst Limiter Override + \"Brunt's Basher\" Mk IIIb Bully Club + Achlys Mk VII Twin-Linked Heavy Stubber",
+  "class": {
+    "raw_label": "Ogryn",
+    "canonical_entity_id": "shared.class.ogryn",
+    "resolution_status": "resolved"
+  },
+  "provenance": {
+    "source_kind": "curated",
+    "source_url": "https://github.com/hummat/BetterBots",
+    "author": "BetterBots",
+    "scraped_at": "2026-12-04T07:27:38.161Z"
+  },
+  "ability": {
+    "raw_label": "Point-Blank Barrage",
+    "canonical_entity_id": "ogryn.ability.ogryn_special_ammo",
+    "resolution_status": "resolved"
+  },
+  "blitz": {
+    "raw_label": "Bombs Away!",
+    "canonical_entity_id": "ogryn.ability.ogryn_box_explodes",
+    "resolution_status": "resolved"
+  },
+  "aura": {
+    "raw_label": "Coward Culling",
+    "canonical_entity_id": "ogryn.aura.ogryn_damage_vs_suppressed_coherency",
+    "resolution_status": "resolved"
+  },
+  "keystone": {
+    "raw_label": "Burst Limiter Override",
+    "canonical_entity_id": "ogryn.keystone.ogryn_leadbelcher_no_ammo_chance",
+    "resolution_status": "resolved"
+  },
+  "talents": [
+    {
+      "raw_label": "The Best Defence",
+      "canonical_entity_id": "ogryn.talent.ogryn_multi_heavy_toughness",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Steady Grip",
+      "canonical_entity_id": "ogryn.talent.ogryn_toughness_while_bracing",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Furious",
+      "canonical_entity_id": "ogryn.talent.ogryn_more_hits_more_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Heavyweight",
+      "canonical_entity_id": "ogryn.talent.ogryn_ogryn_killer",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Reloaded and Ready",
+      "canonical_entity_id": "ogryn.talent.ogryn_reloading_grants_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Ammo Stash",
+      "canonical_entity_id": "ogryn.talent.ogryn_increased_ammo_reserve",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Mobile Emplacement",
+      "canonical_entity_id": "ogryn.talent.ogryn_bracing_reduces_damage_taken",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Bruiser",
+      "canonical_entity_id": "ogryn.talent.ogryn_ally_elite_kills_grant_cooldown",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Get Stuck In",
+      "canonical_entity_id": "ogryn.talent.ogryn_ally_movement_boost_on_ability",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Too Stubborn to Die",
+      "canonical_entity_id": "ogryn.talent.ogryn_toughness_on_low_health",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Massacre",
+      "canonical_entity_id": "ogryn.talent.ogryn_kills_grant_crit_chance",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Unstoppable Momentum",
+      "canonical_entity_id": "ogryn.talent.ogryn_movement_speed_after_ranged_kills",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Can't Hit Me...Again",
+      "canonical_entity_id": "ogryn.talent.ogryn_ranged_damage_immunity",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Fire Away",
+      "canonical_entity_id": "ogryn.talent.ogryn_explosions_burn",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Lucky Streak",
+      "canonical_entity_id": "ogryn.talent.ogryn_crit_damage_increase",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Frenzied Blows",
+      "canonical_entity_id": "ogryn.talent.ogryn_stacking_attack_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Concentrate",
+      "canonical_entity_id": "ogryn.talent.ogryn_drain_stamina_for_handling",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Keep Shooting",
+      "canonical_entity_id": "ogryn.talent.ogryn_reload_speed_on_empty",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Dedicated Practice",
+      "canonical_entity_id": "ogryn.talent.ogryn_wield_speed_increase",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Found Some More",
+      "canonical_entity_id": "ogryn.talent.ogryn_free_reload_after_ability",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Light 'em Up",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_special_ammo_fire_shots",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Bullet Bravado",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_ranged_stance_toughness_regen",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Maximum Firepower",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_leadbelcher_cooldown_reduction",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Good Shootin'",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_leadbelcher_crits",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Heat of Battle",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_blo_wield_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_toughness_damage_reduction_node_buff_medium_1",
+      "canonical_entity_id": "ogryn.talent.base_toughness_damage_reduction_node_buff_medium_1",
+      "resolution_status": "resolved"
+    }
+  ],
+  "weapons": [
+    {
+      "slot": "melee",
+      "name": {
+        "raw_label": "\"Brunt's Basher\" Mk IIIb Bully Club",
+        "canonical_entity_id": "shared.weapon.ogryn_club_p2_m3",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "+25% Damage (Flak Armoured)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+25% Damage (Carapace)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Confident Strike",
+          "canonical_entity_id": "shared.name_family.blessing.confident_strike",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Skullcrusher",
+          "canonical_entity_id": "shared.name_family.blessing.skullcrusher",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "slot": "ranged",
+      "name": {
+        "raw_label": "Achlys Mk VII Twin-Linked Heavy Stubber",
+        "canonical_entity_id": "shared.weapon.ogryn_heavystubber_p1_m3",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "+5% Critical Hit Chance",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_crit_chance",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.05,
+            "max": 0.05,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+25% Damage (Flak Armoured)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Overwhelming Fire",
+          "canonical_entity_id": "shared.name_family.blessing.consecutive_hits_increases_ranged_power",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Charmed Reload",
+          "canonical_entity_id": "shared.name_family.blessing.ammo_from_reserve_on_crit",
+          "resolution_status": "resolved"
+        }
+      ]
+    }
+  ],
+  "curios": [
+    {
+      "name": {
+        "raw_label": "Blessed Bullet (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "+13-17% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+2-5% Max Health",
+          "canonical_entity_id": "shared.gadget_trait.gadget_health_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+1-4% Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Blessed Bullet (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "+13-17% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+2-5% Max Health",
+          "canonical_entity_id": "shared.gadget_trait.gadget_health_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+1-4% Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Blessed Bullet (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "+13-17% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+2-5% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+5-20% Damage Resistance (Snipers)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_snipers",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+1-4% Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved"
+        }
+      ]
+    }
+  ]
+}

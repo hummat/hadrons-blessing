@@ -1,0 +1,332 @@
+{
+  "title": "Electro Shriek! Big Damage! Psyker's squishy? Just DELETE Everything!",
+  "class": "psyker",
+  "perk_optimality": 5,
+  "curio_efficiency": 4,
+  "composite_score": 33,
+  "letter_grade": "A",
+  "weapons": [
+    {
+      "name": "Covenant Mk VIII Blaze Force Greatsword",
+      "slot": "melee",
+      "canonical_entity_id": "shared.weapon.forcesword_2h_p1_m2",
+      "internal_name": "forcesword_2h_p1_m2",
+      "weapon_family": "forcesword_2h",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Infested)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Unarmoured)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Shred",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_forcesword_2h_p1_chained_hits_increases_crit_chance_parent"
+          },
+          {
+            "name": "Wrath",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_forcesword_2h_p1_chained_hits_increases_melee_cleave"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Nomanus Mk VI Electrokinetic Force Staff",
+      "slot": "ranged",
+      "canonical_entity_id": "shared.weapon.forcestaff_p3_m1",
+      "internal_name": "forcestaff_p3_m1",
+      "weapon_family": "forcestaff_p3",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Flak Armoured)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Unyielding)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Warp Nexus",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_forcestaff_p3_warp_charge_critical_strike_chance_bonus"
+          },
+          {
+            "name": "Warp Flurry",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_forcestaff_p3_faster_charge_on_chained_secondary_attacks_parent"
+          }
+        ]
+      }
+    }
+  ],
+  "curios": {
+    "score": 4,
+    "perks": [
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Max Stamina",
+        "tier": 4,
+        "rating": "neutral"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      }
+    ]
+  },
+  "qualitative": {
+    "blessing_synergy": {
+      "score": 5,
+      "breakdown": {
+        "blessing_edges": 25,
+        "blessing_count": 4,
+        "edges_per_blessing": 6.25,
+        "blessing_blessing_edges": 4,
+        "orphaned_blessings": 1
+      },
+      "explanations": [
+        "Blessings with synergy edges: Shred, Wrath, Warp Nexus",
+        "4 blessing-blessing edge(s) +0.5",
+        "1 blessing(s) participate in no synergy edges (-1 each)"
+      ]
+    },
+    "talent_coherence": {
+      "score": 5,
+      "breakdown": {
+        "talent_edges": 28,
+        "talent_count": 27,
+        "measurable_talent_count": 14,
+        "edges_per_talent": 2,
+        "graph_isolated_count": 1,
+        "concentration": 0.09,
+        "penalties": -0.5,
+        "bonuses": 0.5
+      },
+      "explanations": [
+        "1 measurable talent(s) participate in no synergy edges (-0.5 each)",
+        "High stat concentration (0.090) +0.5",
+        "13 talent(s) without calc data excluded from isolation penalty"
+      ]
+    },
+    "breakpoint_relevance": {
+      "score": 4,
+      "breakdown": [
+        {
+          "label": "One-shot Rager head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Rager body",
+          "met": false,
+          "best_htk": 3,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Crusher",
+          "met": false,
+          "best_htk": 3,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Trapper",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Hound",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Bomber body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Horde one-shot body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Three-hit Mauler",
+          "met": true,
+          "best_htk": 2,
+          "max_hits": 3,
+          "weight": "low"
+        },
+        {
+          "label": "Two-hit Bulwark",
+          "met": true,
+          "best_htk": 2,
+          "max_hits": 2,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Sniper",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "low"
+        }
+      ],
+      "explanations": [
+        "8/10 breakpoints met (weighted 14/20)",
+        "Missed high-priority: Two-hit Rager body, Two-hit Crusher"
+      ]
+    },
+    "role_coverage": {
+      "score": 5,
+      "breakdown": {
+        "active_families": 11,
+        "total_families": 11,
+        "coverage_gaps": [],
+        "slot_balance_ratio": 0.9090909090909091
+      },
+      "explanations": []
+    },
+    "difficulty_scaling": {
+      "score": 1,
+      "breakdown": {
+        "auric_met": 0,
+        "damnation_met": 1,
+        "total": 3,
+        "per_entry": [
+          {
+            "label": "One-shot Rager head",
+            "damnation_htk": 1,
+            "auric_htk": 2,
+            "damnation_met": true,
+            "auric_met": false
+          },
+          {
+            "label": "Two-hit Rager body",
+            "damnation_htk": 3,
+            "auric_htk": 3,
+            "damnation_met": false,
+            "auric_met": false
+          },
+          {
+            "label": "Two-hit Crusher",
+            "damnation_htk": 3,
+            "auric_htk": 4,
+            "damnation_met": false,
+            "auric_met": false
+          }
+        ]
+      },
+      "explanations": [
+        "High-priority: 1/3 at damnation, 0/3 at auric",
+        "Degrades at auric: One-shot Rager head"
+      ]
+    },
+    "survivability": {
+      "score": 4,
+      "breakdown": {
+        "score_index": 1.92,
+        "effective_hp_ratio": 1.375,
+        "state_toughness_ratio": 2.074,
+        "recovery_ratio": 2.856,
+        "effective_hp": 515.56,
+        "baseline_effective_hp": 375,
+        "coherency_one_ally_ratio": 1,
+        "melee_kill_recovery_ratio": 2.856
+      },
+      "explanations": [
+        "Effective HP x1.37 vs class baseline",
+        "Movement toughness x2.07 from dodge/slide states",
+        "Recovery x2.86 from coherency or melee-kill sustain"
+      ]
+    }
+  },
+  "bot_flags": [
+    "BOT:NO_DODGE",
+    "BOT:ABILITY_OK"
+  ]
+}

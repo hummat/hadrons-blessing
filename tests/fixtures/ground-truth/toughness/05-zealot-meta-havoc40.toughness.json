@@ -28,29 +28,36 @@
       "value": 0.85,
       "type": "stat_buff",
       "condition": null
+    },
+    {
+      "source_entity": "zealot.talent.zealot_weakspot_damage_reduction",
+      "stat": "damage_taken_multiplier",
+      "value": 0.85,
+      "type": "stat_buff",
+      "condition": null
     }
   ],
-  "total_dr": 0.541,
+  "total_dr": 0.6099,
   "max_toughness": 150,
-  "effective_toughness": 326.8,
+  "effective_toughness": 384.42,
   "health_pool": 440,
-  "effective_hp": 766.8,
+  "effective_hp": 824.42,
   "max_health_modifier": 0.1,
   "state_modifiers": {
     "dodging": {
       "tdr": 0.5,
-      "damage_multiplier": 0.2295,
-      "effective_toughness": 653.59
+      "damage_multiplier": 0.1951,
+      "effective_toughness": 768.84
     },
     "sliding": {
       "tdr": 0.5,
-      "damage_multiplier": 0.2295,
-      "effective_toughness": 653.59
+      "damage_multiplier": 0.1951,
+      "effective_toughness": 768.84
     },
     "sprinting": {
       "tdr": 0.5,
-      "damage_multiplier": 0.2295,
-      "effective_toughness": 653.59
+      "damage_multiplier": 0.1951,
+      "effective_toughness": 768.84
     }
   },
   "toughness_regen": {

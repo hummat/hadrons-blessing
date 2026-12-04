@@ -69,8 +69,9 @@
       "role": "elite-killer",
       "classes": ["veteran"],
       "blessings": {
-        "Rising Heat": { "internal": "crit_chance_scaled_on_heat", "t4": "+10% crit / +10% crit dmg" },
-        "Gets Hot!": { "internal": "reduced_overheat_on_critical_strike", "t4": "60% less heat on crit" },
+        "Rising Heat": { "internal": "power_bonus_scaled_on_heat", "t4": "up to +20% strength at max heat" },
+        "Gets Hot!": { "internal": "crit_chance_scaled_on_heat", "t4": "up to +10% crit / +10% crit dmg at max heat" },
+        "Focused Cooling": { "internal": "reduced_overheat_on_critical_strike", "t4": "60% less heat on crit" },
         "Blaze Away": { "internal": "power_bonus_on_continuous_fire", "t4": "+8%/stack (5 stacks)" },
         "Charge Crit": { "internal": "charge_level_increases_critical_strike_chance", "t4": "+5%/stack (max 25%)" }
       }
@@ -247,7 +248,7 @@
       "classes": ["zealot", "arbites"],
       "blessings": {
         "Puncture": { "internal": "rending_on_crit", "t4": "+60% crit rending" },
-        "Lethal Proximity": { "internal": "crit_weakspot_finesse", "t4": "+100% crit weakspot" },
+        "Lethal Proximity": { "internal": "close_explosion", "t4": "+25% explosion radius" },
         "Pinning Fire": { "internal": "stagger_bonus_damage", "t4": "+20% vs staggered" }
       }
     },

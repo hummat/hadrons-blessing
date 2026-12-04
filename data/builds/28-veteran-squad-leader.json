@@ -10,7 +10,7 @@
     "source_kind": "gameslantern",
     "source_url": "https://darktide.gameslantern.com/builds/9a565016-bd70-4fe0-8c82-1080bc73412e/veteran-squad-leader",
     "author": "seventhcodex",
-    "scraped_at": "2026-04-22T16:01:13.394Z"
+    "scraped_at": "2026-12-03T22:27:45.162Z"
   },
   "ability": {
     "raw_label": "Voice of Command",
@@ -34,8 +34,23 @@
   },
   "talents": [
     {
+      "raw_label": "Demolition Team",
+      "canonical_entity_id": "veteran.talent.veteran_aura_elite_kills_restore_grenade",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Tactical Reload",
+      "canonical_entity_id": "veteran.talent.veteran_faster_reload_on_non_empty_clips",
+      "resolution_status": "resolved"
+    },
+    {
       "raw_label": "Exploit Weakness",
       "canonical_entity_id": "veteran.talent.veteran_crits_apply_rending",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Out for Blood",
+      "canonical_entity_id": "veteran.talent.veteran_all_kills_replenish_toughness",
       "resolution_status": "resolved"
     },
     {
@@ -54,8 +69,8 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Serrated Blade",
-      "canonical_entity_id": "veteran.talent.veteran_hits_cause_bleed",
+      "raw_label": "Agile Engagement",
+      "canonical_entity_id": "veteran.talent.veteran_kill_grants_damage_to_other_slot",
       "resolution_status": "resolved"
     },
     {
@@ -66,11 +81,6 @@
     {
       "raw_label": "Catch a Breath",
       "canonical_entity_id": "veteran.talent.veteran_replenish_toughness_outside_melee",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Exhilarating Takedown",
-      "canonical_entity_id": "veteran.talent.veteran_replenish_toughness_on_weakspot_kill",
       "resolution_status": "resolved"
     },
     {
@@ -86,6 +96,11 @@
     {
       "raw_label": "Demolition Stockpile",
       "canonical_entity_id": "veteran.talent_modifier.veteran_replenish_grenades",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Field Improvisation",
+      "canonical_entity_id": "veteran.talent.veteran_better_deployables",
       "resolution_status": "resolved"
     },
     {
@@ -134,18 +149,8 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Toughness Boost 22",
+      "raw_label": "Toughness Boost 05f0f182",
       "canonical_entity_id": "shared.stat_node.toughness_boost",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Toughness Boost 24",
-      "canonical_entity_id": "shared.stat_node.toughness_boost",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Stamina Boost 3",
-      "canonical_entity_id": "shared.stat_node.stamina_boost",
       "resolution_status": "resolved"
     },
     {
@@ -154,13 +159,8 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Melee Damage Boost 9",
+      "raw_label": "Melee Damage Boost Cffd3f48",
       "canonical_entity_id": "shared.stat_node.melee_damage_boost",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Ranged Damage Boost 2",
-      "canonical_entity_id": "shared.stat_node.ranged_damage_boost",
       "resolution_status": "resolved"
     }
   ],
@@ -168,14 +168,14 @@
     {
       "slot": "melee",
       "name": {
-        "raw_label": "Lawbringer Mk IIb Power Falchion",
-        "canonical_entity_id": "shared.weapon.powersword_p2_m2",
+        "raw_label": "Achlys Mk VI Power Sword",
+        "canonical_entity_id": "shared.weapon.powersword_p1_m2",
         "resolution_status": "resolved"
       },
       "perks": [
         {
-          "raw_label": "10-25% Damage (Flak Armoured Enemies)",
-          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage",
+          "raw_label": "10-25% Damage (Carapace Armoured Enemies)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
           "resolution_status": "resolved",
           "value": {
             "min": 0.1,
@@ -184,25 +184,25 @@
           }
         },
         {
-          "raw_label": "10-25% Damage (Maniacs)",
-          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_berserker_damage",
+          "raw_label": "4-10% Melee Damage (Elites)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_damage_elites",
           "resolution_status": "resolved",
           "value": {
-            "min": 0.1,
-            "max": 0.25,
+            "min": 0.04,
+            "max": 0.1,
             "unit": "percent"
           }
         }
       ],
       "blessings": [
         {
-          "raw_label": "Cranial Grounding",
-          "canonical_entity_id": "shared.name_family.blessing.cranial_grounding",
+          "raw_label": "Power Cycler",
+          "canonical_entity_id": "shared.name_family.blessing.extended_activation_duration_on_chained_attacks",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Heatsink",
-          "canonical_entity_id": "shared.name_family.blessing.heatsink",
+          "raw_label": "Brutal Momentum",
+          "canonical_entity_id": "shared.name_family.blessing.brutal_momentum",
           "resolution_status": "resolved"
         }
       ]
@@ -216,8 +216,8 @@
       },
       "perks": [
         {
-          "raw_label": "10-25% Damage (Maniacs)",
-          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
+          "raw_label": "10-25% Damage (Flak Armoured Enemies)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
           "resolution_status": "resolved",
           "value": {
             "min": 0.1,
@@ -226,8 +226,8 @@
           }
         },
         {
-          "raw_label": "10-25% Damage (Unyielding Enemies)",
-          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
+          "raw_label": "10-25% Damage (Maniacs)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
           "resolution_status": "resolved",
           "value": {
             "min": 0.1,
@@ -269,12 +269,12 @@
           }
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Snipers)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_snipers",
+          "raw_label": "+6-12% Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
           "resolution_status": "resolved",
           "value": {
-            "min": 0.05,
-            "max": 0.2,
+            "min": 0.06,
+            "max": 0.12,
             "unit": "percent"
           }
         },
@@ -318,12 +318,12 @@
           }
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "raw_label": "+6-12% Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
           "resolution_status": "resolved",
           "value": {
-            "min": 0.05,
-            "max": 0.2,
+            "min": 0.06,
+            "max": 0.12,
             "unit": "percent"
           }
         },
@@ -357,22 +357,22 @@
       },
       "perks": [
         {
-          "raw_label": "+17-21% Max Health",
-          "canonical_entity_id": "shared.gadget_trait.gadget_health_increase",
+          "raw_label": "+13-17% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
           "resolution_status": "resolved",
           "value": {
-            "min": 0.17,
-            "max": 0.21,
+            "min": 0.13,
+            "max": 0.17,
             "unit": "percent"
           }
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "raw_label": "+6-12% Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
           "resolution_status": "resolved",
           "value": {
-            "min": 0.05,
-            "max": 0.2,
+            "min": 0.06,
+            "max": 0.12,
             "unit": "percent"
           }
         },

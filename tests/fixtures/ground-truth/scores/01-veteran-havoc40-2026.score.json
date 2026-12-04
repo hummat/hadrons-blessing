@@ -72,12 +72,12 @@
           {
             "name": "Rising Heat",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_crit_chance_scaled_on_heat"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_power_bonus_scaled_on_heat"
           },
           {
             "name": "Gets Hot!",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_reduced_overheat_on_critical_strike"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_crit_chance_scaled_on_heat"
           }
         ]
       }
@@ -152,15 +152,15 @@
     "blessing_synergy": {
       "score": 5,
       "breakdown": {
-        "blessing_edges": 34,
+        "blessing_edges": 42,
         "blessing_count": 4,
-        "edges_per_blessing": 8.5,
-        "blessing_blessing_edges": 2,
+        "edges_per_blessing": 10.5,
+        "blessing_blessing_edges": 3,
         "orphaned_blessings": 0
       },
       "explanations": [
-        "Blessings with synergy edges: Power Cycler, Rising Heat, Gets Hot!, Slaughterer",
-        "2 blessing-blessing edge(s) +0.5"
+        "Blessings with synergy edges: Power Cycler, Gets Hot!, Slaughterer, Rising Heat",
+        "3 blessing-blessing edge(s) +0.5"
       ]
     },
     "talent_coherence": {
@@ -171,7 +171,7 @@
         "measurable_talent_count": 17,
         "edges_per_talent": 1.529,
         "graph_isolated_count": 0,
-        "concentration": 0.04,
+        "concentration": 0.05,
         "penalties": 0,
         "bonuses": 0
       },
@@ -264,7 +264,7 @@
         "active_families": 7,
         "total_families": 11,
         "coverage_gaps": [],
-        "slot_balance_ratio": 0.9375
+        "slot_balance_ratio": 0.8823529411764706
       },
       "explanations": []
     },

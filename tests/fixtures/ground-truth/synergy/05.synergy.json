@@ -6,6 +6,16 @@
       "type": "trigger_target",
       "selections": [
         "zealot.ability.zealot_throwing_knives",
+        "zealot.talent.zealot_weakspot_damage_reduction"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_kill"
+    },
+    {
+      "type": "trigger_target",
+      "selections": [
+        "zealot.ability.zealot_throwing_knives",
         "zealot.talent.zealot_elite_kills_empowers"
       ],
       "families": [],
@@ -134,18 +144,6 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.talent.zealot_backstab_damage",
-        "zealot.talent.zealot_offensive_vs_many"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_backstab_damage",
         "shared.name_family.blessing.cranial_grounding"
       ],
       "families": [
@@ -278,18 +276,6 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.talent.zealot_increased_damage_vs_resilient",
-        "zealot.talent.zealot_offensive_vs_many"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_increased_damage_vs_resilient",
         "shared.name_family.blessing.cranial_grounding"
       ],
       "families": [
@@ -405,18 +391,6 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_increase_ranged_close_damage",
-        "zealot.talent.zealot_offensive_vs_many"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
     },
     {
       "type": "stat_alignment",
@@ -586,18 +560,6 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge",
-        "zealot.talent.zealot_offensive_vs_many"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 3,
-      "explanation": "Both selections contribute dynamic effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge",
         "shared.name_family.blessing.cranial_grounding"
       ],
       "families": [
@@ -693,26 +655,26 @@
     {
       "type": "stat_alignment",
       "selections": [
-        "zealot.talent.zealot_damage_boosts_movement",
-        "zealot.talent.zealot_attack_speed"
+        "zealot.talent.zealot_reduced_damage_after_dodge",
+        "zealot.talent.zealot_weakspot_damage_reduction"
       ],
       "families": [
-        "mobility"
+        "damage_reduction"
       ],
       "strength": 2,
-      "explanation": "Selections contribute different-category effects to the mobility family"
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
       "selections": [
-        "zealot.talent.zealot_damage_boosts_movement",
-        "zealot.talent.zealot_revive_speed"
+        "zealot.talent.zealot_reduced_damage_after_dodge",
+        "zealot.talent.zealot_reduced_damage_from_ranged"
       ],
       "families": [
-        "mobility"
+        "damage_reduction"
       ],
       "strength": 2,
-      "explanation": "Selections contribute different-category effects to the mobility family"
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -789,18 +751,6 @@
     {
       "type": "stat_alignment",
       "selections": [
-        "zealot.talent.zealot_attack_speed",
-        "zealot.talent.zealot_offensive_vs_many"
-      ],
-      "families": [
-        "melee_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
         "zealot.talent.zealot_hits_grant_stacking_damage",
         "shared.stat_node.melee_damage_boost"
       ],
@@ -809,30 +759,6 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the melee_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_hits_grant_stacking_damage",
-        "zealot.talent.zealot_offensive_vs_many"
-      ],
-      "families": [
-        "melee_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "shared.stat_node.melee_damage_boost",
-        "zealot.talent.zealot_offensive_vs_many"
-      ],
-      "families": [
-        "melee_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
     },
     {
       "type": "stat_alignment",
@@ -893,18 +819,6 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_damage_vs_elites",
-        "zealot.talent.zealot_offensive_vs_many"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
     },
     {
       "type": "stat_alignment",
@@ -991,16 +905,72 @@
       "explanation": "Both selections contribute persistent effects to the general_offense family"
     },
     {
+      "type": "trigger_target",
+      "selections": [
+        "zealot.talent.zealot_weakspot_damage_reduction",
+        "zealot.talent.zealot_elite_kills_empowers"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_kill"
+    },
+    {
       "type": "stat_alignment",
       "selections": [
-        "zealot.talent.zealot_elite_kills_empowers",
-        "zealot.talent.zealot_offensive_vs_many"
+        "zealot.talent.zealot_weakspot_damage_reduction",
+        "zealot.talent.zealot_reduced_damage_from_ranged"
       ],
       "families": [
-        "general_offense"
+        "damage_reduction"
       ],
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+    },
+    {
+      "type": "trigger_target",
+      "selections": [
+        "zealot.talent.zealot_weakspot_damage_reduction",
+        "shared.name_family.blessing.heatsink"
+      ],
+      "families": [],
       "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
+      "explanation": "Both activate on on_kill"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_weakspot_damage_reduction",
+        "shared.gadget_trait.gadget_block_cost_reduction"
+      ],
+      "families": [
+        "damage_reduction"
+      ],
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_weakspot_damage_reduction",
+        "shared.gadget_trait.gadget_damage_reduction_vs_gunners"
+      ],
+      "families": [
+        "damage_reduction"
+      ],
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_weakspot_damage_reduction",
+        "shared.gadget_trait.gadget_health_increase"
+      ],
+      "families": [
+        "damage_reduction"
+      ],
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
     },
     {
       "type": "trigger_target",
@@ -1099,86 +1069,38 @@
     {
       "type": "stat_alignment",
       "selections": [
-        "zealot.talent.zealot_offensive_vs_many",
-        "shared.name_family.blessing.cranial_grounding"
+        "zealot.talent.zealot_reduced_damage_from_ranged",
+        "shared.gadget_trait.gadget_block_cost_reduction"
       ],
       "families": [
-        "general_offense"
+        "damage_reduction"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
       "selections": [
-        "zealot.talent.zealot_offensive_vs_many",
-        "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage"
+        "zealot.talent.zealot_reduced_damage_from_ranged",
+        "shared.gadget_trait.gadget_damage_reduction_vs_gunners"
       ],
       "families": [
-        "general_offense"
+        "damage_reduction"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
       "selections": [
-        "zealot.talent.zealot_offensive_vs_many",
-        "shared.weapon_perk.melee.weapon_trait_increase_damage_elites"
+        "zealot.talent.zealot_reduced_damage_from_ranged",
+        "shared.gadget_trait.gadget_health_increase"
       ],
       "families": [
-        "general_offense"
+        "damage_reduction"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_offensive_vs_many",
-        "shared.name_family.blessing.blaze_away"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_offensive_vs_many",
-        "shared.name_family.blessing.penetrating_flame"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_offensive_vs_many",
-        "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_super_armor_damage"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "stat_alignment",
-      "selections": [
-        "zealot.talent.zealot_offensive_vs_many",
-        "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage"
-      ],
-      "families": [
-        "general_offense"
-      ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the general_offense family"
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -1516,7 +1438,7 @@
         ]
       },
       "general_offense": {
-        "count": 14,
+        "count": 13,
         "total_magnitude": 2.91,
         "selections": [
           "zealot.talent.zealot_backstab_damage",
@@ -1525,7 +1447,6 @@
           "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge",
           "zealot.talent.zealot_damage_vs_elites",
           "zealot.talent.zealot_elite_kills_empowers",
-          "zealot.talent.zealot_offensive_vs_many",
           "shared.name_family.blessing.cranial_grounding",
           "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
           "shared.weapon_perk.melee.weapon_trait_increase_damage_elites",
@@ -1543,33 +1464,33 @@
           "shared.name_family.blessing.cranial_grounding"
         ]
       },
-      "mobility": {
-        "count": 3,
-        "total_magnitude": 0.3,
-        "selections": [
-          "zealot.talent.zealot_damage_boosts_movement",
-          "zealot.talent.zealot_attack_speed",
-          "zealot.talent.zealot_revive_speed"
-        ]
-      },
       "damage_reduction": {
-        "count": 4,
-        "total_magnitude": 4,
+        "count": 6,
+        "total_magnitude": 5.65,
         "selections": [
           "zealot.talent.zealot_reduced_damage_after_dodge",
+          "zealot.talent.zealot_weakspot_damage_reduction",
+          "zealot.talent.zealot_reduced_damage_from_ranged",
           "shared.gadget_trait.gadget_block_cost_reduction",
           "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
           "shared.gadget_trait.gadget_health_increase"
         ]
       },
       "melee_offense": {
-        "count": 4,
+        "count": 3,
         "total_magnitude": 0.24,
         "selections": [
           "zealot.talent.zealot_attack_speed",
           "zealot.talent.zealot_hits_grant_stacking_damage",
-          "shared.stat_node.melee_damage_boost",
-          "zealot.talent.zealot_offensive_vs_many"
+          "shared.stat_node.melee_damage_boost"
+        ]
+      },
+      "mobility": {
+        "count": 2,
+        "total_magnitude": 0.15,
+        "selections": [
+          "zealot.talent.zealot_attack_speed",
+          "zealot.talent.zealot_revive_speed"
         ]
       },
       "utility": {
@@ -1604,7 +1525,7 @@
           "crit",
           "melee_offense"
         ],
-        "strength": 17
+        "strength": 16
       },
       "ranged": {
         "families": [
@@ -1612,13 +1533,13 @@
           "crit",
           "ranged_offense"
         ],
-        "strength": 15
+        "strength": 14
       }
     },
     "build_identity": [
       "general_offense",
-      "toughness",
-      "damage_reduction"
+      "damage_reduction",
+      "toughness"
     ],
     "coverage_gaps": [
       "crit_chance_source"
@@ -1636,11 +1557,10 @@
     "zealot.talent.zealot_increase_ranged_close_damage",
     "zealot.talent.zealot_crits_reduce_toughness_damage",
     "zealot.talent.zealot_toughness_on_dodge",
+    "zealot.talent.zealot_heal_part_of_damage_taken",
     "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge",
     "zealot.keystone.zealot_resist_death",
     "zealot.talent_modifier.zealot_channel_grants_damage",
-    "zealot.talent_modifier.zealot_resist_death_heal",
-    "zealot.talent.zealot_damage_boosts_movement",
     "zealot.talent.zealot_reduced_damage_after_dodge",
     "zealot.talent.zealot_attack_speed",
     "zealot.talent.zealot_hits_grant_stacking_damage",
@@ -1650,11 +1570,12 @@
     "zealot.talent_modifier.zealot_shared_fanatic_rage",
     "shared.stat_node.melee_damage_boost",
     "shared.stat_node.toughness_damage_reduction",
-    "shared.stat_node.toughness_boost",
     "zealot.talent.zealot_revive_speed",
     "zealot.talent.zealot_damage_vs_elites",
+    "zealot.talent.zealot_weakspot_damage_reduction",
     "zealot.talent.zealot_elite_kills_empowers",
-    "zealot.talent.zealot_offensive_vs_many",
+    "zealot.talent_modifier.zealot_resist_death_heal",
+    "zealot.talent.zealot_reduced_damage_from_ranged",
     "shared.weapon.powersword_2h_p1_m1",
     "shared.name_family.blessing.heatsink",
     "shared.name_family.blessing.cranial_grounding",
@@ -1680,7 +1601,6 @@
     "zealot.talent.zealot_increase_ranged_close_damage",
     "zealot.talent.zealot_crits_reduce_toughness_damage",
     "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge",
-    "zealot.talent.zealot_damage_boosts_movement",
     "zealot.talent.zealot_reduced_damage_after_dodge",
     "zealot.talent.zealot_attack_speed",
     "zealot.talent.zealot_hits_grant_stacking_damage",
@@ -1688,8 +1608,9 @@
     "shared.stat_node.toughness_damage_reduction",
     "zealot.talent.zealot_revive_speed",
     "zealot.talent.zealot_damage_vs_elites",
+    "zealot.talent.zealot_weakspot_damage_reduction",
     "zealot.talent.zealot_elite_kills_empowers",
-    "zealot.talent.zealot_offensive_vs_many",
+    "zealot.talent.zealot_reduced_damage_from_ranged",
     "shared.name_family.blessing.heatsink",
     "shared.name_family.blessing.cranial_grounding",
     "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
@@ -1739,6 +1660,9 @@
     "zealot.talent.zealot_toughness_on_dodge": [
       "Second Wind"
     ],
+    "zealot.talent.zealot_heal_part_of_damage_taken": [
+      "Restoring Faith"
+    ],
     "zealot.talent.zealot_increased_crit_and_weakspot_damage_after_dodge": [
       "Duellist"
     ],
@@ -1747,12 +1671,6 @@
     ],
     "zealot.talent_modifier.zealot_channel_grants_damage": [
       "Ecclesiarchs Call"
-    ],
-    "zealot.talent_modifier.zealot_resist_death_heal": [
-      "Holy Revenant"
-    ],
-    "zealot.talent.zealot_damage_boosts_movement": [
-      "Thy Wrath Be Swift"
     ],
     "zealot.talent.zealot_reduced_damage_after_dodge": [
       "Good Balance"
@@ -1776,14 +1694,11 @@
       "Infectious Zeal"
     ],
     "shared.stat_node.melee_damage_boost": [
-      "Melee Damage Boost 2",
-      "Melee Damage Boost 8"
+      "Melee Damage Boost 0e0cbc5b",
+      "Melee Damage Boost Cae861f3"
     ],
     "shared.stat_node.toughness_damage_reduction": [
-      "Toughness Damage Reduction 2"
-    ],
-    "shared.stat_node.toughness_boost": [
-      "Toughness Boost"
+      "Toughness Damage Reduction F19a0ccc"
     ],
     "zealot.talent.zealot_revive_speed": [
       "Providence"
@@ -1791,11 +1706,17 @@
     "zealot.talent.zealot_damage_vs_elites": [
       "Abolish Blasphemers"
     ],
+    "zealot.talent.zealot_weakspot_damage_reduction": [
+      "Hubris"
+    ],
     "zealot.talent.zealot_elite_kills_empowers": [
       "Prime Target"
     ],
-    "zealot.talent.zealot_offensive_vs_many": [
-      "Against the Odds"
+    "zealot.talent_modifier.zealot_resist_death_heal": [
+      "Holy Revenant"
+    ],
+    "zealot.talent.zealot_reduced_damage_from_ranged": [
+      "Wait in Line"
     ],
     "shared.weapon.powersword_2h_p1_m1": [
       "Munitorum Mk X Relic Blade"
@@ -1851,10 +1772,10 @@
   "metadata": {
     "entities_analyzed": 52,
     "unique_entities_with_calc": 31,
-    "unique_entities_with_linked_source": 37,
+    "unique_entities_with_linked_source": 38,
     "entities_without_calc": 12,
     "opaque_conditions": 0,
     "calc_coverage_pct": 0.72,
-    "linked_coverage_pct": 0.86
+    "linked_coverage_pct": 0.88
   }
 }

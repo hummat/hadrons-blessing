@@ -297,6 +297,45 @@ describe("generateBetterBotsArtifacts", () => {
     );
   });
 
+  it("resolves trait templates whose HB entity carries the _parent buff name", () => {
+    const profiles = parseBetterBotsProfileTemplates(`
+      local DEFAULT_PROFILE_TEMPLATES = {
+        adamant = {
+          archetype = "adamant",
+          loadout = {
+            slot_primary = "content/items/weapons/player/melee/powermaul_p2_m1",
+            slot_secondary = "content/items/weapons/player/ranged/shotgun_p4_m1",
+          },
+          bot_gestalts = {
+            melee = "linesman",
+            ranged = "killshot",
+          },
+          weapon_overrides = {
+            slot_primary = {
+              traits = {
+                {
+                  id = "content/items/traits/bespoke_powermaul_p2/power_bonus_on_same_enemy_attacks",
+                  rarity = 4,
+                  value = 1,
+                },
+              },
+            },
+          },
+          talents = {
+            adamant_charge = 1,
+            adamant_shock_mine = 1,
+            adamant_damage_vs_staggered_aura = 1,
+            adamant_forceful = 1,
+          },
+        },
+      }
+    `);
+
+    const artifacts = generateBetterBotsArtifacts(profiles, { generatedAt: FIXED_GENERATED_AT });
+    const melee = artifacts.builds["bot-adamant"].weapons.find((weapon) => weapon.slot === "melee");
+    assert.equal(melee?.blessings[0]?.canonical_entity_id, "shared.name_family.blessing.relentless_strikes");
+  });
+
   it("keeps checked-in bot artifacts in sync with BetterBots when the repo is present", { skip: !HAS_BETTERBOTS }, () => {
     const profiles = loadBetterBotsProfileTemplates(DEFAULT_BETTERBOTS_PROFILE_PATH);
     const artifacts = generateBetterBotsArtifacts(profiles, { generatedAt: FIXED_GENERATED_AT });

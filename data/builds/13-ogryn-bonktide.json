@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title": "BONKtide Havoc 40 by NRGaa",
+  "title": "BONKtide [Cruncher&Branx] Havoc 40 by NRGaa",
   "class": {
     "raw_label": "ogryn",
     "canonical_entity_id": "shared.class.ogryn",
@@ -10,7 +10,7 @@
     "source_kind": "gameslantern",
     "source_url": "https://darktide.gameslantern.com/builds/9db0be3e-de16-4f01-909c-bac073ae5dec/bonktide-havoc-40-by-nrgaa",
     "author": "Nrgaa",
-    "scraped_at": "2026-03-31T23:11:46.710Z"
+    "scraped_at": "2026-12-03T22:27:47.229Z"
   },
   "ability": {
     "raw_label": "Loyal Protector",
@@ -44,33 +44,18 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Steady Grip",
-      "canonical_entity_id": "ogryn.talent.ogryn_toughness_while_bracing",
-      "resolution_status": "resolved"
-    },
-    {
       "raw_label": "Heavyweight",
       "canonical_entity_id": "ogryn.talent.ogryn_ogryn_killer",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Toughness Boost 2",
-      "canonical_entity_id": "shared.stat_node.toughness_boost",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Toughness Boost 3",
-      "canonical_entity_id": "shared.stat_node.toughness_boost",
+      "raw_label": "Slam",
+      "canonical_entity_id": "ogryn.talent.ogryn_melee_stagger",
       "resolution_status": "resolved"
     },
     {
       "raw_label": "Soften Them Up",
       "canonical_entity_id": "ogryn.talent.ogryn_targets_recieve_damage_taken_increase_debuff",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Rending Boost",
-      "canonical_entity_id": "shared.stat_node.rending_boost",
       "resolution_status": "resolved"
     },
     {
@@ -84,8 +69,8 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Just Getting Started 2",
-      "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+      "raw_label": "Just Getting Started",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_taunt_staggers_reduce_cooldown",
       "resolution_status": "resolved"
     },
     {
@@ -94,7 +79,7 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Toughness Damage Reduction 3",
+      "raw_label": "Toughness Damage Reduction E0dd7125",
       "canonical_entity_id": "shared.stat_node.toughness_damage_reduction",
       "resolution_status": "resolved"
     },
@@ -109,8 +94,8 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Too Stubborn to Die",
-      "canonical_entity_id": "ogryn.talent.ogryn_toughness_on_low_health",
+      "raw_label": "No Stopping Me",
+      "canonical_entity_id": "ogryn.talent.ogryn_windup_is_uninterruptible",
       "resolution_status": "resolved"
     },
     {
@@ -119,47 +104,62 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Just Getting Started",
+      "raw_label": "Go Again",
       "canonical_entity_id": "ogryn.talent_modifier.ogryn_taunt_staggers_reduce_cooldown",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Toughness Boost 7",
-      "canonical_entity_id": "shared.stat_node.toughness_boost",
+      "raw_label": "No Pushover",
+      "canonical_entity_id": "ogryn.talent.ogryn_blocking_reduces_push_cost",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "No Hurting Friends 2",
+      "raw_label": "No Hurting Friends",
       "canonical_entity_id": "ogryn.talent.ogryn_damage_taken_by_all_increases_strength_tdr",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Melee Damage Boost 5",
-      "canonical_entity_id": "shared.stat_node.melee_damage_boost",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "No Pain 2",
+      "raw_label": "No Pain",
       "canonical_entity_id": "ogryn.talent_modifier.ogryn_taunt_restore_toughness",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Cant Hit Meagain 2",
+      "raw_label": "Cant Hit Meagain",
       "canonical_entity_id": "ogryn.talent.ogryn_ranged_damage_immunity",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Beat Them Back 2",
+      "raw_label": "Pumped Up",
+      "canonical_entity_id": "ogryn.talent.ogryn_damage_reduction_on_high_stamina",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Frenzied Blows",
+      "canonical_entity_id": "ogryn.talent.ogryn_stacking_attack_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Beat Them Back",
       "canonical_entity_id": "ogryn.talent.ogryn_melee_damage_after_heavy",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Great Cleaver 2",
+      "raw_label": "Strongman",
+      "canonical_entity_id": "ogryn.talent.ogryn_damage_reduction_after_elite_kill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Great Cleaver",
       "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_cleave",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Strike True 2",
+      "raw_label": "Dedicated Practice",
+      "canonical_entity_id": "ogryn.talent.ogryn_wield_speed_increase",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Strike True",
       "canonical_entity_id": "ogryn.talent.ogryn_weakspot_damage",
       "resolution_status": "resolved"
     }
@@ -210,14 +210,14 @@
     {
       "slot": "ranged",
       "name": {
-        "raw_label": "Achlys Mk II Heavy Stubber",
-        "canonical_entity_id": "shared.weapon.ogryn_heavystubber_p2_m3",
+        "raw_label": "Foe-Rend Mk V Ripper Gun",
+        "canonical_entity_id": "shared.weapon.ogryn_rippergun_p1_m2",
         "resolution_status": "resolved"
       },
       "perks": [
         {
-          "raw_label": "10-25% Damage (Flak Armoured Enemies)",
-          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
+          "raw_label": "10-25% Damage (Maniacs)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
           "resolution_status": "resolved",
           "value": {
             "min": 0.1,
@@ -238,13 +238,13 @@
       ],
       "blessings": [
         {
-          "raw_label": "Opening Salvo",
-          "canonical_entity_id": "shared.name_family.blessing.power_bonus_on_first_shot",
+          "raw_label": "Blaze Away",
+          "canonical_entity_id": "shared.name_family.blessing.blaze_away",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Surgical",
-          "canonical_entity_id": "shared.name_family.blessing.surgical",
+          "raw_label": "Inspiring Barrage",
+          "canonical_entity_id": "shared.name_family.blessing.inspiring_barrage",
           "resolution_status": "resolved"
         }
       ]
@@ -328,12 +328,12 @@
           }
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "raw_label": "+1-4% Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
           "resolution_status": "resolved",
           "value": {
-            "min": 0.05,
-            "max": 0.2,
+            "min": 0.01,
+            "max": 0.04,
             "unit": "percent"
           }
         },
@@ -357,22 +357,12 @@
       },
       "perks": [
         {
-          "raw_label": "+13-17% Toughness",
-          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "raw_label": "+17-21% Max Health",
+          "canonical_entity_id": "shared.gadget_trait.gadget_health_increase",
           "resolution_status": "resolved",
           "value": {
-            "min": 0.13,
-            "max": 0.17,
-            "unit": "percent"
-          }
-        },
-        {
-          "raw_label": "+2-5% Toughness",
-          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
-          "resolution_status": "resolved",
-          "value": {
-            "min": 0.02,
-            "max": 0.05,
+            "min": 0.17,
+            "max": 0.21,
             "unit": "percent"
           }
         },
@@ -383,6 +373,16 @@
           "value": {
             "min": 0.05,
             "max": 0.2,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+1-4% Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.01,
+            "max": 0.04,
             "unit": "percent"
           }
         },

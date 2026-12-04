@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { assertValidCanonicalBuild } from "./build-shape.js";
 import { resolveClassDomain } from "./class-domain.js";
@@ -47,11 +47,14 @@ export const DEFAULT_CLASS_TREE_MANIFEST_PATH = join(
 export const BOT_BUILD_SLUGS = [
   "bot-veteran",
   "bot-zealot",
+  "bot-zealot-chorus",
   "bot-psyker",
-  "bot-ogryn",
   "bot-psyker-dome",
+  "bot-psyker-shriek",
+  "bot-ogryn",
+  "bot-ogryn-gunlugger",
   "bot-adamant-charge",
-  "bot-adamant-drone",
+  "bot-adamant-stance",
   "bot-broker-rage",
   "bot-broker-stimm",
   "bot-cryptic-discharge",
@@ -655,12 +658,23 @@ const ENTITY_DISPLAY_LABEL_OVERRIDES: Record<string, string> = {
   gadget_stamina_increase: "Max Stamina",
 };
 
-// Keyed by gadget trait template name.
+// Keyed by gadget trait template name. Ranges: gadget_traits_common.lua (e46b892) lines
+// 10, 50, 181, 369, 463, 669, 709, 795, 838; innate ranges use GL's display ranges
+// (source lerp bounds in gadget_buff_templates.lua:29-94).
 const BETTERBOTS_CURIO_RAW_LABELS: Record<string, string> = {
+  gadget_block_cost_reduction: "+6-12% Block Efficiency",
   gadget_cooldown_reduction: "+1-4% Combat Ability Regeneration",
+  gadget_corruption_resistance: "+6-15% Corruption Resistance",
   gadget_damage_reduction_vs_gunners: "+5-20% Damage Resistance (Gunners)",
+  gadget_damage_reduction_vs_snipers: "+5-20% Damage Resistance (Snipers)",
+  gadget_health_increase: "+2-5% Max Health",
+  gadget_innate_health_increase: "+17-21% Max Health",
+  gadget_innate_max_wounds_increase: "+1 Wound(s)",
   gadget_innate_toughness_increase: "+13-17% Toughness",
+  gadget_revive_speed_increase: "+6-12% Revive Speed (Ally)",
+  gadget_stamina_increase: "+1-3 Max Stamina",
   gadget_stamina_regeneration: "+6-12% Stamina Regeneration",
+  gadget_toughness_increase: "+2-5% Toughness",
 };
 
 function classDisplayName(className: string): string {
@@ -839,7 +853,9 @@ function resolveModifierEntity(
     );
   }
 
-  const entity = registryContext.modifierByInternalName.get(traitName);
+  // expand-entity-coverage keys a trait whose buff is `<template>_parent` by the buff name.
+  const entity = registryContext.modifierByInternalName.get(traitName)
+    ?? registryContext.modifierByInternalName.get(`${traitName}_parent`);
   if (!entity || entity.kind !== kind) {
     throw new Error(`No ${kind} entity for ${itemId} (trait template ${traitName})`);
   }
@@ -1176,6 +1192,12 @@ export function writeBetterBotsArtifacts(
   const exportPath = options.exportPath ?? DEFAULT_BOT_WEAPON_EXPORT_PATH;
 
   mkdirSync(buildDir, { recursive: true });
+  // Templates BetterBots dropped leave no stale fixture behind.
+  for (const file of readdirSync(buildDir)) {
+    if (file.endsWith(".json") && !Object.hasOwn(artifacts.builds, file.slice(0, -".json".length))) {
+      rmSync(join(buildDir, file));
+    }
+  }
   for (const [slug, build] of Object.entries(artifacts.builds)) {
     writeFileSync(join(buildDir, `${slug}.json`), JSON.stringify(build, null, 2) + "\n");
   }

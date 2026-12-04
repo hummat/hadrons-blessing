@@ -1,0 +1,324 @@
+{
+  "title": "Novice's Havoc 40 build: All-rounder",
+  "class": "psyker",
+  "perk_optimality": 5,
+  "curio_efficiency": 3,
+  "composite_score": 27,
+  "letter_grade": "B",
+  "weapons": [
+    {
+      "name": "Deimos Mk IV Blaze Force Sword",
+      "slot": "melee",
+      "canonical_entity_id": "shared.weapon.forcesword_p1_m2",
+      "internal_name": "forcesword_p1_m2",
+      "weapon_family": "forcesword_p1",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Maniacs)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Deflector",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_forcesword_p1_can_block_ranged"
+          },
+          {
+            "name": "Uncanny Strike",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_forcesword_p1_stacking_rending_on_weakspot"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Rifthaven Mk II Inferno Force Staff",
+      "slot": "ranged",
+      "canonical_entity_id": "shared.weapon.forcestaff_p2_m1",
+      "internal_name": "forcestaff_p2_m1",
+      "weapon_family": "forcestaff_p2",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Critical Hit Chance",
+            "tier": 4,
+            "value": 0.05
+          },
+          {
+            "name": "Damage (Flak Armoured)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Blaze Away",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_forcestaff_p2_power_bonus_on_continuous_fire"
+          },
+          {
+            "name": "Warp Nexus",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_forcestaff_p2_warp_charge_critical_strike_chance_bonus"
+          }
+        ]
+      }
+    }
+  ],
+  "curios": {
+    "score": 3,
+    "perks": [
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Revive Speed",
+        "tier": 3,
+        "rating": "good"
+      },
+      {
+        "name": "Block Efficiency",
+        "tier": 4,
+        "rating": "neutral"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Revive Speed",
+        "tier": 3,
+        "rating": "good"
+      },
+      {
+        "name": "Block Efficiency",
+        "tier": 4,
+        "rating": "neutral"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Combat Ability Regen",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Revive Speed",
+        "tier": 3,
+        "rating": "good"
+      },
+      {
+        "name": "Block Efficiency",
+        "tier": 4,
+        "rating": "neutral"
+      }
+    ]
+  },
+  "qualitative": {
+    "blessing_synergy": {
+      "score": 5,
+      "breakdown": {
+        "blessing_edges": 27,
+        "blessing_count": 4,
+        "edges_per_blessing": 6.75,
+        "blessing_blessing_edges": 3,
+        "orphaned_blessings": 0
+      },
+      "explanations": [
+        "Blessings with synergy edges: Uncanny Strike, Blaze Away, Warp Nexus, Deflector",
+        "3 blessing-blessing edge(s) +0.5"
+      ]
+    },
+    "talent_coherence": {
+      "score": 5,
+      "breakdown": {
+        "talent_edges": 32,
+        "talent_count": 27,
+        "measurable_talent_count": 14,
+        "edges_per_talent": 2.286,
+        "graph_isolated_count": 1,
+        "concentration": 0.05,
+        "penalties": -0.5,
+        "bonuses": 0
+      },
+      "explanations": [
+        "1 measurable talent(s) participate in no synergy edges (-0.5 each)",
+        "13 talent(s) without calc data excluded from isolation penalty"
+      ]
+    },
+    "breakpoint_relevance": {
+      "score": 1,
+      "breakdown": [
+        {
+          "label": "One-shot Rager head",
+          "met": false,
+          "best_htk": 5,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Rager body",
+          "met": false,
+          "best_htk": 9,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Crusher",
+          "met": false,
+          "best_htk": 12,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Trapper",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Hound",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Bomber body",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Horde one-shot body",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Three-hit Mauler",
+          "met": false,
+          "best_htk": 8,
+          "max_hits": 3,
+          "weight": "low"
+        },
+        {
+          "label": "Two-hit Bulwark",
+          "met": false,
+          "best_htk": 8,
+          "max_hits": 2,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Sniper",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "low"
+        }
+      ],
+      "explanations": [
+        "0/10 breakpoints met (weighted 0/20)",
+        "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
+      ]
+    },
+    "role_coverage": {
+      "score": 4,
+      "breakdown": {
+        "active_families": 8,
+        "total_families": 11,
+        "coverage_gaps": [],
+        "slot_balance_ratio": 1
+      },
+      "explanations": []
+    },
+    "difficulty_scaling": {
+      "score": 1,
+      "breakdown": {
+        "auric_met": 0,
+        "damnation_met": 0,
+        "total": 3,
+        "per_entry": [
+          {
+            "label": "One-shot Rager head",
+            "damnation_htk": 5,
+            "auric_htk": 6,
+            "damnation_met": false,
+            "auric_met": false
+          },
+          {
+            "label": "Two-hit Rager body",
+            "damnation_htk": 9,
+            "auric_htk": 12,
+            "damnation_met": false,
+            "auric_met": false
+          },
+          {
+            "label": "Two-hit Crusher",
+            "damnation_htk": 12,
+            "auric_htk": 16,
+            "damnation_met": false,
+            "auric_met": false
+          }
+        ]
+      },
+      "explanations": [
+        "High-priority: 0/3 at damnation, 0/3 at auric"
+      ]
+    },
+    "survivability": {
+      "score": 3,
+      "breakdown": {
+        "score_index": 1.6,
+        "effective_hp_ratio": 1.231,
+        "state_toughness_ratio": 1.556,
+        "recovery_ratio": 2.381,
+        "effective_hp": 461.67,
+        "baseline_effective_hp": 375,
+        "coherency_one_ally_ratio": 1,
+        "melee_kill_recovery_ratio": 2.381
+      },
+      "explanations": [
+        "Effective HP x1.23 vs class baseline",
+        "Movement toughness x1.56 from dodge/slide states",
+        "Recovery x2.38 from coherency or melee-kill sustain"
+      ]
+    }
+  },
+  "bot_flags": [
+    "BOT:NO_DODGE",
+    "BOT:ABILITY_OK"
+  ]
+}

@@ -3,7 +3,7 @@
   "class": "veteran",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 33,
+  "composite_score": 34,
   "letter_grade": "A",
   "weapons": [
     {
@@ -72,12 +72,12 @@
           {
             "name": "Rising Heat",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_crit_chance_scaled_on_heat"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_power_bonus_scaled_on_heat"
           },
           {
             "name": "Gets Hot!",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_reduced_overheat_on_critical_strike"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_crit_chance_scaled_on_heat"
           }
         ]
       }
@@ -152,30 +152,31 @@
     "blessing_synergy": {
       "score": 5,
       "breakdown": {
-        "blessing_edges": 33,
+        "blessing_edges": 40,
         "blessing_count": 4,
-        "edges_per_blessing": 8.25,
-        "blessing_blessing_edges": 2,
+        "edges_per_blessing": 10,
+        "blessing_blessing_edges": 3,
         "orphaned_blessings": 0
       },
       "explanations": [
-        "Blessings with synergy edges: Rising Heat, Gets Hot!, Uncanny Strike, Thrust",
-        "2 blessing-blessing edge(s) +0.5"
+        "Blessings with synergy edges: Gets Hot!, Uncanny Strike, Rising Heat, Thrust",
+        "3 blessing-blessing edge(s) +0.5"
       ]
     },
     "talent_coherence": {
-      "score": 4,
+      "score": 5,
       "breakdown": {
         "talent_edges": 24,
         "talent_count": 28,
         "measurable_talent_count": 17,
         "edges_per_talent": 1.412,
         "graph_isolated_count": 0,
-        "concentration": 0.05,
+        "concentration": 0.07,
         "penalties": 0,
-        "bonuses": 0
+        "bonuses": 0.5
       },
       "explanations": [
+        "High stat concentration (0.070) +0.5",
         "11 talent(s) without calc data excluded from isolation penalty"
       ]
     },
@@ -263,7 +264,7 @@
         "active_families": 8,
         "total_families": 11,
         "coverage_gaps": [],
-        "slot_balance_ratio": 1
+        "slot_balance_ratio": 0.9411764705882353
       },
       "explanations": []
     },

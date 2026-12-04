@@ -7,9 +7,9 @@
     "keystone": "Focus Target",
     "weapons": [
       {
-        "name": "Lawbringer Mk IIb Power Falchion",
+        "name": "Achlys Mk VI Power Sword",
         "slot": "melee",
-        "family": "powersword_p2"
+        "family": "powersword_p1"
       },
       {
         "name": "M35 Magnacore Mk II Plasma Gun",
@@ -24,10 +24,10 @@
       "curio_efficiency": 4,
       "talent_coherence": 5,
       "blessing_synergy": 5,
-      "role_coverage": 4,
+      "role_coverage": 5,
       "breakpoint_relevance": 5,
       "difficulty_scaling": 4,
-      "survivability": 3
+      "survivability": 2
     }
   },
   {
@@ -93,6 +93,37 @@
     }
   },
   {
+    "file": "48-psyker-unlimited-power.json",
+    "title": "[Newcomer friendly] Unlimited Power",
+    "class": "psyker",
+    "ability": "Scrier's Gaze",
+    "keystone": "Empowered Psionics",
+    "weapons": [
+      {
+        "name": "Covenant Mk VI Blaze Force Greatsword",
+        "slot": "melee",
+        "family": "forcesword_2h"
+      },
+      {
+        "name": "Nomanus Mk VI Electrokinetic Force Staff",
+        "slot": "ranged",
+        "family": "forcestaff_p3"
+      }
+    ],
+    "scores": {
+      "composite": 35,
+      "grade": "A",
+      "perk_optimality": 5,
+      "curio_efficiency": 4,
+      "talent_coherence": 5,
+      "blessing_synergy": 5,
+      "role_coverage": 5,
+      "breakpoint_relevance": 5,
+      "difficulty_scaling": 2,
+      "survivability": 4
+    }
+  },
+  {
     "file": "01-veteran-havoc40-2026.json",
     "title": "THE Havoc40 Vet Build 2026",
     "class": "veteran",
@@ -103,6 +134,37 @@
         "name": "Achlys Mk VI Power Sword",
         "slot": "melee",
         "family": "powersword_p1"
+      },
+      {
+        "name": "M35 Magnacore Mk II Plasma Gun",
+        "slot": "ranged",
+        "family": "plasmagun"
+      }
+    ],
+    "scores": {
+      "composite": 34,
+      "grade": "A",
+      "perk_optimality": 5,
+      "curio_efficiency": 4,
+      "talent_coherence": 5,
+      "blessing_synergy": 5,
+      "role_coverage": 4,
+      "breakpoint_relevance": 5,
+      "difficulty_scaling": 4,
+      "survivability": 2
+    }
+  },
+  {
+    "file": "02-veteran-meta-plasma.json",
+    "title": "Vet Meta Havoc-40",
+    "class": "veteran",
+    "ability": "Voice of Command",
+    "keystone": "Weapons Specialist",
+    "weapons": [
+      {
+        "name": "Maccabian Mk IV Duelling Sword",
+        "slot": "melee",
+        "family": "combatsword_p3"
       },
       {
         "name": "M35 Magnacore Mk II Plasma Gun",
@@ -151,37 +213,6 @@
       "role_coverage": 3,
       "breakpoint_relevance": 5,
       "difficulty_scaling": 5,
-      "survivability": 2
-    }
-  },
-  {
-    "file": "02-veteran-meta-plasma.json",
-    "title": "Vet Meta Havoc-40",
-    "class": "veteran",
-    "ability": "Voice of Command",
-    "keystone": "Weapons Specialist",
-    "weapons": [
-      {
-        "name": "Maccabian Mk IV Duelling Sword",
-        "slot": "melee",
-        "family": "combatsword_p3"
-      },
-      {
-        "name": "M35 Magnacore Mk II Plasma Gun",
-        "slot": "ranged",
-        "family": "plasmagun"
-      }
-    ],
-    "scores": {
-      "composite": 33,
-      "grade": "A",
-      "perk_optimality": 5,
-      "curio_efficiency": 4,
-      "talent_coherence": 4,
-      "blessing_synergy": 5,
-      "role_coverage": 4,
-      "breakpoint_relevance": 5,
-      "difficulty_scaling": 4,
       "survivability": 2
     }
   },
@@ -248,6 +279,37 @@
     }
   },
   {
+    "file": "50-psyker-electro-shriek.json",
+    "title": "Electro Shriek! Big Damage! Psyker's squishy? Just DELETE Everything!",
+    "class": "psyker",
+    "ability": "Venting Shriek",
+    "keystone": "Warp Siphon",
+    "weapons": [
+      {
+        "name": "Covenant Mk VIII Blaze Force Greatsword",
+        "slot": "melee",
+        "family": "forcesword_2h"
+      },
+      {
+        "name": "Nomanus Mk VI Electrokinetic Force Staff",
+        "slot": "ranged",
+        "family": "forcestaff_p3"
+      }
+    ],
+    "scores": {
+      "composite": 33,
+      "grade": "A",
+      "perk_optimality": 5,
+      "curio_efficiency": 4,
+      "talent_coherence": 5,
+      "blessing_synergy": 5,
+      "role_coverage": 5,
+      "breakpoint_relevance": 4,
+      "difficulty_scaling": 1,
+      "survivability": 4
+    }
+  },
+  {
     "file": "31-psyker-rats-trauma.json",
     "title": "The BEST Psyker Build | Rat's Trauma Psyker",
     "class": "psyker",
@@ -294,6 +356,37 @@
         "name": "Agripinaa Mk VII Combat Shotgun",
         "slot": "ranged",
         "family": "shotgun_p1"
+      }
+    ],
+    "scores": {
+      "composite": 31,
+      "grade": "A",
+      "perk_optimality": 5,
+      "curio_efficiency": 4,
+      "talent_coherence": 5,
+      "blessing_synergy": 5,
+      "role_coverage": 4,
+      "breakpoint_relevance": 3,
+      "difficulty_scaling": 1,
+      "survivability": 4
+    }
+  },
+  {
+    "file": "05-zealot-meta-havoc40.json",
+    "title": "SPICY'S META HAVOC 40 ZEALOT",
+    "class": "zealot",
+    "ability": "Chorus of Spiritual Fortitude",
+    "keystone": "Blazing Piety",
+    "weapons": [
+      {
+        "name": "Munitorum Mk X Relic Blade",
+        "slot": "melee",
+        "family": "powersword_2h"
+      },
+      {
+        "name": "Artemia Mk III Purgation Flamer",
+        "slot": "ranged",
+        "family": "flamer"
       }
     ],
     "scores": {
@@ -589,31 +682,62 @@
     }
   },
   {
-    "file": "05-zealot-meta-havoc40.json",
-    "title": "SPICY'S META HAVOC 40 ZEALOT",
+    "file": "47-zealot-holy-gains.json",
+    "title": "Holy Gains - Havoc 40",
     "class": "zealot",
-    "ability": "Chorus of Spiritual Fortitude",
-    "keystone": "Blazing Piety",
+    "ability": "Fury of the Faithful",
+    "keystone": "Martyrdom",
     "weapons": [
       {
-        "name": "Munitorum Mk X Relic Blade",
+        "name": "Tigrus Mk XV Heavy Eviscerator",
         "slot": "melee",
-        "family": "powersword_2h"
+        "family": "chainsword_2h"
       },
       {
-        "name": "Artemia Mk III Purgation Flamer",
+        "name": "Godwyn-Branx Mk IV Bolt Pistol",
         "slot": "ranged",
-        "family": "flamer"
+        "family": "boltpistol_p1"
       }
     ],
     "scores": {
-      "composite": 30,
-      "grade": "B",
+      "composite": 31,
+      "grade": "A",
       "perk_optimality": 5,
       "curio_efficiency": 4,
       "talent_coherence": 5,
       "blessing_synergy": 5,
       "role_coverage": 4,
+      "breakpoint_relevance": 3,
+      "difficulty_scaling": 1,
+      "survivability": 4
+    }
+  },
+  {
+    "file": "52-arbites-op-melee.json",
+    "title": "Arby's OP Melee Meta Havoc-40",
+    "class": "arbites",
+    "ability": "Break the Line",
+    "keystone": "Forceful",
+    "weapons": [
+      {
+        "name": "Branx Mk III Arbites Shock Maul",
+        "slot": "melee",
+        "family": "powermaul_p2"
+      },
+      {
+        "name": "Exaction Mk III Exterminator Shotgun",
+        "slot": "ranged",
+        "family": "shotgun_p4"
+      }
+    ],
+    "scores": {
+      "composite": 31,
+      "grade": "A",
+      "perk_optimality": 5,
+      "curio_efficiency": 4,
+      "talent_coherence": 5,
+      "blessing_synergy": 5,
+      "role_coverage": 5,
       "breakpoint_relevance": 3,
       "difficulty_scaling": 1,
       "survivability": 3
@@ -679,37 +803,6 @@
       "breakpoint_relevance": 2,
       "difficulty_scaling": 1,
       "survivability": 3
-    }
-  },
-  {
-    "file": "13-ogryn-bonktide.json",
-    "title": "BONKtide Havoc 40 by NRGaa",
-    "class": "ogryn",
-    "ability": "Loyal Protector",
-    "keystone": "Heavy Hitter",
-    "weapons": [
-      {
-        "name": "Branx Mk Ia Delver's Pickaxe",
-        "slot": "melee",
-        "family": "ogryn_pickaxe_2h_p1"
-      },
-      {
-        "name": "Achlys Mk II Heavy Stubber",
-        "slot": "ranged",
-        "family": "ogryn_heavystubber_p2"
-      }
-    ],
-    "scores": {
-      "composite": 30,
-      "grade": "B",
-      "perk_optimality": 5,
-      "curio_efficiency": 4,
-      "talent_coherence": 5,
-      "blessing_synergy": 5,
-      "role_coverage": 4,
-      "breakpoint_relevance": 4,
-      "difficulty_scaling": 1,
-      "survivability": 2
     }
   },
   {
@@ -1023,6 +1116,37 @@
     }
   },
   {
+    "file": "13-ogryn-bonktide.json",
+    "title": "BONKtide [Cruncher&Branx] Havoc 40 by NRGaa",
+    "class": "ogryn",
+    "ability": "Loyal Protector",
+    "keystone": "Heavy Hitter",
+    "weapons": [
+      {
+        "name": "Branx Mk Ia Delver's Pickaxe",
+        "slot": "melee",
+        "family": "ogryn_pickaxe_2h_p1"
+      },
+      {
+        "name": "Foe-Rend Mk V Ripper Gun",
+        "slot": "ranged",
+        "family": "ogryn_rippergun_p1"
+      }
+    ],
+    "scores": {
+      "composite": 29,
+      "grade": "B",
+      "perk_optimality": 5,
+      "curio_efficiency": 4,
+      "talent_coherence": 5,
+      "blessing_synergy": 5,
+      "role_coverage": 3,
+      "breakpoint_relevance": 4,
+      "difficulty_scaling": 1,
+      "survivability": 2
+    }
+  },
+  {
     "file": "15-ogryn-shield-tank.json",
     "title": "Hamdol's Shield Ogryn for New Havoc 40",
     "class": "ogryn",
@@ -1178,6 +1302,37 @@
     }
   },
   {
+    "file": "51-ogryn-screen-mulch.json",
+    "title": "UNIVERSAL SCREEN MULCH - DotD",
+    "class": "ogryn",
+    "ability": "Point Blank Barrage",
+    "keystone": "Burst Limiter Override",
+    "weapons": [
+      {
+        "name": "\"Brunt's Basher\" Mk IIIb Bully Club",
+        "slot": "melee",
+        "family": "ogryn_club_p2"
+      },
+      {
+        "name": "Achlys Mk VII Twin-Linked Heavy Stubber",
+        "slot": "ranged",
+        "family": "ogryn_heavystubber_p1"
+      }
+    ],
+    "scores": {
+      "composite": 29,
+      "grade": "B",
+      "perk_optimality": 5,
+      "curio_efficiency": 4,
+      "talent_coherence": 5,
+      "blessing_synergy": 5,
+      "role_coverage": 4,
+      "breakpoint_relevance": 3,
+      "difficulty_scaling": 1,
+      "survivability": 2
+    }
+  },
+  {
     "file": "03-veteran-sharpshooter-2026.json",
     "title": "Veteran Sharpshooter in 2026",
     "class": "veteran",
@@ -1299,6 +1454,37 @@
       "breakpoint_relevance": 4,
       "difficulty_scaling": 1,
       "survivability": 4
+    }
+  },
+  {
+    "file": "49-psyker-novice-all-rounder.json",
+    "title": "Novice's Havoc 40 build: All-rounder",
+    "class": "psyker",
+    "ability": "Telekine Shield",
+    "keystone": "Warp Siphon",
+    "weapons": [
+      {
+        "name": "Deimos Mk IV Blaze Force Sword",
+        "slot": "melee",
+        "family": "forcesword_p1"
+      },
+      {
+        "name": "Rifthaven Mk II Inferno Force Staff",
+        "slot": "ranged",
+        "family": "forcestaff_p2"
+      }
+    ],
+    "scores": {
+      "composite": 27,
+      "grade": "B",
+      "perk_optimality": 5,
+      "curio_efficiency": 3,
+      "talent_coherence": 5,
+      "blessing_synergy": 5,
+      "role_coverage": 4,
+      "breakpoint_relevance": 1,
+      "difficulty_scaling": 1,
+      "survivability": 3
     }
   },
   {

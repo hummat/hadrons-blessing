@@ -3,8 +3,8 @@
   "class": "zealot",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 30,
-  "letter_grade": "B",
+  "composite_score": 31,
+  "letter_grade": "A",
   "weapons": [
     {
       "name": "Munitorum Mk X Relic Blade",
@@ -152,9 +152,9 @@
     "blessing_synergy": {
       "score": 5,
       "breakdown": {
-        "blessing_edges": 40,
+        "blessing_edges": 38,
         "blessing_count": 4,
-        "edges_per_blessing": 10,
+        "edges_per_blessing": 9.5,
         "blessing_blessing_edges": 4,
         "orphaned_blessings": 0
       },
@@ -166,10 +166,10 @@
     "talent_coherence": {
       "score": 5,
       "breakdown": {
-        "talent_edges": 36,
+        "talent_edges": 30,
         "talent_count": 26,
         "measurable_talent_count": 16,
-        "edges_per_talent": 2.25,
+        "edges_per_talent": 1.875,
         "graph_isolated_count": 0,
         "concentration": 0.09,
         "penalties": 0,
@@ -267,7 +267,7 @@
         "coverage_gaps": [
           "crit_chance_source"
         ],
-        "slot_balance_ratio": 0.8823529411764706
+        "slot_balance_ratio": 0.875
       },
       "explanations": [
         "Coverage gaps: crit_chance_source (-1 each)"
@@ -308,20 +308,20 @@
       ]
     },
     "survivability": {
-      "score": 3,
+      "score": 4,
       "breakdown": {
-        "score_index": 1.684,
-        "effective_hp_ratio": 1.461,
-        "state_toughness_ratio": 2.614,
+        "score_index": 1.835,
+        "effective_hp_ratio": 1.57,
+        "state_toughness_ratio": 3.075,
         "recovery_ratio": 1.2,
-        "effective_hp": 766.8,
+        "effective_hp": 824.42,
         "baseline_effective_hp": 525,
         "coherency_one_ally_ratio": 1,
         "melee_kill_recovery_ratio": 1.2
       },
       "explanations": [
-        "Effective HP x1.46 vs class baseline",
-        "Movement toughness x2.61 from dodge/slide states",
+        "Effective HP x1.57 vs class baseline",
+        "Movement toughness x3.08 from dodge/slide states",
         "Recovery x1.20 from coherency or melee-kill sustain"
       ]
     }
@@ -329,6 +329,7 @@
   "bot_flags": [
     "BOT:NO_DODGE",
     "BOT:NO_POSITIONING",
+    "BOT:AIM_DEPENDENT",
     "BOT:ABILITY_OK"
   ]
 }

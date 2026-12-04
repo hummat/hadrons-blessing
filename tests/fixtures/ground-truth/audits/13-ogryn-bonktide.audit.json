@@ -103,9 +103,9 @@
     },
     {
       "field": "curios[1].perks[2]",
-      "text": "+5-20% Damage Resistance (Gunners)",
+      "text": "+1-4% Combat Ability Regeneration",
       "resolution_state": "resolved",
-      "resolved_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+      "resolved_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
@@ -123,9 +123,9 @@
     },
     {
       "field": "curios[2].perks[0]",
-      "text": "+13-17% Toughness",
+      "text": "+17-21% Max Health",
       "resolution_state": "resolved",
-      "resolved_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+      "resolved_entity_id": "shared.gadget_trait.gadget_health_increase",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
@@ -133,9 +133,9 @@
     },
     {
       "field": "curios[2].perks[1]",
-      "text": "+2-5% Toughness",
+      "text": "+5-20% Damage Resistance (Gunners)",
       "resolution_state": "resolved",
-      "resolved_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+      "resolved_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
@@ -143,9 +143,9 @@
     },
     {
       "field": "curios[2].perks[2]",
-      "text": "+5-20% Damage Resistance (Gunners)",
+      "text": "+1-4% Combat Ability Regeneration",
       "resolution_state": "resolved",
-      "resolved_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+      "resolved_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
@@ -193,36 +193,6 @@
     },
     {
       "field": "talents[10]",
-      "text": "Just Getting Started 2",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_max_stacks_improves_attack_speed",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[11]",
-      "text": "Unstoppable",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_max_stacks_improves_toughness",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[12]",
-      "text": "Toughness Damage Reduction 3",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "shared.stat_node.toughness_damage_reduction",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[13]",
       "text": "Bruiser",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent.ogryn_ally_elite_kills_grant_cooldown",
@@ -232,7 +202,7 @@
       "warnings": []
     },
     {
-      "field": "talents[14]",
+      "field": "talents[11]",
       "text": "Get Stuck in",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent.ogryn_ally_movement_boost_on_ability",
@@ -242,17 +212,17 @@
       "warnings": []
     },
     {
-      "field": "talents[15]",
-      "text": "Too Stubborn to Die",
+      "field": "talents[12]",
+      "text": "No Stopping Me",
       "resolution_state": "resolved",
-      "resolved_entity_id": "ogryn.talent.ogryn_toughness_on_low_health",
+      "resolved_entity_id": "ogryn.talent.ogryn_windup_is_uninterruptible",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
       "warnings": []
     },
     {
-      "field": "talents[16]",
+      "field": "talents[13]",
       "text": "Payback Time",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent.ogryn_revenge_damage",
@@ -262,8 +232,8 @@
       "warnings": []
     },
     {
-      "field": "talents[17]",
-      "text": "Just Getting Started",
+      "field": "talents[14]",
+      "text": "Go Again",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent_modifier.ogryn_taunt_staggers_reduce_cooldown",
       "proposed_entity_id": null,
@@ -272,18 +242,18 @@
       "warnings": []
     },
     {
-      "field": "talents[18]",
-      "text": "Toughness Boost 7",
+      "field": "talents[15]",
+      "text": "No Pushover",
       "resolution_state": "resolved",
-      "resolved_entity_id": "shared.stat_node.toughness_boost",
+      "resolved_entity_id": "ogryn.talent.ogryn_blocking_reduces_push_cost",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
       "warnings": []
     },
     {
-      "field": "talents[19]",
-      "text": "No Hurting Friends 2",
+      "field": "talents[16]",
+      "text": "No Hurting Friends",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent.ogryn_damage_taken_by_all_increases_strength_tdr",
       "proposed_entity_id": null,
@@ -292,28 +262,8 @@
       "warnings": []
     },
     {
-      "field": "talents[2]",
-      "text": "Steady Grip",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "ogryn.talent.ogryn_toughness_while_bracing",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[20]",
-      "text": "Melee Damage Boost 5",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "shared.stat_node.melee_damage_boost",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[21]",
-      "text": "No Pain 2",
+      "field": "talents[17]",
+      "text": "No Pain",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent_modifier.ogryn_taunt_restore_toughness",
       "proposed_entity_id": null,
@@ -322,8 +272,8 @@
       "warnings": []
     },
     {
-      "field": "talents[22]",
-      "text": "Cant Hit Meagain 2",
+      "field": "talents[18]",
+      "text": "Cant Hit Meagain",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent.ogryn_ranged_damage_immunity",
       "proposed_entity_id": null,
@@ -332,37 +282,17 @@
       "warnings": []
     },
     {
-      "field": "talents[23]",
-      "text": "Beat Them Back 2",
+      "field": "talents[19]",
+      "text": "Pumped Up",
       "resolution_state": "resolved",
-      "resolved_entity_id": "ogryn.talent.ogryn_melee_damage_after_heavy",
+      "resolved_entity_id": "ogryn.talent.ogryn_damage_reduction_on_high_stamina",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
       "warnings": []
     },
     {
-      "field": "talents[24]",
-      "text": "Great Cleaver 2",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_cleave",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[25]",
-      "text": "Strike True 2",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "ogryn.talent.ogryn_weakspot_damage",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[3]",
+      "field": "talents[2]",
       "text": "Heavyweight",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent.ogryn_ogryn_killer",
@@ -372,27 +302,77 @@
       "warnings": []
     },
     {
+      "field": "talents[20]",
+      "text": "Frenzied Blows",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "ogryn.talent.ogryn_stacking_attack_speed",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
+      "field": "talents[21]",
+      "text": "Beat Them Back",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "ogryn.talent.ogryn_melee_damage_after_heavy",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
+      "field": "talents[22]",
+      "text": "Strongman",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "ogryn.talent.ogryn_damage_reduction_after_elite_kill",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
+      "field": "talents[23]",
+      "text": "Great Cleaver",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_cleave",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
+      "field": "talents[24]",
+      "text": "Dedicated Practice",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "ogryn.talent.ogryn_wield_speed_increase",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
+      "field": "talents[25]",
+      "text": "Strike True",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "ogryn.talent.ogryn_weakspot_damage",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
+      "field": "talents[3]",
+      "text": "Slam",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "ogryn.talent.ogryn_melee_stagger",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
       "field": "talents[4]",
-      "text": "Toughness Boost 2",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "shared.stat_node.toughness_boost",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[5]",
-      "text": "Toughness Boost 3",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "shared.stat_node.toughness_boost",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[6]",
       "text": "Soften Them Up",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent.ogryn_targets_recieve_damage_taken_increase_debuff",
@@ -402,17 +382,7 @@
       "warnings": []
     },
     {
-      "field": "talents[7]",
-      "text": "Rending Boost",
-      "resolution_state": "resolved",
-      "resolved_entity_id": "shared.stat_node.rending_boost",
-      "proposed_entity_id": null,
-      "match_type": "persisted_canonical_id",
-      "confidence": "high",
-      "warnings": []
-    },
-    {
-      "field": "talents[8]",
+      "field": "talents[5]",
       "text": "Crunch",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent.ogryn_fully_charged_attacks_gain_damage_and_stagger",
@@ -422,10 +392,40 @@
       "warnings": []
     },
     {
-      "field": "talents[9]",
+      "field": "talents[6]",
       "text": "Implacable",
       "resolution_state": "resolved",
       "resolved_entity_id": "ogryn.talent.ogryn_windup_reduces_damage_taken",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
+      "field": "talents[7]",
+      "text": "Just Getting Started",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "ogryn.talent_modifier.ogryn_taunt_staggers_reduce_cooldown",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
+      "field": "talents[8]",
+      "text": "Unstoppable",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_max_stacks_improves_toughness",
+      "proposed_entity_id": null,
+      "match_type": "persisted_canonical_id",
+      "confidence": "high",
+      "warnings": []
+    },
+    {
+      "field": "talents[9]",
+      "text": "Toughness Damage Reduction E0dd7125",
+      "resolution_state": "resolved",
+      "resolved_entity_id": "shared.stat_node.toughness_damage_reduction",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
@@ -483,9 +483,9 @@
     },
     {
       "field": "weapons[1].blessings[0].name",
-      "text": "Opening Salvo",
+      "text": "Blaze Away",
       "resolution_state": "resolved",
-      "resolved_entity_id": "shared.name_family.blessing.power_bonus_on_first_shot",
+      "resolved_entity_id": "shared.name_family.blessing.blaze_away",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
@@ -493,9 +493,9 @@
     },
     {
       "field": "weapons[1].blessings[1].name",
-      "text": "Surgical",
+      "text": "Inspiring Barrage",
       "resolution_state": "resolved",
-      "resolved_entity_id": "shared.name_family.blessing.surgical",
+      "resolved_entity_id": "shared.name_family.blessing.inspiring_barrage",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
@@ -503,9 +503,9 @@
     },
     {
       "field": "weapons[1].name",
-      "text": "Achlys Mk II Heavy Stubber",
+      "text": "Foe-Rend Mk V Ripper Gun",
       "resolution_state": "resolved",
-      "resolved_entity_id": "shared.weapon.ogryn_heavystubber_p2_m3",
+      "resolved_entity_id": "shared.weapon.ogryn_rippergun_p1_m2",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",
@@ -513,9 +513,9 @@
     },
     {
       "field": "weapons[1].perks[0]",
-      "text": "10-25% Damage (Flak Armoured Enemies)",
+      "text": "10-25% Damage (Maniacs)",
       "resolution_state": "resolved",
-      "resolved_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
+      "resolved_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
       "proposed_entity_id": null,
       "match_type": "persisted_canonical_id",
       "confidence": "high",

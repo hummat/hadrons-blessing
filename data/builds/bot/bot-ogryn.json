@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title": "Bot Ogryn - Loyal Protector + Heavy Hitter + Brute-Brainer Mk V Latrine Shovel + Lorenz Mk V Kickback",
+  "title": "Bot Ogryn - Loyal Protector + Heavy Hitter + Branx Mk Ia Delver's Pickaxe + Foe-Rend Mk V Ripper Gun",
   "class": {
     "raw_label": "Ogryn",
     "canonical_entity_id": "shared.class.ogryn",
@@ -10,7 +10,7 @@
     "source_kind": "curated",
     "source_url": "https://github.com/hummat/BetterBots",
     "author": "BetterBots",
-    "scraped_at": "2026-12-03T20:08:19.498Z"
+    "scraped_at": "2026-12-04T07:27:38.161Z"
   },
   "ability": {
     "raw_label": "Loyal Protector",
@@ -69,11 +69,6 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Delight in Destruction",
-      "canonical_entity_id": "ogryn.talent.ogryn_nearby_bleeds_reduce_damage_taken",
-      "resolution_status": "resolved"
-    },
-    {
       "raw_label": "Implacable",
       "canonical_entity_id": "ogryn.talent.ogryn_windup_reduces_damage_taken",
       "resolution_status": "resolved"
@@ -89,13 +84,23 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Valuable Distraction",
-      "canonical_entity_id": "ogryn.talent_modifier.ogryn_taunt_damage_taken_increase",
+      "raw_label": "Bruiser",
+      "canonical_entity_id": "ogryn.talent.ogryn_ally_elite_kills_grant_cooldown",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "No Pain!",
-      "canonical_entity_id": "ogryn.talent_modifier.ogryn_taunt_restore_toughness",
+      "raw_label": "Get Stuck In",
+      "canonical_entity_id": "ogryn.talent.ogryn_ally_movement_boost_on_ability",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "No Hurting Friends!",
+      "canonical_entity_id": "ogryn.talent.ogryn_damage_taken_by_all_increases_strength_tdr",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Can't Hit Me...Again",
+      "canonical_entity_id": "ogryn.talent.ogryn_ranged_damage_immunity",
       "resolution_status": "resolved"
     },
     {
@@ -104,33 +109,13 @@
       "resolution_status": "resolved"
     },
     {
+      "raw_label": "Frenzied Blows",
+      "canonical_entity_id": "ogryn.talent.ogryn_stacking_attack_speed",
+      "resolution_status": "resolved"
+    },
+    {
       "raw_label": "Beat Them Back",
       "canonical_entity_id": "ogryn.talent.ogryn_melee_damage_after_heavy",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Don't Feel a Thing",
-      "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_tdr",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Bruiser",
-      "canonical_entity_id": "ogryn.talent.ogryn_ally_elite_kills_grant_cooldown",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Strike True",
-      "canonical_entity_id": "ogryn.talent.ogryn_weakspot_damage",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Just Getting Started!",
-      "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_max_stacks_improves_attack_speed",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Impactful",
-      "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_stagger",
       "resolution_status": "resolved"
     },
     {
@@ -139,23 +124,38 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Frenzied Blows",
-      "canonical_entity_id": "ogryn.talent.ogryn_stacking_attack_speed",
+      "raw_label": "Dedicated Practice",
+      "canonical_entity_id": "ogryn.talent.ogryn_wield_speed_increase",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Dominate",
-      "canonical_entity_id": "ogryn.talent.ogryn_rending_on_elite_kills",
+      "raw_label": "Strike True",
+      "canonical_entity_id": "ogryn.talent.ogryn_weakspot_damage",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Focused Fighter",
-      "canonical_entity_id": "ogryn.talent.ogryn_melee_attacks_give_mtdr",
+      "raw_label": "No Pain!",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_taunt_restore_toughness",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Lynchpin",
-      "canonical_entity_id": "ogryn.talent.ogryn_increased_coherency_toughness",
+      "raw_label": "Go Again!",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_taunt_staggers_reduce_cooldown",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Just Getting Started!",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Unstoppable",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_max_stacks_improves_toughness",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Great Cleaver",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_cleave",
       "resolution_status": "resolved"
     },
     {
@@ -168,14 +168,14 @@
     {
       "slot": "melee",
       "name": {
-        "raw_label": "Brute-Brainer Mk V Latrine Shovel",
-        "canonical_entity_id": "shared.weapon.ogryn_club_p1_m3",
+        "raw_label": "Branx Mk Ia Delver's Pickaxe",
+        "canonical_entity_id": "shared.weapon.ogryn_pickaxe_2h_p1_m1",
         "resolution_status": "resolved"
       },
       "perks": [
         {
-          "raw_label": "+25% Damage (Carapace)",
-          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
+          "raw_label": "+25% Damage (Unyielding)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_resistant_damage",
           "resolution_status": "resolved",
           "value": {
             "min": 0.25,
@@ -184,8 +184,8 @@
           }
         },
         {
-          "raw_label": "+25% Damage (Maniacs)",
-          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_berserker_damage",
+          "raw_label": "+25% Damage (Carapace)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
           "resolution_status": "resolved",
           "value": {
             "min": 0.25,
@@ -201,8 +201,8 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Brutal Momentum",
-          "canonical_entity_id": "shared.name_family.blessing.brutal_momentum",
+          "raw_label": "Headtaker",
+          "canonical_entity_id": "shared.name_family.blessing.increase_power_on_hit",
           "resolution_status": "resolved"
         }
       ]
@@ -210,8 +210,8 @@
     {
       "slot": "ranged",
       "name": {
-        "raw_label": "Lorenz Mk V Kickback",
-        "canonical_entity_id": "shared.weapon.ogryn_thumper_p1_m1",
+        "raw_label": "Foe-Rend Mk V Ripper Gun",
+        "canonical_entity_id": "shared.weapon.ogryn_rippergun_p1_m2",
         "resolution_status": "resolved"
       },
       "perks": [
@@ -226,8 +226,8 @@
           }
         },
         {
-          "raw_label": "+25% Damage (Flak Armoured)",
-          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
+          "raw_label": "+25% Damage (Unarmoured)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_unarmored_damage",
           "resolution_status": "resolved",
           "value": {
             "min": 0.25,
@@ -238,13 +238,13 @@
       ],
       "blessings": [
         {
-          "raw_label": "Run 'n' Gun",
-          "canonical_entity_id": "shared.name_family.blessing.run_n_gun",
+          "raw_label": "Blaze Away",
+          "canonical_entity_id": "shared.name_family.blessing.blaze_away",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Blaze Away",
-          "canonical_entity_id": "shared.name_family.blessing.blaze_away",
+          "raw_label": "Inspiring Barrage",
+          "canonical_entity_id": "shared.name_family.blessing.inspiring_barrage",
           "resolution_status": "resolved"
         }
       ]
@@ -264,8 +264,8 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+1-4% Combat Ability Regeneration",
-          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "raw_label": "+2-5% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
           "resolution_status": "resolved"
         },
         {
@@ -274,8 +274,8 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Toughness",
-          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "raw_label": "+6-12% Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
           "resolution_status": "resolved"
         }
       ]
@@ -293,18 +293,18 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
-          "resolution_status": "resolved"
-        },
-        {
-          "raw_label": "Toughness",
+          "raw_label": "+2-5% Toughness",
           "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
           "resolution_status": "resolved"
         },
         {
           "raw_label": "+1-4% Combat Ability Regeneration",
           "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+6-12% Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
           "resolution_status": "resolved"
         }
       ]
@@ -317,13 +317,8 @@
       },
       "perks": [
         {
-          "raw_label": "Vitality",
+          "raw_label": "+17-21% Max Health",
           "canonical_entity_id": "shared.gadget_trait.gadget_innate_health_increase",
-          "resolution_status": "resolved"
-        },
-        {
-          "raw_label": "Toughness",
-          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
           "resolution_status": "resolved"
         },
         {
@@ -334,6 +329,11 @@
         {
           "raw_label": "+1-4% Combat Ability Regeneration",
           "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+6-12% Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
           "resolution_status": "resolved"
         }
       ]

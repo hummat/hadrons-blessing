@@ -1329,7 +1329,7 @@ describe("auditBuildFile", () => {
       [veteranResult, "weapons[0].name", "shared.weapon.powersword_p1_m2"],
       [veteranResult, "weapons[1].name", "shared.weapon.plasmagun_p1_m1"],
       [explodegrynResult, "weapons[0].name", "shared.weapon.ogryn_pickaxe_2h_p1_m1"],
-      [explodegrynResult, "weapons[1].name", "shared.weapon.ogryn_heavystubber_p2_m3"],
+      [explodegrynResult, "weapons[1].name", "shared.weapon.ogryn_rippergun_p1_m2"],
       [arbitesShotgunResult, "weapons[0].name", "shared.weapon.powermaul_p2_m1"],
       [arbitesShotgunResult, "weapons[1].name", "shared.weapon.shotgun_p4_m1"],
       [zealotDeathCultistResult, "weapons[0].name", "shared.weapon.powersword_2h_p1_m2"],
@@ -1511,7 +1511,7 @@ describe("auditBuildFile", () => {
       [
         bonktideResult,
         "weapons[1].blessings[1].name",
-        "shared.name_family.blessing.surgical",
+        "shared.name_family.blessing.inspiring_barrage",
       ],
       [
         arbitesResult,

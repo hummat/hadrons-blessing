@@ -189,12 +189,22 @@ function desktopUserAgent(browserVersion: string) {
 
 // tsx/esbuild may wrap nested functions in `__name(...)`, which does not exist in
 // the page, so serialize the scraper and provide a no-op shim.
+/** Base classes as the canonicalizer resolves them. */
+const BASE_CLASSES = ["veteran", "zealot", "psyker", "ogryn", "arbites", "hive scum", "skitarii"];
+
+// GL model images now name the archetype too ("zealot-preacher-male_model.webp",
+// "ogryn-skullbreaker_model.webp"); keep the base class only.
+function normalizeScrapedClass(label: string): string {
+  return BASE_CLASSES.find((base) => label === base || label.startsWith(`${base} `)) ?? label;
+}
+
 async function scrapeLoadedPage(page: Page, url: string) {
   const rawBuild = await page.evaluate(
     `(() => { const __name = (fn) => fn; return (${scrapeBuildPage.toString()})(); })()`,
   ) as AnyRecord;
   if (rawBuild.error) return rawBuild;
   rawBuild.url = url;
+  rawBuild.class = normalizeScrapedClass(rawBuild.class);
   rawBuild.talents.active = postProcessTalentNodes(rawBuild.talents.active);
   rawBuild.talents.inactive = postProcessTalentNodes(rawBuild.talents.inactive);
   return rawBuild;
@@ -739,4 +749,4 @@ if (import.meta.main) {
   await main();
 }
 
-export { extractBuild, extractBuildFromHtml, frameTier, main, postProcessTalentNodes, slugToName, validateRawScrape };
+export { extractBuild, extractBuildFromHtml, frameTier, main, normalizeScrapedClass, postProcessTalentNodes, slugToName, validateRawScrape };

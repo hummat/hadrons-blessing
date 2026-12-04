@@ -21,29 +21,36 @@
       "value": 0.85,
       "type": "stat_buff",
       "condition": null
+    },
+    {
+      "source_entity": "ogryn.talent.ogryn_damage_reduction_on_high_stamina",
+      "stat": "damage_taken_multiplier",
+      "value": 0.875,
+      "type": "conditional_stat_buff",
+      "condition": "threshold:stamina_high"
     }
   ],
-  "total_dr": 0.235,
-  "max_toughness": 162.5,
-  "effective_toughness": 212.42,
-  "health_pool": 900,
-  "effective_hp": 1112.42,
-  "max_health_modifier": 0,
+  "total_dr": 0.3306,
+  "max_toughness": 150,
+  "effective_toughness": 224.08,
+  "health_pool": 945,
+  "effective_hp": 1169.08,
+  "max_health_modifier": 0.05,
   "state_modifiers": {
     "dodging": {
       "tdr": 0,
-      "damage_multiplier": 0.765,
-      "effective_toughness": 212.42
+      "damage_multiplier": 0.6694,
+      "effective_toughness": 224.08
     },
     "sliding": {
       "tdr": 0,
-      "damage_multiplier": 0.765,
-      "effective_toughness": 212.42
+      "damage_multiplier": 0.6694,
+      "effective_toughness": 224.08
     },
     "sprinting": {
       "tdr": 0,
-      "damage_multiplier": 0.765,
-      "effective_toughness": 212.42
+      "damage_multiplier": 0.6694,
+      "effective_toughness": 224.08
     }
   },
   "toughness_regen": {
@@ -57,6 +64,6 @@
       "three_allies": 5
     },
     "melee_kill_recovery_percent": 0.05,
-    "melee_kill_recovery": 8.13
+    "melee_kill_recovery": 7.5
   }
 }

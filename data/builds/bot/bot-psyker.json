@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title": "Bot Psyker - Scrier's Gaze + Disrupt Destiny + Covenant Mk VI Blaze Force Greatsword + Accatran Mk XIV Recon Lasgun",
+  "title": "Bot Psyker - Scrier's Gaze + Empowered Psionics + Covenant Mk VI Blaze Force Greatsword + Nomanus Mk VI Electrokinetic Force Staff",
   "class": {
     "raw_label": "Psyker",
     "canonical_entity_id": "shared.class.psyker",
@@ -10,7 +10,7 @@
     "source_kind": "curated",
     "source_url": "https://github.com/hummat/BetterBots",
     "author": "BetterBots",
-    "scraped_at": "2026-12-03T20:08:19.498Z"
+    "scraped_at": "2026-12-04T07:27:38.161Z"
   },
   "ability": {
     "raw_label": "Scrier's Gaze",
@@ -18,34 +18,29 @@
     "resolution_status": "resolved"
   },
   "blitz": {
-    "raw_label": "Brain Rupture",
-    "canonical_entity_id": "psyker.ability.psyker_brain_burst_improved",
+    "raw_label": "Smite",
+    "canonical_entity_id": "psyker.ability.psyker_grenade_chain_lightning",
     "resolution_status": "resolved"
   },
   "aura": {
-    "raw_label": "Prescience",
-    "canonical_entity_id": "psyker.aura.psyker_aura_crit_chance_aura",
+    "raw_label": "Kinetic Presence",
+    "canonical_entity_id": "psyker.aura.psyker_aura_damage_vs_elites",
     "resolution_status": "resolved"
   },
   "keystone": {
-    "raw_label": "Disrupt Destiny",
-    "canonical_entity_id": "psyker.keystone.psyker_new_mark_passive",
+    "raw_label": "Empowered Psionics",
+    "canonical_entity_id": "psyker.keystone.psyker_empowered_ability",
     "resolution_status": "resolved"
   },
   "talents": [
     {
+      "raw_label": "Soulstealer",
+      "canonical_entity_id": "psyker.talent.psyker_toughness_on_warp_kill",
+      "resolution_status": "resolved"
+    },
+    {
       "raw_label": "Quietude",
       "canonical_entity_id": "psyker.talent.psyker_toughness_on_vent",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Warp Expenditure",
-      "canonical_entity_id": "psyker.talent.psyker_toughness_on_melee",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Mettle",
-      "canonical_entity_id": "psyker.talent.psyker_crits_regen_toughness_movement_speed",
       "resolution_status": "resolved"
     },
     {
@@ -54,18 +49,68 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Perfect Timing",
-      "canonical_entity_id": "psyker.talent.psyker_crits_empower_next_attack",
+      "raw_label": "Battle Meditation",
+      "canonical_entity_id": "psyker.talent.psyker_chance_to_vent_on_kill",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Kinetic Flayer",
-      "canonical_entity_id": "psyker.talent_modifier.psyker_smite_on_hit",
+      "raw_label": "Wildfire",
+      "canonical_entity_id": "psyker.talent.psyker_spread_warpfire_on_kill",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Precognition",
-      "canonical_entity_id": "psyker.talent_modifier.psyker_overcharge_weakspot_kill_bonuses",
+      "raw_label": "One with the Warp",
+      "canonical_entity_id": "psyker.talent.psyker_warp_charge_reduces_toughness_damage_taken",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Crystalline Will",
+      "canonical_entity_id": "psyker.talent.psyker_alternative_peril_explosion",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Solidity",
+      "canonical_entity_id": "psyker.talent.psyker_increased_vent_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Warp Rider",
+      "canonical_entity_id": "psyker.talent.psyker_damage_based_on_warp_charge",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Empyric Resolve",
+      "canonical_entity_id": "psyker.talent.psyker_warp_glass_cannon",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Channeled Force",
+      "canonical_entity_id": "psyker.talent.psyker_force_staff_bonus",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Empyric Shock",
+      "canonical_entity_id": "psyker.talent.psyker_force_staff_quick_attack_bonus",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Just a Dream",
+      "canonical_entity_id": "psyker.talent.psyker_damage_to_peril_conversion",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Immaterial Focus",
+      "canonical_entity_id": "psyker.talent.psyker_damage_resistance_stun_immunity",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Focused Warp",
+      "canonical_entity_id": "psyker.talent.psyker_increased_warp_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Psykinetic Grip",
+      "canonical_entity_id": "psyker.talent.psyker_increased_blitz_damage",
       "resolution_status": "resolved"
     },
     {
@@ -79,73 +124,28 @@
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "One with the Warp",
-      "canonical_entity_id": "psyker.talent.psyker_warp_charge_reduces_toughness_damage_taken",
+      "raw_label": "Reality Anchor",
+      "canonical_entity_id": "psyker.talent_modifier.psyker_overcharge_reduced_warp_charge",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Anticipation",
-      "canonical_entity_id": "psyker.talent.psyker_improved_dodge",
+      "raw_label": "Warp Unbound",
+      "canonical_entity_id": "psyker.talent_modifier.psyker_overcharge_stance_infinite_casting",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Warp Rider",
-      "canonical_entity_id": "psyker.talent.psyker_damage_based_on_warp_charge",
+      "raw_label": "Enfeeble",
+      "canonical_entity_id": "psyker.talent_modifier.psyker_chain_lightning_improved_target_buff",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Kinetic Deflection",
-      "canonical_entity_id": "psyker.talent.psyker_block_costs_warp_charge",
+      "raw_label": "Overpowering Souls",
+      "canonical_entity_id": "psyker.talent_modifier.psyker_empowered_ability_on_elite_kills",
       "resolution_status": "resolved"
     },
     {
-      "raw_label": "Perfectionism",
-      "canonical_entity_id": "psyker.talent_modifier.psyker_mark_increased_max_stacks",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Cruel Fortune",
-      "canonical_entity_id": "psyker.talent_modifier.psyker_mark_weakspot_kills",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Lightning Speed",
-      "canonical_entity_id": "psyker.talent.psyker_melee_attack_speed",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Warp Splitting",
-      "canonical_entity_id": "psyker.talent.psyker_cleave_from_peril",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Vulnerable Minds",
-      "canonical_entity_id": "psyker.talent.psyker_damage_vs_ogryns_and_monsters",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Warp Ghost",
-      "canonical_entity_id": "psyker.talent.psyker_stat_mix",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Malefic Momentum",
-      "canonical_entity_id": "psyker.talent.psyker_kills_stack_other_weapon_damage",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "True Aim",
-      "canonical_entity_id": "psyker.talent.psyker_guaranteed_crit_on_multiple_weakspot_hits",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Soulstealer",
-      "canonical_entity_id": "psyker.talent.psyker_toughness_on_warp_kill",
-      "resolution_status": "resolved"
-    },
-    {
-      "raw_label": "Immaterial Focus",
-      "canonical_entity_id": "psyker.talent.psyker_damage_resistance_stun_immunity",
+      "raw_label": "Charged Up",
+      "canonical_entity_id": "psyker.talent_modifier.psyker_empowered_grenades_increased_max_stacks",
       "resolution_status": "resolved"
     },
     {
@@ -174,8 +174,8 @@
       },
       "perks": [
         {
-          "raw_label": "+25% Damage (Unyielding)",
-          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_resistant_damage",
+          "raw_label": "+25% Damage (Carapace)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
           "resolution_status": "resolved",
           "value": {
             "min": 0.25,
@@ -184,8 +184,8 @@
           }
         },
         {
-          "raw_label": "+25% Damage (Carapace)",
-          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
+          "raw_label": "+25% Damage (Unyielding)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_resistant_damage",
           "resolution_status": "resolved",
           "value": {
             "min": 0.25,
@@ -196,13 +196,13 @@
       ],
       "blessings": [
         {
-          "raw_label": "Riposte",
-          "canonical_entity_id": "shared.name_family.blessing.riposte",
+          "raw_label": "Blazing Spirit",
+          "canonical_entity_id": "shared.name_family.blessing.blazing_spirit",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Unstable Power",
-          "canonical_entity_id": "shared.name_family.blessing.warp_charge_power_bonus",
+          "raw_label": "Shred",
+          "canonical_entity_id": "shared.name_family.blessing.shred",
           "resolution_status": "resolved"
         }
       ]
@@ -210,8 +210,8 @@
     {
       "slot": "ranged",
       "name": {
-        "raw_label": "Accatran Mk XIV Recon Lasgun",
-        "canonical_entity_id": "shared.weapon.lasgun_p3_m3",
+        "raw_label": "Nomanus Mk VI Electrokinetic Force Staff",
+        "canonical_entity_id": "shared.weapon.forcestaff_p3_m1",
         "resolution_status": "resolved"
       },
       "perks": [
@@ -226,25 +226,25 @@
           }
         },
         {
-          "raw_label": "+5% Critical Hit Chance",
-          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_crit_chance",
+          "raw_label": "+25% Damage (Unyielding)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
           "resolution_status": "resolved",
           "value": {
-            "min": 0.05,
-            "max": 0.05,
+            "min": 0.25,
+            "max": 0.25,
             "unit": "percent"
           }
         }
       ],
       "blessings": [
         {
-          "raw_label": "Infernus",
-          "canonical_entity_id": "shared.name_family.blessing.burninating_on_crit",
+          "raw_label": "Warp Flurry",
+          "canonical_entity_id": "shared.name_family.blessing.warp_flurry",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Dumdum",
-          "canonical_entity_id": "shared.name_family.blessing.consecutive_hits_increases_close_damage",
+          "raw_label": "Warp Nexus",
+          "canonical_entity_id": "shared.name_family.blessing.warp_nexus",
           "resolution_status": "resolved"
         }
       ]
@@ -269,13 +269,13 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Revive Speed",
+          "raw_label": "+6-12% Revive Speed (Ally)",
           "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "raw_label": "+2-5% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
           "resolution_status": "resolved"
         }
       ]
@@ -298,13 +298,13 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "Toughness",
-          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "raw_label": "+6-12% Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "raw_label": "+2-5% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
           "resolution_status": "resolved"
         }
       ]
@@ -322,18 +322,18 @@
           "resolution_status": "resolved"
         },
         {
-          "raw_label": "+5-20% Damage Resistance (Gunners)",
-          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
-          "resolution_status": "resolved"
-        },
-        {
-          "raw_label": "Revive Speed",
-          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
-          "resolution_status": "resolved"
-        },
-        {
           "raw_label": "+1-4% Combat Ability Regeneration",
           "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+6-12% Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
           "resolution_status": "resolved"
         }
       ]

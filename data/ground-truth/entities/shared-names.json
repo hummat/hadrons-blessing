@@ -140,7 +140,7 @@
     "calc": {}
   },
   {
-    "id": "shared.name_family.blessing.gets_hot",
+    "id": "shared.name_family.blessing.focused_cooling",
     "kind": "name_family",
     "domain": "shared",
     "internal_name": null,
@@ -280,12 +280,12 @@
     "calc": {}
   },
   {
-    "id": "shared.name_family.blessing.lethal_proximity",
+    "id": "shared.name_family.blessing.deadly_accurate",
     "kind": "name_family",
     "domain": "shared",
     "internal_name": null,
     "loc_key": "loc_trait_bespoke_crit_weakspot_finesse",
-    "ui_name": "Lethal Proximity",
+    "ui_name": "Deadly Accurate",
     "status": "partially_resolved",
     "refs": [
       {
@@ -440,12 +440,12 @@
     "calc": {}
   },
   {
-    "id": "shared.name_family.blessing.rising_heat",
+    "id": "shared.name_family.blessing.gets_hot",
     "kind": "name_family",
     "domain": "shared",
     "internal_name": null,
     "loc_key": "loc_trait_bespoke_crit_chance_scaled_on_heat",
-    "ui_name": "Rising Heat",
+    "ui_name": "Gets Hot!",
     "status": "partially_resolved",
     "refs": [
       {
@@ -1360,12 +1360,12 @@
     "calc": {}
   },
   {
-    "id": "shared.name_family.blessing.close_explosion",
+    "id": "shared.name_family.blessing.lethal_proximity",
     "kind": "name_family",
     "domain": "shared",
     "internal_name": null,
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_bespoke_close_explosion",
+    "ui_name": "Lethal Proximity",
     "status": "partially_resolved",
     "refs": [
       {
@@ -2871,6 +2871,26 @@
       {
         "path": "scripts/settings/equipment/weapon_traits/weapon_traits_bespoke_plasmagun_p1.lua",
         "line": 155
+      }
+    ],
+    "source_snapshot_id": "darktide-source.e46b892",
+    "attributes": {
+      "family_type": "blessing"
+    },
+    "calc": {}
+  },
+  {
+    "id": "shared.name_family.blessing.rising_heat",
+    "kind": "name_family",
+    "domain": "shared",
+    "internal_name": null,
+    "loc_key": "loc_trait_bespoke_power_bonus_scaled_on_heat",
+    "ui_name": "Rising Heat",
+    "status": "partially_resolved",
+    "refs": [
+      {
+        "path": "scripts/settings/equipment/weapon_traits/weapon_traits_bespoke_plasmagun_p1.lua",
+        "line": 257
       }
     ],
     "source_snapshot_id": "darktide-source.e46b892",
