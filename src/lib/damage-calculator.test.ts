@@ -943,10 +943,10 @@ const FIXTURE_RAGER_BREED = {
     torso: { armor_type: "super_armor", weakspot: false, damage_multiplier: { ranged: 1.0, melee: 1.0 } },
   },
   difficulty_health: {
-    uprising: 850,
-    malice: 1000,
-    heresy: 1250,
-    damnation: 1875,
+    uprising: 1000,
+    malice: 1250,
+    heresy: 1875,
+    damnation: 2500,
     auric: 2500,
   },
 };
@@ -1038,7 +1038,7 @@ describe("computeHit", () => {
       profile: FIXTURE_MELEE_PROFILE,
       hitZone: "head",
       breed: FIXTURE_RAGER_BREED,
-      difficulty: "uprising", // 850 HP
+      difficulty: "uprising", // 1000 HP
       flags: { is_crit: false, is_weakspot: true },
       buffStack: { additive_sum: 1.0, multiplicative_product: 1.0, target_modifier: 1.0 },
       quality: 0.8,
@@ -1046,7 +1046,7 @@ describe("computeHit", () => {
       constants: FIXTURE_CONSTANTS,
     });
     // Verify hitsToKill = ceil(HP / damage)
-    const expected = Math.ceil(850 / result.damage);
+    const expected = Math.ceil(1000 / result.damage);
     assert.equal(result.hitsToKill, expected);
   });
 
@@ -1970,7 +1970,7 @@ const MOCK_BREEDS = [
     faction: "chaos",
     base_armor_type: "unarmored",
     tags: ["horde"],
-    difficulty_health: { uprising: 50, malice: 63, heresy: 75, damnation: 100, auric: 125 },
+    difficulty_health: { uprising: 50, malice: 63, heresy: 75, damnation: 100, auric: 125, havoc_40: 130 },
     hit_zones: {
       head: { armor_type: "unarmored", weakspot: true, damage_multiplier: { melee: 2.0, ranged: 2.0 } },
       torso: { armor_type: "unarmored", weakspot: false, damage_multiplier: { melee: 1.0, ranged: 1.0 } },
@@ -1982,7 +1982,7 @@ const MOCK_BREEDS = [
     faction: "renegade",
     base_armor_type: "armored",
     tags: ["elite"],
-    difficulty_health: { uprising: 850, malice: 1000, heresy: 1250, damnation: 1875, auric: 2500 },
+    difficulty_health: { uprising: 1000, malice: 1250, heresy: 1875, damnation: 2500, auric: 2500, havoc_40: 3750 },
     hit_zones: {
       head: { armor_type: "armored", weakspot: true, damage_multiplier: { melee: 1.0, ranged: 1.0 } },
       torso: { armor_type: "super_armor", weakspot: false, damage_multiplier: { melee: 1.0, ranged: 1.0 } },
@@ -2138,7 +2138,7 @@ describe("computeBreakpoints (unit)", () => {
 
   it("each scenario has breeds × difficulties entries", () => {
     const matrix = computeBreakpoints(MOCK_BUILD, MOCK_INDEX, MOCK_CALC_DATA);
-    const expectedCount = MOCK_BREEDS.length * 5; // 2 breeds × 5 difficulties
+    const expectedCount = MOCK_BREEDS.length * 6; // 2 breeds × (5 difficulties + havoc_40)
     for (const weapon of matrix.weapons) {
       for (const action of weapon.actions) {
         for (const scenarioName of ["sustained", "aimed", "burst"]) {

@@ -18,6 +18,8 @@ import {
   parseStaggerData,
   parseStaggerTypeTable,
   parseHitMassBlock,
+  parseDifficultyHealth,
+  parseHavocRankSettings,
 } from "../cli/extract-breed-data.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -104,10 +106,12 @@ describe("breeds:build output", { skip: !HAS_SOURCE && "requires GROUND_TRUTH_SO
 
   it("renegade_berzerker difficulty health matches known values", () => {
     const rager = breeds.breeds.find(b => b.id === "renegade_berzerker");
-    assert.equal(rager.difficulty_health.uprising, 850);
-    assert.equal(rager.difficulty_health.malice, 1000);
-    assert.equal(rager.difficulty_health.heresy, 1250);
-    assert.equal(rager.difficulty_health.damnation, 1875);
+    // Source array { 850, 1000, 1250, 1875, 2500 } is challenge-indexed;
+    // uprising..damnation are challenge 2..5 and auric shares challenge 5.
+    assert.equal(rager.difficulty_health.uprising, 1000);
+    assert.equal(rager.difficulty_health.malice, 1250);
+    assert.equal(rager.difficulty_health.heresy, 1875);
+    assert.equal(rager.difficulty_health.damnation, 2500);
     assert.equal(rager.difficulty_health.auric, 2500);
   });
 
@@ -119,6 +123,51 @@ describe("breeds:build output", { skip: !HAS_SOURCE && "requires GROUND_TRUTH_SO
     // head has default 1.0 for both
     assert.equal(rager.hit_zones.head.damage_multiplier.ranged, 1.0);
     assert.equal(rager.hit_zones.head.damage_multiplier.melee, 1.0);
+  });
+});
+
+describe("parseDifficultyHealth (real source)", { skip: !HAS_SOURCE && "requires GROUND_TRUTH_SOURCE_ROOT" }, () => {
+  // DifficultyManager.get_minion_max_health reads health[math.min(#health, challenge)],
+  // with challenge uprising=2, malice=3, heresy=4, damnation=5, auric=5 (danger_settings.lua).
+  const health = parseDifficultyHealth(process.env.GROUND_TRUTH_SOURCE_ROOT);
+
+  it("indexes helper-built health by challenge", () => {
+    // _elite_health_steps(1000) = { 750, 1000, 1250, 1500, 2000 }
+    assert.deepEqual(health.get("cultist_berzerker"), [1000, 1250, 1500, 2000, 2000]);
+  });
+
+  it("indexes inline-literal health by challenge", () => {
+    assert.deepEqual(health.get("renegade_berzerker"), [1000, 1250, 1875, 2500, 2500]);
+    const crusher = health.get("chaos_ogryn_executor");
+    assert.equal(crusher[3], 6500, "chaos_ogryn_executor damnation");
+    assert.equal(crusher[4], crusher[3], "auric shares damnation's challenge");
+  });
+});
+
+describe("Havoc rank health (real source)", { skip: !HAS_SOURCE && "requires GROUND_TRUTH_SOURCE_ROOT" }, () => {
+  const root = process.env.GROUND_TRUTH_SOURCE_ROOT;
+
+  it("rank 40 runs at challenge 5 with elite/special +50% and horde +30% health", () => {
+    const havoc = parseHavocRankSettings(root, 40);
+    assert.equal(havoc.challenge, 5);
+    assert.equal(havoc.tag_health_modifiers.elite, 0.5);
+    assert.equal(havoc.tag_health_modifiers.special, 0.5);
+    assert.equal(havoc.tag_health_modifiers.horde, 0.3);
+  });
+
+  it("lower ranks carry earlier modifier levels and a lower challenge", () => {
+    // Rank 10 inherits buff_elites level 1 from rank 5 and runs at challenge 3.
+    const havoc = parseHavocRankSettings(root, 10);
+    assert.equal(havoc.challenge, 3);
+    assert.equal(havoc.tag_health_modifiers.elite, 0.1);
+  });
+
+  it("breed-data carries havoc_40 HP: Damnation base times the tag modifiers", () => {
+    const data = JSON.parse(readFileSync(join(GENERATED_DIR, "breed-data.json"), "utf-8"));
+    const hp = (id: string) => data.breeds.find((b: { id: string }) => b.id === id).difficulty_health.havoc_40;
+    assert.equal(hp("renegade_berzerker"), 3750);
+    assert.equal(hp("chaos_ogryn_executor"), 9750);
+    assert.equal(hp("chaos_poxwalker"), 487.5);
   });
 });
 

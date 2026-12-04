@@ -4,6 +4,7 @@ import { analyzeBuild } from "./synergy-model.js";
 import type { SynergyIndex, AnalyzeBuildResult, CoverageResult } from "./synergy-model.js";
 import type { SynergyEdge, OrphanEntry } from "./synergy-rules.js";
 import { loadScorecardDeps, analyzeScorecard } from "./scorecard-deps.js";
+import { loadScoringCalibration, type UnderinvestedCalibration } from "./scoring-calibration.js";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -232,6 +233,23 @@ function computeBotFlagDelta(
 // Gap analysis
 // ---------------------------------------------------------------------------
 
+/**
+ * Families the build touches with at most `max_count` selections, limited to families
+ * where that is rare among meta builds (at most `max_meta_share` of the corpus builds
+ * using the family sit that low). Counting `count <= 1` alone fired on 86% of meta
+ * builds, mostly for stamina and grenade, where a single pick is the common meta choice.
+ * A family the corpus never uses has no meta evidence and keeps the plain count rule.
+ */
+export function underinvestedFamilies(
+  familyProfile: Record<string, { count: number }>,
+  rule: UnderinvestedCalibration = loadScoringCalibration().underinvested_families,
+): string[] {
+  return Object.entries(familyProfile)
+    .filter(([family, data]) =>
+      data.count <= rule.max_count && (rule.meta_share_at_max_count[family] ?? 0) <= rule.max_meta_share)
+    .map(([family]) => family);
+}
+
 export function analyzeGaps(
   build: CanonicalBuild,
   index: SynergyIndex,
@@ -251,9 +269,7 @@ export function analyzeGaps(
   const coverage_gaps = synergy.coverage?.coverage_gaps ?? [];
   const slot_balance = synergy.coverage?.slot_balance ?? {};
 
-  const underinvested_families = Object.entries(family_profile)
-    .filter(([, data]) => data.count <= 1)
-    .map(([family]) => family);
+  const underinvested_families = underinvestedFamilies(family_profile);
 
   const gaps: Gap[] = coverage_gaps.map((gapName) => {
     const descriptor = GAP_DESCRIPTORS[gapName] ?? {

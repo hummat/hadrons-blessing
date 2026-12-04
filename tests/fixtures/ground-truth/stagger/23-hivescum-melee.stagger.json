@@ -7,6 +7,7 @@
         {
           "type": "light_attack",
           "profileId": "dual_shivs_light_ninja",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -5434,6 +5435,7 @@
         {
           "type": "light_attack",
           "profileId": "dual_shivs_light_ninja_stabby",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -10861,6 +10863,7 @@
         {
           "type": "light_attack",
           "profileId": "dual_shivs_light_ninja_stabby_plus",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -16288,6 +16291,7 @@
         {
           "type": "heavy_attack",
           "profileId": "dual_shivs_heavy_double_stab",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -21715,6 +21719,7 @@
         {
           "type": "heavy_attack",
           "profileId": "dual_shivs_heavy_stab",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -27142,7 +27147,15 @@
         {
           "type": "push",
           "profileId": "ninja_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "inner",
+            "radius": 2.5,
+            "inner_angle": 0.3141592653589793,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -32569,7 +32582,15 @@
         {
           "type": "push",
           "profileId": "light_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "outer",
+            "radius": 2.5,
+            "inner_angle": 0.3141592653589793,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -37996,6 +38017,7 @@
         {
           "type": "push_followup",
           "profileId": "dual_shivs_light_ninja_stabby_plus",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -43423,6 +43445,7 @@
         {
           "type": "weapon_special",
           "profileId": "dual_shivs_throwing_knives",
+          "activation": "base",
           "stagger_category": "killshot",
           "breeds": [
             {
@@ -48856,6 +48879,7 @@
         {
           "type": "shoot_hip",
           "profileId": "default_needlepistol_dart",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -54283,6 +54307,7 @@
         {
           "type": "shoot_zoomed",
           "profileId": "default_needlepistol_dart",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -59717,6 +59742,6 @@
       "killshot",
       "ranged"
     ],
-    "timestamp": "2026-12-03T19:02:08.729Z"
+    "timestamp": "2026-12-04T12:47:24.365Z"
   }
 }

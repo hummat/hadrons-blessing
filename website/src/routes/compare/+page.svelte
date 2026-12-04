@@ -35,7 +35,8 @@
     { key: "breakpoints", label: "Breakpoints" },
   ];
 
-  const DIFFICULTIES = ["uprising", "malice", "heresy", "damnation", "auric"];
+  // havoc_40 = Havoc rank 40 enemy health (HAVOC_DIFFICULTY in src/lib/havoc-difficulty.ts).
+  const DIFFICULTIES = ["uprising", "malice", "heresy", "damnation", "auric", "havoc_40"];
 
   let { data }: Props = $props();
 

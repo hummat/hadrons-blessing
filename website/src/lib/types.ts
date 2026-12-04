@@ -86,6 +86,12 @@ export interface ScorecardBlessings {
   blessings: ScorecardBlessing[];
 }
 
+/** Calculator-derived kill throughput (src/lib/weapon-throughput.ts); display only, never scored. */
+export interface ScorecardWeaponThroughput {
+  horde_s_per_kill: number;
+  elite_s_per_kill: number;
+}
+
 export interface ScorecardWeaponDetail {
   name: string;
   slot: string | null;
@@ -95,11 +101,12 @@ export interface ScorecardWeaponDetail {
   resolution_source: string | null;
   perks: ScorecardWeaponPerks;
   blessings: ScorecardBlessings;
+  throughput: ScorecardWeaponThroughput | null;
 }
 
 export interface ScorecardCurioPerk {
   name: string;
-  tier: number;
+  tier: number | null;
   rating: string;
 }
 
@@ -128,6 +135,11 @@ export interface ScorecardDetail {
   curios: ScorecardCurios;
   qualitative: ScorecardQualitative;
   bot_flags: string[];
+  /** Minimum composite per letter, calibrated on the Games Lantern meta corpus. */
+  grade_scale: {
+    cutoffs: { S: number; A: number; B: number; C: number };
+    corpus_size: number;
+  };
 }
 
 export interface SynergyEdgeDetail {

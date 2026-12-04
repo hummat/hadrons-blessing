@@ -33,9 +33,15 @@
   "total_dr": 0.3498,
   "max_toughness": 125,
   "effective_toughness": 192.22,
-  "health_pool": 1380,
-  "effective_hp": 1572.22,
-  "max_health_modifier": 0.15,
+  "health_pool": 1572,
+  "effective_hp": 1764.22,
+  "max_health_modifier": 0.31,
+  "max_stamina": 3,
+  "enemy_damage_taken_multipliers": {
+    "cultist_gunner": 0.64,
+    "renegade_gunner": 0.64,
+    "chaos_ogryn_gunner": 0.64
+  },
   "state_modifiers": {
     "dodging": {
       "tdr": 0.5,

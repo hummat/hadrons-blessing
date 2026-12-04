@@ -30,7 +30,8 @@
   type Props = { data: { detail: BuildDetailData } };
   type MatrixRow = { label: string; values: Array<number | null> };
 
-  const DIFFICULTIES = ["uprising", "malice", "heresy", "damnation", "auric"];
+  // havoc_40 = Havoc rank 40 enemy health (HAVOC_DIFFICULTY in src/lib/havoc-difficulty.ts).
+  const DIFFICULTIES = ["uprising", "malice", "heresy", "damnation", "auric", "havoc_40"];
 
   let { data }: Props = $props();
   const selectionLabels = $derived(buildSelectionLabelMap(data.detail));
@@ -461,6 +462,12 @@
             <div class="hb-weapon-head">
               <div style="min-width: 0;">
                 <span class="hb-weapon-slot-pill">{titleCase(weapon.slot ?? "unknown")}</span>
+                {#if weapon.throughput}
+                  <span
+                    class="hb-weapon-slot-pill mono-num"
+                    title="Seconds per kill from HB's damage, cleave and DoT calculators and the weapon's attack timing, reloads included. Assumes perfect aim, Damnation and no buffs. Shown for context; it feeds no score."
+                  >{weapon.throughput.horde_s_per_kill.toFixed(2)} s/horde kill · {weapon.throughput.elite_s_per_kill.toFixed(2)} s/elite kill</span>
+                {/if}
                 <div class="hb-weapon-name">{weapon.name}</div>
               </div>
               <div class="hb-weapon-score">

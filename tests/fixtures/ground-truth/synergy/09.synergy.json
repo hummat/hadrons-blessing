@@ -54,6 +54,18 @@
       "type": "stat_alignment",
       "selections": [
         "psyker.ability.psyker_combat_ability_stance",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "psyker.ability.psyker_combat_ability_stance",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -123,16 +135,6 @@
       "explanation": "Both selections contribute persistent effects to the utility family"
     },
     {
-      "type": "trigger_target",
-      "selections": [
-        "psyker.talent_modifier.psyker_overcharge_reduced_warp_charge",
-        "psyker.keystone.psyker_passive_souls_from_elite_kills"
-      ],
-      "families": [],
-      "strength": 3,
-      "explanation": "psyker.talent_modifier.psyker_overcharge_reduced_warp_charge produces resource needed by threshold:warp_charge condition"
-    },
-    {
       "type": "stat_alignment",
       "selections": [
         "psyker.keystone.psyker_passive_souls_from_elite_kills",
@@ -164,7 +166,7 @@
       ],
       "families": [],
       "strength": 3,
-      "explanation": "psyker.talent_modifier.psyker_increased_max_souls produces resource needed by threshold:warp_charge condition"
+      "explanation": "psyker.talent_modifier.psyker_increased_max_souls produces resource needed by threshold:souls condition"
     },
     {
       "type": "stat_alignment",
@@ -302,6 +304,18 @@
       "type": "stat_alignment",
       "selections": [
         "psyker.keystone.psyker_passive_souls_from_elite_kills",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "psyker.keystone.psyker_passive_souls_from_elite_kills",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -369,6 +383,18 @@
       ],
       "strength": 2,
       "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "psyker.talent.psyker_warp_charge_reduces_toughness_damage_taken",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 3,
+      "explanation": "Both selections contribute dynamic effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -530,6 +556,18 @@
       "type": "stat_alignment",
       "selections": [
         "shared.stat_node.toughness_damage_reduction",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.stat_node.toughness_damage_reduction",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -657,6 +695,18 @@
       ],
       "strength": 2,
       "explanation": "Selections contribute different-category effects to the general_offense family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.stat_node.toughness_boost",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -1021,6 +1071,30 @@
     {
       "type": "stat_alignment",
       "selections": [
+        "shared.gadget_trait.gadget_innate_toughness_increase",
+        "shared.gadget_trait.gadget_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.gadget_trait.gadget_innate_toughness_increase",
+        "shared.gadget_trait.gadget_toughness_regen_delay"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
         "shared.gadget_trait.gadget_toughness_increase",
         "shared.gadget_trait.gadget_toughness_regen_delay"
       ],
@@ -1036,7 +1110,7 @@
   "coverage": {
     "family_profile": {
       "toughness": {
-        "count": 7,
+        "count": 8,
         "total_magnitude": 16.75,
         "selections": [
           "psyker.ability.psyker_combat_ability_stance",
@@ -1044,6 +1118,7 @@
           "psyker.talent.psyker_warp_charge_reduces_toughness_damage_taken",
           "shared.stat_node.toughness_damage_reduction",
           "shared.stat_node.toughness_boost",
+          "shared.gadget_trait.gadget_innate_toughness_increase",
           "shared.gadget_trait.gadget_toughness_increase",
           "shared.gadget_trait.gadget_toughness_regen_delay"
         ]
@@ -1081,6 +1156,13 @@
           "shared.name_family.blessing.warp_nexus",
           "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage",
           "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage"
+        ]
+      },
+      "mobility": {
+        "count": 1,
+        "total_magnitude": 0.05,
+        "selections": [
+          "psyker.talent.psyker_crits_regen_toughness_movement_speed"
         ]
       },
       "melee_offense": {
@@ -1122,7 +1204,7 @@
       "warp_resource"
     ],
     "coverage_gaps": [],
-    "concentration": 0.12
+    "concentration": 0.13
   },
   "_resolvedIds": [
     "psyker.ability.psyker_combat_ability_stance",
@@ -1163,6 +1245,7 @@
     "shared.name_family.blessing.warp_nexus",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_toughness_increase",
     "shared.gadget_trait.gadget_toughness_regen_delay",
     "shared.gadget_trait.gadget_cooldown_reduction"
@@ -1172,6 +1255,7 @@
     "psyker.ability.psyker_brain_burst_improved",
     "psyker.aura.psyker_cooldown_aura_improved",
     "psyker.keystone.psyker_passive_souls_from_elite_kills",
+    "psyker.talent.psyker_crits_regen_toughness_movement_speed",
     "psyker.talent_modifier.psyker_overcharge_reduced_warp_charge",
     "psyker.talent.psyker_warp_charge_reduces_toughness_damage_taken",
     "psyker.talent.psyker_increased_vent_speed",
@@ -1188,6 +1272,7 @@
     "shared.name_family.blessing.warp_nexus",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_toughness_increase",
     "shared.gadget_trait.gadget_toughness_regen_delay",
     "shared.gadget_trait.gadget_cooldown_reduction"
@@ -1312,8 +1397,10 @@
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage": [
       "10-25% Damage (Unyielding Enemies)"
     ],
+    "shared.gadget_trait.gadget_innate_toughness_increase": [
+      "+13-17% Toughness"
+    ],
     "shared.gadget_trait.gadget_toughness_increase": [
-      "+13-17% Toughness",
       "+2-5% Toughness"
     ],
     "shared.gadget_trait.gadget_toughness_regen_delay": [
@@ -1325,11 +1412,11 @@
   },
   "metadata": {
     "entities_analyzed": 52,
-    "unique_entities_with_calc": 23,
-    "unique_entities_with_linked_source": 33,
-    "entities_without_calc": 16,
+    "unique_entities_with_calc": 25,
+    "unique_entities_with_linked_source": 34,
+    "entities_without_calc": 15,
     "opaque_conditions": 0,
-    "calc_coverage_pct": 0.59,
+    "calc_coverage_pct": 0.63,
     "linked_coverage_pct": 0.85
   }
 }

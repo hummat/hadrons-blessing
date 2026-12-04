@@ -553,16 +553,20 @@ function extractTemplateBlocks(luaSource: string): ExtractResult {
   const blocksByName = new Map<string, TemplateBlock>(); // name -> block object
   const blockOrder: string[] = []; // insertion-ordered names
 
-  // Auto-detect the template table variable name:
-  // First `local <var> = {}` is the template table.
-  let tableVar = "templates";
-  for (const line of lines) {
-    const emptyTableMatch = line.match(/^\s*local\s+(\w+)\s*=\s*\{\s*\}\s*$/);
-    if (emptyTableMatch) {
-      tableVar = emptyTableMatch[1];
-      break;
-    }
-  }
+  // Detect the template table variable name: the table the file returns
+  // (`return templates`), declared as `local <var> = {}`. Files such as
+  // cryptic_buff_templates.lua declare a scratch table (`local BROADPHASE_RESULTS = {}`)
+  // first, so the first empty local alone is not the template table.
+  const emptyTableVars = lines
+    .map((line) => line.match(/^\s*local\s+(\w+)\s*=\s*\{\s*\}\s*$/)?.[1])
+    .filter((name): name is string => name !== undefined);
+  const returnedVar = lines
+    .map((line) => line.match(/^return\s+(\w+)\s*$/)?.[1])
+    .filter((name): name is string => name !== undefined)
+    .pop();
+  const tableVar = returnedVar && emptyTableVars.includes(returnedVar)
+    ? returnedVar
+    : emptyTableVars[0] ?? "templates";
 
   /** Get or create a block entry, registering insertion order. */
   function getOrCreateBlock(name: string, type: string): TemplateBlock {

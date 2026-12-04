@@ -7,6 +7,7 @@
         {
           "type": "light_attack",
           "profileId": "powermaul_p2_light_smiter",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -5434,6 +5435,7 @@
         {
           "type": "light_attack",
           "profileId": "powermaul_p2_light_tank",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -10861,6 +10863,7 @@
         {
           "type": "light_attack",
           "profileId": "powermaul_p2_light_linesman",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -16288,6 +16291,7 @@
         {
           "type": "light_attack",
           "profileId": "powermaul_p2_light_smiter_special",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -21715,6 +21719,7 @@
         {
           "type": "light_attack",
           "profileId": "powermaul_p2_light_tank_special",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -27142,6 +27147,7 @@
         {
           "type": "light_attack",
           "profileId": "powermaul_p2_light_linesman_special",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -32569,6 +32575,7 @@
         {
           "type": "heavy_attack",
           "profileId": "powermaul_p2_heavy_smiter",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -37996,6 +38003,7 @@
         {
           "type": "heavy_attack",
           "profileId": "powermaul_p2_heavy_tank",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -43423,7 +43431,15 @@
         {
           "type": "push",
           "profileId": "default_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "inner",
+            "radius": 2.5,
+            "inner_angle": 1.0995574287564276,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -48850,7 +48866,15 @@
         {
           "type": "push",
           "profileId": "light_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "outer",
+            "radius": 2.5,
+            "inner_angle": 1.0995574287564276,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -54277,6 +54301,7 @@
         {
           "type": "push_followup",
           "profileId": "powermaul_p2_light_tank_pushfollow",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -59704,6 +59729,7 @@
         {
           "type": "push_followup",
           "profileId": "powermaul_p2_heavy_tank",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -65137,6 +65163,7 @@
         {
           "type": "shoot_hip",
           "profileId": "default_boltpistol_damage",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -70564,6 +70591,7 @@
         {
           "type": "shoot_zoomed",
           "profileId": "default_boltpistol_damage",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -75991,6 +76019,7 @@
         {
           "type": "push",
           "profileId": "boltpistol_weapon_special",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -81424,6 +81453,6 @@
       "melee",
       "ranged"
     ],
-    "timestamp": "2026-12-03T20:20:59.173Z"
+    "timestamp": "2026-12-04T12:47:24.300Z"
   }
 }

@@ -45,6 +45,23 @@
       "buff_template_names": [
         "cryptic_discharge_weapon_malfunction",
         "cryptic_ability_recharge"
+      ],
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_discharge_weapon_malfunction",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_ability_recharge",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "tags"
+          ]
+        }
       ]
     }
   },
@@ -71,6 +88,21 @@
     "calc": {
       "buff_template_names": [
         "cryptic_arc_grenades_capacitance_generation"
+      ],
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_arc_grenades_capacitance_generation",
+          "trigger": "on_kill",
+          "checks": [
+            "any",
+            "on_elite_kill",
+            "on_special_kill"
+          ],
+          "params": [
+            "damage_profile"
+          ]
+        }
       ]
     }
   },
@@ -117,9 +149,32 @@
       "coverage_slot": "ability"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "reload_speed",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_talent_settings.cryptic_precision_stance_reload_speed_delayed.reload_speed",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_ability_recharge",
         "cryptic_precision_stance_reload_speed_delayed"
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "cryptic_ability_recharge",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "tags"
+          ]
+        }
       ]
     }
   },
@@ -144,8 +199,34 @@
       "coverage_slot": "blitz"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_modifier",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_servo_skull_order"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_servo_skull_order",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_instigator_unit",
+            "attacked_unit"
+          ]
+        }
       ]
     }
   },
@@ -170,10 +251,24 @@
       "coverage_slot": "aura"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "toughness",
+          "magnitude": 25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_coherency_empty",
         "cryptic_ammo_aura"
-      ]
+      ],
+      "class_name": "buff",
+      "max_stacks": 1
     }
   },
   {
@@ -197,10 +292,44 @@
       "coverage_slot": "aura"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "max_hit_mass_attack_modifier",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "rending_multiplier",
+          "magnitude": 0.075,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "toughness",
+          "magnitude": 25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_aura_weapon_improved",
         "cryptic_aura_weapon_improved_personal_boost"
-      ]
+      ],
+      "class_name": "buff",
+      "max_stacks": 1
     }
   },
   {
@@ -224,10 +353,34 @@
       "coverage_slot": "aura"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "min_toughness_coherency_regen_rate_modifier",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "toughness",
+          "magnitude": 25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_coherency_regen_aura_improved",
         "cryptic_coherency_regen_aura_improved_personal_boost"
-      ]
+      ],
+      "class_name": "buff",
+      "max_stacks": 1
     }
   },
   {
@@ -253,6 +406,30 @@
     "calc": {
       "buff_template_names": [
         "cryptic_dissector"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_special_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -279,6 +456,21 @@
     "calc": {
       "buff_template_names": [
         "cryptic_overload_keystone"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -303,8 +495,73 @@
       "coverage_slot": "keystone"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "ability_extra_charges",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.ability_extra_charges",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "rending_multiplier",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.cryptic_redline_rending.rending_multiplier",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.combat_ability_cooldown_regen_modifier",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability_charge_replenished",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "combat_ability_resource_restored_modifier",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.combat_ability_cooldown_regen_modifier",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability_charge_replenished",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_redline"
+      ],
+      "class_name": "stepped_stat_buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_redline",
+          "trigger": "on_combat_ability_charge_replenished",
+          "checks": [],
+          "params": [
+            "num_charges_consumed",
+            "num_charges_gained"
+          ]
+        },
+        {
+          "template": "cryptic_redline",
+          "trigger": "on_combat_ability_charge_consumed",
+          "checks": [],
+          "params": [
+            "num_charges_consumed",
+            "num_charges_gained"
+          ]
+        }
       ]
     }
   },
@@ -329,9 +586,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "arc_grenade_extra_arcs",
+          "magnitude": null,
+          "magnitude_expr": "arc_grenade_ability_talent_settings.extra_arcs",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_grenade_ability_arc_grenade_extra_arcs"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -357,6 +627,19 @@
     "calc": {
       "buff_template_names": [
         "cryptic_arc_grenades_weapon_malfunction"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_arc_grenades_weapon_malfunction",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "breed_name",
+            "damage_profile"
+          ]
+        }
       ]
     }
   },
@@ -383,6 +666,20 @@
     "calc": {
       "buff_template_names": [
         "cryptic_chordclaw_capacitance_restoration"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_chordclaw_capacitance_restoration",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": [
+            "damage_type"
+          ]
+        }
       ]
     }
   },
@@ -473,8 +770,32 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": null,
+          "magnitude_expr": "crits_grant_power_cooldown_over_time_regen_modifier",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "proc_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_crits_grant_power"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_crits_grant_power",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -545,6 +866,18 @@
     "calc": {
       "buff_template_names": [
         "cryptic_discharge_toughness"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_discharge_toughness",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
       ]
     }
   },
@@ -568,7 +901,31 @@
       "tree_widget_name": "node_dc1911a1-3b00-44d2-b830-00c0b18ed2e9",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_special_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_dissector_crit_attack_speed",
@@ -612,7 +969,31 @@
       "tree_widget_name": "node_dcc243dd-aaf5-41cd-be8c-5db40d46967f",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_special_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_dissector_power",
@@ -634,7 +1015,18 @@
       "tree_widget_name": "node_ce7afddd-b252-4604-a423-da685ffa5410",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_ability_recharge",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "tags"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_flamethrower",
@@ -657,9 +1049,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "extra_max_amount_of_grenades",
+          "magnitude": 2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "servo_skull_extra_grenade"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -749,9 +1154,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": null,
+          "magnitude_expr": "increased_passive_cooldown_regen_percent_value",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_increased_passive_cooldown_regen"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -777,6 +1195,18 @@
     "calc": {
       "buff_template_names": [
         "cryptic_multi_hits_grant_power"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_multi_hits_grant_power",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_index",
+            "target_number"
+          ]
+        }
       ]
     }
   },
@@ -800,7 +1230,67 @@
       "tree_widget_name": "node_1291b67e-1c33-4fc0-833a-7656d99a79d4",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_precision_stance_one_charge",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_one_charge",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_two_charges",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_two_charges",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_three_charges",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_three_charges",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_overload_keystone_bigger_explosion",
@@ -822,7 +1312,22 @@
       "tree_widget_name": "node_18456fa4-d46f-4a4e-ae55-1c1e9c09befd",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_overload_keystone_permastack",
@@ -844,7 +1349,22 @@
       "tree_widget_name": "node_50941b31-87cd-4b4e-86f1-25c09ee86bb5",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_overload_keystone_toughness_stamina",
@@ -866,7 +1386,22 @@
       "tree_widget_name": "node_2296b656-a1b9-42b7-8b38-32801a972c29",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_precision_stance_crit_cleave",
@@ -889,10 +1424,53 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "ranged_max_hit_mass_attack_modifier",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_hit_mass_base",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "ranged_critical_strike_chance",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_crit_chance_base",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "ranged_max_hit_mass_attack_modifier",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_hit_mass_conditional_increase",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "ranged_critical_strike_chance",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_crit_chance_conditional_increase",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_precision_stance_crit_cleave_base",
         "cryptic_precision_stance_crit_cleave_increased"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -915,7 +1493,55 @@
       "tree_widget_name": "node_b983128b-a5ad-487d-9fdd-66656de8ffb4",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_precision_stance_one_charge",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_one_charge",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_two_charges",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_two_charges",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_three_charges",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_three_charges",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_precision_stance_fire_rate_increased",
@@ -938,10 +1564,33 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "ranged_attack_speed",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_fire_rate_base",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "ranged_attack_speed",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_fire_rate_conditional_increase",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_precision_stance_fire_rate_increased_base",
         "cryptic_precision_stance_fire_rate_increased_delayed"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -964,7 +1613,55 @@
       "tree_widget_name": "node_1f07ccdc-f96c-4700-ac3f-13fb3244419d",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_precision_stance_one_charge",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_one_charge",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_two_charges",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_two_charges",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_three_charges",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_precision_stance_three_charges",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_redline_extra_max_stacks",
@@ -987,9 +1684,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "ability_extra_charges",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.cryptic_redline_extra_max_stacks.ability_extra_charges",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_redline_extra_max_stacks"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -1012,7 +1722,28 @@
       "tree_widget_name": "node_251b440a-215d-43dd-971f-a57d019e75ad",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "cryptic_redline",
+          "trigger": "on_combat_ability_charge_replenished",
+          "checks": [],
+          "params": [
+            "num_charges_consumed",
+            "num_charges_gained"
+          ]
+        },
+        {
+          "template": "cryptic_redline",
+          "trigger": "on_combat_ability_charge_consumed",
+          "checks": [],
+          "params": [
+            "num_charges_consumed",
+            "num_charges_gained"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "skitarii.talent_modifier.cryptic_redline_strength",
@@ -1035,8 +1766,33 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "power_level_modifier",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.cryptic_redline_strength.power_level_modifier_per_stack",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_redline_strength"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_redline_strength",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": [
+            "remaining_ability_charges_before_use"
+          ]
+        }
       ]
     }
   },
@@ -1063,6 +1819,21 @@
     "calc": {
       "buff_template_names": [
         "cryptic_redline_toughness"
+      ],
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_redline_toughness",
+          "trigger": "on_combat_ability_charge_replenished",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_redline_toughness",
+          "trigger": "on_combat_ability_charge_consumed",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -1133,6 +1904,17 @@
     "calc": {
       "buff_template_names": [
         "cryptic_weakspot_kills_grant_power"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_weakspot_kills_grant_power",
+          "trigger": "on_kill",
+          "checks": [
+            "on_weakspot_kill"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -1157,8 +1939,35 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "proc_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_afflicted_increased_damage"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_afflicted_increased_damage",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_ranged_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
       ]
     }
   },
@@ -1186,6 +1995,29 @@
       "buff_template_names": [
         "cryptic_ally_coherency_defenses_stamina",
         "cryptic_ally_coherency_defenses_toughness"
+      ],
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_ally_coherency_defenses_stamina",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "toughness_damage_amount",
+            "will_die"
+          ]
+        },
+        {
+          "template": "cryptic_ally_coherency_defenses_toughness",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_amount",
+            "will_die"
+          ]
+        }
       ]
     }
   },
@@ -1210,9 +2042,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "ammo_reserve_capacity",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_ammo_reserve"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -1236,8 +2081,29 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "reload_speed",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_auto_reload"
+      ],
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_auto_reload",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -1262,8 +2128,30 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "melee_heavy_damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_better_heavies"
+      ],
+      "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "uninterruptible",
+            "stun_immune"
+          ]
+        }
       ]
     }
   },
@@ -1288,10 +2176,33 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "max_melee_hit_mass_attack_modifier",
+          "magnitude": 0.3,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "threshold:toughness_high",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "melee_impact_modifier",
+          "magnitude": 0.3,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "threshold:toughness_high",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_cleave_while_above_stamina_threshold",
         "cryptic_impact_while_below_stamina_threshold"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -1317,6 +2228,15 @@
     "calc": {
       "buff_template_names": [
         "cryptic_coherency_toughness_on_ability"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_coherency_toughness_on_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -1341,9 +2261,23 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "corruption_taken_multiplier",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_corruption_resistance_doom"
-      ]
+      ],
+      "class_name": "interval_buff",
+      "max_stacks": 1
     }
   },
   {
@@ -1367,9 +2301,32 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "critical_strike_chance",
+          "magnitude": 0.06,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "critical_strike_chance",
+          "magnitude": 0.04,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_crit_chance_based_on_charge"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -1393,8 +2350,31 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "toughness_damage_taken_multiplier",
+          "magnitude": 0.85,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "proc_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_crits_grant_tdr"
+      ],
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_crits_grant_tdr",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -1419,8 +2399,30 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "proc_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_damage_on_ability"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_damage_on_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -1445,9 +2447,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage_vs_electrocuted",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_damage_vs_electrocuted_scaling_on_charge"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -1471,9 +2486,48 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_player_assist_done",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_disabled_allies_defense",
         "cryptic_assisted_allies_defense"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null,
+      "keywords": [
+        "stun_immune"
+      ],
+      "procs": [
+        {
+          "template": "cryptic_assisted_allies_defense",
+          "trigger": "on_player_assist_done",
+          "checks": [],
+          "params": [
+            "assisted_unit",
+            "interactor_unit"
+          ]
+        }
       ]
     }
   },
@@ -1498,8 +2552,32 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.7,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_player_toughness_broken",
+          "type": "proc_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_dr_on_toughness_break"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_dr_on_toughness_break",
+          "trigger": "on_player_toughness_broken",
+          "checks": [],
+          "params": [
+            "unit"
+          ]
+        }
       ]
     }
   },
@@ -1524,8 +2602,61 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "rending_multiplier",
+          "magnitude": 0.025,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_buff_added",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_electrocution_applies_brittleness"
+      ],
+      "class_name": "buff",
+      "max_stacks": 16,
+      "duration": 5,
+      "procs": [
+        {
+          "template": "cryptic_electrocution_applies_brittleness",
+          "trigger": "on_buff_added",
+          "checks": [],
+          "params": [
+            "template",
+            "unit"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_applies_brittleness",
+          "trigger": "on_buff_stack_added",
+          "checks": [],
+          "params": [
+            "template",
+            "unit"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_applies_brittleness",
+          "trigger": "on_max_stack_refresh_buff",
+          "checks": [],
+          "params": [
+            "template",
+            "unit"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_applies_brittleness",
+          "trigger": "on_stackable_buff_refresh_duration",
+          "checks": [],
+          "params": [
+            "template",
+            "unit"
+          ]
+        }
       ]
     }
   },
@@ -1552,6 +2683,25 @@
     "calc": {
       "buff_template_names": [
         "cryptic_electrocution_defense"
+      ],
+      "class_name": "interval_buff",
+      "max_stacks": 1,
+      "duration": 3,
+      "keywords": [
+        "buff_keywords.electrocuted",
+        "buff_keywords.shock_grenade_shock"
+      ],
+      "procs": [
+        {
+          "template": "cryptic_electrocution_defense",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "attacking_unit"
+          ]
+        }
       ]
     }
   },
@@ -1578,6 +2728,23 @@
     "calc": {
       "buff_template_names": [
         "cryptic_electrocution_push"
+      ],
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_electrocution_push",
+          "trigger": "on_push_hit",
+          "checks": [
+            "on_staggering_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_electrocution_push",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -1604,6 +2771,34 @@
     "calc": {
       "buff_template_names": [
         "cryptic_electrocution_toughness"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_electrocution_toughness",
+          "trigger": "on_buff_added",
+          "checks": [],
+          "params": [
+            "template"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_toughness",
+          "trigger": "on_buff_stack_added",
+          "checks": [],
+          "params": [
+            "template"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_toughness",
+          "trigger": "on_max_stack_refresh_buff",
+          "checks": [],
+          "params": [
+            "template"
+          ]
+        }
       ]
     }
   },
@@ -1628,8 +2823,34 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_elite_kills_damage"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_elite_kills_damage",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -1656,6 +2877,18 @@
     "calc": {
       "buff_template_names": [
         "cryptic_elite_kills_toughness"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_elite_kills_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -1680,8 +2913,44 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "melee_damage",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "ranged_damage",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_hybrid_damage"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_hybrid_damage",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -1706,8 +2975,33 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "melee_attack_speed",
+          "magnitude": 0.025,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_sweep_finish",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_melee_attacks_give_melee_attack_speed"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_melee_attacks_give_melee_attack_speed",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        }
       ]
     }
   },
@@ -1734,6 +3028,26 @@
     "calc": {
       "buff_template_names": [
         "cryptic_melee_crits_electrocute_first"
+      ],
+      "class_name": "interval_buff",
+      "max_stacks": 1,
+      "duration": 3,
+      "keywords": [
+        "buff_keywords.electrocuted",
+        "buff_keywords.shock_grenade_shock"
+      ],
+      "procs": [
+        {
+          "template": "cryptic_melee_crits_electrocute_first",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_melee",
+            "on_first_target_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
       ]
     }
   },
@@ -1758,9 +3072,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "sliding",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_mobile_defense"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -1786,6 +3113,19 @@
     "calc": {
       "buff_template_names": [
         "cryptic_multi_hits_restore_toughness"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_multi_hits_restore_toughness",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_index",
+            "target_number"
+          ]
+        }
       ]
     }
   },
@@ -1810,8 +3150,52 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "melee_damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": "on_successful_dodge",
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "ranged_damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": "on_successful_dodge",
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_next_hit_all_damage_on_dodge"
+      ],
+      "class_name": "server_only_proc_buff",
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "cryptic_next_hit_all_damage_on_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_next_hit_all_damage_on_dodge_effect",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_next_hit_all_damage_on_dodge_effect",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -1836,9 +3220,32 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "alternate_fire_movement_speed_reduction_modifier",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "spread_modifier",
+          "magnitude": -0.45,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_no_braced_movement_penalty"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -1864,7 +3271,8 @@
     "calc": {
       "buff_template_names": [
         "cryptic_passive_ammo_replenishment"
-      ]
+      ],
+      "class_name": "interval_buff"
     }
   },
   {
@@ -1888,9 +3296,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "push_impact_modifier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_push_stagger_stamina"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -1914,8 +3335,30 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "max_melee_hit_mass_attack_modifier",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_push_hit",
+          "type": "proc_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_pushing_grants_cleave"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_pushing_grants_cleave",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -1942,6 +3385,19 @@
     "calc": {
       "buff_template_names": [
         "cryptic_ranged_kills_tdr"
+      ],
+      "class_name": "stepped_stat_buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_ranged_kills_tdr",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -1968,6 +3424,19 @@
     "calc": {
       "buff_template_names": [
         "cryptic_ranged_stacking_toughness"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_ranged_stacking_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -1992,9 +3461,42 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "ranged_damage_vs_captains",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "ranged_damage_vs_monsters",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "ranged_damage_vs_ogryn",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_ranged_vs_bfg"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -2018,9 +3520,32 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "revive_speed_modifier",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_revive_speed_and_dr"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -2046,6 +3571,19 @@
     "calc": {
       "buff_template_names": [
         "cryptic_shared_toughness"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_shared_toughness",
+          "trigger": "on_toughness_replenished",
+          "checks": [],
+          "params": [
+            "amount",
+            "reason",
+            "recovered_amount"
+          ]
+        }
       ]
     }
   },
@@ -2072,7 +3610,8 @@
     "calc": {
       "buff_template_names": [
         "cryptic_specials_marking"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -2096,8 +3635,33 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_sweep_finish",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_stacking_melee_damage"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_stacking_melee_damage",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        }
       ]
     }
   },
@@ -2122,9 +3686,23 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "ranged_damage",
+          "magnitude": null,
+          "magnitude_expr": "talent_settings.cryptic_stacking_ranged_damage.ranged_damage_per_stack * talent_settings.cryptic_stacking_ranged_damage.max_stacks",
+          "magnitude_min": 0,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "lerped_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_stacking_ranged_damage"
-      ]
+      ],
+      "class_name": "buff",
+      "max_stacks": 1
     }
   },
   {
@@ -2150,6 +3728,19 @@
     "calc": {
       "buff_template_names": [
         "cryptic_stacking_tdr"
+      ],
+      "class_name": "stepped_stat_buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "cryptic_stacking_tdr",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_index"
+          ]
+        }
       ]
     }
   },
@@ -2174,9 +3765,24 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_stamina_increases_damage"
-      ]
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null
     }
   },
   {
@@ -2200,8 +3806,30 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "power_level_modifier",
+          "magnitude": 0.125,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability_charge_replenished",
+          "type": "proc_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_strength_on_charge_gain"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_strength_on_charge_gain",
+          "trigger": "on_combat_ability_charge_replenished",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -2226,8 +3854,36 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.85,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_stun_dr_power"
+      ],
+      "class_name": "server_only_proc_buff",
+      "keywords": [
+        "stun_immune"
+      ],
+      "procs": [
+        {
+          "template": "cryptic_stun_dr_power",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
       ]
     }
   },
@@ -2254,6 +3910,18 @@
     "calc": {
       "buff_template_names": [
         "cryptic_stun_suppression_immune"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_stun_suppression_immune",
+          "trigger": "on_kill",
+          "checks": [
+            "on_weakspot_kill"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -2280,6 +3948,15 @@
     "calc": {
       "buff_template_names": [
         "cryptic_successful_dodge_stamina"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_successful_dodge_stamina",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -2304,9 +3981,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "toughness_damage_taken_multiplier",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_tdr_based_on_charge"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -2332,6 +4022,15 @@
     "calc": {
       "buff_template_names": [
         "cryptic_toughness_on_damage_taken"
+      ],
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_toughness_on_damage_taken",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -2358,7 +4057,8 @@
     "calc": {
       "buff_template_names": [
         "cryptic_toughness_per_charge"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -2382,9 +4082,32 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "toughness_melee_replenish",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "toughness_melee_replenish",
+          "magnitude": null,
+          "magnitude_expr": "toughness_replenishment_on_kill_bonus_extra_toughness_melee_replenish",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_toughness_replenishment_on_kill_bonus"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -2408,9 +4131,22 @@
       "coverage_slot": "talents"
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "weakspot_damage",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "cryptic_weakspot_damage"
-      ]
+      ],
+      "class_name": "buff"
     }
   },
   {
@@ -2436,6 +4172,17 @@
     "calc": {
       "buff_template_names": [
         "cryptic_weakspot_kills_restore_toughness"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_weakspot_kills_restore_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_weakspot_hit"
+          ],
+          "params": []
+        }
       ]
     }
   }

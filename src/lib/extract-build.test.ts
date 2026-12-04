@@ -70,7 +70,7 @@ describe("postProcessTalentNodes", () => {
         frame: "/images/sites/darktide/talents/frames/circular_frame.webp",
         icon: "https://gameslantern.com/storage/sites/darktide/exporter/talents/veteran/default/veteran_crits_apply_rending.webp",
       },
-    ]);
+    ], "veteran");
 
     assert.deepEqual(activeTalent, {
       slug: "exploit-weakness",
@@ -81,18 +81,34 @@ describe("postProcessTalentNodes", () => {
     });
   });
 
-  it("promotes known passive keystones without dropping icon hints", () => {
+  it("promotes keystones from the class talent tree without dropping icon hints", () => {
     const [keystone] = postProcessTalentNodes([
       {
         slug: "focus-target",
         frame: "/images/sites/darktide/talents/frames/circular_frame.webp",
         icon: "https://gameslantern.com/storage/sites/darktide/exporter/talents/veteran/keystone/veteran_improved_tag.webp",
       },
-    ]);
+    ], "veteran");
 
     assert.equal(keystone.name, "Focus Target");
     assert.equal(keystone.tier, "keystone");
     assert.match(keystone.icon, /veteran_improved_tag\.webp$/);
+  });
+
+  it("keys keystone status on the class: a slug from another class's tree stays a talent", () => {
+    const [node] = postProcessTalentNodes([
+      { slug: "focus-target", frame: "/images/sites/darktide/talents/frames/circular_frame.webp" },
+    ], "zealot");
+
+    assert.equal(node.tier, "talent");
+  });
+
+  it("promotes Until Death, a keystone node in the 1.13 zealot tree (zealot_tree.lua:68)", () => {
+    const [node] = postProcessTalentNodes([
+      { slug: "until-death", frame: "/images/sites/darktide/talents/frames/circular_frame.webp" },
+    ], "zealot");
+
+    assert.equal(node.tier, "keystone");
   });
 });
 

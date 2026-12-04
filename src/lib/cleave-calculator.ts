@@ -32,6 +32,9 @@ import {
   adaptBreed,
 } from "./damage-calculator.js";
 import type { CalculatorData } from "./damage-calculator.js";
+import { actionCategory, isMeleeSweepKey } from "./action-category.js";
+import { areaHitZone, variantAoe, type ActionVariant } from "./action-aoe.js";
+import { hitActivation } from "./activation-kind.js";
 
 // -- Types --------------------------------------------------------------------
 
@@ -79,6 +82,8 @@ interface DamageProfile {
 interface ActionMap {
   weapon_template: string;
   actions: Record<string, string[]>;
+  variants?: ActionVariant[];
+  weapon_special?: Record<string, unknown> | null;
 }
 
 interface BuildSlot {
@@ -200,19 +205,6 @@ export function simulateCleave({ cleaveBudget, targets, computeDamageForTarget }
   };
 }
 
-// -- Action Category Map ------------------------------------------------------
-
-const ACTION_CATEGORY: Record<string, string> = {
-  light_attack: "light",
-  action_swing: "light",
-  action_swing_right: "light",
-  action_swing_up: "light",
-  push_followup: "light",
-  heavy_attack: "heavy",
-  weapon_special: "special",
-  push: "push",
-};
-
 // -- Profile Resolution -------------------------------------------------------
 
 function resolveProfileForQuality(profile: DamageProfile, quality: number): DamageProfile {
@@ -234,13 +226,6 @@ function isWeaponRanged(weapon: BuildWeapon): boolean {
   if (weapon.slot === "ranged") return true;
   if (weapon.slot === "melee") return false;
   return false;
-}
-
-/**
- * Checks whether an action type is a melee action (cleave only applies to melee).
- */
-function isMeleeAction(actionType: string): boolean {
-  return Object.prototype.hasOwnProperty.call(ACTION_CATEGORY, actionType);
 }
 
 // -- Cleave Matrix ------------------------------------------------------------
@@ -305,9 +290,16 @@ export function computeCleaveMatrix(
     const actionResults: unknown[] = [];
 
     for (const [actionType, profileIds] of Object.entries(actionMap.actions)) {
-      if (!isMeleeAction(actionType)) continue;
+      if (!isMeleeSweepKey(actionType)) continue;
 
       for (const profileId of profileIds) {
+        // Shouts, explosions and chain lightning hit every target in their
+        // area with no hit-mass budget (explosion.lua:146-151; shouts:
+        // action_weapon_shout.lua:180-187). A chain hits nodes at depths 1
+        // to max_jumps (depth 0 is its source), max_targets per node
+        // (chain_lightning.lua:39-42, 57-60, 408-446).
+        const aoe = variantAoe(actionMap.variants, actionType, profileId);
+        const areaZone = areaHitZone(aoe);
         const rawProfile = profileMap.get(profileId);
         if (!rawProfile) continue;
 
@@ -315,7 +307,12 @@ export function computeCleaveMatrix(
         if (!profile.power_distribution) continue;
 
         const cleaveEntry = rawProfile.cleave_distribution?.attack;
-        const cleaveBudget = resolveCleaveBudget(cleaveEntry, quality);
+        const cleaveBudget = areaZone ? Infinity : resolveCleaveBudget(cleaveEntry, quality);
+        let maxTargets = Infinity;
+        if (aoe?.kind === "chain" && aoe.max_targets != null && aoe.max_jumps != null) {
+          maxTargets = 0;
+          for (let depth = 1; depth <= aoe.max_jumps; depth++) maxTargets += aoe.max_targets ** depth;
+        }
 
         const compositionResults: Record<string, CleaveResult> = {};
 
@@ -339,18 +336,19 @@ export function computeCleaveMatrix(
 
           const result = simulateCleave({
             cleaveBudget,
-            targets: resolvedTargets,
+            targets: resolvedTargets.slice(0, maxTargets),
             computeDamageForTarget: (target, targetPosition) => {
               const hitResult = computeHit({
                 profile: profile as never,
-                hitZone: "torso",
+                hitZone: areaZone ?? "torso",
                 breed: target.breed as never,
                 difficulty,
-                flags: {},
+                flags: areaZone ? { is_weakspot: false } : {},
                 buffStack,
                 quality,
                 distance: 0,
-                targetIndex: targetPosition + 1,
+                // Explosions pass no target index (explosion.lua); shouts and chains count up.
+                targetIndex: aoe?.kind === "explosion" ? 1 : targetPosition + 1,
                 constants: calcData.constants as never,
               });
               return hitResult.damage;
@@ -363,7 +361,9 @@ export function computeCleaveMatrix(
         actionResults.push({
           type: actionType,
           profileId,
-          cleave_budget: cleaveBudget,
+          activation: hitActivation(actionMap, actionType, profileId),
+          cleave_budget: areaZone ? null : cleaveBudget,
+          ...(areaZone ? { area: aoe!.kind } : {}),
           compositions: compositionResults,
         });
       }
@@ -393,12 +393,12 @@ export function computeCleaveMatrix(
 /**
  * Extracts a per-weapon cleave summary for display or scoring.
  */
-export function summarizeCleave(matrix: { weapons: Array<{ entityId: string; templateName: string; slot: number; actions: Array<{ type: string; profileId: string; cleave_budget: number; compositions: Record<string, CleaveResult> }> }> }): unknown[] {
+export function summarizeCleave(matrix: { weapons: Array<{ entityId: string; templateName: string; slot: number; actions: Array<{ type: string; profileId: string; cleave_budget: number | null; compositions: Record<string, CleaveResult> }> }> }): unknown[] {
   return matrix.weapons.map((weapon) => {
-    const summary: Record<string, { actionType: string; profileId: string; cleave_budget: number; compositions: Record<string, { targets_hit: number; targets_killed: number; total_targets: number }>; _totalHit: number }> = {};
+    const summary: Record<string, { actionType: string; profileId: string; cleave_budget: number | null; compositions: Record<string, { targets_hit: number; targets_killed: number; total_targets: number }>; _totalHit: number }> = {};
 
     for (const action of weapon.actions) {
-      const category = ACTION_CATEGORY[action.type] ?? null;
+      const category = actionCategory(action.type);
       if (!category || category === "push") continue;
 
       const compSummary: Record<string, { targets_hit: number; targets_killed: number; total_targets: number }> = {};

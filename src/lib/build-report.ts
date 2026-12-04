@@ -52,7 +52,7 @@ interface WeaponReport {
 
 interface CurioPerkDescriptor {
   label: string;
-  tier: number;
+  tier: number | null;
   rating: string;
 }
 
@@ -208,7 +208,7 @@ export async function generateReport(buildPath: string): Promise<BuildReport> {
   });
 
   // --- Curios ---
-  const flatCurioPerks = (scorecard.curios?.perks ?? []) as Array<{ name: string; tier: number; rating: string }>;
+  const flatCurioPerks = (scorecard.curios?.perks ?? []) as Array<{ name: string; tier: number | null; rating: string }>;
   let perkOffset = 0;
   const curios: CurioReport[] = ((build.curios as Array<Record<string, unknown>>) ?? []).map((buildCurio) => {
     const perkCount = ((buildCurio.perks as unknown[]) ?? []).length;

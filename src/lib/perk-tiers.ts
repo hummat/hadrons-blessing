@@ -24,7 +24,26 @@ export interface PerkTierEntry {
   format_type: string | null;
   /** Shown value for ranks 1-4; null when the source rank buffs are empty (value set elsewhere). */
   tiers: number[] | null;
+  /**
+   * Raw stat_buffs of ranks 1-4 by bare stat name, the values the game applies (trait_override
+   * replaces the buff template's stat_buffs); null when untiered or a rank sets no stat_buffs.
+   */
+  ranks: Array<Record<string, number>> | null;
+  /** Untiered curio traits only: the value the curio's buff template rolls (see extractCurioMainStats). */
+  main_stat: CurioMainStat | null;
   /** Source file and line of the template. */
+  source: string;
+}
+
+/**
+ * The stat an untiered curio trait (a curio's main stat) sets and the range it rolls in:
+ * lerped_stat_buffs min/max, stepped stat_buffs steps, or one flat stat_buffs value. The
+ * shown value equals the stat value (DISPLAY.percentage shows value * 100 as a percent).
+ */
+export interface CurioMainStat {
+  stat: string;
+  min: number;
+  max: number;
   source: string;
 }
 
@@ -95,7 +114,7 @@ export function extractPerkTiers(luaSource: string, slot: PerkSlot, sourcePath: 
       : Object.entries(asRecord(template.format_values, `${block.name}.format_values`));
 
     if (formatValues.length === 0) {
-      perks[block.name] = { slot, stat: null, format_type: null, tiers: null, source };
+      perks[block.name] = { slot, stat: null, format_type: null, tiers: null, ranks: null, main_stat: null, source };
       continue;
     }
     if (formatValues.length > 1) {
@@ -129,10 +148,67 @@ export function extractPerkTiers(luaSource: string, slot: PerkSlot, sourcePath: 
       return round(manipulation ? manipulation(value) : value);
     });
 
-    perks[block.name] = { slot, stat: path[path.length - 1], format_type: formatType, tiers, source };
+    const rankStatBuffs = ranks.map((rank) => {
+      const statBuffs = (rank as Record<string, unknown>).stat_buffs;
+      if (statBuffs == null) return null;
+      return Object.fromEntries(Object.entries(asRecord(statBuffs, `${block.name} rank stat_buffs`))
+        .filter((entry): entry is [string, number] => typeof entry[1] === "number")
+        .map(([key, value]) => [key.replace(/^stat_buffs\./, ""), value]));
+    });
+
+    perks[block.name] = {
+      slot,
+      stat: path[path.length - 1],
+      format_type: formatType,
+      tiers,
+      ranks: rankStatBuffs.every((rank) => rank != null) ? rankStatBuffs as Array<Record<string, number>> : null,
+      main_stat: null,
+      source,
+    };
   }
 
   return perks;
+}
+
+export const CURIO_BUFF_TEMPLATES_PATH = "scripts/settings/buff/gadget_buff_templates.lua";
+
+/**
+ * Main-stat range of every curio buff template that sets exactly one stat, from
+ * gadget_buff_templates.lua: a lerped_stat_buffs { min, max }, a stepped stat_buffs list
+ * (stepped_range_buff), or a flat stat_buffs number. Tiered traits replace their template's
+ * stat_buffs with rank values, so only untiered traits take these (see the perks:build CLI).
+ */
+export function extractCurioMainStats(luaSource: string, sourcePath: string): Record<string, CurioMainStat> {
+  const mainStats: Record<string, CurioMainStat> = {};
+
+  for (const block of extractTemplateBlocks(luaSource).blocks) {
+    if (block.parsed == null) continue;
+    const template = asRecord(block.parsed, block.name);
+    const entries = [
+      ...Object.entries(template.lerped_stat_buffs == null ? {} : asRecord(template.lerped_stat_buffs, `${block.name}.lerped_stat_buffs`)),
+      ...Object.entries(template.stat_buffs == null ? {} : asRecord(template.stat_buffs, `${block.name}.stat_buffs`)),
+    ];
+    if (entries.length !== 1) continue;
+    const [key, raw] = entries[0];
+    let values: number[];
+    if (typeof raw === "number") {
+      values = [raw];
+    } else if (Array.isArray(raw)) {
+      values = raw.filter((value): value is number => typeof value === "number");
+    } else {
+      const range = asRecord(raw, `${block.name}.${key}`);
+      values = [range.min, range.max].filter((value): value is number => typeof value === "number");
+    }
+    if (values.length === 0) throw new Error(`${block.name}.${key} has no numeric value`);
+    mainStats[block.name] = {
+      stat: key.replace(/^stat_buffs\./, ""),
+      min: Math.min(...values),
+      max: Math.max(...values),
+      source: `${sourcePath}:${templateLine(luaSource, block.name)}`,
+    };
+  }
+
+  return mainStats;
 }
 
 let cached: PerkTierData | null = null;
@@ -156,4 +232,92 @@ export function loadPerkTiers(): PerkTierData {
   }
   cached = data;
   return data;
+}
+
+const VALUE_RANGE_KINDS: Record<string, true> = { weapon_perk: true, gadget_trait: true };
+const RANGE_EPSILON = 1e-9;
+
+function calcEffects(entity: Record<string, unknown>): Array<Record<string, unknown>> {
+  const effects = (entity.calc as { effects?: unknown } | null | undefined)?.effects;
+  return Array.isArray(effects) ? effects as Array<Record<string, unknown>> : [];
+}
+
+/** The stat_buffs a trait changes, as one key; empty when the entity records none. */
+function statKey(entity: Record<string, unknown>): string {
+  return [...new Set(calcEffects(entity).map((effect) => effect.stat).filter((stat) => typeof stat === "string"))].sort().join(",");
+}
+
+/**
+ * The values a weapon perk or curio trait can show: its rank tiers, else the range its
+ * curio main stat rolls in. Null when the source gives neither.
+ */
+export function traitValueRange(entity: object): [number, number] | null {
+  const entry = loadPerkTiers().perks[String((entity as Record<string, unknown>).internal_name)];
+  if (entry?.tiers != null) return [Math.min(...entry.tiers), Math.max(...entry.tiers)];
+  return entry?.main_stat == null ? null : [entry.main_stat.min, entry.main_stat.max];
+}
+
+/**
+ * Stat values a curio trait applies, by bare stat name. Endgame assumption: a build row
+ * is sized at `value.max`, its fully upgraded roll, as perk_optimality treats tier 4 as
+ * the target. A row without a value takes the source maximum: the tier-4 rank of a perk,
+ * the top of a main stat's roll. Perk ranks map shown values to stat values linearly
+ * (value_manipulation is linear), so a shown value between tiers interpolates.
+ * Null for traits that are not curio traits in perk-tiers.json.
+ */
+export function curioTraitStatValues(internalName: string, value: { max: number } | null | undefined): Record<string, number> | null {
+  const entry = loadPerkTiers().perks[internalName];
+  if (entry?.slot !== "curio") return null;
+  if (entry.main_stat != null) {
+    return { [entry.main_stat.stat]: value?.max ?? entry.main_stat.max };
+  }
+  if (entry.tiers == null || entry.ranks == null) return null;
+  const { tiers, ranks } = entry;
+  if (value == null) return ranks[ranks.length - 1];
+  let upper = tiers.findIndex((tier) => tier >= value.max - RANGE_EPSILON);
+  if (upper <= 0) upper = upper === 0 ? 1 : tiers.length - 1;
+  const span = tiers[upper] - tiers[upper - 1];
+  const t = span === 0 ? 1 : (value.max - tiers[upper - 1]) / span;
+  return Object.fromEntries(Object.keys(ranks[upper]).map((stat) => [
+    stat,
+    round(ranks[upper - 1][stat] + (ranks[upper][stat] - ranks[upper - 1][stat]) * t),
+  ]));
+}
+
+function rangeContains(range: [number, number] | null, value: { min: number; max: number }): boolean {
+  return range != null && value.min >= range[0] - RANGE_EPSILON && value.max <= range[1] + RANGE_EPSILON;
+}
+
+/**
+ * Id of the trait a labelled value belongs to. A label names a stat, and some stats
+ * have two traits in one slot (curio "+2-5% Toughness" is gadget_toughness_increase,
+ * "+13-17% Toughness" is the innate gadget_innate_toughness_increase). When the
+ * resolved trait's source range does not hold the value, the one other trait of the
+ * same kind, slot and stats whose range does hold it wins; otherwise the resolved id stays.
+ */
+export function pickTraitByValueRange(
+  resolved: object,
+  value: { min: number; max: number },
+  entities: Iterable<object>,
+): string {
+  const record = resolved as Record<string, unknown>;
+  const id = String(record.id);
+  const stats = statKey(record);
+  if (!VALUE_RANGE_KINDS[String(record.kind)] || stats === "" || rangeContains(traitValueRange(record), value)) {
+    return id;
+  }
+  const slot = (record.attributes as { slot?: unknown } | null | undefined)?.slot;
+  const fits: string[] = [];
+  for (const entity of entities as Iterable<Record<string, unknown>>) {
+    if (
+      entity.id !== id
+      && entity.kind === record.kind
+      && (entity.attributes as { slot?: unknown } | null | undefined)?.slot === slot
+      && statKey(entity) === stats
+      && rangeContains(traitValueRange(entity), value)
+    ) {
+      fits.push(String(entity.id));
+    }
+  }
+  return fits.length === 1 ? fits[0] : id;
 }

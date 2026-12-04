@@ -21,7 +21,9 @@ import {
   extractTiers,
   resolveTemplateChain,
   extractTalentBuffLinks,
+  extractTalentSpecialRules,
 } from "../lib/buff-semantic-parser.js";
+import { tagCondition } from "../lib/condition-tagger.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyRecord = Record<string, any>;
@@ -91,6 +93,7 @@ await runCliMain("effects:build", async () => {
 
   // -- Phase 3: Load talent → buff_template_name links -----------------------
   const talentLinks = new Map();
+  const talentSpecialRules = new Map<string, string[]>();
   const talentDir = join(sourceRoot, "scripts", "settings", "ability", "archetype_talents", "talents");
   const talentFiles = readdirSync(talentDir).filter((f) => f.endsWith("_talents.lua")).sort();
 
@@ -105,6 +108,26 @@ await runCliMain("effects:build", async () => {
     }
     for (const [talentName, buffNames] of links) {
       talentLinks.set(talentName, buffNames);
+    }
+    for (const [talentName, rules] of extractTalentSpecialRules(luaSource)) {
+      talentSpecialRules.set(talentName, rules);
+    }
+  }
+
+  // Templates whose functions check a special rule (`has_special_rule(special_rules.<rule>)`).
+  // A talent that only sets a special rule acts inside these templates, so it fires on their procs.
+  const specialRuleHosts = new Map<string, string[]>();
+  for (const [templateName, template] of resolvedTemplates) {
+    const bodies = Object.values(template)
+      .map((value) => asRecord(value)?.$func)
+      .filter((body): body is string => typeof body === "string");
+    for (const body of bodies) {
+      for (const match of body.matchAll(/has_special_rule\(\s*(?:special_rules\.(\w+)|["'](\w+)["'])/g)) {
+        const rule = match[1] ?? match[2];
+        const hosts = specialRuleHosts.get(rule) ?? [];
+        if (!hosts.includes(templateName)) hosts.push(templateName);
+        specialRuleHosts.set(rule, hosts);
+      }
     }
   }
 
@@ -145,8 +168,10 @@ await runCliMain("effects:build", async () => {
   }
 
   // -- Phase 5: Load weapon trait tier data ----------------------------------
-  /** @type {Map<string, object[]>} traitName → 4-element tier array */
-  const tierDataMap = new Map();
+  // traitName → the buff template the tiers override and its 4-element tier array.
+  // The buff key is often not the trait name: Headhunter's tiers override
+  // "..._stacking_crit_chance_on_weakspot_parent" (weapon_traits_bespoke_lasgun_p1.lua:152).
+  const tierDataMap = new Map<string, { buffName: string; tiers: AnyRecord[] }>();
   const weaponTraitDir = join(sourceRoot, "scripts", "settings", "equipment", "weapon_traits");
   const bespokeFiles = readdirSync(weaponTraitDir)
     .filter((f) => f.startsWith("weapon_traits_bespoke_") && f.endsWith(".lua"))
@@ -171,7 +196,7 @@ await runCliMain("effects:build", async () => {
       // each containing a 4-element tier array.
       for (const [buffKey, tierArray] of Object.entries(parsed.buffs)) {
         if (Array.isArray(tierArray) && tierArray.length === 4) {
-          tierDataMap.set(block.name, tierArray);
+          tierDataMap.set(block.name, { buffName: buffKey, tiers: tierArray });
         }
       }
     }
@@ -242,22 +267,35 @@ await runCliMain("effects:build", async () => {
       }
     }
 
-    // Strategy 2: Weapon traits — look up internal_name directly in resolved templates
+    // Strategy 1c: A talent without buff templates of its own that sets special rules carries
+    // the procs of the templates reading those rules (Long Range Assassin acts inside
+    // veteran_snipers_focus, veteran_buff_templates.lua:2765).
+    if (TALENT_KINDS.has(kind) && !talentLinks.has(internalName)) {
+      const hostProcs = (talentSpecialRules.get(internalName) ?? [])
+        .flatMap((rule) => specialRuleHosts.get(rule) ?? [])
+        .flatMap((host) => extractProcs(host, resolvedTemplates.get(host)!));
+      if (hostProcs.length > 0) {
+        if (!calc) calc = {};
+        mergeCalcResults(calc, { procs: hostProcs });
+      }
+    }
+
+    // Strategy 2: Weapon traits — the trait's buff template (the tier table's key, else the trait name)
     if (kind === "weapon_trait" && !calc) {
-      const template = resolvedTemplates.get(internalName);
+      const tierData = tierDataMap.get(internalName);
+      const buffName = tierData && resolvedTemplates.has(tierData.buffName) ? tierData.buffName : internalName;
+      const template = resolvedTemplates.get(buffName);
       if (template) {
-        const ctx = resolvedTemplateContext.get(internalName) ?? EMPTY_TEMPLATE_CONTEXT;
-        calc = extractSemanticCalc(internalName, template, settingsMap, ctx, resolvedTemplates, resolvedTemplateContext);
+        const ctx = resolvedTemplateContext.get(buffName) ?? EMPTY_TEMPLATE_CONTEXT;
+        calc = extractSemanticCalc(buffName, template, settingsMap, ctx, resolvedTemplates, resolvedTemplateContext);
       }
       // Add tier data if available
-      const tiers = tierDataMap.get(internalName);
-      if (tiers) {
-        const tierCtx = resolvedTemplateContext.get(internalName) ?? EMPTY_TEMPLATE_CONTEXT;
-        const baseTemplate = resolvedTemplates.get(internalName);
+      if (tierData) {
+        const tierCtx = resolvedTemplateContext.get(buffName) ?? EMPTY_TEMPLATE_CONTEXT;
         const tierResult = buildSemanticTierResults(
-          internalName,
-          tiers,
-          baseTemplate,
+          buffName,
+          tierData.tiers,
+          template,
           settingsMap,
           tierCtx,
           resolvedTemplates,
@@ -364,9 +402,7 @@ await runCliMain("effects:build", async () => {
         e.magnitude === null && e.magnitude_expr !== null
       );
       // Only update if there's actual data
-      const hasData = (calc.effects && calc.effects.length > 0) ||
-        (calc.tiers && calc.tiers.length > 0) ||
-        (calc.buff_template_names && calc.buff_template_names.length > 0);
+      const hasData = hasCalcData(calc);
       if (hasData) {
         entity.calc = calc;
         modifiedFiles.add(entry.file);
@@ -657,6 +693,10 @@ function extractSemanticCalc(
   const calc = extractEffects(template, settingsMap, ctx) as AnyRecord;
   calc.effects = [...(calc.effects ?? [])];
   const trigger = extractPrimaryTrigger(template);
+  const procs = extractProcs(templateName, template);
+  if (procs.length > 0) calc.procs = procs;
+  const conditionalKeywords = extractConditionalKeywords(template, ctx);
+  if (conditionalKeywords) calc.conditional_keywords = [conditionalKeywords];
 
   applyTemplateConditionOverrides(calc, template);
 
@@ -716,7 +756,7 @@ function extractSemanticCalc(
     }
   }
 
-  for (const internallyControlled of extractInternallyControlledBuffNames(template)) {
+  for (const internallyControlled of extractInternallyControlledBuffNames(template, resolvedTemplates)) {
     const internalTemplate = resolvedTemplates.get(internallyControlled);
     if (!internalTemplate) continue;
     const internalCtx = templateFileContext.get(internallyControlled) ?? EMPTY_TEMPLATE_CONTEXT;
@@ -780,6 +820,16 @@ function mergeCalcResults(target: AnyRecord, incoming: AnyRecord | null | undefi
   if (Array.isArray(incoming.buff_template_names) && incoming.buff_template_names.length > 0) {
     target.buff_template_names = [...new Set([...(target.buff_template_names ?? []), ...incoming.buff_template_names])];
   }
+
+  for (const key of ["procs", "conditional_keywords"]) {
+    if (!Array.isArray(incoming[key]) || incoming[key].length === 0) continue;
+    const current: AnyRecord[] = Array.isArray(target[key]) ? target[key] : [];
+    const seen = new Set(current.map((entry) => JSON.stringify(entry)));
+    for (const entry of incoming[key]) {
+      if (!seen.has(JSON.stringify(entry))) current.push(entry);
+    }
+    target[key] = current;
+  }
 }
 
 function appendUniqueEffects(target: AnyRecord, effects: AnyRecord[]) {
@@ -798,7 +848,8 @@ function appendUniqueEffects(target: AnyRecord, effects: AnyRecord[]) {
 function hasCalcData(calc: AnyRecord): boolean {
   return (Array.isArray(calc.effects) && calc.effects.length > 0)
     || (Array.isArray(calc.tiers) && calc.tiers.length > 0)
-    || (Array.isArray(calc.buff_template_names) && calc.buff_template_names.length > 0);
+    || (Array.isArray(calc.buff_template_names) && calc.buff_template_names.length > 0)
+    || (Array.isArray(calc.procs) && calc.procs.length > 0);
 }
 
 function extractKeywordCalc(template: AnyRecord): AnyRecord | null {
@@ -902,14 +953,91 @@ function extractOverheatReductionCalc(
   };
 }
 
-function extractInternallyControlledBuffNames(template: AnyRecord): string[] {
+/**
+ * Buff templates a template adds at runtime through add_internally_controlled_buff(_with_stacks).
+ * The name is a string literal, or a variable (`template_data.buff`, a local) assigned from
+ * literals elsewhere in the template; for `cond and "a" or "b"` the fallback "b" is the buff
+ * added without the condition (veteran_buff_templates.lua:2768, 2782).
+ */
+function extractInternallyControlledBuffNames(template: AnyRecord, resolvedTemplates: Map<string, AnyRecord>): string[] {
   const names = new Set<string>();
-  for (const body of getTemplateFunctionBodies(template)) {
-    for (const match of body.matchAll(/add_internally_controlled_buff(?:_with_stacks)?\(\s*["']([^"']+)["']/g)) {
-      names.add(match[1]);
+  const bodies = getTemplateFunctionBodies(template);
+  for (const body of bodies) {
+    for (const match of body.matchAll(/add_internally_controlled_buff(?:_with_stacks)?\(\s*(?:["']([^"']+)["']|([\w.]+))/g)) {
+      if (match[1]) {
+        names.add(match[1]);
+        continue;
+      }
+      const variable = match[2].replace(/\./g, "\\.");
+      for (const assignmentBody of bodies) {
+        for (const assignment of assignmentBody.matchAll(new RegExp(`(?:^|[^\\w.])${variable}\\s*=(?!=)\\s*([^\\n]+)`, "g"))) {
+          const literals = [...assignment[1].matchAll(/["']([^"']+)["']/g)].map((literal) => literal[1]);
+          const fallback = literals.filter((literal) => resolvedTemplates.has(literal)).pop();
+          if (fallback) names.add(fallback);
+        }
+      }
     }
   }
   return [...names];
+}
+
+function stripProcEventPrefix(key: string): string {
+  return key.startsWith("proc_events.") ? key.slice("proc_events.".length) : key;
+}
+
+/** Leaf CheckProcFunctions names in a parsed check (`all`/`any`/`combine` combinators flattened). */
+function checkProcFunctionNames(value: unknown): string[] {
+  const record = asRecord(value);
+  if (!record) return [];
+  if (typeof record.$ref === "string" && record.$ref.startsWith("CheckProcFunctions.")) {
+    return [record.$ref.slice("CheckProcFunctions.".length)];
+  }
+  if (typeof record.$call === "string" && Array.isArray(record.$args)) {
+    return record.$args.flatMap(checkProcFunctionNames);
+  }
+  if (typeof record.$func === "string") {
+    return [...record.$func.matchAll(/CheckProcFunctions\.(\w+)/g)].map((match) => match[1]);
+  }
+  return [];
+}
+
+/**
+ * Every proc event of a proc buff with what gates it: the CheckProcFunctions its check
+ * (check_proc_func, specific_check_proc_funcs[event]) and proc_func call, and the
+ * `params` fields those functions read (e.g. params.hit_weakspot, veteran_buff_templates.lua:2775).
+ */
+function extractProcs(templateName: string, template: AnyRecord): AnyRecord[] {
+  const procEvents = asRecord(template.proc_events);
+  if (!procEvents) return [];
+  const procFunc = asRecord(template.proc_func);
+  const checkFunc = asRecord(template.check_proc_func);
+  const bodies = [procFunc?.$func, checkFunc?.$func].filter((body): body is string => typeof body === "string");
+  const params = [...new Set(bodies.flatMap((body) => [...body.matchAll(/\bparams\.(\w+)/g)].map((match) => match[1])))].sort();
+  const procFuncChecks = checkProcFunctionNames(procFunc);
+  const specificChecks = asRecord(template.specific_check_proc_funcs) ?? {};
+
+  return Object.keys(procEvents).map((key) => ({
+    template: templateName,
+    trigger: stripProcEventPrefix(key),
+    checks: [...new Set([
+      ...checkProcFunctionNames(template.check_proc_func),
+      ...checkProcFunctionNames(specificChecks[key]),
+      ...procFuncChecks,
+    ])].sort(),
+    params,
+  }));
+}
+
+/** Keywords a template grants while its conditional_keywords_func holds (broker_buff_templates.lua:1141-1146). */
+function extractConditionalKeywords(template: AnyRecord, ctx: TemplateContext): AnyRecord | null {
+  const keywords = extractKeywordNames(template.conditional_keywords);
+  if (keywords.length === 0) return null;
+  return {
+    condition: template.conditional_keywords_func
+      ? tagCondition(template.conditional_keywords_func, ctx.localFunctions)
+      : null,
+    keywords,
+  };
 }
 
 function getTemplateFunctionBodies(template: AnyRecord): string[] {
@@ -934,8 +1062,7 @@ function extractPrimaryTrigger(template: AnyRecord): string | null {
   const procEvents = asRecord(template.proc_events);
   if (!procEvents) return null;
   const key = Object.keys(procEvents)[0];
-  if (!key) return null;
-  return key.startsWith("proc_events.") ? key.slice("proc_events.".length) : key;
+  return key ? stripProcEventPrefix(key) : null;
 }
 
 function extractKeywordNames(value: unknown): string[] {

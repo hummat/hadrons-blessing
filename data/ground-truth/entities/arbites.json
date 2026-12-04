@@ -56,7 +56,32 @@
         "adamant_charge_passive_buff"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_charge_passive_buff",
+          "trigger": "on_lunge_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_charge_passive_buff",
+          "trigger": "on_lunge_end",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": "unknown_condition",
+          "keywords": [
+            "count_as_blocking",
+            "count_as_blocking_vs_ranged",
+            "count_as_dodge_vs_chaos_hound_pounce",
+            "count_as_dodge_vs_netgunner"
+          ]
+        }
+      ]
     }
   },
   {
@@ -89,7 +114,17 @@
         "adamant_grenade_cluster_kills_tracking_buff"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_grenade_cluster_kills_tracking_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "damage_profile"
+          ]
+        }
+      ]
     }
   },
   {
@@ -176,7 +211,19 @@
         "adamant_whistle_replenishment"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_whistle_explosion_stagger_tracking_buff",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "damage_profile",
+            "stagger_result",
+            "tags"
+          ]
+        }
+      ]
     }
   },
   {
@@ -222,7 +269,19 @@
         "adamant_companion_aura"
       ],
       "class_name": "buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_companion_counts_for_coherency",
+          "trigger": "on_player_companion_spawn",
+          "checks": [],
+          "params": [
+            "companion_breed_name",
+            "companion_unit",
+            "owner_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -529,7 +588,21 @@
       "buff_template_names": [
         "adamant_execution_order"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_execution_order",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_execution_order",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -561,7 +634,33 @@
       "buff_template_names": [
         "adamant_forceful"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_forceful",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_forceful",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_forceful",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_forceful",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -596,6 +695,32 @@
       "class_name": "proc_buff",
       "keywords": [
         "adamant_terminus_warrant"
+      ],
+      "procs": [
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_melee",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -629,7 +754,21 @@
         "adamant_charge_cooldown_buff"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_charge_cooldown_buff",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_charge_cooldown_buff",
+          "trigger": "on_lunge_end",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -707,7 +846,21 @@
         "adamant_charge_toughness_buff"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_charge_toughness_buff",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_charge_toughness_buff",
+          "trigger": "on_lunge_end",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -752,7 +905,15 @@
         "adamant_dog_damage_after_ability"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_dog_damage_after_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1086,7 +1247,15 @@
       "buff_template_names": [
         "adamant_pinning_dog_bonus_moving_towards"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_pinning_dog_bonus_moving_towards",
+          "trigger": "on_player_companion_pounce",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1132,7 +1301,15 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": 1,
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_hunt_stance_dog_bloodlust",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1160,7 +1337,20 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "adamant_hunt_stance",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill",
+            "on_kill",
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "arbites.talent_modifier.adamant_stance_ranged_kills_transfer_ammo",
@@ -1187,7 +1377,20 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "adamant_hunt_stance",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill",
+            "on_kill",
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "arbites.talent_modifier.adamant_terminus_warrant_cdr",
@@ -1209,7 +1412,34 @@
       "tree_widget_name": "node_b6adf64e-bc34-455a-a059-552c4fb0f8a0",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_melee",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "arbites.talent_modifier.adamant_terminus_warrant_improved_combined",
@@ -1231,7 +1461,34 @@
       "tree_widget_name": "node_9964320a-cf72-40d7-ad57-d4e5bc4a7345",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_melee",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "arbites.talent_modifier.adamant_terminus_warrant_support",
@@ -1253,7 +1510,34 @@
       "tree_widget_name": "node_446b745a-e92e-4e31-8cc0-0ee5327f5674",
       "coverage_slot": "talents"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_melee",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "arbites.talent.adamant_ammo_belt",
@@ -1385,7 +1669,17 @@
         "adamant_cleave_after_push"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_cleave_after_push",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1462,7 +1756,17 @@
         "adamant_close_kills_restore_toughness"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_close_kills_restore_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_close_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1508,7 +1812,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "adamant_crit_chance_on_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1597,7 +1911,15 @@
         "adamant_damage_after_reloading"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_damage_after_reloading",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1642,7 +1964,17 @@
         "adamant_damage_reduction_after_elite_kill"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_damage_reduction_after_elite_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1731,7 +2063,15 @@
         "adamant_dodge_grants_damage"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_dodge_grants_damage",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1831,7 +2171,20 @@
       ],
       "class_name": "buff",
       "max_stacks": 16,
-      "duration": 5
+      "duration": 5,
+      "procs": [
+        {
+          "template": "adamant_dog_applies_brittleness",
+          "trigger": "on_hit",
+          "checks": [
+            "attacker_is_my_companion"
+          ],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1868,6 +2221,19 @@
       "duration": null,
       "keywords": [
         "electrocuted"
+      ],
+      "procs": [
+        {
+          "template": "adamant_dog_attacks_electrocute",
+          "trigger": "on_hit",
+          "checks": [
+            "attacker_is_my_companion"
+          ],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
       ]
     }
   },
@@ -1905,6 +2271,19 @@
       "duration": 1.5,
       "keywords": [
         "buff_keywords.bleeding"
+      ],
+      "procs": [
+        {
+          "template": "adamant_dog_pounces_bleed_nearby",
+          "trigger": "on_hit",
+          "checks": [
+            "attacker_is_my_companion"
+          ],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
       ]
     }
   },
@@ -1960,7 +2339,17 @@
         "adamant_elite_special_kills_offensive_boost"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_elite_special_kills_offensive_boost",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1989,10 +2378,39 @@
       "exclusive_group": null
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "reload_speed",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "adamant_elite_special_kills_reload_speed"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_elite_special_kills_reload_speed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "adamant_increased_reload_speed_elite_kill",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2026,7 +2444,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "adamant_elite_special_kills_replenish_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2080,7 +2508,27 @@
       "buff_template_names": [
         "adamant_first_melee_hit_increased_damage"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_first_melee_hit_increased_damage",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_first_melee_hit_increased_damage",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_first_melee_hit_increased_damage",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2125,7 +2573,19 @@
         "adamant_heavy_attacks_increase_damage"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_heavy_attacks_increase_damage",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "is_heavy",
+            "melee_attack_strength",
+            "num_hit_units"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2170,7 +2630,17 @@
         "adamant_hitting_multiple_gives_tdr"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_hitting_multiple_gives_tdr",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_number"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2343,6 +2813,19 @@
       "duration": null,
       "keywords": [
         "count_as_staggered"
+      ],
+      "procs": [
+        {
+          "template": "adamant_melee_weakspot_hits_count_as_stagger",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_weakspot_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
       ]
     }
   },
@@ -2432,7 +2915,17 @@
         "adamant_movement_speed_on_block"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_movement_speed_on_block",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2477,7 +2970,18 @@
         "adamant_multiple_hits_attack_speed"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_multiple_hits_attack_speed",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "target_number"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2543,7 +3047,15 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "adamant_perfect_block_damage_boost",
+          "trigger": "on_perfect_block",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2575,7 +3087,27 @@
       "buff_template_names": [
         "adamant_pinning_dog_elite_damage"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_pinning_dog_elite_damage",
+          "trigger": "on_player_companion_pounce",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_pinning_dog_elite_damage",
+          "trigger": "on_player_companion_pounce_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_pinning_dog_elite_damage",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2607,7 +3139,27 @@
       "buff_template_names": [
         "adamant_pinning_dog_kills_buff_allies"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_pinning_dog_kills_buff_allies",
+          "trigger": "on_player_companion_pounce",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_pinning_dog_kills_buff_allies",
+          "trigger": "on_player_companion_pounce_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_pinning_dog_kills_buff_allies",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2696,7 +3248,29 @@
         "adamant_ranged_damage_on_melee_stagger"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_ranged_damage_on_melee_stagger",
+          "trigger": "on_hit",
+          "checks": [
+            "on_staggering_hit"
+          ],
+          "params": [
+            "attack_type"
+          ]
+        },
+        {
+          "template": "adamant_ranged_damage_on_melee_stagger",
+          "trigger": "on_push_hit",
+          "checks": [
+            "on_staggering_hit"
+          ],
+          "params": [
+            "attack_type"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2783,7 +3357,21 @@
         "adamant_shield_plates"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_shield_plates",
+          "trigger": "on_perfect_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_shield_plates",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2829,7 +3417,21 @@
         "adamant_sprinting_sliding_kills"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_sprinting_sliding",
+          "trigger": "on_slide_end",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_sprinting_sliding_kills",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2875,7 +3477,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "adamant_stacking_damage",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_number"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2921,7 +3533,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "adamant_stacking_weakspot_strength",
+          "trigger": "on_hit",
+          "checks": [
+            "on_weakspot_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2953,7 +3575,21 @@
       "buff_template_names": [
         "adamant_staggered_enemies_deal_less_damage"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_staggered_enemies_deal_less_damage",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_staggered_enemies_deal_less_damage",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2985,7 +3621,21 @@
       "buff_template_names": [
         "adamant_staggering_increases_damage_taken"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_staggering_increases_damage_taken",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_staggering_increases_damage_taken",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -3031,7 +3681,27 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "adamant_staggers_reduce_damage_taken",
+          "trigger": "on_hit",
+          "checks": [
+            "on_staggering_hit"
+          ],
+          "params": [
+            "tags"
+          ]
+        },
+        {
+          "template": "adamant_staggers_reduce_damage_taken_buff",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": [
+            "attack_type"
+          ]
+        }
+      ]
     }
   },
   {
@@ -3064,7 +3734,20 @@
         "adamant_staggers_replenish_toughness"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_staggers_replenish_toughness",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_staggering_hit"
+          ],
+          "params": [
+            "target_number"
+          ]
+        }
+      ]
     }
   },
   {

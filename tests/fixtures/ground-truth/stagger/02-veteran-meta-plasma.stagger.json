@@ -7,6 +7,7 @@
         {
           "type": "light_attack",
           "profileId": "light_combatsword_linesman_p3",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -5434,6 +5435,7 @@
         {
           "type": "heavy_attack",
           "profileId": "heavy_combatsword_p3_smiter_stab",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -10861,6 +10863,7 @@
         {
           "type": "weapon_special",
           "profileId": "combatsword_p3_parry_special",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -16288,6 +16291,7 @@
         {
           "type": "push_followup",
           "profileId": "light_combatsword_pushfollowup_linesman_p3",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -21715,7 +21719,15 @@
         {
           "type": "push",
           "profileId": "ninja_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "inner",
+            "radius": 2.5,
+            "inner_angle": 0.3141592653589793,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -27142,7 +27154,15 @@
         {
           "type": "push",
           "profileId": "light_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "outer",
+            "radius": 2.5,
+            "inner_angle": 0.3141592653589793,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -32575,6 +32595,7 @@
         {
           "type": "shoot_hip",
           "profileId": "default_plasma_bfg_light",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -38002,6 +38023,7 @@
         {
           "type": "shoot_charged",
           "profileId": "default_plasma_bfg",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -43429,6 +43451,7 @@
         {
           "type": "action_overheat_explode",
           "profileId": "overheat_exploding_tick",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -48862,6 +48885,6 @@
       "melee",
       "ranged"
     ],
-    "timestamp": "2026-12-03T20:20:58.944Z"
+    "timestamp": "2026-12-04T12:47:23.963Z"
   }
 }

@@ -63,6 +63,8 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "force_staff_secondary_damage",
     "chain_lightning_arc_rifle_max_jumps", "chain_lightning_arc_rifle_max_radius",
     "chain_lightning_arc_rifle_max_angle",
+    "ranged_finesse_modifier_bonus", "ranged_damage_vs_captains",
+    "ranged_damage_vs_monsters", "ranged_damage_vs_ogryn",
   ],
   general_offense: [
     "damage", "power_level_modifier", "rending_multiplier",
@@ -86,7 +88,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "stagger_count_damage", "stagger_weakspot_reduction_modifier",
     "stagger_burning_reduction_modifier", "rending_vs_staggered_multiplier",
     "weakspot_power_level_modifier", "damage_taken_modifier",
-    "damage_vs_burning",
+    "damage_vs_burning", "stagger_duration_multiplier",
   ],
   crit: [
     "critical_strike_chance", "critical_strike_damage",
@@ -94,6 +96,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "melee_critical_strike_chance", "ranged_critical_strike_chance",
     "ranged_critical_strike_damage", "ranged_critical_strike_rending_multiplier",
     "melee_finesse_modifier_bonus", "finesse_modifier_bonus",
+    "ranged_finesse_modifier_bonus",
   ],
   toughness: [
     "toughness", "toughness_bonus", "toughness_damage_taken_modifier",
@@ -101,7 +104,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "toughness_replenish_multiplier", "toughness_regen_rate_modifier",
     "toughness_melee_replenish", "toughness_extra_regen_rate",
     "toughness_regen_delay_multiplier", "toughness_regen_percent",
-    "toughness_bonus_flat",
+    "toughness_bonus_flat", "min_toughness_coherency_regen_rate_modifier",
   ],
   damage_reduction: [
     "damage_taken_multiplier", "corruption_taken_multiplier",
@@ -148,6 +151,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "psyker_smite_max_hit_mass_attack_modifier",
     "psyker_smite_max_hit_mass_impact_modifier",
     "warp_damage_taken_multiplier",
+    "warp_charge_amount_smite", "smite_attack_speed",
   ],
   grenade: [
     "extra_max_amount_of_grenades", "grenade_ability_resource_regen_modifier",
@@ -156,6 +160,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "explosion_radius_modifier_frag", "krak_damage",
     "smoke_fog_duration_modifier", "explosion_radius_modifier_shock",
     "ogryn_grenade_box_cluster_amount", "grenade_charge_restored",
+    "arc_grenade_extra_arcs",
   ],
   stamina: [
     "stamina_modifier", "stamina_regeneration_modifier",
@@ -170,6 +175,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "combat_ability_resource_cost_per_use_modifier",
     "combat_ability_resource_regen_modifier",
     "ability_extra_charges", "shout_radius_modifier",
+    "combat_ability_resource_restored_modifier",
     "companion_damage_modifier", "companion_damage_vs_elites",
     "companion_damage_vs_special", "companion_damage_vs_ranged",
     "ammo_replenishment_percent",

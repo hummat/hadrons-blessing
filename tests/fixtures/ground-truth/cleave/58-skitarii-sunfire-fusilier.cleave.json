@@ -1,0 +1,694 @@
+{
+  "weapons": [
+    {
+      "entityId": "shared.weapon.powersword_p2_m2",
+      "templateName": "powersword_p2_m2",
+      "slot": 0,
+      "actions": [
+        {
+          "type": "light_attack",
+          "profileId": "light_sword_smiter_p2",
+          "activation": "base",
+          "cleave_budget": 1.8,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 1,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 344.80836,
+                  "hp": 375,
+                  "killed": false
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 1,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 486.54172125,
+                  "hp": 625,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "light_attack",
+          "profileId": "light_sword_p2",
+          "activation": "base",
+          "cleave_budget": 5.4,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 3,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 161.53344,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 161.53344,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 259.7022,
+                  "hp": 625,
+                  "killed": false
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 2,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 259.7022,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 259.7022,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "light_attack:special_active",
+          "profileId": "light_sword_smiter_active_p2",
+          "activation": "limited",
+          "cleave_budget": 8,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 4,
+              "targets_killed": 4,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 458.27093999999994,
+                  "hp": 375,
+                  "killed": true
+                },
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 458.27093999999994,
+                  "hp": 375,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 701.3448468749999,
+                  "hp": 625,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 701.3448468749999,
+                  "hp": 625,
+                  "killed": true
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 2,
+              "targets_killed": 1,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 701.3448468749999,
+                  "hp": 625,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 701.3448468749999,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "light_attack:special_active",
+          "profileId": "light_sword_active_p2",
+          "activation": "limited",
+          "cleave_budget": 11.7,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 5,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 344.80836,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 344.80836,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 527.6999812500001,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 527.6999812500001,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 527.6999812500001,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 3,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 527.6999812500001,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 527.6999812500001,
+                  "hp": 815,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 527.6999812500001,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "heavy_attack",
+          "profileId": "heavy_sword_p2",
+          "activation": "base",
+          "cleave_budget": 8,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 4,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 314.547408,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 314.547408,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 490.7001975,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 490.7001975,
+                  "hp": 625,
+                  "killed": false
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 2,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 490.7001975,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 490.7001975,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "heavy_attack",
+          "profileId": "heavy_sword_smiter_p2",
+          "activation": "base",
+          "cleave_budget": 3.6,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 2,
+              "targets_killed": 2,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 402.51405600000004,
+                  "hp": 375,
+                  "killed": true
+                },
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 402.51405600000004,
+                  "hp": 375,
+                  "killed": true
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 1,
+              "targets_killed": 1,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 627.9299137500001,
+                  "hp": 625,
+                  "killed": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "heavy_attack:special_active",
+          "profileId": "heavy_sword_active_p2",
+          "activation": "limited",
+          "cleave_budget": 11.7,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 5,
+              "targets_killed": 4,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 501.00359999999995,
+                  "hp": 375,
+                  "killed": true
+                },
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 501.00359999999995,
+                  "hp": 375,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 766.7435625,
+                  "hp": 625,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 766.7435625,
+                  "hp": 625,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 766.7435625,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 3,
+              "targets_killed": 1,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 766.7435625,
+                  "hp": 625,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 766.7435625,
+                  "hp": 815,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 766.7435625,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "heavy_attack:special_active",
+          "profileId": "heavy_sword_smiter_active_p2",
+          "activation": "limited",
+          "cleave_budget": 8,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 4,
+              "targets_killed": 4,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 663.093,
+                  "hp": 375,
+                  "killed": true
+                },
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 663.093,
+                  "hp": 375,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 1014.80765625,
+                  "hp": 625,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 1014.80765625,
+                  "hp": 625,
+                  "killed": true
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 2,
+              "targets_killed": 2,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 1014.80765625,
+                  "hp": 625,
+                  "killed": true
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 1014.80765625,
+                  "hp": 815,
+                  "killed": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "push",
+          "profileId": "default_push",
+          "activation": "base",
+          "cleave_budget": 0,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 1,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 0,
+                  "hp": 375,
+                  "killed": false
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 1,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 0,
+                  "hp": 625,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "push",
+          "profileId": "light_push",
+          "activation": "base",
+          "cleave_budget": 0,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 1,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 0,
+                  "hp": 375,
+                  "killed": false
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 1,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 0,
+                  "hp": 625,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "push_followup",
+          "profileId": "light_sword_tank_p2",
+          "activation": "base",
+          "cleave_budget": 8,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 4,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 143.58528,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 143.58528,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 230.84640000000002,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 230.84640000000002,
+                  "hp": 625,
+                  "killed": false
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 2,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 230.84640000000002,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 230.84640000000002,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "push_followup:special_active",
+          "profileId": "light_sword_tank_active_p2",
+          "activation": "limited",
+          "cleave_budget": 11.7,
+          "compositions": {
+            "mixed_melee_horde": {
+              "targets_hit": 5,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 312.39047999999997,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "chaos_poxwalker",
+                  "hit_mass": 1.5,
+                  "damage": 312.39047999999997,
+                  "hp": 375,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 478.0871625,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 478.0871625,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 478.0871625,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            },
+            "elite_mixed": {
+              "targets_hit": 3,
+              "targets_killed": 0,
+              "per_target": [
+                {
+                  "breed_id": "renegade_assault",
+                  "hit_mass": 1.5,
+                  "damage": 478.0871625,
+                  "hp": 625,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 478.0871625,
+                  "hp": 815,
+                  "killed": false
+                },
+                {
+                  "breed_id": "renegade_melee",
+                  "hit_mass": 3.5,
+                  "damage": 478.0871625,
+                  "hp": 815,
+                  "killed": false
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "quality": 0.8,
+    "difficulty": "damnation",
+    "compositions_used": [
+      "mixed_melee_horde",
+      "elite_mixed"
+    ],
+    "timestamp": "2026-12-04T12:47:25.386Z"
+  }
+}

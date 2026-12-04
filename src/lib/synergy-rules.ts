@@ -145,7 +145,8 @@ export function slotCoverage(selections: SynergySelection[]): SlotCoverageResult
 // ---------------------------------------------------------------------------
 
 const THRESHOLD_RESOURCE_STATS: Record<string, string[]> = {
-  "threshold:warp_charge": ["warp_charge_amount", "max_souls"],
+  "threshold:warp_charge": ["warp_charge_amount"],
+  "threshold:souls": ["max_souls"],
   "threshold:ammo": ["ammo_reserve_capacity", "clip_size_modifier"],
   "threshold:health": ["max_health_modifier", "toughness"],
 };
@@ -199,7 +200,7 @@ export function triggerTargetChain(selA: SynergySelection, selB: SynergySelectio
 // ---------------------------------------------------------------------------
 
 const RESOURCE_PRODUCERS: Record<string, { stats: string[] }> = {
-  warp_charge: { stats: ["warp_charge_amount", "max_souls", "vent_warp_charge_speed", "warp_charge_dissipation_multiplier"] },
+  warp_charge: { stats: ["warp_charge_amount", "vent_warp_charge_speed", "warp_charge_dissipation_multiplier"] },
   grenade: { stats: ["extra_max_amount_of_grenades", "extra_grenade_throw_chance", "grenade_ability_resource_regen_modifier"] },
   stamina: { stats: ["stamina_modifier", "stamina_regeneration_modifier"] },
 };
@@ -247,7 +248,9 @@ export function resourceFlow(selections: SynergySelection[]): Record<string, Res
 // Rule 5: detectOrphans
 // ---------------------------------------------------------------------------
 
-const SELF_SUFFICIENT_CONDITIONS = new Set(["wielded", "slot_secondary"]);
+// Souls come from the Warp Siphon template that also carries the soul threshold
+// (psyker_buff_templates.lua:148-159, 166-187), so that condition has its own producer.
+const SELF_SUFFICIENT_CONDITIONS = new Set(["wielded", "slot_secondary", "threshold:souls"]);
 
 /**
  * Checks each effect's condition and reports orphaned conditions.

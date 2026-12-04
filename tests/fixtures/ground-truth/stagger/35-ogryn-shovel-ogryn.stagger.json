@@ -7,6 +7,7 @@
         {
           "type": "light_attack",
           "profileId": "ogryn_shovel_light_tank",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -5434,6 +5435,7 @@
         {
           "type": "light_attack",
           "profileId": "ogryn_shovel_light_smiter",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -10861,6 +10863,7 @@
         {
           "type": "heavy_attack",
           "profileId": "ogryn_shovel_heavy_smiter",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -16288,6 +16291,7 @@
         {
           "type": "heavy_attack",
           "profileId": "ogryn_shovel_heavy_tank",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -21715,6 +21719,7 @@
         {
           "type": "weapon_special",
           "profileId": "ogryn_shovel_uppercut_plus",
+          "activation": "base",
           "stagger_category": "explosion",
           "breeds": [
             {
@@ -27142,6 +27147,7 @@
         {
           "type": "push_followup",
           "profileId": "ogryn_shovel_light_tank",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -32569,7 +32575,15 @@
         {
           "type": "push",
           "profileId": "ogryn_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "inner",
+            "radius": 3,
+            "inner_angle": 0.7853981633974483,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -37996,7 +38010,15 @@
         {
           "type": "push",
           "profileId": "default_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "outer",
+            "radius": 3,
+            "inner_angle": 0.7853981633974483,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -43423,12 +43445,13 @@
       ]
     },
     {
-      "entityId": "shared.weapon.ogryn_rippergun_p1_m3",
+      "entityId": "shared.weapon.ogryn_rippergun_p1_m2",
       "slot": 1,
       "actions": [
         {
           "type": "shoot_hip",
-          "profileId": "rippergun_p1_m3_assault",
+          "profileId": "rippergun_p1_m2_assault",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -48855,7 +48878,8 @@
         },
         {
           "type": "shoot_zoomed",
-          "profileId": "rippergun_p1_m3_assault",
+          "profileId": "rippergun_p1_m2_assault",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -54283,6 +54307,7 @@
         {
           "type": "light_attack",
           "profileId": "rippergun_weapon_special",
+          "activation": "base",
           "stagger_category": "flamer",
           "breeds": [
             {
@@ -59718,6 +59743,6 @@
       "ranged",
       "flamer"
     ],
-    "timestamp": "2026-12-03T20:20:59.362Z"
+    "timestamp": "2026-12-04T12:47:24.567Z"
   }
 }

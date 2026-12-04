@@ -1,0 +1,399 @@
+{
+  "title": "The Sunfire Fusilier - Plasma Build",
+  "class": "skitarii",
+  "perk_optimality": 5,
+  "curio_efficiency": 4,
+  "composite_score": 32,
+  "letter_grade": "A",
+  "grade_scale": {
+    "cutoffs": {
+      "S": 33,
+      "A": 29,
+      "B": 25,
+      "C": 22
+    },
+    "corpus_size": 58
+  },
+  "weapons": [
+    {
+      "name": "Lawbringer Mk IIb Power Falchion",
+      "slot": "melee",
+      "canonical_entity_id": "shared.weapon.powersword_p2_m2",
+      "internal_name": "powersword_p2_m2",
+      "weapon_family": "powersword_p2",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Flak Armoured Enemies)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Maniacs)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Cranial Grounding",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_powersword_p2_chained_weakspot_hits_increase_finesse_and_reduce_overheat"
+          },
+          {
+            "name": "Wrath",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_powersword_p2_chained_hits_increases_melee_cleave"
+          }
+        ]
+      },
+      "throughput": {
+        "horde_s_per_kill": 0.3422444427743989,
+        "elite_s_per_kill": 1.4281692278043865
+      }
+    },
+    {
+      "name": "M35 Magnacore Mk II Plasma Gun",
+      "slot": "ranged",
+      "canonical_entity_id": "shared.weapon.plasmagun_p1_m1",
+      "internal_name": "plasmagun_p1_m1",
+      "weapon_family": "plasmagun",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Carapace Armoured Enemies)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Unyielding Enemies)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Blaze Away",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_power_bonus_on_continuous_fire"
+          },
+          {
+            "name": "Gets Hot!",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_plasmagun_p1_crit_chance_scaled_on_heat"
+          }
+        ]
+      },
+      "throughput": {
+        "horde_s_per_kill": 0.08721801292752879,
+        "elite_s_per_kill": 0.9046875246912895
+      }
+    }
+  ],
+  "curios": {
+    "score": 4,
+    "perks": [
+      {
+        "name": "Toughness",
+        "tier": null,
+        "rating": "optimal"
+      },
+      {
+        "name": "Combat Ability Regeneration",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Damage Resistance (Gunners)",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Health",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": null,
+        "rating": "optimal"
+      },
+      {
+        "name": "Combat Ability Regeneration",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Revive Speed (Ally)",
+        "tier": 3,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Max Stamina",
+        "tier": null,
+        "rating": "good"
+      },
+      {
+        "name": "Combat Ability Regeneration",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Revive Speed (Ally)",
+        "tier": 3,
+        "rating": "optimal"
+      },
+      {
+        "name": "Stamina Regeneration",
+        "tier": 4,
+        "rating": "optimal"
+      }
+    ]
+  },
+  "qualitative": {
+    "blessing_synergy": {
+      "score": 5,
+      "breakdown": {
+        "blessing_edges": 71,
+        "blessing_count": 4,
+        "edges_per_blessing": 17.75,
+        "blessing_blessing_edges": 8,
+        "orphaned_blessings": 0
+      },
+      "explanations": [
+        "Blessings with synergy edges: Cranial Grounding, Gets Hot!, Wrath, Blaze Away",
+        "8 blessing-blessing edge(s)"
+      ]
+    },
+    "talent_coherence": {
+      "score": 3,
+      "breakdown": {
+        "talent_edges": 28,
+        "talent_count": 28,
+        "measurable_talent_count": 15,
+        "edges_per_talent": 1.867,
+        "graph_isolated_count": 0,
+        "concentration": 0.09,
+        "penalties": 0
+      },
+      "explanations": [
+        "13 talent(s) without calc data excluded from isolation penalty"
+      ]
+    },
+    "breakpoint_relevance": {
+      "score": 5,
+      "breakdown": [
+        {
+          "label": "Two-hit Scab Rager head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Scab Gunner head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Mutant head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Trapper body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Flamer head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Dreg Rager head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 2,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Scab Shotgunner head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Three-hit Crusher head",
+          "met": true,
+          "best_htk": 2,
+          "max_hits": 3,
+          "weight": "medium"
+        },
+        {
+          "label": "Three-hit Mauler head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 3,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Pox Hound body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Poxwalker body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Two-hit Reaper head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 2,
+          "weight": "low"
+        },
+        {
+          "label": "Four-hit Bulwark head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 4,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Scab Bomber head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Sniper head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Poxburster body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "low"
+        }
+      ],
+      "explanations": [
+        "16/16 breakpoints met (weighted 32/32)"
+      ]
+    },
+    "role_coverage": {
+      "score": 3,
+      "breakdown": {
+        "active_families": 8,
+        "total_families": 11,
+        "coverage_gaps": [],
+        "slot_balance_ratio": 0.85
+      },
+      "explanations": []
+    },
+    "difficulty_scaling": {
+      "score": 5,
+      "breakdown": {
+        "havoc_rank": 40,
+        "havoc_met": 5,
+        "damnation_met": 5,
+        "total": 5,
+        "per_entry": [
+          {
+            "label": "Two-hit Scab Rager head",
+            "damnation_htk": 1,
+            "havoc_htk": 2,
+            "damnation_met": true,
+            "havoc_met": true
+          },
+          {
+            "label": "One-shot Scab Gunner head",
+            "damnation_htk": 1,
+            "havoc_htk": 1,
+            "damnation_met": true,
+            "havoc_met": true
+          },
+          {
+            "label": "Two-hit Mutant head",
+            "damnation_htk": 1,
+            "havoc_htk": 2,
+            "damnation_met": true,
+            "havoc_met": true
+          },
+          {
+            "label": "One-shot Trapper body",
+            "damnation_htk": 1,
+            "havoc_htk": 1,
+            "damnation_met": true,
+            "havoc_met": true
+          },
+          {
+            "label": "One-shot Flamer head",
+            "damnation_htk": 1,
+            "havoc_htk": 1,
+            "damnation_met": true,
+            "havoc_met": true
+          }
+        ]
+      },
+      "explanations": [
+        "High-priority: 5/5 at damnation, 5/5 at havoc 40"
+      ]
+    },
+    "survivability": {
+      "score": 2,
+      "breakdown": {
+        "score_index": 1.595,
+        "effective_hp_ratio": 1.299,
+        "state_toughness_ratio": 2.044,
+        "recovery_ratio": 1.738,
+        "effective_hp": 519.41,
+        "baseline_effective_hp": 400,
+        "coherency_one_ally_ratio": 1,
+        "melee_kill_recovery_ratio": 1.738
+      },
+      "explanations": [
+        "Effective HP x1.30 vs class baseline",
+        "Movement toughness x2.04 from dodge/slide states",
+        "Recovery x1.74 from coherency or melee-kill sustain"
+      ]
+    }
+  },
+  "bot_flags": [
+    "BOT:ABILITY_OK"
+  ]
+}

@@ -1,25 +1,63 @@
 {
-  "_curated_opinion": "Hand-curated opinion, not game data. Curio ratings say which curio traits a build should want; weapon roles are a one-word playstyle label. Nothing here comes from the game source or a dump, and no game fact (names, tiers, stats, blessing pools) belongs in this file. Curio traits are keyed by gadget_trait internal_name, weapons by template pattern (internal_name without the _mN mark).",
+  "_curated_opinion": "Hand-curated opinion, not game data. Curio ratings say which curio traits a build should want. No game fact (names, tiers, stats, blessing pools) belongs in this file as data the code reads; game mechanics appear only as cited evidence (source file:line) behind an opinion. Curio traits are keyed by gadget_trait internal_name, curio classes by HB class domain.",
   "curio_ratings": {
+    "_rule": "A class entry rates a trait when it lists it; otherwise the universal entry applies; unlisted traits are neutral. optimal: in the community baseline and run by at least half the class's sampled builds. good: run by some sampled builds, or rated useful by the cited consensus. avoid: no combat effect at all.",
+    "_evidence": {
+      "accessed": "2026-12-04",
+      "usage_method": "Curio rows of the HB GL corpus (data/builds, 58 builds) plus the top 12 builds by votes on each GL class listing page (https://darktide.gameslantern.com/builds/<class>, patch Depths of the Damned), scraped with extract-build to /tmp only. Hive Scum's listing page rendered no builds, so its 12 came from a web search for GL Hive Scum Havoc 40 builds. Builds present in both sets count once (the fresh scrape wins). perk_traits values are [perk rows, builds running it]; the innate base stat of each curio is counted separately in innate_base_stat.",
+      "consensus": [
+        { "url": "https://steamcommunity.com/app/1361210/discussions/0/580550507183160948/", "date": "2026-07-12", "says": "Baseline refinement set is 3x Combat Ability Regen, 3x Revive Speed, 2x Gunner Resist (Zsrai, Vror, Bonemiser); a third Gunner Resist adds little because resists diminish; 150 HP classes (Veteran, Skitarii, Hive Scum, Psyker) put +5% Health in the last slot (Vror); ability cooldown for Scum/Psyker/Vet, health for Skitarii/Zealot/Arbites/Ogryn ([R] Nerva); Skitarii take Toughness Regeneration Speed instead of Stamina Regen (alysol); shield Ogryn/Arbites take Block Efficiency and Stamina Regen, Zealot Toughness Regeneration Speed (Steinar)." },
+        { "url": "https://steamcommunity.com/app/1361210/discussions/0/597410286607160966/", "date": "2025-08-28", "says": "Base stats: 2x Toughness + 1x +3 Stamina or 3x Toughness; Wound curios only for Martyrdom Zealot; Ogryn moves to all Toughness for Havoc. Perks: some mix of Stamina Regen, Ability Cooldown, Toughness, Gunner Resist (at most 2); Block Efficiency called a noob trap; Toughness Regeneration Speed only works out of melee (Zsrai)." },
+        { "url": "https://steamcommunity.com/app/1361210/discussions/0/561407203825770116/", "date": "2026-06-07", "says": "Hive Scum: 3x Toughness with 3x Combat Ability Cooldown and 3x Revive Speed (Bonemiser); 2x Toughness + 1x Stamina for slow melee weapons; extra Wound is a waste." },
+        { "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=2978264496", "date": "2024-11 update", "says": "Symbul's curio guide: Gunner resist 'too useful not to take'; +5% Toughness/Health great; Sprint Efficiency, Stamina Regen, Sniper resist, Revive Speed, Combat Ability Regen and Corruption Resistance good; Toughness Regeneration Speed weak in Havoc; Block Efficiency, Bomber/Pox Hound/Flamer/Mutant resist and Grimoire resist bad; Experience, Ordo Dockets and Curio drop chance do nothing in combat." },
+        { "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3318538305", "date": "1.13.x", "says": "kuli's mechanics guide: Combat Ability Regeneration lowers max cooldown additively; Toughness Regeneration Speed raises coherency regen and cuts its delay; Block Efficiency multiplies block stamina cost." }
+      ],
+      "mechanics": {
+        "source": "scripts/settings/equipment/gadget_traits/gadget_traits_common.lua and scripts/settings/buff/buff_settings.lua at darktide-source e46b892 (1.13.4)",
+        "gadget_toughness_increase": "toughness_bonus +2/3/4/5%, additive with the innate +Toughness stat (gadget_traits_common.lua:10; buff_settings.lua:997)",
+        "gadget_health_increase": "max_health_modifier +2/3/4/5% (gadget_traits_common.lua:50)",
+        "gadget_damage_reduction_vs_gunners": "damage taken from cultist and renegade gunners and Reapers (chaos_ogryn_gunner) x0.95/0.9/0.85/0.8 (gadget_traits_common.lua:369); damage_taken_by_* multipliers stack multiplicatively, so 2x and 3x T4 give x0.64 and x0.512 (buff_settings.lua:1042)",
+        "gadget_damage_reduction_vs_snipers": "renegade sniper only, x0.95 to x0.8 (gadget_traits_common.lua:181)",
+        "gadget_damage_reduction_vs_grenadiers": "renegade and cultist grenadiers, GL label 'Bombers', x0.95 to x0.8 (gadget_traits_common.lua:224)",
+        "gadget_damage_reduction_vs_bombers": "poxwalker bomber, GL label 'Poxbursters', x0.95 to x0.8 (gadget_traits_common.lua:420)",
+        "gadget_cooldown_reduction": "combat_ability_resource_cost_per_use_modifier -1/2/3/4%, additive (gadget_traits_common.lua:709; buff_settings.lua:734)",
+        "gadget_revive_speed_increase": "revive_speed_modifier +6/8/10/12%, additive (gadget_traits_common.lua:669; buff_settings.lua:966)",
+        "gadget_stamina_regeneration": "stamina_regeneration_modifier +6/8/10/12% (gadget_traits_common.lua:838)",
+        "gadget_toughness_regen_delay": "coherency toughness regen rate +7.5/15/22.5/30% and delay x0.95 to x0.8 (gadget_traits_common.lua:878)",
+        "gadget_block_cost_reduction": "block_cost_multiplier x0.94/0.92/0.9/0.88 (gadget_traits_common.lua:795)",
+        "gadget_corruption_resistance": "corruption_taken_multiplier x0.94 to x0.85, multiplicative (gadget_traits_common.lua:463; buff_settings.lua:756)",
+        "meta_traits": "gadget_mission_xp_increase, gadget_mission_credits_increase and gadget_mission_reward_gear_instead_of_weapon_increase change only meta_stat_buffs mission rewards (gadget_traits_common.lua:506, 546, 586)",
+        "class_base_health": "150 for veteran, psyker, hive scum (broker), skitarii (cryptic); 200 for zealot and arbites (adamant); 300 for ogryn (scripts/settings/archetype/archetypes/<archetype>_archetype.lua health field, line 30-34)"
+      },
+      "classes": {
+        "veteran": { "builds": 16, "hb_corpus": 8, "gl_scrape": 12, "listing": "https://darktide.gameslantern.com/builds/veteran", "innate_base_stat": { "toughness": 38, "stamina": 6, "health": 4 }, "perk_traits": { "gadget_toughness_increase": [34, 12], "gadget_cooldown_reduction": [33, 11], "gadget_revive_speed_increase": [26, 9], "gadget_damage_reduction_vs_gunners": [23, 10], "gadget_stamina_regeneration": [16, 6], "gadget_sprint_cost_reduction": [3, 1], "gadget_health_increase": [3, 1], "gadget_damage_reduction_vs_grenadiers": [3, 3] } },
+        "zealot": { "builds": 17, "hb_corpus": 8, "gl_scrape": 12, "listing": "https://darktide.gameslantern.com/builds/zealot", "innate_base_stat": { "toughness": 18, "wound": 16, "health": 11, "stamina": 6 }, "perk_traits": { "gadget_revive_speed_increase": [31, 11], "gadget_cooldown_reduction": [28, 12], "gadget_toughness_increase": [26, 11], "gadget_stamina_regeneration": [25, 14], "gadget_damage_reduction_vs_gunners": [24, 13], "gadget_health_increase": [15, 6], "gadget_corruption_resistance": [3, 3], "gadget_block_cost_reduction": [1, 1] } },
+        "psyker": { "builds": 19, "hb_corpus": 10, "gl_scrape": 12, "listing": "https://darktide.gameslantern.com/builds/psyker", "innate_base_stat": { "toughness": 42, "health": 9, "stamina": 6 }, "perk_traits": { "gadget_toughness_increase": [40, 15], "gadget_cooldown_reduction": [39, 14], "gadget_damage_reduction_vs_gunners": [23, 11], "gadget_revive_speed_increase": [22, 8], "gadget_stamina_regeneration": [20, 10], "gadget_health_increase": [14, 5], "gadget_block_cost_reduction": [4, 2], "gadget_toughness_regen_delay": [3, 1], "gadget_sprint_cost_reduction": [2, 1], "gadget_corruption_resistance": [1, 1] } },
+        "ogryn": { "builds": 17, "hb_corpus": 8, "gl_scrape": 12, "listing": "https://darktide.gameslantern.com/builds/ogryn", "innate_base_stat": { "toughness": 44, "health": 4, "stamina": 3 }, "perk_traits": { "gadget_revive_speed_increase": [36, 13], "gadget_cooldown_reduction": [35, 13], "gadget_damage_reduction_vs_gunners": [30, 14], "gadget_toughness_increase": [26, 11], "gadget_stamina_regeneration": [13, 7], "gadget_health_increase": [8, 4], "gadget_sprint_cost_reduction": [2, 1], "gadget_damage_reduction_vs_grenadiers": [1, 1], "gadget_corruption_resistance": [1, 1], "gadget_damage_reduction_vs_snipers": [1, 1] } },
+        "arbites": { "builds": 18, "hb_corpus": 8, "gl_scrape": 12, "listing": "https://darktide.gameslantern.com/builds/arbites", "innate_base_stat": { "toughness": 42, "health": 7, "stamina": 5 }, "perk_traits": { "gadget_revive_speed_increase": [35, 13], "gadget_damage_reduction_vs_gunners": [35, 15], "gadget_cooldown_reduction": [33, 12], "gadget_toughness_increase": [32, 13], "gadget_stamina_regeneration": [16, 10], "gadget_health_increase": [6, 2], "gadget_block_cost_reduction": [3, 1], "gadget_corruption_resistance": [1, 1] } },
+        "hive_scum": { "builds": 20, "hb_corpus": 8, "gl_scrape": 12, "listing": "web search 'site:darktide.gameslantern.com/builds hive scum havoc 40' (the GL listing page rendered no builds)", "innate_base_stat": { "toughness": 43, "stamina": 12, "health": 5 }, "perk_traits": { "gadget_toughness_increase": [44, 17], "gadget_damage_reduction_vs_gunners": [39, 16], "gadget_revive_speed_increase": [37, 14], "gadget_cooldown_reduction": [30, 10], "gadget_health_increase": [14, 6], "gadget_stamina_regeneration": [11, 8], "gadget_corruption_resistance": [2, 1], "gadget_damage_reduction_vs_grenadiers": [2, 2], "gadget_damage_reduction_vs_flamers": [1, 1] } },
+        "skitarii": { "builds": 12, "hb_corpus": 8, "gl_scrape": 12, "listing": "https://darktide.gameslantern.com/builds/skitarii", "innate_base_stat": { "toughness": 24, "stamina": 6, "health": 6 }, "perk_traits": { "gadget_cooldown_reduction": [22, 9], "gadget_damage_reduction_vs_gunners": [20, 9], "gadget_revive_speed_increase": [20, 8], "gadget_toughness_increase": [18, 8], "gadget_stamina_regeneration": [14, 10], "gadget_health_increase": [11, 7], "gadget_toughness_regen_delay": [3, 1] } }
+      }
+    },
     "universal": {
       "optimal": [
-        "gadget_damage_reduction_vs_gunners",
-        "gadget_damage_reduction_vs_snipers",
         "gadget_toughness_increase",
-        "gadget_innate_toughness_increase"
+        "gadget_innate_toughness_increase",
+        "gadget_damage_reduction_vs_gunners",
+        "gadget_cooldown_reduction",
+        "gadget_revive_speed_increase"
       ],
       "good": [
         "gadget_health_increase",
         "gadget_innate_health_increase",
-        "gadget_cooldown_reduction",
+        "gadget_stamina_increase",
         "gadget_stamina_regeneration",
-        "gadget_corruption_resistance",
-        "gadget_innate_max_wounds_increase",
-        "gadget_revive_speed_increase",
+        "gadget_sprint_cost_reduction",
+        "gadget_damage_reduction_vs_snipers",
+        "gadget_damage_reduction_vs_grenadiers",
         "gadget_damage_reduction_vs_flamers",
-        "gadget_damage_reduction_vs_bombers",
-        "gadget_damage_reduction_vs_mutants",
-        "gadget_damage_reduction_vs_hounds"
+        "gadget_toughness_regen_delay",
+        "gadget_corruption_resistance"
       ],
       "avoid": [
         "gadget_mission_xp_increase",
@@ -30,102 +68,126 @@
     "classes": {
       "veteran": {
         "optimal": [
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase",
           "gadget_damage_reduction_vs_gunners",
-          "gadget_damage_reduction_vs_snipers",
-          "gadget_cooldown_reduction"
+          "gadget_cooldown_reduction",
+          "gadget_revive_speed_increase"
         ],
         "good": [
           "gadget_stamina_regeneration",
-          "gadget_toughness_increase",
-          "gadget_innate_toughness_increase"
+          "gadget_stamina_increase",
+          "gadget_health_increase",
+          "gadget_innate_health_increase",
+          "gadget_sprint_cost_reduction",
+          "gadget_damage_reduction_vs_snipers",
+          "gadget_damage_reduction_vs_grenadiers"
         ]
       },
       "zealot": {
         "optimal": [
-          "gadget_damage_reduction_vs_gunners",
-          "gadget_damage_reduction_vs_snipers",
           "gadget_toughness_increase",
-          "gadget_innate_toughness_increase"
-        ],
-        "good": [
-          "gadget_stamina_regeneration",
-          "gadget_sprint_cost_reduction"
-        ]
-      },
-      "psyker": {
-        "optimal": [
+          "gadget_innate_toughness_increase",
           "gadget_damage_reduction_vs_gunners",
-          "gadget_damage_reduction_vs_snipers",
-          "gadget_toughness_increase",
-          "gadget_innate_toughness_increase"
-        ],
-        "good": [
           "gadget_cooldown_reduction",
-          "gadget_corruption_resistance"
-        ]
-      },
-      "ogryn": {
-        "optimal": [
-          "gadget_damage_reduction_vs_gunners",
-          "gadget_damage_reduction_vs_snipers",
-          "gadget_toughness_increase",
-          "gadget_innate_toughness_increase"
+          "gadget_revive_speed_increase",
+          "gadget_stamina_regeneration"
         ],
         "good": [
           "gadget_health_increase",
           "gadget_innate_health_increase",
-          "gadget_block_cost_reduction"
+          "gadget_innate_max_wounds_increase",
+          "gadget_stamina_increase",
+          "gadget_corruption_resistance",
+          "gadget_sprint_cost_reduction",
+          "gadget_toughness_regen_delay"
+        ]
+      },
+      "psyker": {
+        "optimal": [
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase",
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_cooldown_reduction",
+          "gadget_stamina_regeneration"
+        ],
+        "good": [
+          "gadget_revive_speed_increase",
+          "gadget_health_increase",
+          "gadget_innate_health_increase",
+          "gadget_stamina_increase",
+          "gadget_block_cost_reduction",
+          "gadget_toughness_regen_delay",
+          "gadget_sprint_cost_reduction"
+        ]
+      },
+      "ogryn": {
+        "optimal": [
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase",
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_cooldown_reduction",
+          "gadget_revive_speed_increase"
+        ],
+        "good": [
+          "gadget_stamina_regeneration",
+          "gadget_health_increase",
+          "gadget_innate_health_increase",
+          "gadget_block_cost_reduction",
+          "gadget_sprint_cost_reduction",
+          "gadget_damage_reduction_vs_snipers",
+          "gadget_damage_reduction_vs_grenadiers"
         ]
       },
       "arbites": {
         "optimal": [
-          "gadget_damage_reduction_vs_gunners",
-          "gadget_damage_reduction_vs_snipers",
           "gadget_toughness_increase",
-          "gadget_innate_toughness_increase"
+          "gadget_innate_toughness_increase",
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_cooldown_reduction",
+          "gadget_revive_speed_increase",
+          "gadget_stamina_regeneration"
         ],
         "good": [
-          "gadget_block_cost_reduction",
-          "gadget_cooldown_reduction"
+          "gadget_health_increase",
+          "gadget_innate_health_increase",
+          "gadget_stamina_increase",
+          "gadget_block_cost_reduction"
         ]
       },
-      "hive scum": {
+      "hive_scum": {
         "optimal": [
-          "gadget_damage_reduction_vs_gunners",
-          "gadget_damage_reduction_vs_snipers",
           "gadget_toughness_increase",
-          "gadget_innate_toughness_increase"
+          "gadget_innate_toughness_increase",
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_cooldown_reduction",
+          "gadget_revive_speed_increase"
         ],
         "good": [
+          "gadget_health_increase",
+          "gadget_innate_health_increase",
+          "gadget_stamina_increase",
+          "gadget_stamina_regeneration",
+          "gadget_corruption_resistance",
+          "gadget_damage_reduction_vs_grenadiers"
+        ]
+      },
+      "skitarii": {
+        "optimal": [
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase",
+          "gadget_damage_reduction_vs_gunners",
           "gadget_cooldown_reduction",
-          "gadget_stamina_regeneration"
+          "gadget_revive_speed_increase",
+          "gadget_stamina_regeneration",
+          "gadget_health_increase"
+        ],
+        "good": [
+          "gadget_innate_health_increase",
+          "gadget_stamina_increase",
+          "gadget_toughness_regen_delay"
         ]
       }
     }
-  },
-  "weapon_roles": {
-    "boltpistol_p1": "elite-killer",
-    "combatknife_p1": "hybrid",
-    "combatsword_p3": "hybrid",
-    "dual_shivs_p1": "hybrid",
-    "dual_stubpistols_p1": "hybrid",
-    "flamer_p1": "horde-clear",
-    "forcestaff_p1": "support",
-    "forcestaff_p2": "horde-clear",
-    "forcestaff_p3": "horde-clear",
-    "forcestaff_p4": "support",
-    "forcesword_p1": "hybrid",
-    "lasgun_p2": "elite-killer",
-    "ogryn_club_p2": "hybrid",
-    "ogryn_heavystubber_p1": "horde-clear",
-    "ogryn_pickaxe_2h_p1": "elite-killer",
-    "ogryn_thumper_p1": "horde-clear",
-    "plasmagun_p1": "elite-killer",
-    "powermaul_p2": "support",
-    "powermaul_shield_p1": "support",
-    "powersword_p1": "hybrid",
-    "powersword_p2": "hybrid",
-    "shotgun_p4": "hybrid",
-    "stubrevolver_p1": "elite-killer"
   }
 }

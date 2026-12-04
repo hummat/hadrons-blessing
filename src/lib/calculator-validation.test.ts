@@ -9,6 +9,7 @@ import { strict as assert } from "node:assert";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { HAVOC_DIFFICULTY } from "./havoc-difficulty.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const BUILDS_DIR = join(__dirname, "..", "..", "data", "builds");
@@ -134,10 +135,14 @@ describe("Task 2: Damage Pipeline Sanity", { skip: !hasGeneratedData && "no gene
               // Hard-fail threshold: >1000 for non-boss breeds signals a pipeline bug.
               // Hits the armor negates (e.g. lasgun or force-sword lights into
               // carapace) legitimately deal ~1 damage, so their HTK is no signal.
+              // The threshold is calibrated on the named difficulties; Havoc
+              // multiplies the same HP by up to 1.7, which pushes push-fling
+              // chip damage past it without any math bug.
               if (
                 entry.hitsToKill > 1000 &&
                 !isBoss(entry.breed_id) &&
-                entry.damageEfficiency !== "negated"
+                entry.damageEfficiency !== "negated" &&
+                entry.difficulty !== HAVOC_DIFFICULTY
               ) {
                 trulyImplausible.push(
                   `${file} → ${weapon.entityId} → ${action.type}/${action.profileId} → ${scenarioName} → ${entry.breed_id}/${entry.difficulty}: HTK=${entry.hitsToKill}`,

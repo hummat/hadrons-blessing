@@ -29,6 +29,14 @@
         }
       ],
       "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "can_block_ranged"
+          ]
+        }
+      ],
       "buff_template_names": [
         "can_block_ranged"
       ]
@@ -202,6 +210,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": 6,
+      "procs": [
+        {
+          "template": "weapon_trait_bespoke_forcesword_2h_p1_dodge_grants_critical_strike_chance",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "weapon_trait_bespoke_forcesword_2h_p1_dodge_grants_critical_strike_chance"
       ]
@@ -221,6 +237,31 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_charge_passive_buff",
+          "trigger": "on_lunge_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_charge_passive_buff",
+          "trigger": "on_lunge_end",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": "unknown_condition",
+          "keywords": [
+            "count_as_blocking",
+            "count_as_blocking_vs_ranged",
+            "count_as_dodge_vs_chaos_hound_pounce",
+            "count_as_dodge_vs_netgunner"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_charge_passive_buff"
       ]
@@ -240,6 +281,20 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_charge_cooldown_buff",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_charge_cooldown_buff",
+          "trigger": "on_lunge_end",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_charge_cooldown_buff"
       ]
@@ -259,6 +314,20 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_charge_toughness_buff",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_charge_toughness_buff",
+          "trigger": "on_lunge_end",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_charge_toughness_buff"
       ]
@@ -322,6 +391,14 @@
       "class_name": "proc_buff",
       "max_stacks": 1,
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_hunt_stance_dog_bloodlust",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_hunt_stance_dog_bloodlust"
       ]
@@ -341,6 +418,18 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_whistle_explosion_stagger_tracking_buff",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "damage_profile",
+            "stagger_result",
+            "tags"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_whistle_replenishment"
       ]
@@ -360,6 +449,16 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_grenade_cluster_kills_tracking_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "damage_profile"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_grenade_cluster_kills_tracking_buff"
       ]
@@ -397,6 +496,18 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_companion_counts_for_coherency",
+          "trigger": "on_player_companion_spawn",
+          "checks": [],
+          "params": [
+            "companion_breed_name",
+            "companion_unit",
+            "owner_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_companion_counts_for_coherency"
       ]
@@ -528,6 +639,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_elite_special_kills_offensive_boost",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_elite_special_kills_offensive_boost"
       ]
@@ -559,6 +680,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_damage_reduction_after_elite_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_damage_reduction_after_elite_kill"
       ]
@@ -627,6 +758,14 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "adamant_perfect_block_damage_boost",
+          "trigger": "on_perfect_block",
+          "checks": [],
+          "params": []
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -659,6 +798,26 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_staggers_reduce_damage_taken",
+          "trigger": "on_hit",
+          "checks": [
+            "on_staggering_hit"
+          ],
+          "params": [
+            "tags"
+          ]
+        },
+        {
+          "template": "adamant_staggers_reduce_damage_taken_buff",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": [
+            "attack_type"
+          ]
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -692,6 +851,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_damage_after_reloading",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_damage_after_reloading"
       ]
@@ -723,6 +890,17 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_multiple_hits_attack_speed",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "target_number"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_multiple_hits_attack_speed"
       ]
@@ -742,6 +920,16 @@
     "calc": {
       "class_name": "buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_elite_special_kills_replenish_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "adamant_elite_special_kills_replenish_toughness"
@@ -762,6 +950,16 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_close_kills_restore_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_close_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_close_kills_restore_toughness"
       ]
@@ -781,6 +979,19 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_staggers_replenish_toughness",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_staggering_hit"
+          ],
+          "params": [
+            "target_number"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_staggers_replenish_toughness"
       ]
@@ -799,6 +1010,19 @@
     "attributes": {},
     "calc": {
       "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "adamant_dog_attacks_electrocute",
+          "trigger": "on_hit",
+          "checks": [
+            "attacker_is_my_companion"
+          ],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "keywords": [
@@ -987,6 +1211,20 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "adamant_shield_plates",
+          "trigger": "on_perfect_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_shield_plates",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_shield_plates"
       ]
@@ -1018,6 +1256,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_cleave_after_push",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_cleave_after_push"
       ]
@@ -1079,6 +1327,18 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_heavy_attacks_increase_damage",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "is_heavy",
+            "melee_attack_strength",
+            "num_hit_units"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_heavy_attacks_increase_damage"
       ]
@@ -1110,6 +1370,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_dog_damage_after_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_dog_damage_after_ability"
       ]
@@ -1141,6 +1409,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_hitting_multiple_gives_tdr",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_number"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_hitting_multiple_gives_tdr"
       ]
@@ -1159,6 +1437,19 @@
     "attributes": {},
     "calc": {
       "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "adamant_dog_pounces_bleed_nearby",
+          "trigger": "on_hit",
+          "checks": [
+            "attacker_is_my_companion"
+          ],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
+      ],
       "max_stacks": 16,
       "duration": 1.5,
       "keywords": [
@@ -1194,6 +1485,19 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "adamant_dog_applies_brittleness",
+          "trigger": "on_hit",
+          "checks": [
+            "attacker_is_my_companion"
+          ],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
+      ],
       "max_stacks": 16,
       "duration": 5,
       "buff_template_names": [
@@ -1214,6 +1518,32 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_forceful",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_forceful",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_forceful",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_forceful",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_forceful"
       ]
@@ -1253,6 +1583,32 @@
       "keywords": [
         "adamant_terminus_warrant"
       ],
+      "procs": [
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_melee",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_terminus_warrant",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_terminus_warrant"
       ]
@@ -1271,6 +1627,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_execution_order",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_execution_order",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_execution_order"
       ]
@@ -1301,6 +1671,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "adamant_crit_chance_on_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_kill"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -1493,6 +1873,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "adamant_stacking_damage",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_number"
+          ]
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -1513,6 +1903,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_staggering_increases_damage_taken",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_staggering_increases_damage_taken",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_staggering_increases_damage_taken"
       ]
@@ -1531,6 +1935,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_staggered_enemies_deal_less_damage",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_staggered_enemies_deal_less_damage",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_staggered_enemies_deal_less_damage"
       ]
@@ -1549,6 +1967,19 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "adamant_melee_weakspot_hits_count_as_stagger",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_weakspot_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "duration": null,
       "keywords": [
         "count_as_staggered"
@@ -1615,6 +2046,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_movement_speed_on_block",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_movement_speed_on_block"
       ]
@@ -1632,7 +2073,36 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
+      "effects": [
+        {
+          "stat": "reload_speed",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_elite_special_kills_reload_speed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "adamant_increased_reload_speed_elite_kill",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "max_stacks": 1,
       "buff_template_names": [
         "adamant_elite_special_kills_reload_speed"
       ]
@@ -1664,6 +2134,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_dodge_grants_damage",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_dodge_grants_damage"
       ]
@@ -1694,6 +2172,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "adamant_stacking_weakspot_strength",
+          "trigger": "on_hit",
+          "checks": [
+            "on_weakspot_hit"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -1727,6 +2215,28 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_ranged_damage_on_melee_stagger",
+          "trigger": "on_hit",
+          "checks": [
+            "on_staggering_hit"
+          ],
+          "params": [
+            "attack_type"
+          ]
+        },
+        {
+          "template": "adamant_ranged_damage_on_melee_stagger",
+          "trigger": "on_push_hit",
+          "checks": [
+            "on_staggering_hit"
+          ],
+          "params": [
+            "attack_type"
+          ]
+        }
+      ],
       "buff_template_names": [
         "adamant_ranged_damage_on_melee_stagger"
       ]
@@ -1857,6 +2367,26 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_first_melee_hit_increased_damage",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_first_melee_hit_increased_damage",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_first_melee_hit_increased_damage",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_first_melee_hit_increased_damage"
       ]
@@ -1875,6 +2405,14 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_pinning_dog_bonus_moving_towards",
+          "trigger": "on_player_companion_pounce",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_pinning_dog_bonus_moving_towards"
       ]
@@ -1893,6 +2431,26 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_pinning_dog_elite_damage",
+          "trigger": "on_player_companion_pounce",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_pinning_dog_elite_damage",
+          "trigger": "on_player_companion_pounce_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_pinning_dog_elite_damage",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_pinning_dog_elite_damage"
       ]
@@ -1911,6 +2469,26 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_pinning_dog_kills_buff_allies",
+          "trigger": "on_player_companion_pounce",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_pinning_dog_kills_buff_allies",
+          "trigger": "on_player_companion_pounce_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "adamant_pinning_dog_kills_buff_allies",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_pinning_dog_kills_buff_allies"
       ]
@@ -1942,6 +2520,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "adamant_sprinting_sliding",
+          "trigger": "on_slide_end",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_sprinting_sliding"
       ]
@@ -1960,6 +2546,14 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "adamant_sprinting_sliding_kills",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "adamant_sprinting_sliding_kills"
       ]
@@ -3010,6 +3604,20 @@
       "class_name": "proc_buff",
       "max_stacks": null,
       "active_duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_ninja_grants_crit_chance",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_passive_ninja_grants_crit_chance",
+          "trigger": "on_perfect_block",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_passive_ninja_grants_crit_chance"
       ]
@@ -3068,6 +3676,14 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_stamina_on_successful_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_passive_stamina_on_successful_dodge"
       ]
@@ -3126,6 +3742,14 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": "sliding",
+          "keywords": [
+            "count_as_dodge_vs_melee"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_dodge_melee_on_slide"
       ]
@@ -3144,6 +3768,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_restore_toughness_on_close_ranged_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": [
+            "tags"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_restore_toughness_on_close_ranged_kill"
       ]
@@ -3162,6 +3798,21 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_restore_toughness_on_weakspot_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "hit_weakspot",
+            "is_critical_strike",
+            "is_instakill",
+            "target_index"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_restore_toughness_on_weakspot_kill"
       ]
@@ -3193,6 +3844,14 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_passive_reduced_toughness_damage_during_reload",
+          "trigger": "on_reload_start",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_passive_reduced_toughness_damage_during_reload"
       ]
@@ -3225,6 +3884,14 @@
       "class_name": "proc_buff",
       "max_stacks": null,
       "duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_sprinting_reduces_threat_buff",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_passive_sprinting_reduces_threat"
       ]
@@ -3244,6 +3911,28 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_passive_reload_speed_on_close_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_passive_reload_speed_on_close_kill",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_passive_reload_speed_on_close_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_passive_reload_speed_on_close_kill"
       ]
@@ -3429,6 +4118,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_close_range_damage_on_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_passive_close_range_damage_on_dodge"
       ]
@@ -3447,6 +4144,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_ramping_backstabs",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "is_backstab"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_ramping_backstabs"
       ]
@@ -3466,6 +4175,16 @@
     "calc": {
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_stun_immunity_on_toughness_broken",
+          "trigger": "on_player_toughness_broken",
+          "checks": [
+            "is_self"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_passive_stun_immunity_on_toughness_broken"
       ]
@@ -3496,6 +4215,23 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_replenish_toughness_on_ranged_toughness_damage",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "has_toughness",
+            "on_ranged_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_passive_replenish_toughness_on_ranged_toughness_damage_regen",
+          "trigger": "on_player_toughness_broken",
+          "checks": [],
+          "params": []
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "keywords": [
@@ -3549,6 +4285,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_stimm_cleanse_on_kill",
+          "trigger": "on_syringe_used",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_passive_stimm_cleanse_on_kill_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ],
       "max_stacks": 1,
       "buff_template_names": [
         "broker_passive_stimm_cleanse_on_kill"
@@ -3580,6 +4330,22 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_damage_on_reload",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_passive_damage_on_reload_buff",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": [
+            "ammo_usage"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -3600,6 +4366,21 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_melee_crit_instakill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_melee"
+          ],
+          "params": [
+            "actual_damage_dealt",
+            "attacked_unit",
+            "breed_name",
+            "damage_dealt"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_melee_crit_instakill"
       ]
@@ -3711,6 +4492,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_melee_damage_carry_over",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "is_instakill"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_melee_damage_carry_over"
       ]
@@ -3741,6 +4532,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "broker_passive_melee_cleave_on_melee_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": 5,
       "duration": 5,
       "buff_template_names": [
@@ -3783,6 +4584,26 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_cleave_on_cleave",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "target_number"
+          ]
+        },
+        {
+          "template": "broker_passive_cleave_on_cleave_buff",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_number"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_cleave_on_cleave"
       ]
@@ -3831,6 +4652,16 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_stimm_cd_on_kill",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_stimm_cd_on_kill"
       ]
@@ -3896,7 +4727,41 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
-      "class_name": "proc_buff",
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": null,
+          "magnitude_expr": "talent_settings.broker_passive_reduced_damage_by_toxined.default_damage_debuff",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_buff_added",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage",
+          "magnitude": null,
+          "magnitude_expr": "talent_settings.broker_passive_reduced_damage_by_toxined.monster_damage_debuff",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_buff_added",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "broker_passive_reduced_damage_by_toxined",
+          "trigger": "on_buff_added",
+          "checks": [],
+          "params": [
+            "template_name",
+            "unit"
+          ]
+        }
+      ],
+      "max_stacks": 1,
       "buff_template_names": [
         "broker_passive_reduced_damage_by_toxined"
       ]
@@ -3947,6 +4812,36 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_passive_toughness_on_toxined_kill",
+          "trigger": "on_buff_added",
+          "checks": [],
+          "params": [
+            "template_name",
+            "unit"
+          ]
+        },
+        {
+          "template": "broker_passive_toughness_on_toxined_kill",
+          "trigger": "on_buff_stack_added",
+          "checks": [],
+          "params": [
+            "template_name",
+            "unit"
+          ]
+        },
+        {
+          "template": "broker_toughness_on_toxined_kill",
+          "trigger": "on_minion_damage_taken",
+          "checks": [],
+          "params": [
+            "attack_results",
+            "attacked_unit",
+            "attacking_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_toughness_on_toxined_kill"
       ]
@@ -3965,6 +4860,16 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_low_ammo_regen",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_melee_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_passive_low_ammo_regen"
       ]
@@ -3983,6 +4888,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_melee_attacks_apply_toxin",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_melee"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_melee_attacks_apply_toxin"
       ]
@@ -4001,6 +4918,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_blitz_inflicts_toxin",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "attacked_unit",
+            "attacking_slot_name"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_blitz_inflicts_toxin"
       ]
@@ -4019,6 +4948,31 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_keystone_vultures_mark_on_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_keystone_vultures_mark_on_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_keystone_vultures_mark_on_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_keystone_vultures_mark_on_kill"
       ]
@@ -4037,6 +4991,17 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_keystone_vultures_mark_aoe_stagger",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill",
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_keystone_vultures_mark_aoe_stagger"
       ]
@@ -4067,6 +5032,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "broker_keystone_vultures_mark_dodge_on_ranged_crit",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_ranged"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "keywords": [
@@ -4123,6 +5098,14 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "broker_keystone_chemical_dependency",
+          "trigger": "on_syringe_used",
+          "checks": [],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -4143,6 +5126,24 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_keystone_adrenaline_junkie",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_keystone_adrenaline_junkie",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "broker_keystone_adrenaline_junkie"
       ]
@@ -4161,6 +5162,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_taunt_staggers_reduce_cooldown",
+          "trigger": "on_hit",
+          "checks": [
+            "on_stagger_hit"
+          ],
+          "params": [
+            "attack_type"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_taunt_staggers_reduce_cooldown"
       ]
@@ -4197,6 +5210,23 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_frag_grenade_thrown",
+          "trigger": "on_grenade_thrown",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_kills_during_frag_grenade",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ],
+      "duration": 5,
       "buff_template_names": [
         "ogryn_frag_grenade_thrown"
       ]
@@ -4215,6 +5245,16 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_leadbelcher_aura_tracking_buff",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": [
+            "is_leadbelcher_shot"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_leadbelcher_aura_tracking_buff"
       ]
@@ -4245,6 +5285,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_blo_new_passive",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -4265,6 +5315,16 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_passive_proc_combat_ability_cooldown_reduction",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": [
+            "is_leadbelcher_shot"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -4285,6 +5345,16 @@
     "attributes": {},
     "calc": {
       "effects": [
+        {
+          "stat": "melee_damage",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        },
         {
           "stat": "attack_speed",
           "magnitude": 0.1,
@@ -4307,7 +5377,23 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_passive_heavy_hitter",
+          "trigger": "on_hit",
+          "checks": [
+            "on_heavy_hit",
+            "on_melee_hit"
+          ],
+          "params": [
+            "attack_type",
+            "damage_efficiency",
+            "target_number"
+          ]
+        }
+      ],
       "max_stacks": 1,
+      "duration": 7.5,
       "buff_template_names": [
         "ogryn_passive_heavy_hitter"
       ]
@@ -4369,6 +5455,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_movement_speed_on_ranged_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_movement_speed_on_ranged_kill"
       ]
@@ -4435,6 +5531,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_heavy_hits_toughness",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "is_heavy",
+            "melee_attack_strength",
+            "num_hit_units"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_heavy_hits_toughness"
       ]
@@ -4453,6 +5561,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_multiple_enemy_heavy_hits_restore_toughness",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "is_heavy",
+            "melee_attack_strength",
+            "num_hit_units"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_multiple_enemy_heavy_hits_restore_toughness"
       ]
@@ -4603,6 +5723,14 @@
         }
       ],
       "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "buff_keywords.uninterruptible"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_windup_is_uninterruptible"
       ]
@@ -4663,6 +5791,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_crit_chance_on_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_kill"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -4683,6 +5821,26 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_blocking_ranged_taunts",
+          "trigger": "on_block",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "pushed_unit"
+          ]
+        },
+        {
+          "template": "ogryn_blocking_ranged_taunts",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "pushed_unit"
+          ]
+        }
+      ],
       "duration": 8,
       "keywords": [
         "buff_keywords.taunted"
@@ -4704,7 +5862,36 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
+      "effects": [
+        {
+          "stat": "reload_speed",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_increased_reload_speed_on_multiple_hits",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        },
+        {
+          "template": "ogryn_increased_reload_speed_on_multiple_hits_effect",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "max_stacks": 1,
       "buff_template_names": [
         "ogryn_increased_reload_speed_on_multiple_hits"
       ]
@@ -4736,6 +5923,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_increased_damage_after_reload",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_increased_damage_after_reload"
       ]
@@ -4766,6 +5961,26 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_passive_stagger",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "stagger_result"
+          ]
+        },
+        {
+          "template": "ogryn_passive_stagger",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "stagger_result"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_passive_stagger"
       ]
@@ -4874,6 +6089,22 @@
     "attributes": {},
     "calc": {
       "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "ogryn_heavy_attacks_bleed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_heavy_hit",
+            "on_kill",
+            "on_melee_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "max_stacks": 16,
       "duration": 1.5,
       "keywords": [
@@ -4909,6 +6140,30 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_melee_revenge_damage",
+          "trigger": "on_player_hit_received",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "damage",
+            "damage_absorbed"
+          ]
+        },
+        {
+          "template": "ogryn_melee_revenge_damage",
+          "trigger": "on_successful_dodge",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "damage",
+            "damage_absorbed"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -4929,6 +6184,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_staggering_increases_damage_taken",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_staggering_increases_damage_taken",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_staggering_increases_damage_taken"
       ]
@@ -4959,6 +6228,14 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_hitting_multiple_with_melee_grants_melee_damage_bonus",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_hitting_multiple_with_melee_grants_melee_damage_bonus"
       ]
@@ -4990,6 +6267,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": 10,
+      "procs": [
+        {
+          "template": "ogryn_rending_on_elite_kills",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_rending_on_elite_kills"
       ]
@@ -5037,7 +6324,33 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
-      "class_name": "proc_buff",
+      "effects": [
+        {
+          "stat": "movement_speed",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_charge_grants_allied_movement_speed",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "keywords": [
+        "buff_keywords.stun_immune",
+        "buff_keywords.suppression_immune"
+      ],
       "buff_template_names": [
         "ogryn_charge_grants_allied_movement_speed"
       ]
@@ -5056,6 +6369,17 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_cooldown_on_elite_kills_by_coherence",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "breed_name"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -5076,6 +6400,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_charge_bleed",
+          "trigger": "on_lunge_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_charge_bleed",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_charge_bleed"
       ]
@@ -5094,6 +6432,16 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_bull_rush_hits_replenish_toughness",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_bull_rush_hits_replenish_toughness"
       ]
@@ -5124,6 +6472,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_charge_trample",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ],
       "max_stacks": 20,
       "duration": 10,
       "buff_template_names": [
@@ -5176,6 +6534,26 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_carapace_armor_parent",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_carapace_armor_parent",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_carapace_armor_parent",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ],
       "max_stacks": 10,
       "buff_template_names": [
         "ogryn_carapace_armor_parent"
@@ -5207,6 +6585,21 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_targets_recieve_damage_taken_increase_debuff",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_kill",
+            "on_melee_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": 5,
       "buff_template_names": [
@@ -5271,6 +6664,14 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "ogryn_empowered_push",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_empowered_push"
       ]
@@ -5290,6 +6691,20 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "ogryn_windup_increases_power_parent",
+          "trigger": "on_windup_trigger",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_windup_increases_power_parent",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_windup_increases_power_parent"
       ]
@@ -5320,6 +6735,18 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_replenish_rock_on_miss",
+          "trigger": "on_player_projectile_finished",
+          "checks": [],
+          "params": [
+            "impact_hit",
+            "num_impact_hit_weakspot",
+            "projectile_name"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_replenish_rock_on_miss"
       ]
@@ -5350,6 +6777,24 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_melee_attacks_give_mtdr",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        },
+        {
+          "template": "ogryn_melee_attacks_give_mtdr_stacking_buff",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "buff_template_names": [
         "ogryn_melee_attacks_give_mtdr"
@@ -5382,6 +6827,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_damage_reduction_after_elite_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_damage_reduction_after_elite_kill"
       ]
@@ -5412,6 +6867,24 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_stacking_attack_speed",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        },
+        {
+          "template": "ogryn_stacking_attack_speed_active_buff",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -5433,6 +6906,22 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "ogryn_explosions_burn",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_explosion_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit",
+            "close_explosion_hit",
+            "damage_profile"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_explosions_burn"
       ]
@@ -5494,6 +6983,17 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_melee_damage_after_heavy",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "is_heavy",
+            "num_hit_units"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_melee_damage_after_heavy"
       ]
@@ -5525,6 +7025,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_protect_allies",
+          "trigger": "on_ally_knocked_down",
+          "checks": [],
+          "params": [
+            "downed_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_protect_allies"
       ]
@@ -5566,6 +7076,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_protect_allies_toughness_broken",
+          "trigger": "on_player_toughness_broken",
+          "checks": [],
+          "params": [
+            "unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_protect_allies_toughness_broken"
       ]
@@ -5657,6 +7177,17 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_ranged_damage_immunity",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "attacked_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "ogryn_ranged_damage_immunity"
       ]
@@ -5754,6 +7285,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_blo_melee",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_blo_melee",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_blo_melee"
       ]
@@ -5784,6 +7329,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_pushing_applies_brittleness",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": [
+            "pushed_unit"
+          ]
+        }
+      ],
       "max_stacks": 16,
       "duration": 5,
       "buff_template_names": [
@@ -5816,6 +7371,28 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_block_all_attacks_perfect",
+          "trigger": "on_perfect_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_block_all_attacks_perfect_damage_boost",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": "perfect_block",
+          "keywords": [
+            "buff_keywords.block_unblockable"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -5836,6 +7413,16 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_taunt_restore_toughness",
+          "trigger": "on_ogryn_shout",
+          "checks": [],
+          "params": [
+            "num_hits"
+          ]
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -5898,6 +7485,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_melee_improves_ranged",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -5941,6 +7538,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_ranged_improves_melee",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "ogryn_ranged_improves_melee"
       ]
@@ -6132,6 +7737,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_damage_taken_by_all_increases_strength_tdr",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -6164,6 +7779,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_blo_ally_ranged_buffs",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": [
+            "is_leadbelcher_shot"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -6262,6 +7887,26 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_kills_during_smite_tracking",
+          "trigger": "on_chain_lightning_jump",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_kills_during_smite_tracking",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_kills_during_smite_tracking",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_kills_during_smite_tracking"
       ]
@@ -6359,7 +8004,31 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
-      "class_name": "proc_buff",
+      "effects": [
+        {
+          "stat": "warp_charge_amount",
+          "magnitude": 0.99,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_psyker_shout_finish",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "psyker_shout_reduces_warp_generation",
+          "trigger": "on_psyker_shout_finish",
+          "checks": [],
+          "params": [
+            "num_hits"
+          ]
+        }
+      ],
+      "max_stacks": 25,
+      "duration": 5,
       "buff_template_names": [
         "psyker_shout_reduces_warp_generation"
       ]
@@ -6414,12 +8083,26 @@
           "magnitude_expr": "talent_settings_2.defensive_2.toughness_replenish_modifier",
           "magnitude_min": null,
           "magnitude_max": null,
-          "condition": "threshold:warp_charge",
+          "condition": "threshold:souls",
           "trigger": null,
           "type": "conditional_stat_buff"
         }
       ],
       "class_name": "psyker_passive_buff",
+      "procs": [
+        {
+          "template": "psyker_passive_souls_from_elite_kills",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_passive_souls_from_elite_kills",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_passive_souls_from_elite_kills"
       ]
@@ -6450,6 +8133,16 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_chance_to_vent_on_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_chance_to_vent_on_kill"
       ]
@@ -6538,6 +8231,44 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_empowered_grenades_passive"
       ]
@@ -6627,6 +8358,16 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "psyker_toughness_on_warp_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_warp_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_toughness_on_warp_kill"
       ]
@@ -6646,6 +8387,16 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "psyker_toughness_on_vent",
+          "trigger": "on_warp_charge_changed",
+          "checks": [],
+          "params": [
+            "percentage_change"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_toughness_on_vent"
       ]
@@ -6665,6 +8416,16 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "psyker_toughness_on_warp_generation",
+          "trigger": "on_warp_charge_changed",
+          "checks": [],
+          "params": [
+            "percentage_change"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_toughness_on_warp_generation"
       ]
@@ -6683,6 +8444,20 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "psyker_toughness_on_melee",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attack_result",
+            "hit_weakspot",
+            "target_index"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -6733,7 +8508,38 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_guaranteed_crit_on_multiple_weakspot_hits",
+          "trigger": "on_hit",
+          "checks": [
+            "on_weakspot_hit"
+          ],
+          "params": [
+            "attack_instigator_unit",
+            "attacking_unit",
+            "damage",
+            "target_index"
+          ]
+        },
+        {
+          "template": "psyker_guaranteed_ranged_shot_on_stacked",
+          "trigger": "on_critical_strike",
+          "checks": [],
+          "params": [
+            "attack_type"
+          ]
+        }
+      ],
       "max_stacks": null,
+      "conditional_keywords": [
+        {
+          "condition": "active",
+          "keywords": [
+            "guaranteed_ranged_critical_strike"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_guaranteed_crit_on_multiple_weakspot_hits"
       ]
@@ -6751,7 +8557,51 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
-      "class_name": "proc_buff",
+      "effects": [
+        {
+          "stat": "warp_damage",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "warp_damage",
+          "magnitude": -0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "psyker_kills_stack_other_weapon_damage",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ],
+      "max_stacks": 5,
+      "duration": 10,
       "buff_template_names": [
         "psyker_kills_stack_other_weapon_damage"
       ]
@@ -6770,6 +8620,23 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_crits_empower_warp",
+          "trigger": "on_critical_strike",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_crits_empower_warp",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_crits_empower_warp"
       ]
@@ -6849,6 +8716,21 @@
     "calc": {
       "class_name": "interval_buff",
       "max_stacks": 31,
+      "procs": [
+        {
+          "template": "psyker_elite_kills_add_warpfire",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "attacked_unit",
+            "damage_type",
+            "hit_world_position",
+            "tags"
+          ]
+        }
+      ],
       "duration": 8,
       "keywords": [
         "buff_keywords.burning",
@@ -6872,6 +8754,18 @@
     "attributes": {},
     "calc": {
       "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "psyker_shield_stun_passive",
+          "trigger": "on_unit_touch_force_field",
+          "checks": [],
+          "params": [
+            "force_field_owner_unit",
+            "force_field_unit",
+            "passing_unit"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "keywords": [
@@ -6925,7 +8819,24 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
-      "max_stacks": 1,
+      "max_stacks": null,
+      "procs": [
+        {
+          "template": "psyker_aura_souls_on_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit"
+          ]
+        },
+        {
+          "template": "psyker_souls",
+          "trigger": "$ref",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "duration": null,
       "buff_template_names": [
         "psyker_aura_souls_on_kill"
       ]
@@ -6944,6 +8855,17 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "psyker_aura_cooldown_reduction_on_elite_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "tags"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -6965,6 +8887,24 @@
     "calc": {
       "class_name": "proc_buff",
       "active_duration": 1,
+      "procs": [
+        {
+          "template": "psyker_dodge_after_crits",
+          "trigger": "on_critical_strike",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        },
+        {
+          "template": "psyker_dodge_after_crits",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_dodge_after_crits"
       ]
@@ -6982,7 +8922,38 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
-      "class_name": "proc_buff",
+      "effects": [
+        {
+          "stat": "movement_speed",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_critical_strike",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "psyker_crits_regen_toughness_movement_speed",
+          "trigger": "on_critical_strike",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_crits_regen_toughness_movement_speed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
       "buff_template_names": [
         "psyker_crits_regen_toughness_movement_speed"
       ]
@@ -7053,6 +9024,14 @@
         }
       ],
       "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "block_gives_warp_charge"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_block_costs_warp_charge"
       ]
@@ -7151,6 +9130,19 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_smite_on_hit",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "attacked_unit",
+            "damage",
+            "tags"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_smite_on_hit"
       ]
@@ -7169,6 +9161,44 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_empowered_grenades_passive_improved"
       ]
@@ -7187,6 +9217,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_shout_applies_warpfire",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_shout_applies_warpfire",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_shout_applies_warpfire"
       ]
@@ -7205,6 +9249,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_soul_on_warpfire_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "damage_type",
+            "keywords_on_death_or_nil"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_soul_on_warpfire_kill"
       ]
@@ -7222,7 +9278,38 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
-      "class_name": "proc_buff",
+      "effects": [
+        {
+          "stat": "warp_charge_amount_smite",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "smite_attack_speed",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "psyker_ability_increase_brain_burst_speed",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "duration": null,
       "buff_template_names": [
         "psyker_ability_increase_brain_burst_speed"
       ]
@@ -7272,6 +9359,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_marked_enemies_passive"
       ]
@@ -7363,6 +9464,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "psyker_melee_weaving",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_weakspot_kills"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_melee_weaving"
       ]
@@ -7381,6 +9492,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_killing_enemy_with_warpfire_boosts",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "damage_type",
+            "keywords_on_death_or_nil"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_killing_enemy_with_warpfire_boosts"
       ]
@@ -7469,6 +9592,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_ranged_crits_vent",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "damage_type",
+            "is_critical_strike"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_ranged_crits_vent"
       ]
@@ -7499,6 +9634,20 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_reload_speed_warp",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_reload_speed_warp",
+          "trigger": "on_reload_start",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_reload_speed_warp"
       ]
@@ -7516,7 +9665,24 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
-      "class_name": "proc_buff",
+      "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "psyker_chain_lightning_heavy_attacks",
+          "trigger": "on_hit",
+          "checks": [
+            "on_heavy_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
+      "max_stacks": 1,
+      "duration": 2,
+      "keywords": [
+        "buff_keywords.electrocuted_chain_lightning"
+      ],
       "buff_template_names": [
         "psyker_chain_lightning_heavy_attacks"
       ]
@@ -7547,6 +9713,17 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "psyker_force_staff_quick_attack_bonus",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
+      ],
       "max_stacks": 5,
       "duration": 10,
       "buff_template_names": [
@@ -7579,6 +9756,18 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_damage_to_peril_conversion",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_amount",
+            "toughness_damage_amount"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_damage_to_peril_conversion"
       ]
@@ -7609,6 +9798,14 @@
         }
       ],
       "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": "threshold:warp_charge",
+          "keywords": [
+            "stun_immune"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_damage_resistance_stun_immunity"
       ]
@@ -7739,6 +9936,20 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_alternative_peril_explosion",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_alternative_peril_explosion",
+          "trigger": "on_action_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "psyker_alternative_peril_explosion"
       ]
@@ -7779,6 +9990,17 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "psyker_force_staff_bonus",
+          "trigger": "on_action_finish",
+          "checks": [],
+          "params": [
+            "action_settings",
+            "charge_level"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -7961,6 +10183,14 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "veteran_ads_stamina_boost",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "veteran_ads_stamina_boost"
       ]
@@ -8129,6 +10359,16 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "veteran_combat_ability_cooldown_reduction_on_elite_kills",
+          "trigger": "on_kill",
+          "checks": [
+            "on_special_kill"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -8181,6 +10421,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "veteran_allies_kills_chance_to_trigger_increased_damage",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -8348,6 +10598,22 @@
       ],
       "class_name": "server_only_proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "veteran_reload_speed_on_elite_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "veteran_reload_speed_on_elite_kill_effect",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "veteran_reload_speed_on_elite_kill"
       ]
@@ -8396,6 +10662,21 @@
     "attributes": {},
     "calc": {
       "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "veteran_frag_grenade_bleed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_explosion_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit",
+            "damage_type"
+          ]
+        }
+      ],
       "max_stacks": 16,
       "duration": 1.5,
       "keywords": [
@@ -8462,6 +10743,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": 6,
+      "procs": [
+        {
+          "template": "veteran_melee_crits_increase_damage",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_crit_hit"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "veteran_melee_crits_increase_damage"
       ]
@@ -8480,6 +10771,26 @@
     "attributes": {},
     "calc": {
       "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_consecutive_hits_apply_rending",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_consecutive_hits_apply_rending",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_consecutive_hits_apply_rending",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "veteran_consecutive_hits_apply_rending"
       ]
@@ -8510,6 +10821,14 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "veteran_dodging_grants_crit",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "max_stacks": 5,
       "duration": 8,
       "buff_template_names": [
@@ -8562,6 +10881,14 @@
         }
       ],
       "class_name": "veteran_stealth_bonuses_buff",
+      "procs": [
+        {
+          "template": "veteran_buffs_after_combat_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
       "max_stacks": 1,
       "duration": 10,
       "buff_template_names": [
@@ -8612,6 +10939,16 @@
     "attributes": {},
     "calc": {
       "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_all_kills_replenish_bonus_toughness",
+          "trigger": "on_hit",
+          "checks": [
+            "on_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "veteran_all_kills_replenish_bonus_toughness"
       ]
@@ -8631,6 +10968,16 @@
     "calc": {
       "class_name": "buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "veteran_toughness_on_elite_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "veteran_toughness_on_elite_kill"
@@ -8662,6 +11009,18 @@
         }
       ],
       "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_ranged_power_out_of_melee",
+          "trigger": "on_player_hit_received",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "veteran_ranged_power_out_of_melee"
       ]
@@ -8711,6 +11070,14 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "no_ammo_consumption_on_crits"
+          ]
+        }
+      ],
       "buff_template_names": [
         "veteran_no_ammo_consumption_on_lasweapon_crit"
       ]
@@ -8732,6 +11099,16 @@
       "active_duration": 6,
       "keywords": [
         "stun_immune_toughness_broken"
+      ],
+      "procs": [
+        {
+          "template": "veteran_movement_bonuses_on_toughness_broken",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": [
+            "attack_result"
+          ]
+        }
       ],
       "buff_template_names": [
         "veteran_movement_bonuses_on_toughness_broken"
@@ -8793,6 +11170,25 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "veteran_increased_move_speed_when_moving_towards_disabled_allies",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "target_unit",
+            "unit"
+          ]
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "stun_immune"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -8825,6 +11221,14 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "veteran_stamina_on_ranged_dodges",
+          "trigger": "on_ranged_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "veteran_stamina_on_ranged_dodges"
       ]
@@ -8843,6 +11247,20 @@
     "attributes": {},
     "calc": {
       "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "veteran_hits_cause_bleed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_melee_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "max_stacks": 16,
       "duration": 1.5,
       "keywords": [
@@ -8879,6 +11297,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": 6,
+      "procs": [
+        {
+          "template": "veteran_melee_kills_grant_range_damage",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "veteran_melee_kills_grant_range_damage"
       ]
@@ -8910,6 +11338,16 @@
       ],
       "class_name": "proc_buff",
       "active_duration": 6,
+      "procs": [
+        {
+          "template": "veteran_ranged_kills_grant_melee_damage",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "veteran_ranged_kills_grant_melee_damage"
       ]
@@ -9112,6 +11550,98 @@
         }
       ],
       "class_name": "veteran_stealth_bonuses_buff",
+      "procs": [
+        {
+          "template": "veteran_invisibility_on_combat_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_action_start",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        }
+      ],
       "max_stacks": 1,
       "duration": 10,
       "keywords": [
@@ -9148,6 +11678,18 @@
       ],
       "class_name": "server_only_proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "veteran_aura_gain_grenade_on_elite_kill",
+          "trigger": "on_minion_death",
+          "checks": [
+            "on_elite_or_special_minion_death"
+          ],
+          "params": [
+            "attacking_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "veteran_aura_gain_grenade_on_elite_kill"
       ]
@@ -9209,6 +11751,19 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "veteran_replenish_toughness_of_ally_close_to_victim",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": [
+            "attacked_unit",
+            "hit_world_position"
+          ]
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "veteran_replenish_toughness_of_ally_close_to_victim"
@@ -9240,6 +11795,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "veteran_ranged_weakspot_toughness_recovery",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_weakspot_kills"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -9272,6 +11837,18 @@
         }
       ],
       "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_share_toughness_gained",
+          "trigger": "on_toughness_replenished",
+          "checks": [],
+          "params": [
+            "amount",
+            "reason",
+            "triggering_proc_event"
+          ]
+        }
+      ],
       "buff_template_names": [
         "veteran_share_toughness_gained"
       ]
@@ -9320,6 +11897,18 @@
     "attributes": {},
     "calc": {
       "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_toughness_regen_out_of_melee",
+          "trigger": "on_player_hit_received",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "veteran_toughness_regen_out_of_melee"
       ]
@@ -9427,7 +12016,53 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
-      "class_name": "server_only_proc_buff",
+      "effects": [
+        {
+          "stat": "ranged_finesse_modifier_bonus",
+          "magnitude": 0.075,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "reload_speed",
+          "magnitude": 0.01,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "toughness_replenish_modifier",
+          "magnitude": 0.04,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": "on_hit",
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "veteran_snipers_focus",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "hit_weakspot"
+          ]
+        }
+      ],
+      "max_stacks": null,
+      "duration": 5,
       "buff_template_names": [
         "veteran_snipers_focus"
       ]
@@ -9446,6 +12081,26 @@
     "attributes": {},
     "calc": {
       "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_wield_melee",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "veteran_weapon_switch_passive_buff"
       ]
@@ -9466,6 +12121,20 @@
       "class_name": "buff",
       "keywords": [
         "veteran_tag"
+      ],
+      "procs": [
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_tag_unit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
       ],
       "max_stacks": 1,
       "buff_template_names": [
@@ -9579,6 +12248,24 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_flame_grenade_thrown",
+          "trigger": "on_grenade_thrown",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_enemies_engulfed_by_flames",
+          "trigger": "on_damage_dealt",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_profile_name"
+          ]
+        }
+      ],
+      "duration": 10,
       "buff_template_names": [
         "zealot_flame_grenade_thrown"
       ]
@@ -9609,6 +12296,16 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_passive_replenish_throwing_knives_from_melee_kills",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_melee_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_passive_replenish_throwing_knives_from_melee_kills"
       ]
@@ -9627,6 +12324,20 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_combat_ability_crits_reduce_cooldown",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_combat_ability_crits_reduce_cooldown",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_combat_ability_crits_reduce_cooldown"
       ]
@@ -9664,6 +12375,14 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_improved_toughness_on_aura_tracking_buff",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_improved_toughness_on_aura_tracking_buff"
       ]
@@ -9712,6 +12431,20 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "zealot_quickness_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_quickness_passive",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "buff_template_names": [
         "zealot_quickness_passive"
@@ -9743,6 +12476,20 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_fanatic_rage",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_fanatic_rage",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_fanatic_rage"
       ]
@@ -9821,6 +12568,18 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "zealot_combat_ability_weakspot_backstab_hit_cooldown",
+          "trigger": "on_hit",
+          "checks": [
+            "is_backstab",
+            "on_melee_hit",
+            "on_weakspot_hit"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": 1,
       "duration": null,
       "buff_template_names": [
@@ -9854,6 +12613,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": 3,
+      "procs": [
+        {
+          "template": "zealot_critstrike_damage_on_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_critstrike_damage_on_dodge"
       ]
@@ -9971,6 +12738,14 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_preacher_melee_increase_next_melee_proc",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_preacher_melee_increase_next_melee_proc"
       ]
@@ -10029,6 +12804,24 @@
     "attributes": {},
     "calc": {
       "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "zealot_bleeding_crits",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "zealot_bleeding_crits",
+          "trigger": "on_bleeding_minion_death",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_bleeding_crits"
       ]
@@ -10059,8 +12852,27 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "zealot_multi_hits_increase_impact",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        }
+      ],
       "max_stacks": null,
       "duration": null,
+      "conditional_keywords": [
+        {
+          "condition": "unknown_condition",
+          "keywords": [
+            "uninterruptible",
+            "stun_immune"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_multi_hits_increase_impact"
       ]
@@ -10134,6 +12946,14 @@
       "class_name": "proc_buff",
       "max_stacks": 1,
       "active_duration": 3,
+      "procs": [
+        {
+          "template": "zealot_improved_weapon_handling_after_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_improved_weapon_handling_after_dodge"
       ]
@@ -10194,6 +13014,16 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "zealot_stacking_melee_damage",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -10227,6 +13057,16 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
+      "procs": [
+        {
+          "template": "zealot_elite_kills_empowers",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill"
+          ],
+          "params": []
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "zealot_elite_kills_empowers"
@@ -10258,6 +13098,15 @@
         }
       ],
       "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "uninterruptible",
+            "stun_immune"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_uninterruptible_no_slow_heavies"
       ]
@@ -10319,6 +13168,16 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
+      "procs": [
+        {
+          "template": "zealot_weakspot_damage_reduction",
+          "trigger": "on_kill",
+          "checks": [
+            "on_weakspot_kill"
+          ],
+          "params": []
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "zealot_weakspot_damage_reduction"
@@ -10351,6 +13210,14 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
+      "procs": [
+        {
+          "template": "zealot_stacking_melee_damage_after_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "zealot_stacking_melee_damage_after_dodge"
@@ -10383,6 +13250,38 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
+      "procs": [
+        {
+          "template": "zealot_bled_enemies_take_more_damage",
+          "trigger": "on_buff_added",
+          "checks": [
+            "on_bleeding_buff_added"
+          ],
+          "params": [
+            "unit"
+          ]
+        },
+        {
+          "template": "zealot_bled_enemies_take_more_damage",
+          "trigger": "on_buff_stack_added",
+          "checks": [
+            "on_bleeding_buff_added"
+          ],
+          "params": [
+            "unit"
+          ]
+        },
+        {
+          "template": "zealot_bled_enemies_take_more_damage",
+          "trigger": "on_max_stack_refresh_buff",
+          "checks": [
+            "on_bleeding_buff_added"
+          ],
+          "params": [
+            "unit"
+          ]
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "zealot_bled_enemies_take_more_damage"
@@ -10464,6 +13363,40 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "zealot_revive_speed",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "target_unit"
+          ]
+        },
+        {
+          "template": "zealot_revive_speed",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "target_unit"
+          ]
+        },
+        {
+          "template": "zealot_revive_speed",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "target_unit"
+          ]
+        },
+        {
+          "template": "zealot_revive_speed",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "target_unit"
+          ]
+        }
+      ],
       "max_stacks": null,
       "duration": null,
       "buff_template_names": [
@@ -10485,6 +13418,16 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "zealot_melee_crits_restore_stamina",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_melee"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_melee_crits_restore_stamina"
       ]
@@ -10504,6 +13447,24 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "zealot_stamina_on_block_break",
+          "trigger": "on_block",
+          "checks": [
+            "on_block_broken"
+          ],
+          "params": []
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": "active",
+          "keywords": [
+            "stun_immune_block_broken"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_stamina_on_block_break"
       ]
@@ -10575,7 +13536,29 @@
         }
       ],
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_sprint_improvements",
+          "trigger": "on_sprint_started",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_sprint_improvements_slowdown_immunity",
+          "trigger": "on_sprint_ended",
+          "checks": [],
+          "params": []
+        }
+      ],
       "max_stacks": 1,
+      "conditional_keywords": [
+        {
+          "condition": "unknown_condition",
+          "keywords": [
+            "slowdown_immune"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_sprint_improvements"
       ]
@@ -10607,6 +13590,38 @@
       ],
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_action_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_push_attacks_attack_speed"
       ]
@@ -10625,6 +13640,16 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_stealth_cooldown_regeneration",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_stealth_cooldown_regeneration"
       ]
@@ -10643,6 +13668,17 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_suppress_on_backstab_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "is_backstab",
+            "on_heavy_hit"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_suppress_on_backstab_kill"
       ]
@@ -10661,6 +13697,22 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_block_dodging_synergy",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_on_perfect_blocking_block_dodging_synergy",
+          "trigger": "on_perfect_block",
+          "checks": [
+            "can_restore_dodges"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": 1,
       "buff_template_names": [
         "zealot_block_dodging_synergy"
@@ -10681,6 +13733,23 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": null,
+      "procs": [
+        {
+          "template": "zealot_reload_from_backstab",
+          "trigger": "on_kill",
+          "checks": [
+            "is_backstab",
+            "on_melee_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "zealot_reload_from_backstab_replenish_ammo",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_reload_from_backstab"
       ]
@@ -10784,6 +13853,16 @@
       "keywords": [
         "allow_backstabbing"
       ],
+      "procs": [
+        {
+          "template": "zealot_backstab_periodic_damage",
+          "trigger": "on_hit",
+          "checks": [
+            "is_damaging_backstab"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_backstab_periodic_damage"
       ]
@@ -10815,6 +13894,14 @@
       ],
       "class_name": "proc_buff",
       "active_duration": 2.5,
+      "procs": [
+        {
+          "template": "zealot_damage_reduction_after_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_damage_reduction_after_dodge"
       ]
@@ -10865,6 +13952,16 @@
     "calc": {
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "zealot_resist_death",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "would_die"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_resist_death"
       ]
@@ -10913,6 +14010,16 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_toughness_on_heavy_kills",
+          "trigger": "on_kill",
+          "checks": [
+            "on_heavy_hit"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_toughness_on_heavy_kills"
       ]
@@ -10931,6 +14038,14 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_toughness_on_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_toughness_on_dodge"
       ]
@@ -10949,6 +14064,16 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_toughness_on_ranged_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_toughness_on_ranged_kill"
       ]
@@ -10980,6 +14105,16 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "zealot_reduced_toughness_damage_taken_on_critical_strike_hits",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit"
+          ],
+          "params": []
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "zealot_reduced_toughness_damage_taken_on_critical_strike_hits"
@@ -11017,6 +14152,26 @@
     "calc": {
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "zealot_resist_death_improved_with_leech",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "would_die"
+          ],
+          "params": []
+        },
+        {
+          "template": "zealot_resist_death_leech_effect",
+          "trigger": "on_damage_dealt",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "damage"
+          ]
+        }
+      ],
+      "duration": null,
       "buff_template_names": [
         "zealot_resist_death_improved_with_leech"
       ]
@@ -11052,6 +14207,16 @@
         "slowdown_immune",
         "stun_immune"
       ],
+      "procs": [
+        {
+          "template": "zealot_movement_enhanced",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_movement_enhanced"
       ]
@@ -11071,6 +14236,17 @@
     "calc": {
       "class_name": "proc_buff",
       "active_duration": null,
+      "procs": [
+        {
+          "template": "zealot_recuperate_a_portion_of_damage_taken",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_amount"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_recuperate_a_portion_of_damage_taken"
       ]
@@ -11089,6 +14265,18 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_preacher_push_on_hit",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "attacking_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_preacher_push_on_hit"
       ]
@@ -11184,6 +14372,17 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "zealot_preacher_ally_defensive",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_amount"
+          ]
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "zealot_preacher_ally_defensive"
@@ -11233,6 +14432,19 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_toxin_spread_on_kills",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_passive_toxin_spread_on_kills"
       ]
@@ -11264,6 +14476,26 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_passive_toxin_infected_enemies_take_increased_damage",
+          "trigger": "on_buff_added",
+          "checks": [],
+          "params": [
+            "template_name",
+            "unit"
+          ]
+        },
+        {
+          "template": "broker_passive_toxin_infected_enemies_take_increased_damage",
+          "trigger": "on_buff_stack_added",
+          "checks": [],
+          "params": [
+            "template_name",
+            "unit"
+          ]
+        }
+      ],
       "duration": 5,
       "buff_template_names": [
         "broker_passive_toxin_infected_enemies_take_increased_damage"
@@ -11295,6 +14527,19 @@
         }
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "broker_passive_knockback_on_taking_melee_damage",
+          "trigger": "on_player_hit_received",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attack_instigator_unit",
+            "attacking_unit"
+          ]
+        }
+      ],
       "duration": 3,
       "buff_template_names": [
         "broker_passive_knockback_on_taking_melee_damage"
@@ -11487,6 +14732,16 @@
     "calc": {
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_aura_gunslinger_improved",
+          "trigger": "on_ammo_pickup",
+          "checks": [],
+          "params": [
+            "pickup_name"
+          ]
+        }
+      ],
       "buff_template_names": [
         "broker_aura_gunslinger_improved"
       ]
@@ -11797,6 +15052,18 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "veteran_aura_gain_ammo_on_elite_kill_improved",
+          "trigger": "on_minion_death",
+          "checks": [
+            "on_elite_or_special_minion_death"
+          ],
+          "params": [
+            "attacking_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "veteran_aura_gain_ammo_on_elite_kill_improved"
       ]
@@ -12025,7 +15292,20 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_discharge_weapon_malfunction",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_discharge_weapon_malfunction"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_ability_recharge",
@@ -12038,7 +15318,22 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_ability_recharge",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "tags"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_ability_recharge"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_discharge_toughness",
@@ -12051,7 +15346,23 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_discharge_toughness",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_discharge_toughness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_precision_stance_reload_speed_delayed",
@@ -12064,7 +15375,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "reload_speed",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_talent_settings.cryptic_precision_stance_reload_speed_delayed.reload_speed",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_precision_stance_reload_speed_delayed"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_precision_stance_fire_rate_increased_base",
@@ -12077,7 +15405,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_attack_speed",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_fire_rate_base",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_precision_stance_fire_rate_increased_base"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_precision_stance_fire_rate_increased_delayed",
@@ -12090,7 +15435,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_attack_speed",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_fire_rate_conditional_increase",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_precision_stance_fire_rate_increased_delayed"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_precision_stance_crit_cleave_base",
@@ -12103,7 +15465,34 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_max_hit_mass_attack_modifier",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_hit_mass_base",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "ranged_critical_strike_chance",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_crit_chance_base",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_precision_stance_crit_cleave_base"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_precision_stance_crit_cleave_increased",
@@ -12116,7 +15505,34 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_max_hit_mass_attack_modifier",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_hit_mass_conditional_increase",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "ranged_critical_strike_chance",
+          "magnitude": null,
+          "magnitude_expr": "precision_stance_crit_chance_conditional_increase",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_precision_stance_crit_cleave_increased"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_chordclaw_capacitance_restoration",
@@ -12129,7 +15545,25 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_chordclaw_capacitance_restoration",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_chordclaw_capacitance_restoration"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_servo_skull_order",
@@ -12142,7 +15576,37 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_modifier",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "cryptic_servo_skull_order",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_instigator_unit",
+            "attacked_unit"
+          ]
+        }
+      ],
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_servo_skull_order"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.servo_skull_extra_grenade",
@@ -12155,7 +15619,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "extra_max_amount_of_grenades",
+          "magnitude": 2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "servo_skull_extra_grenade"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_arc_grenades_capacitance_generation",
@@ -12168,7 +15649,26 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_arc_grenades_capacitance_generation",
+          "trigger": "on_kill",
+          "checks": [
+            "any",
+            "on_elite_kill",
+            "on_special_kill"
+          ],
+          "params": [
+            "damage_profile"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_arc_grenades_capacitance_generation"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_arc_grenades_weapon_malfunction",
@@ -12181,7 +15681,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_arc_grenades_weapon_malfunction",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "breed_name",
+            "damage_profile"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_arc_grenades_weapon_malfunction"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_grenade_ability_arc_grenade_extra_arcs",
@@ -12194,7 +15711,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "arc_grenade_extra_arcs",
+          "magnitude": null,
+          "magnitude_expr": "arc_grenade_ability_talent_settings.extra_arcs",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_grenade_ability_arc_grenade_extra_arcs"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_coherency_regen_aura_improved",
@@ -12207,7 +15741,25 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "min_toughness_coherency_regen_rate_modifier",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "buff_template_names": [
+        "cryptic_coherency_regen_aura_improved"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_coherency_regen_aura_improved_personal_boost",
@@ -12220,7 +15772,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness",
+          "magnitude": 25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_coherency_regen_aura_improved_personal_boost"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_aura_weapon_improved",
@@ -12233,7 +15802,35 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "max_hit_mass_attack_modifier",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "rending_multiplier",
+          "magnitude": 0.075,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "buff_template_names": [
+        "cryptic_aura_weapon_improved"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_aura_weapon_improved_personal_boost",
@@ -12246,7 +15843,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness",
+          "magnitude": 25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_aura_weapon_improved_personal_boost"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_coherency_empty",
@@ -12259,7 +15873,13 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "buff",
+      "max_stacks": 1,
+      "buff_template_names": [
+        "cryptic_coherency_empty"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_ammo_aura",
@@ -12272,7 +15892,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness",
+          "magnitude": 25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_ammo_aura"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_dissector",
@@ -12285,7 +15922,35 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_special_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_dissector",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_dissector"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_overload_keystone",
@@ -12298,7 +15963,26 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_overload_keystone",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_overload_keystone"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_redline",
@@ -12311,7 +15995,76 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "ability_extra_charges",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.ability_extra_charges",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "rending_multiplier",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.cryptic_redline_rending.rending_multiplier",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.combat_ability_cooldown_regen_modifier",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability_charge_replenished",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "combat_ability_resource_restored_modifier",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.combat_ability_cooldown_regen_modifier",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability_charge_replenished",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "stepped_stat_buff",
+      "procs": [
+        {
+          "template": "cryptic_redline",
+          "trigger": "on_combat_ability_charge_replenished",
+          "checks": [],
+          "params": [
+            "num_charges_consumed",
+            "num_charges_gained"
+          ]
+        },
+        {
+          "template": "cryptic_redline",
+          "trigger": "on_combat_ability_charge_consumed",
+          "checks": [],
+          "params": [
+            "num_charges_consumed",
+            "num_charges_gained"
+          ]
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_redline"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_redline_strength",
@@ -12324,7 +16077,36 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "power_level_modifier",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.cryptic_redline_strength.power_level_modifier_per_stack",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "cryptic_redline_strength",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": [
+            "remaining_ability_charges_before_use"
+          ]
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_redline_strength"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_redline_extra_max_stacks",
@@ -12337,7 +16119,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "ability_extra_charges",
+          "magnitude": null,
+          "magnitude_expr": "redline_keystone_talent_settings.cryptic_redline_extra_max_stacks.ability_extra_charges",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_redline_extra_max_stacks"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_redline_toughness",
@@ -12350,7 +16149,26 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_redline_toughness",
+          "trigger": "on_combat_ability_charge_replenished",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_redline_toughness",
+          "trigger": "on_combat_ability_charge_consumed",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_redline_toughness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_crits_grant_power",
@@ -12363,7 +16181,35 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": null,
+          "magnitude_expr": "crits_grant_power_cooldown_over_time_regen_modifier",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_crits_grant_power",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit"
+          ],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_crits_grant_power"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_weakspot_kills_grant_power",
@@ -12376,7 +16222,22 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_weakspot_kills_grant_power",
+          "trigger": "on_kill",
+          "checks": [
+            "on_weakspot_kill"
+          ],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_weakspot_kills_grant_power"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_multi_hits_grant_power",
@@ -12389,7 +16250,23 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_multi_hits_grant_power",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_index",
+            "target_number"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_multi_hits_grant_power"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_increased_passive_cooldown_regen",
@@ -12402,7 +16279,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": null,
+          "magnitude_expr": "increased_passive_cooldown_regen_percent_value",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_increased_passive_cooldown_regen"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_multi_hits_restore_toughness",
@@ -12415,7 +16309,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_multi_hits_restore_toughness",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_index",
+            "target_number"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_multi_hits_restore_toughness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_weakspot_kills_restore_toughness",
@@ -12428,7 +16339,22 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_weakspot_kills_restore_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_weakspot_hit"
+          ],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_weakspot_kills_restore_toughness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_crits_grant_tdr",
@@ -12441,7 +16367,34 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness_damage_taken_multiplier",
+          "magnitude": 0.85,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_crits_grant_tdr",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit"
+          ],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_crits_grant_tdr"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_ammo_reserve",
@@ -12454,7 +16407,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "ammo_reserve_capacity",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_ammo_reserve"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_ranged_kills_tdr",
@@ -12467,7 +16437,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "stepped_stat_buff",
+      "procs": [
+        {
+          "template": "cryptic_ranged_kills_tdr",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_ranged_kills_tdr"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_elite_kills_damage",
@@ -12480,7 +16467,37 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "cryptic_elite_kills_damage",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_elite_kills_damage"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_weakspot_damage",
@@ -12493,7 +16510,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "weakspot_damage",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_weakspot_damage"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_elite_kills_toughness",
@@ -12506,7 +16540,23 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_elite_kills_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill"
+          ],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_elite_kills_toughness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_electrocution_defense",
@@ -12519,7 +16569,30 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "cryptic_electrocution_defense",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "attacking_unit"
+          ]
+        }
+      ],
+      "max_stacks": 1,
+      "duration": 3,
+      "keywords": [
+        "buff_keywords.electrocuted",
+        "buff_keywords.shock_grenade_shock"
+      ],
+      "buff_template_names": [
+        "cryptic_electrocution_defense"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_mobile_defense",
@@ -12532,7 +16605,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "sliding",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_mobile_defense"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_stun_suppression_immune",
@@ -12545,7 +16635,23 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_stun_suppression_immune",
+          "trigger": "on_kill",
+          "checks": [
+            "on_weakspot_kill"
+          ],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_stun_suppression_immune"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_stacking_tdr",
@@ -12558,7 +16664,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "stepped_stat_buff",
+      "procs": [
+        {
+          "template": "cryptic_stacking_tdr",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_index"
+          ]
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_stacking_tdr"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_successful_dodge_stamina",
@@ -12571,7 +16694,20 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_successful_dodge_stamina",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_successful_dodge_stamina"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_pushing_grants_cleave",
@@ -12584,7 +16720,33 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "max_melee_hit_mass_attack_modifier",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_push_hit",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_pushing_grants_cleave",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_pushing_grants_cleave"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_melee_crits_electrocute_first",
@@ -12597,7 +16759,31 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "cryptic_melee_crits_electrocute_first",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_melee",
+            "on_first_target_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
+      "max_stacks": 1,
+      "duration": 3,
+      "keywords": [
+        "buff_keywords.electrocuted",
+        "buff_keywords.shock_grenade_shock"
+      ],
+      "buff_template_names": [
+        "cryptic_melee_crits_electrocute_first"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_cleave_while_above_stamina_threshold",
@@ -12610,7 +16796,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "max_melee_hit_mass_attack_modifier",
+          "magnitude": 0.3,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "threshold:toughness_high",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_cleave_while_above_stamina_threshold"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_impact_while_below_stamina_threshold",
@@ -12623,7 +16826,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "melee_impact_modifier",
+          "magnitude": 0.3,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "threshold:toughness_high",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_impact_while_below_stamina_threshold"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_electrocution_applies_brittleness",
@@ -12636,7 +16856,64 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "rending_multiplier",
+          "magnitude": 0.025,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_buff_added",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "cryptic_electrocution_applies_brittleness",
+          "trigger": "on_buff_added",
+          "checks": [],
+          "params": [
+            "template",
+            "unit"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_applies_brittleness",
+          "trigger": "on_buff_stack_added",
+          "checks": [],
+          "params": [
+            "template",
+            "unit"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_applies_brittleness",
+          "trigger": "on_max_stack_refresh_buff",
+          "checks": [],
+          "params": [
+            "template",
+            "unit"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_applies_brittleness",
+          "trigger": "on_stackable_buff_refresh_duration",
+          "checks": [],
+          "params": [
+            "template",
+            "unit"
+          ]
+        }
+      ],
+      "max_stacks": 16,
+      "duration": 5,
+      "buff_template_names": [
+        "cryptic_electrocution_applies_brittleness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_coherency_toughness_on_ability",
@@ -12649,7 +16926,20 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_coherency_toughness_on_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_coherency_toughness_on_ability"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_hybrid_damage",
@@ -12662,7 +16952,47 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "melee_damage",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "ranged_damage",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "cryptic_hybrid_damage",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_hybrid_damage"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_electrocution_toughness",
@@ -12675,7 +17005,39 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_electrocution_toughness",
+          "trigger": "on_buff_added",
+          "checks": [],
+          "params": [
+            "template"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_toughness",
+          "trigger": "on_buff_stack_added",
+          "checks": [],
+          "params": [
+            "template"
+          ]
+        },
+        {
+          "template": "cryptic_electrocution_toughness",
+          "trigger": "on_max_stack_refresh_buff",
+          "checks": [],
+          "params": [
+            "template"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_electrocution_toughness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_afflicted_increased_damage",
@@ -12688,7 +17050,38 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_afflicted_increased_damage",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_ranged_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_afflicted_increased_damage"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_stacking_melee_damage",
@@ -12701,7 +17094,36 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_sweep_finish",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "cryptic_stacking_melee_damage",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_stacking_melee_damage"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_shared_toughness",
@@ -12714,7 +17136,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_shared_toughness",
+          "trigger": "on_toughness_replenished",
+          "checks": [],
+          "params": [
+            "amount",
+            "reason",
+            "recovered_amount"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_shared_toughness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_stamina_increases_damage",
@@ -12727,7 +17166,26 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_stamina_increases_damage"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_stacking_ranged_damage",
@@ -12740,7 +17198,25 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_damage",
+          "magnitude": null,
+          "magnitude_expr": "talent_settings.cryptic_stacking_ranged_damage.ranged_damage_per_stack * talent_settings.cryptic_stacking_ranged_damage.max_stacks",
+          "magnitude_min": 0,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "lerped_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "buff_template_names": [
+        "cryptic_stacking_ranged_damage"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_passive_ammo_replenishment",
@@ -12753,7 +17229,12 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "interval_buff",
+      "buff_template_names": [
+        "cryptic_passive_ammo_replenishment"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_better_heavies",
@@ -12766,7 +17247,33 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "melee_heavy_damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "uninterruptible",
+            "stun_immune"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_better_heavies"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_stun_dr_power",
@@ -12779,7 +17286,39 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.85,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "server_only_proc_buff",
+      "keywords": [
+        "stun_immune"
+      ],
+      "procs": [
+        {
+          "template": "cryptic_stun_dr_power",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_stun_dr_power"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_revive_speed_and_dr",
@@ -12792,7 +17331,34 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "revive_speed_modifier",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_revive_speed_and_dr"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_corruption_resistance_doom",
@@ -12805,7 +17371,25 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "corruption_taken_multiplier",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "interval_buff",
+      "max_stacks": 1,
+      "buff_template_names": [
+        "cryptic_corruption_resistance_doom"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_ranged_stacking_toughness",
@@ -12818,7 +17402,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "cryptic_ranged_stacking_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_ranged_stacking_toughness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_toughness_on_damage_taken",
@@ -12831,7 +17432,20 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_toughness_on_damage_taken",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_toughness_on_damage_taken"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_ranged_vs_bfg",
@@ -12844,7 +17458,44 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_damage_vs_captains",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "ranged_damage_vs_monsters",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "ranged_damage_vs_ogryn",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_ranged_vs_bfg"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_crit_chance_based_on_charge",
@@ -12857,7 +17508,34 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "critical_strike_chance",
+          "magnitude": 0.06,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "critical_strike_chance",
+          "magnitude": 0.04,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_crit_chance_based_on_charge"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_melee_attacks_give_melee_attack_speed",
@@ -12870,7 +17548,36 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "melee_attack_speed",
+          "magnitude": 0.025,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_sweep_finish",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "cryptic_melee_attacks_give_melee_attack_speed",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        }
+      ],
+      "max_stacks": null,
+      "duration": null,
+      "buff_template_names": [
+        "cryptic_melee_attacks_give_melee_attack_speed"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_tdr_based_on_charge",
@@ -12883,7 +17590,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness_damage_taken_multiplier",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_tdr_based_on_charge"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_toughness_per_charge",
@@ -12896,7 +17620,12 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_toughness_per_charge"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_no_braced_movement_penalty",
@@ -12909,7 +17638,34 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "alternate_fire_movement_speed_reduction_modifier",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "spread_modifier",
+          "magnitude": -0.45,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_no_braced_movement_penalty"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_damage_on_ability",
@@ -12922,7 +17678,33 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_damage_on_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_damage_on_ability"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_dr_on_toughness_break",
@@ -12935,7 +17717,35 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.7,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_player_toughness_broken",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_dr_on_toughness_break",
+          "trigger": "on_player_toughness_broken",
+          "checks": [],
+          "params": [
+            "unit"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_dr_on_toughness_break"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_push_stagger_stamina",
@@ -12948,7 +17758,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "push_impact_modifier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_push_stagger_stamina"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_specials_marking",
@@ -12961,7 +17788,12 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_specials_marking"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_electrocution_push",
@@ -12974,7 +17806,28 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_electrocution_push",
+          "trigger": "on_push_hit",
+          "checks": [
+            "on_staggering_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "cryptic_electrocution_push",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_electrocution_push"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_toughness_replenishment_on_kill_bonus",
@@ -12987,7 +17840,34 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness_melee_replenish",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "toughness_melee_replenish",
+          "magnitude": null,
+          "magnitude_expr": "toughness_replenishment_on_kill_bonus_extra_toughness_melee_replenish",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_toughness_replenishment_on_kill_bonus"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_strength_on_charge_gain",
@@ -13000,7 +17880,33 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "power_level_modifier",
+          "magnitude": 0.125,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability_charge_replenished",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "cryptic_strength_on_charge_gain",
+          "trigger": "on_combat_ability_charge_replenished",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_strength_on_charge_gain"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_disabled_allies_defense",
@@ -13013,7 +17919,25 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "max_stacks": 4,
+      "buff_template_names": [
+        "cryptic_disabled_allies_defense"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_assisted_allies_defense",
@@ -13026,7 +17950,40 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_player_assist_done",
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "cryptic_assisted_allies_defense",
+          "trigger": "on_player_assist_done",
+          "checks": [],
+          "params": [
+            "assisted_unit",
+            "interactor_unit"
+          ]
+        }
+      ],
+      "max_stacks": 1,
+      "duration": null,
+      "keywords": [
+        "stun_immune"
+      ],
+      "buff_template_names": [
+        "cryptic_assisted_allies_defense"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_auto_reload",
@@ -13039,7 +17996,32 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "reload_speed",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_auto_reload",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_auto_reload"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_damage_vs_electrocuted_scaling_on_charge",
@@ -13052,7 +18034,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_vs_electrocuted",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "class_name": "buff",
+      "buff_template_names": [
+        "cryptic_damage_vs_electrocuted_scaling_on_charge"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_ally_coherency_defenses_stamina",
@@ -13065,7 +18064,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_ally_coherency_defenses_stamina",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "toughness_damage_amount",
+            "will_die"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_ally_coherency_defenses_stamina"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_ally_coherency_defenses_toughness",
@@ -13078,7 +18094,24 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_ally_coherency_defenses_toughness",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_amount",
+            "will_die"
+          ]
+        }
+      ],
+      "buff_template_names": [
+        "cryptic_ally_coherency_defenses_toughness"
+      ]
+    }
   },
   {
     "id": "skitarii.buff.cryptic_next_hit_all_damage_on_dodge",
@@ -13091,7 +18124,55 @@
     "refs": [],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "effects": [
+        {
+          "stat": "melee_damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": "on_successful_dodge",
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "ranged_damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": "on_successful_dodge",
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "cryptic_next_hit_all_damage_on_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_next_hit_all_damage_on_dodge_effect",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "cryptic_next_hit_all_damage_on_dodge_effect",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "max_stacks": 1,
+      "buff_template_names": [
+        "cryptic_next_hit_all_damage_on_dodge"
+      ]
+    }
   },
   {
     "id": "ogryn.buff.ogryn_passive_ammo_replenishment",
@@ -13124,6 +18205,19 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_weapon_attacks_peril_equilibrium",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "attacking_unit",
+            "damage",
+            "damage_type"
+          ]
+        }
+      ],
       "buff_template_names": [
         "psyker_weapon_attacks_peril_equilibrium"
       ]
@@ -13222,6 +18316,16 @@
     "attributes": {},
     "calc": {
       "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "zealot_reload_from_melee",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ],
       "buff_template_names": [
         "zealot_reload_from_melee"
       ]
@@ -13328,6 +18432,19 @@
     "attributes": {},
     "calc": {
       "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "zealot_melee_kills_restore_toughness_to_target",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": [
+            "attacked_unit",
+            "attacked_unit_target_unit"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_melee_kills_restore_toughness_to_target"
       ]
@@ -13359,6 +18476,22 @@
       ],
       "class_name": "server_only_proc_buff",
       "max_stacks": 1,
+      "procs": [
+        {
+          "template": "zealot_weapon_special_damage",
+          "trigger": "on_weapon_special_activate",
+          "checks": [],
+          "params": [
+            "wielded_slot"
+          ]
+        },
+        {
+          "template": "zealot_weapon_special_damage_effect",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
       "duration": null,
       "buff_template_names": [
         "zealot_weapon_special_damage"
@@ -13378,6 +18511,14 @@
     "attributes": {},
     "calc": {
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "zealot_resist_death_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ],
       "duration": null,
       "keywords": [
         "unkillable"
@@ -13439,7 +18580,26 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
-      "class_name": "server_only_proc_buff",
+      "class_name": "interval_buff",
+      "procs": [
+        {
+          "template": "zealot_resist_death_fire",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_ranged_hit"
+          ],
+          "params": [
+            "attack_type",
+            "attacked_unit"
+          ]
+        }
+      ],
+      "max_stacks": 31,
+      "duration": 4,
+      "keywords": [
+        "buff_keywords.burning"
+      ],
       "buff_template_names": [
         "zealot_resist_death_fire"
       ]
@@ -13458,6 +18618,17 @@
     "attributes": {},
     "calc": {
       "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_resist_death_leech",
+          "trigger": "on_damage_dealt",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "damage"
+          ]
+        }
+      ],
       "buff_template_names": [
         "zealot_resist_death_leech"
       ]

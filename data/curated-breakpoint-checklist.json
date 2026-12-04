@@ -1,0 +1,204 @@
+{
+  "_curated_opinion": "Hand-curated opinion, not game data. Says which breakpoints, stagger targets and horde-cleave goals a build should hit and how much each matters. Enemy HP, armour and hit zones come from data/ground-truth/generated/breed-data.json, never from this file. Every entry cites community evidence (Games Lantern build guides, Steam guides) in `sources`. Breakpoints are measured at Damnation; Auric shares Damnation's minion HP (both are challenge 5 in danger_settings.lua). Scenarios: `aimed` = non-crit headshot without stacking buffs, `sustained` = non-crit body hit, `burst` = crit headshot with stacking buffs maxed. Weights: high 3, medium 2, low 1.",
+  "checklist": [
+    {
+      "label": "Two-hit Scab Rager head",
+      "breed_id": "renegade_berzerker", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 2, "weight": "high",
+      "rationale": "A Havoc/Auric loadout guide names Ragers the biggest threat and takes the Flak perk for the Scab Rager headshot breakpoint. Two unbuffed headshots is the figure both the Zealot infodump and the Ogryn gauntlet guide report.",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3062261689",
+        "https://darktide.gameslantern.com/builds/9a4fa304-0b88-4cf8-827a-d0435327a8c3/zealot-infodump-no-stealth-auric",
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet"
+      ]
+    },
+    {
+      "label": "One-shot Scab Gunner head",
+      "breed_id": "renegade_gunner", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 1, "weight": "high",
+      "rationale": "Gunner one-shot headshots are the most-cited ranged breakpoint: Flak is taken for it on the Helbore, the Zealot infodump lists it, and the Crusher guide tables it. The gauntlet guide stacks gunner damage resistance curios, showing Gunners are the main ranged threat.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9a9daab8-67ee-4a72-8721-d7769203bdc4/in-depth-writeup-traitor-curse-part-2-auric-maelstrom-helbore-mk3-vet",
+        "https://darktide.gameslantern.com/builds/9a4fa304-0b88-4cf8-827a-d0435327a8c3/zealot-infodump-no-stealth-auric",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3127724964"
+      ]
+    },
+    {
+      "label": "Two-hit Mutant head",
+      "breed_id": "cultist_mutant", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 2, "weight": "high",
+      "rationale": "Mutants are one of the three Maniac priority targets and must die fast at close range. Unbuffed reports put them at two hits (one with a crit or full buffs).",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2976031655",
+        "https://darktide.gameslantern.com/builds/9a9daab8-67ee-4a72-8721-d7769203bdc4/in-depth-writeup-traitor-curse-part-2-auric-maelstrom-helbore-mk3-vet",
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet"
+      ]
+    },
+    {
+      "label": "One-shot Trapper body",
+      "breed_id": "renegade_netgunner", "difficulty": "damnation", "scenario": "sustained", "hit_zone": "torso", "max_hits": 1, "weight": "high",
+      "rationale": "Trappers are a Maniac priority target; the Helbore guide takes +Maniac for the one-shot bodyshot, and unbuffed one-shots are reported on the gauntlet. A disabler that survives a shot nets someone.",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2976031655",
+        "https://darktide.gameslantern.com/builds/9a9daab8-67ee-4a72-8721-d7769203bdc4/in-depth-writeup-traitor-curse-part-2-auric-maelstrom-helbore-mk3-vet",
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet"
+      ]
+    },
+    {
+      "label": "One-shot Flamer head",
+      "breed_id": "renegade_flamer", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 1, "weight": "high",
+      "rationale": "Flamers are the third Maniac priority target; the Helbore guide lists the non-crit one-shot headshot as a key breakpoint, and the Crusher guide reports them as always one-shot to the head.",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2976031655",
+        "https://darktide.gameslantern.com/builds/9a9daab8-67ee-4a72-8721-d7769203bdc4/in-depth-writeup-traitor-curse-part-2-auric-maelstrom-helbore-mk3-vet",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3127724964"
+      ]
+    },
+    {
+      "label": "Two-hit Dreg Rager head",
+      "breed_id": "cultist_berzerker", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 2, "weight": "medium",
+      "rationale": "The Maniac Rager variant; +Maniac is taken for its breakpoint. Reported at two unbuffed headshots. Medium because the Scab Rager entry already covers the Rager threat.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9a4fa304-0b88-4cf8-827a-d0435327a8c3/zealot-infodump-no-stealth-auric",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3062261689",
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet"
+      ]
+    },
+    {
+      "label": "One-shot Scab Shotgunner head",
+      "breed_id": "renegade_shocktrooper", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 1, "weight": "medium",
+      "rationale": "Listed beside Gunners in every one-shot headshot table. Medium because it shares the Flak headshot breakpoint the Gunner entry already rewards.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9a4fa304-0b88-4cf8-827a-d0435327a8c3/zealot-infodump-no-stealth-auric",
+        "https://darktide.gameslantern.com/builds/9a9daab8-67ee-4a72-8721-d7769203bdc4/in-depth-writeup-traitor-curse-part-2-auric-maelstrom-helbore-mk3-vet",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3127724964"
+      ]
+    },
+    {
+      "label": "Three-hit Crusher head",
+      "breed_id": "chaos_ogryn_executor", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 3, "weight": "medium",
+      "rationale": "Unbuffed reports range from three hits (Ogryn gauntlet) to five headshots (Zealot infodump); two hits needs full buffs. Medium because guides treat Crushers as crowd-control targets and the perk guide calls +Carapace a niche pick.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet",
+        "https://darktide.gameslantern.com/builds/9a4fa304-0b88-4cf8-827a-d0435327a8c3/zealot-infodump-no-stealth-auric",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2976031655",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3127724964"
+      ]
+    },
+    {
+      "label": "Three-hit Mauler head",
+      "breed_id": "renegade_executor", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 3, "weight": "medium",
+      "rationale": "Unbuffed reports are two hits (gauntlet) and four headshots (Zealot infodump); three is the middle of that range. Medium: Maulers are common in mixed hordes but guides prioritise staggering them over racing the kill.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet",
+        "https://darktide.gameslantern.com/builds/9a4fa304-0b88-4cf8-827a-d0435327a8c3/zealot-infodump-no-stealth-auric",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3127724964"
+      ]
+    },
+    {
+      "label": "One-shot Pox Hound body",
+      "breed_id": "chaos_hound", "difficulty": "damnation", "scenario": "sustained", "hit_zone": "torso", "max_hits": 1, "weight": "medium",
+      "rationale": "Hounds are reported as one-shot by melee sweeps and the gauntlet; a pouncing hound is usually hit wherever the swing lands, so the body hit is the bar.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9a9daab8-67ee-4a72-8721-d7769203bdc4/in-depth-writeup-traitor-curse-part-2-auric-maelstrom-helbore-mk3-vet",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3127724964",
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet"
+      ]
+    },
+    {
+      "label": "One-shot Poxwalker body",
+      "breed_id": "chaos_poxwalker", "difficulty": "damnation", "scenario": "sustained", "hit_zone": "torso", "max_hits": 1, "weight": "medium",
+      "rationale": "The perk priority guide names one-hitting Groaners and Poxwalkers as what matters for Slaughterer and Brutal Momentum horde clear.",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2976031655"
+      ]
+    },
+    {
+      "label": "Two-hit Reaper head",
+      "breed_id": "chaos_ogryn_gunner", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 2, "weight": "low",
+      "rationale": "Unbuffed reports are two (gauntlet) and three headshots (Zealot infodump). Low because no guide singles Reapers out as a build-defining breakpoint.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet",
+        "https://darktide.gameslantern.com/builds/9a4fa304-0b88-4cf8-827a-d0435327a8c3/zealot-infodump-no-stealth-auric",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2976031655"
+      ]
+    },
+    {
+      "label": "Four-hit Bulwark head",
+      "breed_id": "chaos_ogryn_bulwark", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 4, "weight": "low",
+      "rationale": "Both unbuffed reports land at three to four hits. Low because Bulwarks are handled by getting around the shield, which this breakpoint does not capture.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet",
+        "https://darktide.gameslantern.com/builds/9a4fa304-0b88-4cf8-827a-d0435327a8c3/zealot-infodump-no-stealth-auric"
+      ]
+    },
+    {
+      "label": "One-shot Scab Bomber head",
+      "breed_id": "renegade_grenadier", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 1, "weight": "low",
+      "rationale": "Bombers sit in the unbuffed one-shot tier of breakpoint lists. Low because most ranged weapons already reach it.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2976031655"
+      ]
+    },
+    {
+      "label": "One-shot Sniper head",
+      "breed_id": "renegade_sniper", "difficulty": "damnation", "scenario": "aimed", "hit_zone": "head", "max_hits": 1, "weight": "low",
+      "rationale": "Snipers are in the unbuffed one-shot tier; low because nearly every weapon reaches it.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet",
+        "https://darktide.gameslantern.com/builds/9a4fa304-0b88-4cf8-827a-d0435327a8c3/zealot-infodump-no-stealth-auric"
+      ]
+    },
+    {
+      "label": "One-shot Poxburster body",
+      "breed_id": "chaos_poxwalker_bomber", "difficulty": "damnation", "scenario": "sustained", "hit_zone": "torso", "max_hits": 1, "weight": "low",
+      "rationale": "Poxbursters must die before they reach the team and are in the unbuffed one-shot tier. Low because +Infested is rarely worth a slot for it.",
+      "sources": [
+        "https://darktide.gameslantern.com/builds/9eb997ee-f1f2-4a18-9f32-e08e7f6f0055/blast-burn-grenadier-gauntlet",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=2976031655"
+      ]
+    },
+    {
+      "label": "Stagger Scab Rager",
+      "breed_id": "renegade_berzerker", "difficulty": "damnation", "type": "stagger", "min_tier": "light", "weight": "high",
+      "rationale": "Staggering Ragers out of their combos is the main crowd-control job in mixed hordes; the Crusher guide calls it your main priority.",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3127724964",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3062261689"
+      ]
+    },
+    {
+      "label": "Stagger Crusher",
+      "breed_id": "chaos_ogryn_executor", "difficulty": "damnation", "type": "stagger", "min_tier": "light", "weight": "medium",
+      "rationale": "Staggering Crushers out of overhead swings is how melee handles them in packs; denying swings matters more than racing the kill.",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3127724964"
+      ]
+    },
+    {
+      "label": "Stagger Mauler",
+      "breed_id": "renegade_executor", "difficulty": "damnation", "type": "stagger", "min_tier": "light", "weight": "medium",
+      "rationale": "Maulers are handled like Crushers: stagger them out of overheads between damage windows.",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3127724964"
+      ]
+    },
+    {
+      "label": "Heavy kills 3+ in mixed horde",
+      "type": "cleave", "composition": "mixed_melee_horde", "action_category": "heavy", "min_killed": 3, "weight": "high",
+      "rationale": "Above 10 cleave a swing reaches three targets in a mixed horde (Hammer of the Emperor), and the Helbore guide values Slaughterer for killing elites inside hordes, so three kills per heavy is the horde-clear bar.",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3367063781",
+        "https://darktide.gameslantern.com/builds/9a9daab8-67ee-4a72-8721-d7769203bdc4/in-depth-writeup-traitor-curse-part-2-auric-maelstrom-helbore-mk3-vet"
+      ]
+    },
+    {
+      "label": "Light cleaves 2+ in mixed horde",
+      "type": "cleave", "composition": "mixed_melee_horde", "action_category": "light", "min_killed": 2, "weight": "medium",
+      "rationale": "Light-spam horde combos are the default safe clear; a light that kills two keeps pace with the horde.",
+      "sources": [
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3062261689",
+        "https://steamcommunity.com/sharedfiles/filedetails/?id=3367063781"
+      ]
+    }
+  ],
+  "weight_values": { "high": 3, "medium": 2, "low": 1 }
+}

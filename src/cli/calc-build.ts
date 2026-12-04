@@ -420,7 +420,8 @@ function formatCleaveText(matrix: AnyRecord, build: AnyRecord): string {
       const cells = compositions.map((compName: string) => {
         const comp = action.compositions[compName];
         if (!comp) return "-".padEnd(compColWidth);
-        const cell = `${comp.targets_hit} hit / ${comp.targets_killed} killed (budget ${action.cleave_budget.toFixed(1)})`;
+        const budget = action.cleave_budget == null ? "area" : `budget ${action.cleave_budget.toFixed(1)}`;
+        const cell = `${comp.targets_hit} hit / ${comp.targets_killed} killed (${budget})`;
         return cell.padEnd(compColWidth);
       });
 

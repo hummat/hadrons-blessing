@@ -7,28 +7,49 @@
     "toughness": 100,
     "stamina": 3
   },
-  "dr_sources": [],
-  "total_dr": 0,
-  "max_toughness": 110,
-  "effective_toughness": 110,
+  "dr_sources": [
+    {
+      "source_entity": "skitarii.talent.cryptic_stun_dr_power",
+      "stat": "damage_taken_multiplier",
+      "value": 0.85,
+      "type": "stat_buff",
+      "condition": null
+    },
+    {
+      "source_entity": "skitarii.talent.cryptic_tdr_based_on_charge",
+      "stat": "toughness_damage_taken_multiplier",
+      "value": 1,
+      "type": "stat_buff",
+      "condition": null
+    }
+  ],
+  "total_dr": 0.15,
+  "max_toughness": 167.5,
+  "effective_toughness": 197.06,
   "health_pool": 315,
-  "effective_hp": 425,
+  "effective_hp": 512.06,
   "max_health_modifier": 0.05,
+  "max_stamina": 6,
+  "enemy_damage_taken_multipliers": {
+    "cultist_gunner": 0.64,
+    "renegade_gunner": 0.64,
+    "chaos_ogryn_gunner": 0.64
+  },
   "state_modifiers": {
     "dodging": {
       "tdr": 0.5,
-      "damage_multiplier": 0.5,
-      "effective_toughness": 220
+      "damage_multiplier": 0.425,
+      "effective_toughness": 394.12
     },
     "sliding": {
       "tdr": 0.5,
-      "damage_multiplier": 0.5,
-      "effective_toughness": 220
+      "damage_multiplier": 0.425,
+      "effective_toughness": 394.12
     },
     "sprinting": {
       "tdr": 0,
-      "damage_multiplier": 1,
-      "effective_toughness": 110
+      "damage_multiplier": 0.85,
+      "effective_toughness": 197.06
     }
   },
   "toughness_regen": {
@@ -42,6 +63,6 @@
       "three_allies": 5
     },
     "melee_kill_recovery_percent": 0.05,
-    "melee_kill_recovery": 5.5
+    "melee_kill_recovery": 8.38
   }
 }

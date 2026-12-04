@@ -17,6 +17,10 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveClassDomain } from "./class-domain.js";
 import { GENERATED_ROOT } from "./paths.js";
+import { HAVOC_DIFFICULTY } from "./havoc-difficulty.js";
+import { actionCategory } from "./action-category.js";
+import { areaHit, areaHitZone, variantAoe, type ActionVariant } from "./action-aoe.js";
+import { hitActivation } from "./activation-kind.js";
 
 // -- Types --------------------------------------------------------------------
 
@@ -26,10 +30,10 @@ interface PowerDistribution {
   [key: string]: unknown;
 }
 
+/** Raw entries may be `[min, max]` quality lerps; resolveProfileForQuality resolves them. */
 interface PowerDistributionRanged {
-  attack: { near: number; far: number };
-  impact?: { near?: number; far?: number };
-  [key: string]: unknown;
+  attack?: { near?: number | number[]; far?: number | number[] };
+  impact?: { near?: number | number[]; far?: number | number[] };
 }
 
 interface ADMTable {
@@ -106,6 +110,8 @@ interface BreedData {
 interface ActionMap {
   weapon_template: string;
   actions: Record<string, string[]>;
+  variants?: ActionVariant[];
+  weapon_special?: Record<string, unknown> | null;
 }
 
 interface ProfileData {
@@ -1198,22 +1204,8 @@ export function loadCalculatorData(): CalculatorData {
 
 // -- Breakpoint Matrix --------------------------------------------------------
 
-const ACTION_CATEGORY: Record<string, string> = {
-  light_attack: "light",
-  action_swing: "light",
-  action_swing_right: "light",
-  action_swing_up: "light",
-  push_followup: "light",
-  heavy_attack: "heavy",
-  shoot_hip: "light",
-  shoot_zoomed: "light",
-  shoot_charged: "heavy",
-  weapon_special: "special",
-  push: "push",
-  action_overheat_explode: "special",
-};
-
-const DIFFICULTIES = ["uprising", "malice", "heresy", "damnation", "auric"];
+// Havoc rank HP (havoc-difficulty.ts) rides along as its own difficulty key.
+const DIFFICULTIES = ["uprising", "malice", "heresy", "damnation", "auric", HAVOC_DIFFICULTY];
 
 const SCENARIO_PRESETS: Record<string, ConditionFlags> = {
   sustained: { health_state: "full" },
@@ -1278,7 +1270,7 @@ function lerpProfileEntry(entry: number | number[], quality: number): number {
   return entry;
 }
 
-function resolveProfileForQuality(profile: DamageProfile, quality: number): DamageProfile {
+export function resolveProfileForQuality(profile: DamageProfile, quality: number): DamageProfile {
   const pd = profile.power_distribution;
   if (!pd) return profile;
 
@@ -1290,7 +1282,19 @@ function resolveProfileForQuality(profile: DamageProfile, quality: number): Dama
     resolved.impact = lerpProfileEntry(pd.impact, quality);
   }
 
-  return { ...profile, power_distribution: resolved };
+  const pdr = profile.power_distribution_ranged;
+  if (!pdr) return { ...profile, power_distribution: resolved };
+  const resolvedPdr: PowerDistributionRanged = {};
+  for (const powerType of ["attack", "impact"] as const) {
+    const entry = pdr[powerType];
+    if (!entry) continue;
+    resolvedPdr[powerType] = {
+      near: entry.near == null ? undefined : lerpProfileEntry(entry.near, quality),
+      far: entry.far == null ? undefined : lerpProfileEntry(entry.far, quality),
+    };
+  }
+
+  return { ...profile, power_distribution: resolved, power_distribution_ranged: resolvedPdr };
 }
 
 function isWeaponRanged(weapon: BuildWeapon, templateName: string): boolean {
@@ -1344,6 +1348,10 @@ export function computeBreakpoints(build: Build, index: EntityIndex, calcData: C
     for (const [name, flags] of Object.entries(SCENARIO_PRESETS)) {
       buffStacks[name] = assembleBuildBuffStack(build, index, flags, slot);
     }
+    // Area hits land on a fixed zone, never a weakspot, so weakspot-conditioned buffs drop out.
+    const fixedZoneStacks: Record<string, BuffStack> = {};
+    const fixedZoneStack = (name: string) =>
+      (fixedZoneStacks[name] ??= assembleBuildBuffStack(build, index, { ...SCENARIO_PRESETS[name], is_weakspot: false }, slot));
 
     for (const [actionType, profileIds] of Object.entries(actionMap.actions)) {
       for (const profileId of profileIds) {
@@ -1355,11 +1363,17 @@ export function computeBreakpoints(build: Build, index: EntityIndex, calcData: C
 
         const scenarios: Record<string, unknown> = {};
 
+        const aoe = variantAoe(actionMap.variants, actionType, profileId);
+        const fixedZone = areaHitZone(aoe);
         for (const scenarioName of Object.keys(SCENARIO_PRESETS)) {
-          const hitZone = SCENARIO_HITZONES[scenarioName];
-          const buffStack = buffStacks[scenarioName];
-          const flags = SCENARIO_PRESETS[scenarioName];
-          const distance = isRanged ? rangedScenarioDistances[scenarioName] : 0;
+          const hitZone = fixedZone ?? SCENARIO_HITZONES[scenarioName];
+          const buffStack = fixedZone ? fixedZoneStack(scenarioName) : buffStacks[scenarioName];
+          const flags = fixedZone ? { ...SCENARIO_PRESETS[scenarioName], is_weakspot: false } : SCENARIO_PRESETS[scenarioName];
+          // Explosions and shouts are evaluated where they hit hardest
+          // (see areaHit): no range dropoff from the player.
+          const distance = areaHit(aoe)
+            ? 0
+            : isRanged ? rangedScenarioDistances[scenarioName] : 0;
           const breedResults: unknown[] = [];
 
           for (const breed of breeds) {
@@ -1394,6 +1408,7 @@ export function computeBreakpoints(build: Build, index: EntityIndex, calcData: C
         actionResults.push({
           type: actionType,
           profileId,
+          activation: hitActivation(actionMap, actionType, profileId),
           scenarios,
         });
       }
@@ -1439,7 +1454,7 @@ function buildActionSummary(actionResults: unknown[]): { bestLight: unknown; bes
   const categoryBest: Record<string, { actionType: string; profileId: string; damnation: Record<string, number | null>; _avgHTK: number } | null> = { light: null, heavy: null, special: null };
 
   for (const action of actionResults as ActionResultForSummary[]) {
-    const category = ACTION_CATEGORY[action.type] ?? null;
+    const category = actionCategory(action.type);
     if (!category || category === "push") continue;
     if (!Object.prototype.hasOwnProperty.call(categoryBest, category)) continue;
 
@@ -1500,7 +1515,7 @@ export function summarizeBreakpoints(matrix: { weapons: Array<{ entityId: string
       const categoryActions: Record<string, ActionResultForSummary[]> = { light: [], heavy: [], special: [] };
 
       for (const action of weapon.actions) {
-        const category = ACTION_CATEGORY[action.type] ?? null;
+        const category = actionCategory(action.type);
         if (!category || category === "push") continue;
         if (!Object.prototype.hasOwnProperty.call(categoryActions, category)) continue;
         categoryActions[category].push(action);

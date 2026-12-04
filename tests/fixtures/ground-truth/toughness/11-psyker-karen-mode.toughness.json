@@ -24,26 +24,32 @@
     }
   ],
   "total_dr": 0.2,
-  "max_toughness": 120.75,
-  "effective_toughness": 150.94,
+  "max_toughness": 145.95,
+  "effective_toughness": 182.44,
   "health_pool": 300,
-  "effective_hp": 450.94,
+  "effective_hp": 482.44,
   "max_health_modifier": 0,
+  "max_stamina": 4,
+  "enemy_damage_taken_multipliers": {
+    "cultist_gunner": 0.512,
+    "renegade_gunner": 0.512,
+    "chaos_ogryn_gunner": 0.512
+  },
   "state_modifiers": {
     "dodging": {
       "tdr": 0.5,
       "damage_multiplier": 0.4,
-      "effective_toughness": 301.88
+      "effective_toughness": 364.87
     },
     "sliding": {
       "tdr": 0.5,
       "damage_multiplier": 0.4,
-      "effective_toughness": 301.88
+      "effective_toughness": 364.87
     },
     "sprinting": {
       "tdr": 0,
       "damage_multiplier": 0.8,
-      "effective_toughness": 150.94
+      "effective_toughness": 182.44
     }
   },
   "toughness_regen": {
@@ -57,6 +63,6 @@
       "three_allies": 5
     },
     "melee_kill_recovery_percent": 0.085,
-    "melee_kill_recovery": 10.26
+    "melee_kill_recovery": 12.41
   }
 }

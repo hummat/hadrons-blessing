@@ -41,7 +41,16 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "zealot_resist_death_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "zealot.ability.zealot_flame_grenade",
@@ -67,7 +76,25 @@
       "buff_template_names": [
         "zealot_flame_grenade_thrown"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "duration": 10,
+      "procs": [
+        {
+          "template": "zealot_flame_grenade_thrown",
+          "trigger": "on_grenade_thrown",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_enemies_engulfed_by_flames",
+          "trigger": "on_damage_dealt",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_profile_name"
+          ]
+        }
+      ]
     }
   },
   {
@@ -129,7 +156,16 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "zealot_resist_death_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "zealot.ability.zealot_throwing_knives",
@@ -167,7 +203,17 @@
       "buff_template_names": [
         "zealot_passive_replenish_throwing_knives_from_melee_kills"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_passive_replenish_throwing_knives_from_melee_kills",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_melee_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -290,7 +336,15 @@
         "zealot_improved_toughness_on_aura_tracking_buff"
       ],
       "class_name": "proc_buff",
-      "max_stacks": null
+      "max_stacks": null,
+      "procs": [
+        {
+          "template": "zealot_improved_toughness_on_aura_tracking_buff",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -329,7 +383,21 @@
       "buff_template_names": [
         "zealot_fanatic_rage"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_fanatic_rage",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_fanatic_rage",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -396,7 +464,21 @@
         "zealot_quickness_passive"
       ],
       "class_name": "buff",
-      "max_stacks": null
+      "max_stacks": null,
+      "procs": [
+        {
+          "template": "zealot_quickness_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_quickness_passive",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -424,7 +506,17 @@
         "zealot_resist_death"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "zealot_resist_death",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "would_die"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -475,7 +567,19 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_combat_ability_weakspot_backstab_hit_cooldown",
+          "trigger": "on_hit",
+          "checks": [
+            "is_backstab",
+            "on_melee_hit",
+            "on_weakspot_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -595,7 +699,21 @@
       "buff_template_names": [
         "zealot_combat_ability_crits_reduce_cooldown"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_combat_ability_crits_reduce_cooldown",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_combat_ability_crits_reduce_cooldown",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -640,7 +758,22 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "zealot_fanatic_rage",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_fanatic_rage",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "zealot.talent_modifier.zealot_fotf_refund_cooldown",
@@ -662,7 +795,30 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "zealot_dash_buff",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "zealot_dash_buff",
+          "trigger": "on_weapon_special_deactivate",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_dash_buff",
+          "trigger": "on_weapon_special_activate",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "zealot.talent_modifier.zealot_increased_duration",
@@ -684,7 +840,198 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_action_start",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_action_start",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_resist_death_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "zealot.talent_modifier.zealot_leaving_stealth_restores_toughness",
@@ -706,7 +1053,192 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_action_start",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_action_start",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "zealot.talent_modifier.zealot_martyrdom_grants_attack_speed",
@@ -880,7 +1412,22 @@
       "tree_widget_name": "node_8b72c79c-2b0f-4081-b919-f730aaee433d",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "zealot_quickness_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_quickness_passive",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "zealot.talent_modifier.zealot_quickness_passive_dodge_stacks",
@@ -902,7 +1449,22 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "zealot_quickness_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_quickness_passive",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "zealot.talent_modifier.zealot_resist_death_ability",
@@ -955,6 +1517,14 @@
       "duration": null,
       "keywords": [
         "unkillable"
+      ],
+      "procs": [
+        {
+          "template": "zealot_resist_death_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -982,7 +1552,26 @@
       "buff_template_names": [
         "zealot_resist_death_fire"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "interval_buff",
+      "max_stacks": 31,
+      "duration": 4,
+      "keywords": [
+        "buff_keywords.burning"
+      ],
+      "procs": [
+        {
+          "template": "zealot_resist_death_fire",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_ranged_hit"
+          ],
+          "params": [
+            "attack_type",
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1050,7 +1639,18 @@
       "buff_template_names": [
         "zealot_resist_death_leech"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_resist_death_leech",
+          "trigger": "on_damage_dealt",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "damage"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1129,10 +1729,190 @@
       "exclusive_group": null
     },
     "calc": {
-      "buff_template_names": [
-        "zealot_stealth_cooldown_regeneration"
-      ],
-      "class_name": "proc_buff"
+      "procs": [
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility",
+          "trigger": "on_action_start",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "zealot_invisibility_increased_duration",
+          "trigger": "on_action_start",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "attacked_unit",
+            "damage",
+            "damage_type"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1344,7 +2124,18 @@
         "zealot_preacher_ally_defensive"
       ],
       "class_name": "buff",
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_preacher_ally_defensive",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_amount"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1488,6 +2279,16 @@
       "class_name": "proc_buff",
       "keywords": [
         "allow_backstabbing"
+      ],
+      "procs": [
+        {
+          "template": "zealot_backstab_periodic_damage",
+          "trigger": "on_hit",
+          "checks": [
+            "is_damaging_backstab"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -1529,7 +2330,39 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_bled_enemies_take_more_damage",
+          "trigger": "on_buff_added",
+          "checks": [
+            "on_bleeding_buff_added"
+          ],
+          "params": [
+            "unit"
+          ]
+        },
+        {
+          "template": "zealot_bled_enemies_take_more_damage",
+          "trigger": "on_buff_stack_added",
+          "checks": [
+            "on_bleeding_buff_added"
+          ],
+          "params": [
+            "unit"
+          ]
+        },
+        {
+          "template": "zealot_bled_enemies_take_more_damage",
+          "trigger": "on_max_stack_refresh_buff",
+          "checks": [
+            "on_bleeding_buff_added"
+          ],
+          "params": [
+            "unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1556,7 +2389,25 @@
       "buff_template_names": [
         "zealot_bleeding_crits"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "zealot_bleeding_crits",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "zealot_bleeding_crits",
+          "trigger": "on_bleeding_minion_death",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1597,7 +2448,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_reduced_toughness_damage_taken_on_critical_strike_hits",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1641,6 +2502,16 @@
       "keywords": [
         "slowdown_immune",
         "stun_immune"
+      ],
+      "procs": [
+        {
+          "template": "zealot_movement_enhanced",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        }
       ]
     }
   },
@@ -1746,7 +2617,19 @@
       "buff_template_names": [
         "zealot_preacher_push_on_hit"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_preacher_push_on_hit",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "attacking_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1836,7 +2719,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_elite_kills_empowers",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1864,7 +2757,18 @@
         "zealot_recuperate_a_portion_of_damage_taken"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "zealot_recuperate_a_portion_of_damage_taken",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_amount"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1905,7 +2809,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_stacking_melee_damage",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1956,7 +2870,15 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": 1,
-      "active_duration": 3
+      "active_duration": 3,
+      "procs": [
+        {
+          "template": "zealot_improved_weapon_handling_after_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2035,7 +2957,15 @@
         "zealot_critstrike_damage_on_dodge"
       ],
       "class_name": "proc_buff",
-      "active_duration": 3
+      "active_duration": 3,
+      "procs": [
+        {
+          "template": "zealot_critstrike_damage_on_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2120,7 +3050,17 @@
         "zealot_melee_crits_restore_stamina"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "zealot_melee_crits_restore_stamina",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_melee"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2147,7 +3087,20 @@
       "buff_template_names": [
         "zealot_melee_kills_restore_toughness_to_target"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "zealot_melee_kills_restore_toughness_to_target",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": [
+            "attacked_unit",
+            "attacked_unit_target_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2230,7 +3183,15 @@
       "buff_template_names": [
         "zealot_preacher_melee_increase_next_melee_proc"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_preacher_melee_increase_next_melee_proc",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2324,7 +3285,39 @@
         "zealot_push_attacks_attack_speed"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_push_attacks_attack_speed",
+          "trigger": "on_action_finish",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2364,7 +3357,15 @@
         "zealot_damage_reduction_after_dodge"
       ],
       "class_name": "proc_buff",
-      "active_duration": 2.5
+      "active_duration": 2.5,
+      "procs": [
+        {
+          "template": "zealot_damage_reduction_after_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2473,7 +3474,17 @@
       "buff_template_names": [
         "zealot_reload_from_melee"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "zealot_reload_from_melee",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2534,7 +3545,41 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_revive_speed",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "target_unit"
+          ]
+        },
+        {
+          "template": "zealot_revive_speed",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "target_unit"
+          ]
+        },
+        {
+          "template": "zealot_revive_speed",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "target_unit"
+          ]
+        },
+        {
+          "template": "zealot_revive_speed",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "target_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2589,7 +3634,29 @@
         "zealot_sprint_improvements"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "zealot_sprint_improvements",
+          "trigger": "on_sprint_started",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "zealot_sprint_improvements_slowdown_immunity",
+          "trigger": "on_sprint_ended",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": "unknown_condition",
+          "keywords": [
+            "slowdown_immune"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2630,7 +3697,15 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_stacking_melee_damage_after_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2663,7 +3738,25 @@
         "zealot_stamina_on_block_break"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "zealot_stamina_on_block_break",
+          "trigger": "on_block",
+          "checks": [
+            "on_block_broken"
+          ],
+          "params": []
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": "active",
+          "keywords": [
+            "stun_immune_block_broken"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2695,7 +3788,18 @@
       "buff_template_names": [
         "zealot_suppress_on_backstab_kill"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_suppress_on_backstab_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "is_backstab",
+            "on_heavy_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2748,7 +3852,15 @@
       "buff_template_names": [
         "zealot_toughness_on_dodge"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_toughness_on_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2780,7 +3892,17 @@
       "buff_template_names": [
         "zealot_toughness_on_heavy_kills"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "zealot_toughness_on_heavy_kills",
+          "trigger": "on_kill",
+          "checks": [
+            "on_heavy_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2851,7 +3973,16 @@
       "buff_template_names": [
         "zealot_uninterruptible_no_slow_heavies"
       ],
-      "class_name": "buff"
+      "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "uninterruptible",
+            "stun_immune"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2892,7 +4023,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_weakspot_damage_reduction",
+          "trigger": "on_kill",
+          "checks": [
+            "on_weakspot_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2933,7 +4074,23 @@
       ],
       "class_name": "server_only_proc_buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "zealot_weapon_special_damage",
+          "trigger": "on_weapon_special_activate",
+          "checks": [],
+          "params": [
+            "wielded_slot"
+          ]
+        },
+        {
+          "template": "zealot_weapon_special_damage_effect",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   }
 ]

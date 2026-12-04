@@ -12,6 +12,10 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { validateSourceSnapshot } from "../lib/validate.js";
 import { isCliEntryPoint, runCliMain } from "../lib/cli.js";
+import { parseLuaTable } from "../lib/lua-data-reader.js";
+import type { LuaValue } from "../lib/lua-data-reader.js";
+import { HAVOC_DIFFICULTY, HAVOC_RANK } from "../lib/havoc-difficulty.js";
+import { findBalancedBrace } from "../lib/lua-blocks.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyRecord = Record<string, any>;
@@ -30,13 +34,20 @@ const DIFFICULTY_NAMES = ["uprising", "malice", "heresy", "damnation", "auric"];
 /**
  * Challenge-level indices for each named difficulty (from DangerSettings).
  *
- * hit_mass arrays in the Lua source have 6 elements, indexed 1-6 in Lua.
- * The game resolves `get_table_entry_by_challenge(t)` -> `t[challenge]`.
+ * Minion difficulty arrays (health, hit_mass) in minion_difficulty_settings.lua
+ * are indexed by challenge, not by difficulty name:
+ * DifficultyManager.get_minion_max_health and get_table_entry_by_challenge
+ * both read `t[math.min(#t, challenge)]`.
  * Challenge values: uprising=2, malice=3, heresy=4, damnation=5, auric=5.
  *
  * We map to 0-based JS array indices (challenge - 1).
  */
 const CHALLENGE_LEVELS = [1, 2, 3, 4, 4]; // 0-based indices for [uprising..auric]
+
+/** Picks [uprising..auric] from a challenge-indexed array, clamping like `math.min(#t, challenge)`. */
+function selectByChallenge(values: number[]): number[] {
+  return CHALLENGE_LEVELS.map((idx) => values[Math.min(values.length - 1, idx)]);
+}
 
 const COMMUNITY_ARMOR_NAMES: Record<string, string> = {
   unarmored: "Unarmoured",
@@ -67,8 +78,13 @@ if (isCliEntryPoint(import.meta.url)) {
     const snapshotId = snapshot.id;
 
     // -- Phase 1: Parse health from minion_difficulty_settings.lua --------------
-    const healthMap = parseDifficultyHealth(sourceRoot);
+    const challengeHealthMap = parseChallengeHealth(sourceRoot);
+    const healthMap = new Map([...challengeHealthMap].map(([id, steps]) => [id, selectByChallenge(steps)]));
     console.log(`Parsed health for ${healthMap.size} breeds`);
+
+    // -- Phase 1a: Parse the Havoc rank's challenge and health modifiers --------
+    const havoc = parseHavocRankSettings(sourceRoot, HAVOC_RANK);
+    console.log(`Havoc ${havoc.rank}: challenge ${havoc.challenge}, tag health modifiers ${JSON.stringify(havoc.tag_health_modifiers)}`);
 
     // -- Phase 1b: Parse hit_mass from minion_difficulty_settings.lua -----------
     const hitMassMap = parseDifficultyHitMass(sourceRoot);
@@ -100,6 +116,11 @@ if (isCliEntryPoint(import.meta.url)) {
       for (let i = 0; i < DIFFICULTY_NAMES.length; i++) {
         difficultyHealth[DIFFICULTY_NAMES[i]] = healthSteps[i];
       }
+      difficultyHealth[HAVOC_DIFFICULTY] = havocMinionHealth(
+        challengeHealthMap.get(breed.id)!,
+        breed.tags,
+        havoc,
+      );
 
       // -- Phase 4: Attach difficulty hit_mass ----------------------------------
       const hitMassSteps = hitMassMap.get(breed.id);
@@ -138,6 +159,12 @@ if (isCliEntryPoint(import.meta.url)) {
     // -- Phase 6: Write breed-data.json -----------------------------------------
     const output = {
       breeds,
+      havoc: {
+        ...havoc,
+        provenance:
+          "Client dev mirror of backend Havoc data: rank -> challenge from Havoc.generate_havoc_data (havoc.lua), " +
+          "rank -> modifier levels from havoc_modifier_config.lua. Live servers receive both from the backend.",
+      },
       source_snapshot_id: snapshotId,
       generated_at: new Date().toISOString(),
     };
@@ -153,15 +180,16 @@ if (isCliEntryPoint(import.meta.url)) {
 // -- Parsers ------------------------------------------------------------------
 
 /**
- * Parse the health table from minion_difficulty_settings.lua.
+ * Parse the health table from minion_difficulty_settings.lua into raw
+ * challenge-indexed arrays (index 0 = challenge 1).
  *
  * Resolves helper function calls like `_elite_health_steps(1000)` into
- * 5-element arrays, and also handles inline literal arrays.
+ * arrays, and also handles inline literal arrays.
  *
  * @param {string} sourceRoot
- * @returns {Map<string, number[]>} breedName -> [uprising, malice, heresy, damnation, auric]
+ * @returns {Map<string, number[]>} breedName -> health by challenge
  */
-export function parseDifficultyHealth(sourceRoot: string) {
+export function parseChallengeHealth(sourceRoot: string): Map<string, number[]> {
   const filePath = join(
     sourceRoot,
     "scripts",
@@ -183,7 +211,7 @@ export function parseDifficultyHealth(sourceRoot: string) {
   }
 
   const healthBlock = healthMatch[1];
-  const healthMap = new Map();
+  const healthMap = new Map<string, number[]>();
 
   // Match entries: breed_name = _helper(value) or breed_name = { ... }
   const entryRe =
@@ -201,24 +229,185 @@ export function parseDifficultyHealth(sourceRoot: string) {
         console.warn(`Warning: unknown health helper ${helperName} for ${breedName}`);
         continue;
       }
-      healthMap.set(
-        breedName,
-        multipliers.map((m: number) => Math.round(baseHealth * m)),
-      );
+      healthMap.set(breedName, multipliers.map((m: number) => Math.round(baseHealth * m)));
     } else {
       // Inline literal array: { 850, 1000, 1250, ... }
       const arrayStr = match[4];
       const numbers = arrayStr.match(/-?\d+(?:\.\d+)?/g);
       if (numbers && numbers.length >= 5) {
-        healthMap.set(
-          breedName,
-          numbers.slice(0, 5).map(Number),
-        );
+        healthMap.set(breedName, numbers.map(Number));
       }
     }
   }
 
   return healthMap;
+}
+
+/**
+ * Minion health per named difficulty.
+ *
+ * @param {string} sourceRoot
+ * @returns {Map<string, number[]>} breedName -> [uprising, malice, heresy, damnation, auric]
+ */
+export function parseDifficultyHealth(sourceRoot: string): Map<string, number[]> {
+  const healthMap = new Map<string, number[]>();
+  for (const [breedName, steps] of parseChallengeHealth(sourceRoot)) {
+    healthMap.set(breedName, selectByChallenge(steps));
+  }
+  return healthMap;
+}
+
+// -- Havoc --------------------------------------------------------------------
+
+export interface HavocRankSettings {
+  rank: number;
+  /** Challenge level the rank runs at; selects the base health step. */
+  challenge: number;
+  /** Breed tag -> additive max-health modifier at this rank. */
+  tag_health_modifiers: Record<string, number>;
+}
+
+function readSourceFile(sourceRoot: string, ...parts: string[]): string {
+  return readFileSync(join(sourceRoot, "scripts", ...parts), "utf8");
+}
+
+/** Parses the Lua table literal whose opening brace follows `anchor`. */
+function parseTableAfter(luaSource: string, anchor: RegExp, what: string): LuaValue {
+  const match = anchor.exec(luaSource);
+  if (!match) throw new Error(`Could not find ${what}`);
+  const open = luaSource.indexOf("{", match.index);
+  const close = findBalancedBrace(luaSource, open);
+  if (close === -1) throw new Error(`Unbalanced table: ${what}`);
+  return parseLuaTable(luaSource.slice(open, close + 1));
+}
+
+/**
+ * Challenge level for a Havoc rank, from the if/elseif chain in
+ * Havoc.generate_havoc_data (havoc.lua) that sets `difficulty.challenge`.
+ */
+export function parseHavocChallenge(havocLua: string, rank: number): number {
+  const start = havocLua.indexOf("local difficulty = {}");
+  const end = havocLua.indexOf("local data =", start);
+  if (start === -1 || end === -1) throw new Error("Could not find Havoc difficulty block in havoc.lua");
+  const block = havocLua.slice(start, end);
+
+  const branchRe = /\b(if|elseif|else)\b(.*?)(?:\bthen)?\s*\n\s*difficulty\.challenge\s*=\s*(\d+)/g;
+  let branch;
+  while ((branch = branchRe.exec(block)) !== null) {
+    const matches = branch[1] === "else" || branch[2].split(/\band\b/).every((clause) => {
+      const cmp = clause.match(/havoc_rank\s*(<=|>=|<|>|==)\s*(\d+)/);
+      if (!cmp) throw new Error(`Unsupported Havoc rank condition: ${clause.trim()}`);
+      const bound = Number(cmp[2]);
+      switch (cmp[1]) {
+        case "<=": return rank <= bound;
+        case ">=": return rank >= bound;
+        case "<": return rank < bound;
+        case ">": return rank > bound;
+        default: return rank === bound;
+      }
+    });
+    if (matches) return Number(branch[3]);
+  }
+  throw new Error(`No Havoc challenge branch matches rank ${rank}`);
+}
+
+/**
+ * Modifier levels active at each rank (index 0 = rank 1), from
+ * havoc_modifier_config.lua. Each rank inherits every modifier of the previous
+ * rank it does not set itself, as the file's own carry-forward loop does.
+ */
+export function parseHavocModifierLevels(configLua: string): Record<string, number>[] {
+  const ranks = parseTableAfter(configLua, /local havoc_modifier_config\s*=\s*\{/, "havoc_modifier_config");
+  if (!Array.isArray(ranks)) throw new Error("havoc_modifier_config is not a rank list");
+  const levels: Record<string, number>[] = [];
+  for (const entry of ranks) {
+    levels.push({ ...levels.at(-1), ...(entry as Record<string, number>) });
+  }
+  return levels;
+}
+
+/**
+ * Breed tag -> modifier key pairs summed by
+ * GameModeExtensionHavoc.get_minion_health_modifier
+ * (`local elite = tags.elite` ... `if elite then local x = self:get_modifier_value("modify_elite_health")`).
+ */
+export function parseHavocTagHealthKeys(extensionLua: string): Array<[string, string]> {
+  const start = extensionLua.indexOf("GameModeExtensionHavoc.get_minion_health_modifier = function");
+  if (start === -1) throw new Error("Could not find GameModeExtensionHavoc.get_minion_health_modifier");
+  const body = extensionLua.slice(start, extensionLua.indexOf("\nend\n", start));
+
+  const tagOfVar = new Map<string, string>();
+  for (const m of body.matchAll(/local (\w+) = tags\.(\w+)/g)) tagOfVar.set(m[1], m[2]);
+
+  const pairs: Array<[string, string]> = [];
+  for (const m of body.matchAll(/if (\w+) then\s*local \w+ = self:get_modifier_value\("(\w+)"\)/g)) {
+    const tag = tagOfVar.get(m[1]);
+    if (!tag) throw new Error(`Havoc health modifier guard ${m[1]} is not a breed tag`);
+    pairs.push([tag, m[2]]);
+  }
+  if (pairs.length === 0) throw new Error("No Havoc tag health modifiers found");
+  return pairs;
+}
+
+/**
+ * Challenge and per-tag minion health modifiers for a Havoc rank.
+ *
+ * Sources: rank -> challenge from Havoc.generate_havoc_data (havoc.lua),
+ * rank -> modifier levels from havoc_modifier_config.lua, level -> values from
+ * HavocSettings.modifier_templates (havoc_settings.lua), tag -> value from
+ * GameModeExtensionHavoc.get_minion_health_modifier. The first two are the
+ * client's dev mirror of what live servers receive from the backend.
+ */
+export function parseHavocRankSettings(sourceRoot: string, rank: number): HavocRankSettings {
+  const challenge = parseHavocChallenge(readSourceFile(sourceRoot, "utilities", "havoc.lua"), rank);
+
+  const levels = parseHavocModifierLevels(
+    readSourceFile(sourceRoot, "settings", "havoc", "havoc_modifier_config.lua"),
+  )[rank - 1];
+  if (!levels) throw new Error(`havoc_modifier_config has no rank ${rank}`);
+
+  const templates = parseTableAfter(
+    readSourceFile(sourceRoot, "settings", "havoc_settings.lua"),
+    /\bmodifier_templates\s*=\s*\{/,
+    "HavocSettings.modifier_templates",
+  ) as Record<string, LuaValue[]>;
+
+  // GameModeExtensionHavoc._initialize_modifiers: every key of each active
+  // modifier's level template becomes a modifier value.
+  const values: Record<string, number> = {};
+  for (const [name, level] of Object.entries(levels)) {
+    const template = templates[name]?.[level - 1];
+    if (!template || typeof template !== "object") continue;
+    for (const [key, value] of Object.entries(template)) {
+      if (typeof value === "number") values[key] = value;
+    }
+  }
+
+  const tagHealthModifiers: Record<string, number> = {};
+  for (const [tag, key] of parseHavocTagHealthKeys(
+    readSourceFile(sourceRoot, "managers", "game_mode", "game_mode_extensions", "game_mode_extension_havoc.lua"),
+  )) {
+    tagHealthModifiers[tag] = (tagHealthModifiers[tag] ?? 0) + (values[key] ?? 0);
+  }
+
+  return { rank, challenge, tag_health_modifiers: tagHealthModifiers };
+}
+
+/**
+ * Minion max health at a Havoc rank: base health at the rank's challenge
+ * (`health[math.min(#health, challenge)]`) times `1 + sum of tag modifiers`
+ * (minion_spawn_manager.lua optional_health_modifier, applied in
+ * minion_unit_template.lua).
+ */
+export function havocMinionHealth(
+  challengeHealth: number[],
+  tags: string[],
+  havoc: HavocRankSettings,
+): number {
+  const base = challengeHealth[Math.min(challengeHealth.length, havoc.challenge) - 1];
+  const modifier = tags.reduce((sum, tag) => sum + (havoc.tag_health_modifiers[tag] ?? 0), 0);
+  // toFixed strips float noise such as 375 * 1.3 = 487.50000000000006.
+  return Number((base * (1 + modifier)).toFixed(6));
 }
 
 /**
@@ -297,10 +486,7 @@ export function parseHitMassBlock(block: string) {
     const arrayBody = match[2];
     const numbers = arrayBody.match(/-?\d+(?:\.\d+)?/g);
     if (numbers && numbers.length >= 5) {
-      const allValues = numbers.map(Number);
-      // Map challenge levels (1-based Lua) to 0-based JS indices
-      const mapped = CHALLENGE_LEVELS.map((idx) => allValues[idx]);
-      hitMassMap.set(breedName, mapped);
+      hitMassMap.set(breedName, selectByChallenge(numbers.map(Number)));
     }
   }
 

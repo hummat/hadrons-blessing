@@ -1,0 +1,1044 @@
+{
+  "schema_version": 1,
+  "generated_by": "npm run scoring:calibrate (src/cli/calibrate-scoring.ts)",
+  "corpus": {
+    "directory": "data/builds",
+    "size": 58,
+    "source_snapshot_id": "darktide-source.e46b892",
+    "fingerprint": "sha256:60fed588b3819a744e3e7c6773ece1975657cd06c1d2e79d3e32f533164cb307",
+    "builds": [
+      "01-veteran-havoc40-2026",
+      "02-veteran-meta-plasma",
+      "03-veteran-sharpshooter-2026",
+      "04-veteran-stealth-shotgun",
+      "05-zealot-meta-havoc40",
+      "06-zealot-death-cultist",
+      "07-zealot-hammer-flamer",
+      "08-zealot-chorus-swiss-knife",
+      "09-psyker-2026",
+      "10-psyker-electrokinetic-staff",
+      "11-psyker-karen-mode",
+      "12-psyker-trauma-voidblast",
+      "13-ogryn-bonktide",
+      "14-ogryn-melee-meta",
+      "15-ogryn-shield-tank",
+      "16-ogryn-heavy-gunlugger",
+      "17-arbites-busted",
+      "18-arbites-hyper-carry-dog",
+      "19-arbites-arbitrator-meta",
+      "20-arbites-immortal-provost",
+      "21-hivescum-scumlinger",
+      "22-hivescum-rampage",
+      "23-hivescum-melee",
+      "24-hivescum-stim-melee",
+      "25-zealot-sister-of-battle",
+      "26-zealot-go-go-gadget",
+      "27-zealot-ultimate-support",
+      "28-veteran-squad-leader",
+      "29-veteran-invincible-vet",
+      "30-veteran-expedition-smoke-stealth",
+      "31-psyker-rats-trauma",
+      "32-psyker-electrodominance",
+      "33-psyker-ep-brain-burst-gun",
+      "34-ogryn-speedy-stabby-rippy",
+      "35-ogryn-shovel-ogryn",
+      "36-ogryn-shield-tank-liluns",
+      "37-arbites-nuncio-aquila",
+      "38-arbites-allrounder-cc",
+      "39-arbites-crusher-forceful",
+      "40-hivescum-john-wick",
+      "41-hivescum-doom-slayer",
+      "42-hivescum-reginald-melee",
+      "43-skitarii-voltaic-mauler",
+      "44-skitarii-alpha-primus",
+      "45-skitarii-chudclaw",
+      "46-hivescum-chemist",
+      "47-zealot-holy-gains",
+      "48-psyker-unlimited-power",
+      "49-psyker-novice-all-rounder",
+      "50-psyker-electro-shriek",
+      "51-ogryn-screen-mulch",
+      "52-arbites-op-melee",
+      "53-veteran-deadshot-huntsman",
+      "54-skitarii-ranger",
+      "55-skitarii-armour-slayer",
+      "56-skitarii-anti-tank-ranger",
+      "57-skitarii-minmax-transonics",
+      "58-skitarii-sunfire-fusilier"
+    ]
+  },
+  "dimensions": {
+    "talent_coherence": {
+      "metric": "edges_per_talent",
+      "description": "Talent-talent synergy edges per measurable talent; -0.5 per graph-isolated talent is applied after bucketing.",
+      "target_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "cutoffs": [
+        1.5,
+        1.85,
+        2.1,
+        2.52
+      ],
+      "realised_metric_shares": [
+        0.1897,
+        0.1897,
+        0.2069,
+        0.2069,
+        0.2069
+      ],
+      "realised_score_shares": [
+        0.2069,
+        0.1724,
+        0.2069,
+        0.2069,
+        0.2069
+      ]
+    },
+    "blessing_synergy": {
+      "metric": "edges_per_blessing",
+      "description": "Synergy edges involving a blessing, per blessing; -1 per blessing in no edge is applied after bucketing.",
+      "target_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "cutoffs": [
+        6.4,
+        7.5,
+        9.4,
+        12
+      ],
+      "realised_metric_shares": [
+        0.1897,
+        0.1724,
+        0.2241,
+        0.2069,
+        0.2069
+      ],
+      "realised_score_shares": [
+        0.2931,
+        0.1897,
+        0.1379,
+        0.2241,
+        0.1552
+      ]
+    },
+    "role_coverage": {
+      "metric": "active_families",
+      "description": "Stat families (of 11) the build touches; -1 per coverage gap and -1 for slot ratio < 0.3 are applied after bucketing.",
+      "target_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "cutoffs": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "realised_metric_shares": [
+        0.0517,
+        0.2241,
+        0.2586,
+        0.2586,
+        0.2069
+      ],
+      "realised_score_shares": [
+        0.069,
+        0.2241,
+        0.2586,
+        0.2586,
+        0.1897
+      ]
+    },
+    "breakpoint_relevance": {
+      "metric": "weighted_breakpoint_share",
+      "description": "Weighted share of the curated damage checklist met (high 3, medium 2, low 1).",
+      "target_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "cutoffs": [
+        0.23,
+        0.5,
+        0.6,
+        0.9
+      ],
+      "realised_metric_shares": [
+        0.1897,
+        0.1897,
+        0.1897,
+        0.2069,
+        0.2241
+      ],
+      "realised_score_shares": [
+        0.1897,
+        0.1897,
+        0.1897,
+        0.2069,
+        0.2241
+      ]
+    },
+    "difficulty_scaling": {
+      "metric": "hold_ratio",
+      "description": "(high-priority breakpoints met at Damnation + met at Havoc 40) / (2 x high-priority entries).",
+      "target_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "cutoffs": [
+        0.1,
+        0.2,
+        0.4,
+        0.6
+      ],
+      "realised_metric_shares": [
+        0.2069,
+        0.2069,
+        0.1897,
+        0.2069,
+        0.1897
+      ],
+      "realised_score_shares": [
+        0.2069,
+        0.2069,
+        0.1897,
+        0.2069,
+        0.1897
+      ]
+    },
+    "survivability": {
+      "metric": "survivability_index",
+      "description": "0.5 x effective-HP ratio + 0.25 x movement-toughness ratio + 0.25 x recovery ratio vs the class baseline, each capped at 3.",
+      "target_shares": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "cutoffs": [
+        1.445,
+        1.62,
+        1.97,
+        2.13
+      ],
+      "realised_metric_shares": [
+        0.1897,
+        0.1897,
+        0.2069,
+        0.2069,
+        0.2069
+      ],
+      "realised_score_shares": [
+        0.1897,
+        0.1897,
+        0.2069,
+        0.2069,
+        0.2069
+      ]
+    }
+  },
+  "grades": {
+    "eight_dimensions": {
+      "target_shares": {
+        "D": 0.05,
+        "C": 0.2,
+        "B": 0.35,
+        "A": 0.3,
+        "S": 0.1
+      },
+      "cutoffs": {
+        "S": 33,
+        "A": 29,
+        "B": 25,
+        "C": 22
+      },
+      "realised_shares": {
+        "D": 0.069,
+        "C": 0.1897,
+        "B": 0.3103,
+        "A": 0.3276,
+        "S": 0.1034
+      }
+    },
+    "seven_dimensions": {
+      "target_shares": {
+        "D": 0.05,
+        "C": 0.2,
+        "B": 0.35,
+        "A": 0.3,
+        "S": 0.1
+      },
+      "cutoffs": {
+        "S": 30,
+        "A": 26,
+        "B": 22,
+        "C": 19
+      },
+      "realised_shares": {
+        "D": 0.0517,
+        "C": 0.2241,
+        "B": 0.3103,
+        "A": 0.3103,
+        "S": 0.1034
+      }
+    }
+  },
+  "underinvested_families": {
+    "max_count": 1,
+    "max_meta_share": 0.2,
+    "meta_share_at_max_count": {
+      "crit": 0.24,
+      "damage_reduction": 0.1509,
+      "general_offense": 0,
+      "grenade": 0.7241,
+      "melee_offense": 0.1176,
+      "mobility": 0.3243,
+      "ranged_offense": 0.439,
+      "stamina": 0.5476,
+      "toughness": 0,
+      "utility": 0.2143,
+      "warp_resource": 0.1
+    }
+  },
+  "fixed": {
+    "perk_optimality": "Average source tier 4/3/2/1 -> 5/4/3/2. Tiers are discrete source ranks and meta builds roll T4 perks almost without exception, so quantiles would be degenerate.",
+    "curio_efficiency": "Curated optimal/good/avoid ratings plus source tiers (all optimal and avg tier >= 3.5 -> 5; >= 80% desirable and >= 3 -> 4; >= 50% and >= 2.5 -> 3; any avoid -> 1). Discrete curated facts; meta builds take only the top two scores.",
+    "stagger_and_cleave_checklists": "Weighted fraction 0.85/0.65/0.45/0.25. Not composite dimensions, and 3 stagger / 2 cleave entries give too few distinct fractions for quantiles.",
+    "dimension_penalties": "-0.5 per isolated talent, -1 per orphaned blessing, -1 per coverage gap, -1 for slot ratio < 0.3: rule outputs, not cutoffs. Each fires on under half the corpus (see rule_firing_rates), so they are kept.",
+    "survivability_index_weights": "0.5/0.25/0.25 weights and the ratio cap of 3 define the metric, not its cutoffs; quantiles cannot set them. Unvalidated modelling choice.",
+    "dimension_weights": "All dimensions count equally in the composite. Unvalidated modelling choice; nothing in the corpus says how to weight them."
+  },
+  "rule_firing_rates": {
+    "anti_synergy.slot_imbalance": 0,
+    "blessing_synergy.blessing_blessing_bonus (retired)": 0.9828,
+    "blessing_synergy.orphan_penalty": 0.4483,
+    "coverage_gap.crit_chance_source": 0.069,
+    "coverage_gap.survivability": 0,
+    "coverage_gap.warp_charge_producer": 0,
+    "orphans.any": 0.2241,
+    "orphans.resource_consumer_without_producer": 0.0345,
+    "orphans.unresolvable_condition": 0.1897,
+    "role_coverage.gap_penalty": 0.069,
+    "slot_ratio_below_0.3 (role_coverage penalty, analyze-gaps slot_imbalance)": 0,
+    "talent_coherence.concentration_bonus (retired)": 0.8276,
+    "talent_coherence.isolation_penalty": 0.3793,
+    "underinvested_families.calibrated": 0.2069,
+    "underinvested_families.count_le_1 (retired)": 0.8621
+  },
+  "corpus_values": {
+    "01-veteran-havoc40-2026": {
+      "metrics": {
+        "talent_coherence": 1.5294117647058822,
+        "blessing_synergy": 10.75,
+        "role_coverage": 7,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.6910714285714286
+      },
+      "composite_8": 31,
+      "composite_7": 28
+    },
+    "02-veteran-meta-plasma": {
+      "metrics": {
+        "talent_coherence": 1.411764705882353,
+        "blessing_synergy": 10,
+        "role_coverage": 8,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.449092261904762
+      },
+      "composite_8": 29,
+      "composite_7": 27
+    },
+    "03-veteran-sharpshooter-2026": {
+      "metrics": {
+        "talent_coherence": 2.1875,
+        "blessing_synergy": 12.5,
+        "role_coverage": 10,
+        "breakpoint_relevance": 0.59375,
+        "difficulty_scaling": 0.3,
+        "survivability": 1.203407738095238
+      },
+      "composite_8": 30,
+      "composite_7": 29
+    },
+    "04-veteran-stealth-shotgun": {
+      "metrics": {
+        "talent_coherence": 1.9473684210526316,
+        "blessing_synergy": 8.75,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.90625,
+        "difficulty_scaling": 0.6,
+        "survivability": 2.21875
+      },
+      "composite_8": 34,
+      "composite_7": 29
+    },
+    "05-zealot-meta-havoc40": {
+      "metrics": {
+        "talent_coherence": 1.875,
+        "blessing_synergy": 10,
+        "role_coverage": 10,
+        "breakpoint_relevance": 0.90625,
+        "difficulty_scaling": 0.5,
+        "survivability": 2.029333333333333
+      },
+      "composite_8": 33,
+      "composite_7": 29
+    },
+    "06-zealot-death-cultist": {
+      "metrics": {
+        "talent_coherence": 1.6875,
+        "blessing_synergy": 7.75,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.5,
+        "difficulty_scaling": 0.1,
+        "survivability": 2.38808
+      },
+      "composite_8": 27,
+      "composite_7": 22
+    },
+    "07-zealot-hammer-flamer": {
+      "metrics": {
+        "talent_coherence": 1.8235294117647058,
+        "blessing_synergy": 6.25,
+        "role_coverage": 10,
+        "breakpoint_relevance": 0.90625,
+        "difficulty_scaling": 0.6,
+        "survivability": 2.13468
+      },
+      "composite_8": 32,
+      "composite_7": 27
+    },
+    "08-zealot-chorus-swiss-knife": {
+      "metrics": {
+        "talent_coherence": 1.5333333333333334,
+        "blessing_synergy": 8.25,
+        "role_coverage": 10,
+        "breakpoint_relevance": 0,
+        "difficulty_scaling": 0,
+        "survivability": 2.3030285714285714
+      },
+      "composite_8": 25,
+      "composite_7": 20
+    },
+    "09-psyker-2026": {
+      "metrics": {
+        "talent_coherence": 1.1818181818181819,
+        "blessing_synergy": 8.75,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.21875,
+        "difficulty_scaling": 0,
+        "survivability": 2.0944533333333335
+      },
+      "composite_8": 21,
+      "composite_7": 17
+    },
+    "10-psyker-electrokinetic-staff": {
+      "metrics": {
+        "talent_coherence": 0.9090909090909091,
+        "blessing_synergy": 7.25,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.53125,
+        "difficulty_scaling": 0.2,
+        "survivability": 1.9033466666666667
+      },
+      "composite_8": 24,
+      "composite_7": 21
+    },
+    "11-psyker-karen-mode": {
+      "metrics": {
+        "talent_coherence": 1.6923076923076923,
+        "blessing_synergy": 4.5,
+        "role_coverage": 11,
+        "breakpoint_relevance": 0.71875,
+        "difficulty_scaling": 0.3,
+        "survivability": 2.00137
+      },
+      "composite_8": 27,
+      "composite_7": 23
+    },
+    "12-psyker-trauma-voidblast": {
+      "metrics": {
+        "talent_coherence": 0.8571428571428571,
+        "blessing_synergy": 3.75,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.15625,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.3963333333333332
+      },
+      "composite_8": 18,
+      "composite_7": 17
+    },
+    "13-ogryn-bonktide": {
+      "metrics": {
+        "talent_coherence": 2.1666666666666665,
+        "blessing_synergy": 7.25,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.8125,
+        "difficulty_scaling": 0.3,
+        "survivability": 1.560190243902439
+      },
+      "composite_8": 25,
+      "composite_7": 23
+    },
+    "14-ogryn-melee-meta": {
+      "metrics": {
+        "talent_coherence": 1.9166666666666667,
+        "blessing_synergy": 14.333333333333334,
+        "role_coverage": 6,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.605830731707317
+      },
+      "composite_8": 30,
+      "composite_7": 28
+    },
+    "15-ogryn-shield-tank": {
+      "metrics": {
+        "talent_coherence": 2.2857142857142856,
+        "blessing_synergy": 6.75,
+        "role_coverage": 5,
+        "breakpoint_relevance": 0.40625,
+        "difficulty_scaling": 0.3,
+        "survivability": 1.9504931707317072
+      },
+      "composite_8": 24,
+      "composite_7": 21
+    },
+    "16-ogryn-heavy-gunlugger": {
+      "metrics": {
+        "talent_coherence": 2,
+        "blessing_synergy": 13.25,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.25,
+        "difficulty_scaling": 0,
+        "survivability": 1.5181107317073173
+      },
+      "composite_8": 24,
+      "composite_7": 22
+    },
+    "17-arbites-busted": {
+      "metrics": {
+        "talent_coherence": 3.6875,
+        "blessing_synergy": 16,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.59375,
+        "difficulty_scaling": 0.4,
+        "survivability": 1.9419427083333334
+      },
+      "composite_8": 33,
+      "composite_7": 30
+    },
+    "18-arbites-hyper-carry-dog": {
+      "metrics": {
+        "talent_coherence": 3.2941176470588234,
+        "blessing_synergy": 9.25,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.5,
+        "difficulty_scaling": 0.2,
+        "survivability": 1.633140625
+      },
+      "composite_8": 29,
+      "composite_7": 26
+    },
+    "19-arbites-arbitrator-meta": {
+      "metrics": {
+        "talent_coherence": 3.1875,
+        "blessing_synergy": 9,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.75,
+        "difficulty_scaling": 0.4,
+        "survivability": 2.113677083333333
+      },
+      "composite_8": 33,
+      "composite_7": 29
+    },
+    "20-arbites-immortal-provost": {
+      "metrics": {
+        "talent_coherence": 3.6,
+        "blessing_synergy": 14,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.21875,
+        "difficulty_scaling": 0,
+        "survivability": 2.113677083333333
+      },
+      "composite_8": 29,
+      "composite_7": 25
+    },
+    "21-hivescum-scumlinger": {
+      "metrics": {
+        "talent_coherence": 1.9444444444444444,
+        "blessing_synergy": 14.25,
+        "role_coverage": 10,
+        "breakpoint_relevance": 0.03125,
+        "difficulty_scaling": 0,
+        "survivability": 1.4125
+      },
+      "composite_8": 26,
+      "composite_7": 25
+    },
+    "22-hivescum-rampage": {
+      "metrics": {
+        "talent_coherence": 1.3571428571428572,
+        "blessing_synergy": 12,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.21875,
+        "difficulty_scaling": 0,
+        "survivability": 1.4412500000000001
+      },
+      "composite_8": 22,
+      "composite_7": 21
+    },
+    "23-hivescum-melee": {
+      "metrics": {
+        "talent_coherence": 1.5714285714285714,
+        "blessing_synergy": 9.666666666666666,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.21875,
+        "difficulty_scaling": 0,
+        "survivability": 1.3625
+      },
+      "composite_8": 22,
+      "composite_7": 21
+    },
+    "24-hivescum-stim-melee": {
+      "metrics": {
+        "talent_coherence": 2.625,
+        "blessing_synergy": 8.25,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.9375,
+        "difficulty_scaling": 1,
+        "survivability": 1.35
+      },
+      "composite_8": 32,
+      "composite_7": 31
+    },
+    "25-zealot-sister-of-battle": {
+      "metrics": {
+        "talent_coherence": 1.5,
+        "blessing_synergy": 5.25,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.75,
+        "difficulty_scaling": 0.5,
+        "survivability": 2.571542857142857
+      },
+      "composite_8": 27,
+      "composite_7": 22
+    },
+    "26-zealot-go-go-gadget": {
+      "metrics": {
+        "talent_coherence": 2.2941176470588234,
+        "blessing_synergy": 11.25,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.90625,
+        "difficulty_scaling": 0.5,
+        "survivability": 2.33746
+      },
+      "composite_8": 32,
+      "composite_7": 27
+    },
+    "27-zealot-ultimate-support": {
+      "metrics": {
+        "talent_coherence": 1.4,
+        "blessing_synergy": 8.25,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.5,
+        "difficulty_scaling": 0.1,
+        "survivability": 2.510009523809524
+      },
+      "composite_8": 27,
+      "composite_7": 22
+    },
+    "28-veteran-squad-leader": {
+      "metrics": {
+        "talent_coherence": 1.631578947368421,
+        "blessing_synergy": 9.5,
+        "role_coverage": 9,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.6114583333333332
+      },
+      "composite_8": 31,
+      "composite_7": 29
+    },
+    "29-veteran-invincible-vet": {
+      "metrics": {
+        "talent_coherence": 2.1666666666666665,
+        "blessing_synergy": 11.5,
+        "role_coverage": 10,
+        "breakpoint_relevance": 0.65625,
+        "difficulty_scaling": 0.5,
+        "survivability": 2.23925
+      },
+      "composite_8": 35,
+      "composite_7": 30
+    },
+    "30-veteran-expedition-smoke-stealth": {
+      "metrics": {
+        "talent_coherence": 1.6,
+        "blessing_synergy": 9,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.8125,
+        "difficulty_scaling": 0.4,
+        "survivability": 2.1051190476190476
+      },
+      "composite_8": 30,
+      "composite_7": 26
+    },
+    "31-psyker-rats-trauma": {
+      "metrics": {
+        "talent_coherence": 2.5384615384615383,
+        "blessing_synergy": 7.75,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.5,
+        "difficulty_scaling": 0.2,
+        "survivability": 1.99809
+      },
+      "composite_8": 29,
+      "composite_7": 25
+    },
+    "32-psyker-electrodominance": {
+      "metrics": {
+        "talent_coherence": 0.6666666666666666,
+        "blessing_synergy": 3,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.53125,
+        "difficulty_scaling": 0.1,
+        "survivability": 2.117253333333333
+      },
+      "composite_8": 24,
+      "composite_7": 20
+    },
+    "33-psyker-ep-brain-burst-gun": {
+      "metrics": {
+        "talent_coherence": 2.142857142857143,
+        "blessing_synergy": 2.75,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.15625,
+        "difficulty_scaling": 0,
+        "survivability": 2.36592
+      },
+      "composite_8": 24,
+      "composite_7": 19
+    },
+    "34-ogryn-speedy-stabby-rippy": {
+      "metrics": {
+        "talent_coherence": 1.5384615384615385,
+        "blessing_synergy": 9.75,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.40625,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.721821463414634
+      },
+      "composite_8": 26,
+      "composite_7": 23
+    },
+    "35-ogryn-shovel-ogryn": {
+      "metrics": {
+        "talent_coherence": 1.8666666666666667,
+        "blessing_synergy": 9.5,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.1875,
+        "difficulty_scaling": 0,
+        "survivability": 1.726279512195122
+      },
+      "composite_8": 22,
+      "composite_7": 19
+    },
+    "36-ogryn-shield-tank-liluns": {
+      "metrics": {
+        "talent_coherence": 2.1538461538461537,
+        "blessing_synergy": 6.5,
+        "role_coverage": 6,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.798639512195122
+      },
+      "composite_8": 28,
+      "composite_7": 25
+    },
+    "37-arbites-nuncio-aquila": {
+      "metrics": {
+        "talent_coherence": 2,
+        "blessing_synergy": 6.75,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.5,
+        "difficulty_scaling": 0.3,
+        "survivability": 2.1540625
+      },
+      "composite_8": 26,
+      "composite_7": 21
+    },
+    "38-arbites-allrounder-cc": {
+      "metrics": {
+        "talent_coherence": 3,
+        "blessing_synergy": 7,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.3125,
+        "difficulty_scaling": 0.1,
+        "survivability": 2.1054427083333334
+      },
+      "composite_8": 27,
+      "composite_7": 23
+    },
+    "39-arbites-crusher-forceful": {
+      "metrics": {
+        "talent_coherence": 3.2,
+        "blessing_synergy": 12.25,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.59375,
+        "difficulty_scaling": 0.3,
+        "survivability": 2.113677083333333
+      },
+      "composite_8": 31,
+      "composite_7": 27
+    },
+    "40-hivescum-john-wick": {
+      "metrics": {
+        "talent_coherence": 1.4444444444444444,
+        "blessing_synergy": 9.5,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.5625,
+        "difficulty_scaling": 0.2,
+        "survivability": 1.46875
+      },
+      "composite_8": 26,
+      "composite_7": 24
+    },
+    "41-hivescum-doom-slayer": {
+      "metrics": {
+        "talent_coherence": 0.9375,
+        "blessing_synergy": 6.25,
+        "role_coverage": 10,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.3062500000000001
+      },
+      "composite_8": 27,
+      "composite_7": 26
+    },
+    "42-hivescum-reginald-melee": {
+      "metrics": {
+        "talent_coherence": 1.3571428571428572,
+        "blessing_synergy": 7,
+        "role_coverage": 10,
+        "breakpoint_relevance": 0.40625,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.1875
+      },
+      "composite_8": 22,
+      "composite_7": 21
+    },
+    "43-skitarii-voltaic-mauler": {
+      "metrics": {
+        "talent_coherence": 1.8666666666666667,
+        "blessing_synergy": 11,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.25,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.80945
+      },
+      "composite_8": 26,
+      "composite_7": 23
+    },
+    "44-skitarii-alpha-primus": {
+      "metrics": {
+        "talent_coherence": 1.875,
+        "blessing_synergy": 12.5,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.25,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.551725
+      },
+      "composite_8": 26,
+      "composite_7": 24
+    },
+    "45-skitarii-chudclaw": {
+      "metrics": {
+        "talent_coherence": 2.5,
+        "blessing_synergy": 9.25,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.3125,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.80945
+      },
+      "composite_8": 25,
+      "composite_7": 22
+    },
+    "46-hivescum-chemist": {
+      "metrics": {
+        "talent_coherence": 1.3571428571428572,
+        "blessing_synergy": 4.5,
+        "role_coverage": 10,
+        "breakpoint_relevance": 0.40625,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.1875
+      },
+      "composite_8": 21,
+      "composite_7": 20
+    },
+    "47-zealot-holy-gains": {
+      "metrics": {
+        "talent_coherence": 1.894736842105263,
+        "blessing_synergy": 7.75,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.65625,
+        "difficulty_scaling": 0.4,
+        "survivability": 2.13444
+      },
+      "composite_8": 30,
+      "composite_7": 25
+    },
+    "48-psyker-unlimited-power": {
+      "metrics": {
+        "talent_coherence": 2.388888888888889,
+        "blessing_synergy": 3.75,
+        "role_coverage": 10,
+        "breakpoint_relevance": 0.84375,
+        "difficulty_scaling": 0.5,
+        "survivability": 2.24784
+      },
+      "composite_8": 32,
+      "composite_7": 27
+    },
+    "49-psyker-novice-all-rounder": {
+      "metrics": {
+        "talent_coherence": 2.066666666666667,
+        "blessing_synergy": 6.75,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0,
+        "difficulty_scaling": 0,
+        "survivability": 1.7917766666666666
+      },
+      "composite_8": 22,
+      "composite_7": 19
+    },
+    "50-psyker-electro-shriek": {
+      "metrics": {
+        "talent_coherence": 2.25,
+        "blessing_synergy": 6.5,
+        "role_coverage": 11,
+        "breakpoint_relevance": 0.84375,
+        "difficulty_scaling": 0.5,
+        "survivability": 2.0925133333333332
+      },
+      "composite_8": 31,
+      "composite_7": 27
+    },
+    "51-ogryn-screen-mulch": {
+      "metrics": {
+        "talent_coherence": 1.5294117647058822,
+        "blessing_synergy": 7.25,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.25,
+        "difficulty_scaling": 0,
+        "survivability": 1.4119595121951218
+      },
+      "composite_8": 19,
+      "composite_7": 18
+    },
+    "52-arbites-op-melee": {
+      "metrics": {
+        "talent_coherence": 3,
+        "blessing_synergy": 9.25,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.75,
+        "difficulty_scaling": 0.5,
+        "survivability": 2.113677083333333
+      },
+      "composite_8": 34,
+      "composite_7": 30
+    },
+    "53-veteran-deadshot-huntsman": {
+      "metrics": {
+        "talent_coherence": 2.9047619047619047,
+        "blessing_synergy": 9.75,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.90625,
+        "difficulty_scaling": 0.9,
+        "survivability": 1.392261904761905
+      },
+      "composite_8": 32,
+      "composite_7": 31
+    },
+    "54-skitarii-ranger": {
+      "metrics": {
+        "talent_coherence": 2.2222222222222223,
+        "blessing_synergy": 5.75,
+        "role_coverage": 7,
+        "breakpoint_relevance": 0.375,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.8657000000000004
+      },
+      "composite_8": 24,
+      "composite_7": 21
+    },
+    "55-skitarii-armour-slayer": {
+      "metrics": {
+        "talent_coherence": 2.5384615384615383,
+        "blessing_synergy": 5.75,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.8125,
+        "difficulty_scaling": 0.5,
+        "survivability": 1.5435625
+      },
+      "composite_8": 28,
+      "composite_7": 26
+    },
+    "56-skitarii-anti-tank-ranger": {
+      "metrics": {
+        "talent_coherence": 2.375,
+        "blessing_synergy": 13,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.6875,
+        "difficulty_scaling": 0.3,
+        "survivability": 1.6117249999999999
+      },
+      "composite_8": 30,
+      "composite_7": 28
+    },
+    "57-skitarii-minmax-transonics": {
+      "metrics": {
+        "talent_coherence": 2.6875,
+        "blessing_synergy": 13.25,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.15625,
+        "difficulty_scaling": 0,
+        "survivability": 1.570475
+      },
+      "composite_8": 25,
+      "composite_7": 23
+    },
+    "58-skitarii-sunfire-fusilier": {
+      "metrics": {
+        "talent_coherence": 1.8666666666666667,
+        "blessing_synergy": 17.75,
+        "role_coverage": 8,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.5947874999999998
+      },
+      "composite_8": 32,
+      "composite_7": 30
+    }
+  }
+}

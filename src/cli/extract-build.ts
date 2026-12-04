@@ -24,6 +24,7 @@
 import { chromium, type Page } from "playwright";
 import { canonicalizeScrapedBuild } from "../lib/build-canonicalize.js";
 import { extractDescriptionSelections } from "../lib/build-classification.js";
+import { isKeystoneSlug } from "../lib/tree-keystones.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyRecord = Record<string, any>;
@@ -47,30 +48,10 @@ function slugToName(slug: string) {
     .join(" ");
 }
 
-// Known passive keystones by GL slug. On GL, keystones use circular_frame
-// (same as regular talents), so we need explicit identification to promote them.
-// Source: decompiled talent_settings_*.lua + meta-builds-research.md
-const KEYSTONES = new Set([
-  // Veteran (internal: Sniper's Focus, Weapon Switch, Focus Target)
-  "marksmans-focus", "weapons-specialist", "focus-target",
-  // Zealot (internal: Fanatic Rage, Quickness, Martyrdom)
-  "blazing-piety", "inexorable-judgement", "martyrdom",
-  // Psyker
-  "warp-siphon", "empowered-psionics", "disrupt-destiny",
-  // Ogryn
-  "heavy-hitter", "feel-no-pain", "burst-limiter-override",
-  // Arbites (Adamant)
-  "forceful", "execution-order", "terminus-warrant",
-  "go-get-em", "lone-wolf", "unleashed-brutality",
-  // Hive Scum (Broker)
-  "adrenaline-frenzy", "chemical-dependency", "vultures-mark",
-  // Skitarii (Cryptic)
-  "power-overload", "redline-capacitors", "flensing-protocols",
-]);
-
 // Frame shape → talent tier.
 // hex_frame = ability section (combat ability + modifiers), NOT passive keystones.
-// Actual keystones use circular_frame and are promoted via the KEYSTONES set.
+// GL draws keystones with circular_frame like regular talents, so a circular node is
+// promoted to "keystone" when the class talent tree marks it as one.
 function frameTier(href: string) {
   if (href.includes("hex_frame")) return "ability";
   if (href.includes("square_frame")) return "notable";
@@ -79,10 +60,10 @@ function frameTier(href: string) {
   return "unknown";
 }
 
-function postProcessTalentNodes(nodes: AnyRecord[]) {
+function postProcessTalentNodes(nodes: AnyRecord[], className: string) {
   return nodes.map((talent) => {
     const baseTier = frameTier(talent.frame ?? "");
-    const tier = baseTier === "talent" && KEYSTONES.has(talent.slug) ? "keystone" : baseTier;
+    const tier = baseTier === "talent" && isKeystoneSlug(className, talent.slug) ? "keystone" : baseTier;
     return {
       ...talent,
       name: slugToName(talent.slug),
@@ -205,8 +186,8 @@ async function scrapeLoadedPage(page: Page, url: string) {
   if (rawBuild.error) return rawBuild;
   rawBuild.url = url;
   rawBuild.class = normalizeScrapedClass(rawBuild.class);
-  rawBuild.talents.active = postProcessTalentNodes(rawBuild.talents.active);
-  rawBuild.talents.inactive = postProcessTalentNodes(rawBuild.talents.inactive);
+  rawBuild.talents.active = postProcessTalentNodes(rawBuild.talents.active, rawBuild.class);
+  rawBuild.talents.inactive = postProcessTalentNodes(rawBuild.talents.inactive, rawBuild.class);
   return rawBuild;
 }
 

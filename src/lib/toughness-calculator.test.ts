@@ -405,6 +405,7 @@ describe("collectDefensiveSources (mock build)", () => {
           {
             canonical_entity_id: "shared.gadget_trait.test_toughness_bonus",
             resolution_status: "resolved",
+            value: { min: 0.02, max: 0.05, unit: "percent" },
           },
         ],
       },
@@ -456,7 +457,7 @@ describe("collectDefensiveSources (mock build)", () => {
         id: "shared.gadget_trait.test_toughness_bonus",
         kind: "gadget_trait",
         domain: "shared",
-        internal_name: "test_toughness_bonus",
+        internal_name: "gadget_toughness_increase",
         calc: {
           effects: [
             {
@@ -539,6 +540,68 @@ describe("collectDefensiveSources (mock build)", () => {
   });
 });
 
+// ---------- curio traits sized by their row value ----------
+describe("curio traits (sized from the build row's value)", () => {
+  type Effect = { stat: string; magnitude: number | null; magnitude_min?: number; magnitude_max?: number; type: string };
+  const trait = (internalName: string, effects: Effect[]): [string, { id: string; kind: string; domain: string; internal_name: string; calc: { effects: Effect[] } }] => [
+    `shared.gadget_trait.${internalName}`,
+    { id: `shared.gadget_trait.${internalName}`, kind: "gadget_trait", domain: "shared", internal_name: internalName, calc: { effects } },
+  ];
+  // calc as the entity shards carry it: template defaults, null for the rolled main stat.
+  const index = {
+    entities: new Map([
+      trait("gadget_innate_toughness_increase", [{ stat: "toughness_bonus", magnitude: null, magnitude_min: 0.05, magnitude_max: 0.2, type: "lerped_stat_buff" }]),
+      trait("gadget_toughness_increase", [{ stat: "toughness_bonus", magnitude: 0.05, type: "stat_buff" }]),
+      trait("gadget_damage_reduction_vs_gunners", [
+        { stat: "damage_taken_by_cultist_gunner_multiplier", magnitude: 0.8, type: "stat_buff" },
+        { stat: "damage_taken_by_renegade_gunner_multiplier", magnitude: 0.8, type: "stat_buff" },
+        { stat: "damage_taken_by_chaos_ogryn_gunner_multiplier", magnitude: 0.8, type: "stat_buff" },
+      ]),
+    ]),
+    edges: [],
+  };
+  type Row = { canonical_entity_id: string; resolution_status: string; value?: { min: number; max: number; unit: string } };
+  const row = (internalName: string, max: number | null): Row => ({
+    canonical_entity_id: `shared.gadget_trait.${internalName}`,
+    resolution_status: "resolved",
+    ...(max == null ? {} : { value: { min: 0, max, unit: "percent" } }),
+  });
+  const zealot = (perks: Row[]) => ({
+    class: { canonical_entity_id: "shared.class.zealot", resolution_status: "resolved" },
+    talents: [],
+    weapons: [],
+    curios: [{ perks }],
+  });
+
+  it("adds two +13-17% Toughness main stats and a +2-5% Toughness perk at their maxima", () => {
+    const result = computeSurvivability(zealot([
+      row("gadget_innate_toughness_increase", 0.17),
+      row("gadget_innate_toughness_increase", 0.17),
+      row("gadget_toughness_increase", 0.05),
+    ]), index);
+    // toughness_bonus is additive (buff_settings.lua:997): (125 + 0) * (1 + 0.17 + 0.17 + 0.05)
+    // (player_unit_toughness_extension.lua:73-74).
+    approx(result.max_toughness, 173.75);
+  });
+
+  it("sizes a row without a value at the top of its source range", () => {
+    const result = collectDefensiveSources(zealot([row("gadget_innate_toughness_increase", null)]), index);
+    approx(result.toughness_bonus, 0.2);
+  });
+
+  it("multiplies stacked gunner resists per breed", () => {
+    const result = computeSurvivability(zealot([
+      row("gadget_damage_reduction_vs_gunners", 0.2),
+      row("gadget_damage_reduction_vs_gunners", 0.2),
+      row("gadget_damage_reduction_vs_gunners", 0.15),
+    ]), index);
+    // multiplicative_multiplier (buff_settings.lua:1042; buff.lua:718-719): 0.8 * 0.8 * 0.85.
+    approx(result.enemy_damage_taken_multipliers.renegade_gunner, 0.544);
+    approx(result.enemy_damage_taken_multipliers.chaos_ogryn_gunner, 0.544);
+    assert.equal(result.total_dr, 0);
+  });
+});
+
 // ---------- computeSurvivability (mock) ----------
 describe("computeSurvivability (mock build)", () => {
   const mockBuild = {
@@ -598,8 +661,8 @@ describe("computeSurvivability (mock build)", () => {
     const uprising = computeSurvivability(mockBuild, mockIndex, { difficulty: "uprising" });
     const damnation = computeSurvivability(mockBuild, mockIndex, { difficulty: "damnation" });
 
-    // Uprising = 4 wounds, damnation = 2 wounds for zealot
-    assert.equal(uprising.base.wounds, 4);
+    // archetype_wounds is challenge-indexed: uprising (challenge 2) = 3, damnation (challenge 5) = 2 for zealot
+    assert.equal(uprising.base.wounds, 3);
     assert.equal(damnation.base.wounds, 2);
     assert.ok(uprising.health_pool > damnation.health_pool, "uprising should have more health pool");
   });

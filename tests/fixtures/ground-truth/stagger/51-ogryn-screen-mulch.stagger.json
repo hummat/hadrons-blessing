@@ -7,6 +7,7 @@
         {
           "type": "heavy_attack",
           "profileId": "ogryn_club_heavy_tank",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -5434,6 +5435,7 @@
         {
           "type": "heavy_attack",
           "profileId": "ogryn_club_heavy_smiter",
+          "activation": "base",
           "stagger_category": "uppercut",
           "breeds": [
             {
@@ -10861,6 +10863,7 @@
         {
           "type": "light_attack",
           "profileId": "ogryn_club_light_tank",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -16288,6 +16291,7 @@
         {
           "type": "light_attack",
           "profileId": "ogryn_club_light_smiter_alt",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -21715,6 +21719,7 @@
         {
           "type": "light_attack",
           "profileId": "ogryn_club_light_linesman",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -27142,6 +27147,7 @@
         {
           "type": "weapon_special",
           "profileId": "ogryn_club_special",
+          "activation": "base",
           "stagger_category": "explosion",
           "breeds": [
             {
@@ -32569,6 +32575,7 @@
         {
           "type": "push_followup",
           "profileId": "ogryn_club_light_smiter_alt",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -37996,7 +38003,15 @@
         {
           "type": "push",
           "profileId": "ogryn_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "inner",
+            "radius": 2.5,
+            "inner_angle": 0.7853981633974483,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -43423,7 +43438,15 @@
         {
           "type": "push",
           "profileId": "default_push",
+          "activation": "base",
           "stagger_category": "melee",
+          "aoe": {
+            "kind": "push",
+            "zone": "outer",
+            "radius": 2.5,
+            "inner_angle": 0.7853981633974483,
+            "outer_angle": 3.141592653589793
+          },
           "breeds": [
             {
               "breed_id": "chaos_armored_hound",
@@ -48856,6 +48879,7 @@
         {
           "type": "shoot_hip",
           "profileId": "default_ogryn_heavystubber_assault_snp_m3",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -54283,6 +54307,7 @@
         {
           "type": "shoot_zoomed",
           "profileId": "default_ogryn_heavystubber_assault_snp_m3",
+          "activation": "base",
           "stagger_category": "ranged",
           "breeds": [
             {
@@ -59710,6 +59735,7 @@
         {
           "type": "light_attack",
           "profileId": "light_ogryn_shotgun_tank",
+          "activation": "base",
           "stagger_category": "melee",
           "breeds": [
             {
@@ -65145,6 +65171,6 @@
       "explosion",
       "ranged"
     ],
-    "timestamp": "2026-12-03T22:28:21.266Z"
+    "timestamp": "2026-12-04T12:47:24.904Z"
   }
 }

@@ -1,14 +1,21 @@
 /**
  * Breakpoint checklist scoring -- evaluates a build's weapons against
- * community-standard breakpoint targets (one-shot Rager head, two-hit
- * Crusher, etc.) and scores difficulty scaling resilience.
+ * curated breakpoint targets (two-hit Rager head, one-shot Gunner head,
+ * etc.) and scores difficulty scaling resilience.
  *
- * Data lives in data/ground-truth/breakpoint-checklist.json.
+ * The checklist is curated opinion, not game data: it lives in
+ * data/curated-breakpoint-checklist.json and every entry cites its evidence.
+ * Enemy HP and armour come from the generated breed data.
  * Matrix shape from computeBreakpoints() in damage-calculator.
  */
 
 import { readFileSync } from "node:fs";
-import { BREAKPOINT_CHECKLIST_PATH } from "./paths.js";
+import { join } from "node:path";
+import { BREAKPOINT_CHECKLIST_PATH, GENERATED_ROOT } from "./paths.js";
+import { HAVOC_DIFFICULTY, HAVOC_RANK } from "./havoc-difficulty.js";
+import { baseActionCategory } from "./action-category.js";
+import { activationCounts, type ActivationKind, type ChecklistTarget } from "./activation-kind.js";
+import { loadScoringCalibration, scoreFromCutoffs } from "./scoring-calibration.js";
 
 // -- Types --------------------------------------------------------------------
 
@@ -25,6 +32,8 @@ interface ChecklistEntry {
   action_category?: string;
   composition?: string;
   min_killed?: number;
+  rationale: string;
+  sources: string[];
 }
 
 interface ChecklistData {
@@ -45,6 +54,8 @@ interface ScenarioData {
 
 interface ActionResult {
   type: string;
+  /** How the hit is reached (activation-kind.ts); absent means base. */
+  activation?: ActivationKind;
   scenarios?: Record<string, ScenarioData>;
   breeds?: StaggerBreedResult[];
   compositions?: Record<string, CleaveCompositionResult>;
@@ -54,7 +65,7 @@ interface WeaponResult {
   actions: ActionResult[];
 }
 
-interface BreakpointMatrix {
+export interface BreakpointMatrix {
   weapons: WeaponResult[];
   metadata?: { scenarios: string[] };
 }
@@ -76,13 +87,14 @@ export interface ScoreResult {
 interface DifficultyEntry {
   label: string;
   damnation_htk: number | null;
-  auric_htk: number | null;
+  havoc_htk: number | null;
   damnation_met: boolean;
-  auric_met: boolean;
+  havoc_met: boolean;
 }
 
 interface DifficultyBreakdown {
-  auric_met: number;
+  havoc_rank: number;
+  havoc_met: number;
   damnation_met: number;
   total: number;
   per_entry: DifficultyEntry[];
@@ -117,6 +129,7 @@ interface CleaveBreakdownEntry {
 // -- Data Loading -------------------------------------------------------------
 
 let _checklist: ChecklistData | null = null;
+let _hordeBreeds: Set<string> | null = null;
 
 function loadChecklist(): ChecklistData {
   if (!_checklist) {
@@ -125,33 +138,31 @@ function loadChecklist(): ChecklistData {
   return _checklist;
 }
 
-/**
- * Action type categories -- mirrors ACTION_CATEGORY from damage-calculator.
- * Duplicated (not imported) to keep breakpoint-checklist self-contained and
- * avoid circular dependency with damage-calculator.
- */
-const ACTION_CATEGORY: Record<string, string> = {
-  light_attack: "light",
-  action_swing: "light",
-  action_swing_right: "light",
-  action_swing_up: "light",
-  push_followup: "light",
-  heavy_attack: "heavy",
-  shoot_hip: "light",
-  shoot_zoomed: "light",
-  shoot_charged: "heavy",
-  weapon_special: "special",
-  push: "push",
-  action_overheat_explode: "special",
-};
-
-function matchesActionCategory(actionType: string, expectedCategory: string): boolean {
-  return ACTION_CATEGORY[actionType] === expectedCategory;
+/** Breeds tagged `horde` or `roamer` in the generated breed data (breed `tags`). */
+function isHordeBreed(breedId: string): boolean {
+  if (!_hordeBreeds) {
+    const data = JSON.parse(readFileSync(join(GENERATED_ROOT, "breed-data.json"), "utf-8")) as { breeds: Array<{ id: string; tags?: string[] }> };
+    _hordeBreeds = new Set(data.breeds.filter((b) => b.tags?.some((t) => t === "horde" || t === "roamer")).map((b) => b.id));
+  }
+  return _hordeBreeds.has(breedId);
 }
 
 /**
+ * Cleave entries name the attack they test (`light`, `heavy`); a mode
+ * variant such as `heavy_attack:special_active_explosion` is still that
+ * attack, and its activation kind decides whether it may count.
+ */
+function matchesActionCategory(actionType: string, expectedCategory: string): boolean {
+  return baseActionCategory(actionType) === expectedCategory;
+}
+
+/** Cleave entries test a horde composition. */
+const CLEAVE_TARGET: ChecklistTarget = { check: "cleave", horde: true };
+
+/**
  * For a given weapon's actions at a specific scenario and difficulty,
- * find the best (lowest) hitsToKill across all actions for a breed+hitZone.
+ * find the best (lowest) hitsToKill across the actions whose activation
+ * kind may answer the entry (activationCounts).
  */
 function bestHitsToKill(
   actions: ActionResult[],
@@ -161,15 +172,18 @@ function bestHitsToKill(
   hitZone: string,
 ): number {
   let best = Infinity;
+  const target: ChecklistTarget = { check: "damage", horde: isHordeBreed(breedId), hitZone };
 
   for (const action of actions) {
+    if (!activationCounts(action.activation, target)) continue;
     const scenarioData = action.scenarios?.[scenario];
     if (!scenarioData) continue;
 
     for (const entry of scenarioData.breeds) {
       if (entry.breed_id !== breedId) continue;
       if (entry.difficulty !== difficulty) continue;
-      if (entry.hitZone !== hitZone) continue;
+      // Explosions and chain lightning land on center_mass, which answers body checks.
+      if (entry.hitZone !== hitZone && !(hitZone === "torso" && entry.hitZone === "center_mass")) continue;
       if (Number.isFinite(entry.hitsToKill) && entry.hitsToKill !== null && entry.hitsToKill < best) {
         best = entry.hitsToKill;
       }
@@ -180,11 +194,10 @@ function bestHitsToKill(
 }
 
 /**
- * Score how many checklist breakpoints the build's weapons can hit.
- *
- * Only considers damage entries (entries without a `type` field).
+ * Weighted share of the damage checklist (entries without a `type` field) the build's
+ * weapons meet. Null when the matrix has no weapons.
  */
-export function scoreBreakpointRelevance(matrix: BreakpointMatrix): ScoreResult | null {
+export function measureBreakpointRelevance(matrix: BreakpointMatrix) {
   if (!matrix || !matrix.weapons || matrix.weapons.length === 0) {
     return null;
   }
@@ -228,18 +241,23 @@ export function scoreBreakpointRelevance(matrix: BreakpointMatrix): ScoreResult 
     });
   }
 
-  // Map weighted fraction to 1-5
   const ratio = weightedTotal > 0 ? weightedHits / weightedTotal : 0;
-  let score: number;
-  if (ratio >= 0.85) score = 5;
-  else if (ratio >= 0.65) score = 4;
-  else if (ratio >= 0.45) score = 3;
-  else if (ratio >= 0.25) score = 2;
-  else score = 1;
+  return { ratio, weightedHits, weightedTotal, breakdown, entryCount: damageEntries.length };
+}
+
+/**
+ * Score how many checklist breakpoints the build's weapons can hit: the weighted share
+ * met, bucketed by the calibrated cutoffs.
+ */
+export function scoreBreakpointRelevance(matrix: BreakpointMatrix): ScoreResult | null {
+  const m = measureBreakpointRelevance(matrix);
+  if (m == null) return null;
+  const { breakdown, weightedHits, weightedTotal } = m;
+  const score = scoreFromCutoffs(m.ratio, loadScoringCalibration().dimensions.breakpoint_relevance.cutoffs);
 
   const metCount = breakdown.filter(b => b.met).length;
   const explanations: string[] = [];
-  explanations.push(`${metCount}/${damageEntries.length} breakpoints met (weighted ${weightedHits}/${weightedTotal})`);
+  explanations.push(`${metCount}/${m.entryCount} breakpoints met (weighted ${weightedHits}/${weightedTotal})`);
 
   const missedHigh = breakdown.filter(b => !b.met && b.weight === "high");
   if (missedHigh.length > 0) {
@@ -250,34 +268,27 @@ export function scoreBreakpointRelevance(matrix: BreakpointMatrix): ScoreResult 
 }
 
 /**
- * Score how well breakpoints hold across difficulties.
- *
- * Uses a simple absolute approach (no population baseline):
- *   - Score 5: best weapon hits key breakpoints at auric
- *   - Score 3: hits at damnation but not auric
- *   - Score 1: doesn't hit key breakpoints at damnation
- *
- * "Key breakpoints" = the high-weight checklist entries.
+ * How well the high-priority damage breakpoints hold at Damnation and at Havoc.
+ * Havoc is evaluated at HAVOC_RANK minion HP (the only Havoc effect HB models).
+ * hold_ratio = (met at Damnation + met at Havoc) / (2 x high entries): every
+ * breakpoint held at either difficulty raises it, and one held through Havoc counts
+ * twice. Null when the matrix has no weapons; hold_ratio is null without high entries.
  */
-export function scoreDifficultyScaling(matrix: BreakpointMatrix): ScoreResult | null {
+export function measureDifficultyScaling(matrix: BreakpointMatrix) {
   if (!matrix || !matrix.weapons || matrix.weapons.length === 0) {
     return null;
   }
 
-  const { checklist, weight_values: _weight_values } = loadChecklist();
+  const { checklist } = loadChecklist();
   const highEntries = checklist.filter(e => e.weight === "high" && !e.type);
 
-  if (highEntries.length === 0) {
-    return { score: 3, breakdown: { auric_met: 0, damnation_met: 0, total: 0, per_entry: [] }, explanations: ["No high-priority checklist entries"] };
-  }
-
   let damnationMet = 0;
-  let auricMet = 0;
+  let havocMet = 0;
   const perEntry: DifficultyEntry[] = [];
 
   for (const entry of highEntries) {
     let damnationBest = Infinity;
-    let auricBest = Infinity;
+    let havocBest = Infinity;
 
     for (const weapon of matrix.weapons) {
       const dHTK = bestHitsToKill(
@@ -287,54 +298,62 @@ export function scoreDifficultyScaling(matrix: BreakpointMatrix): ScoreResult | 
         "damnation",
         entry.hit_zone,
       );
-      const aHTK = bestHitsToKill(
+      const hHTK = bestHitsToKill(
         weapon.actions,
         entry.scenario,
         entry.breed_id,
-        "auric",
+        HAVOC_DIFFICULTY,
         entry.hit_zone,
       );
       if (dHTK < damnationBest) damnationBest = dHTK;
-      if (aHTK < auricBest) auricBest = aHTK;
+      if (hHTK < havocBest) havocBest = hHTK;
     }
 
     const damnationOk = damnationBest <= entry.max_hits;
-    const auricOk = auricBest <= entry.max_hits;
+    const havocOk = havocBest <= entry.max_hits;
     if (damnationOk) damnationMet++;
-    if (auricOk) auricMet++;
+    if (havocOk) havocMet++;
 
     perEntry.push({
       label: entry.label,
       damnation_htk: Number.isFinite(damnationBest) ? damnationBest : null,
-      auric_htk: Number.isFinite(auricBest) ? auricBest : null,
+      havoc_htk: Number.isFinite(havocBest) ? havocBest : null,
       damnation_met: damnationOk,
-      auric_met: auricOk,
+      havoc_met: havocOk,
     });
   }
 
   const total = highEntries.length;
-  const damnationRatio = damnationMet / total;
-  const auricRatio = auricMet / total;
+  const hold_ratio = total > 0 ? (damnationMet + havocMet) / (2 * total) : null;
+  return { hold_ratio, damnationMet, havocMet, total, perEntry };
+}
 
-  let score: number;
-  if (auricRatio >= 0.8) score = 5;
-  else if (auricRatio >= 0.5) score = 4;
-  else if (damnationRatio >= 0.8) score = 3;
-  else if (damnationRatio >= 0.5) score = 2;
-  else score = 1;
+/**
+ * Score how well breakpoints hold from Damnation into Havoc: hold_ratio bucketed by
+ * the calibrated cutoffs ("key breakpoints" = the high-weight checklist entries).
+ */
+export function scoreDifficultyScaling(matrix: BreakpointMatrix): ScoreResult | null {
+  const m = measureDifficultyScaling(matrix);
+  if (m == null) return null;
+  const { damnationMet, havocMet, total, perEntry } = m;
+  if (m.hold_ratio == null) {
+    return { score: 3, breakdown: { havoc_rank: HAVOC_RANK, havoc_met: 0, damnation_met: 0, total: 0, per_entry: [] }, explanations: ["No high-priority checklist entries"] };
+  }
+  const score = scoreFromCutoffs(m.hold_ratio, loadScoringCalibration().dimensions.difficulty_scaling.cutoffs);
 
   const explanations: string[] = [];
-  explanations.push(`High-priority: ${damnationMet}/${total} at damnation, ${auricMet}/${total} at auric`);
+  explanations.push(`High-priority: ${damnationMet}/${total} at damnation, ${havocMet}/${total} at havoc ${HAVOC_RANK}`);
 
-  const degraded = perEntry.filter(e => e.damnation_met && !e.auric_met);
+  const degraded = perEntry.filter(e => e.damnation_met && !e.havoc_met);
   if (degraded.length > 0) {
-    explanations.push(`Degrades at auric: ${degraded.map(e => e.label).join(", ")}`);
+    explanations.push(`Degrades at havoc ${HAVOC_RANK}: ${degraded.map(e => e.label).join(", ")}`);
   }
 
   return {
     score,
     breakdown: {
-      auric_met: auricMet,
+      havoc_rank: HAVOC_RANK,
+      havoc_met: havocMet,
       damnation_met: damnationMet,
       total,
       per_entry: perEntry,
@@ -342,6 +361,16 @@ export function scoreDifficultyScaling(matrix: BreakpointMatrix): ScoreResult | 
     explanations,
   };
 }
+
+// -- Fixed fraction cutoffs ---------------------------------------------------
+
+/**
+ * Weighted-fraction -> 1-5 cutoffs for the stagger and cleave checklists. Not
+ * calibrated: they are not composite dimensions, and with 3 stagger and 2 cleave
+ * entries the weighted fraction takes only a handful of values, so corpus quantiles
+ * would be degenerate. Kept at the historical hand-picked values.
+ */
+const FIXED_FRACTION_CUTOFFS = [0.25, 0.45, 0.65, 0.85];
 
 // -- Stagger tier ordering ----------------------------------------------------
 
@@ -367,13 +396,16 @@ const STAGGER_TIER_RANK: Record<string, number> = {
 
 /**
  * For a given weapon's actions at a specific difficulty, find the best
- * (highest) stagger tier across all melee actions for a breed.
+ * (highest) stagger tier for a breed across the actions whose activation
+ * kind may answer the entry (activationCounts).
  */
 function bestStaggerTier(actions: ActionResult[], breedId: string, difficulty: string): string {
   let bestRank = 0;
   let bestTier = "none";
+  const target: ChecklistTarget = { check: "stagger", horde: isHordeBreed(breedId) };
 
   for (const action of actions) {
+    if (!activationCounts(action.activation, target)) continue;
     for (const entry of (action.breeds ?? [])) {
       if (entry.breed_id !== breedId) continue;
       if (entry.difficulty !== difficulty) continue;
@@ -446,14 +478,8 @@ export function scoreStaggerRelevance(staggerMatrix: BreakpointMatrix): ScoreRes
     });
   }
 
-  // Map weighted fraction to 1-5 (same thresholds as damage breakpoints)
   const ratio = weightedTotal > 0 ? weightedHits / weightedTotal : 0;
-  let score: number;
-  if (ratio >= 0.85) score = 5;
-  else if (ratio >= 0.65) score = 4;
-  else if (ratio >= 0.45) score = 3;
-  else if (ratio >= 0.25) score = 2;
-  else score = 1;
+  const score = scoreFromCutoffs(ratio, FIXED_FRACTION_CUTOFFS);
 
   const metCount = breakdown.filter(b => b.met).length;
   const explanations: string[] = [];
@@ -497,6 +523,7 @@ export function scoreCleaveRelevance(cleaveMatrix: BreakpointMatrix): ScoreResul
 
     for (const weapon of cleaveMatrix.weapons) {
       for (const action of weapon.actions) {
+        if (!activationCounts(action.activation, CLEAVE_TARGET)) continue;
         if (
           entry.action_category &&
           !matchesActionCategory(action.type, entry.action_category)
@@ -527,14 +554,8 @@ export function scoreCleaveRelevance(cleaveMatrix: BreakpointMatrix): ScoreResul
     });
   }
 
-  // Map weighted fraction to 1-5 (same thresholds as damage breakpoints)
   const ratio = weightedTotal > 0 ? weightedHits / weightedTotal : 0;
-  let score: number;
-  if (ratio >= 0.85) score = 5;
-  else if (ratio >= 0.65) score = 4;
-  else if (ratio >= 0.45) score = 3;
-  else if (ratio >= 0.25) score = 2;
-  else score = 1;
+  const score = scoreFromCutoffs(ratio, FIXED_FRACTION_CUTOFFS);
 
   const metCount = breakdown.filter(b => b.met).length;
   const explanations: string[] = [];

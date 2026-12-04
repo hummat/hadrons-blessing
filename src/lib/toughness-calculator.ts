@@ -19,6 +19,7 @@
 
 import { readFileSync } from "node:fs";
 import { CLASS_BASE_STATS_PATH } from "./paths.js";
+import { curioTraitStatValues } from "./perk-tiers.js";
 
 // -- Types --------------------------------------------------------------------
 
@@ -35,10 +36,20 @@ export interface DefensiveSources {
   toughness_flat: number;
   toughness_bonus: number;
   toughness_regen_rate_modifier: number;
+  /** toughness_regen_delay_multiplier product (multiplicative_multiplier, buff_settings.lua:1007). */
+  toughness_regen_delay_multiplier: number;
   toughness_replenish_modifier: number;
   toughness_replenish_multiplier: number;
   max_health_modifier: number;
   extra_wounds: number;
+  /** stamina_modifier sum ("value" stat, buff_settings.lua:984): extra max stamina. */
+  stamina_modifier: number;
+  /**
+   * damage_taken_by_<breed>_multiplier products by breed name. These are
+   * multiplicative_multiplier stats (buff_settings.lua:1042), so stacked curio resists
+   * multiply: two tier-4 gunner resists give 0.8 * 0.8 = 0.64 (buff.lua:718-719).
+   */
+  enemy_damage_taken_multipliers: Record<string, number>;
 }
 
 export interface ToughnessDRResult {
@@ -90,6 +101,8 @@ export interface ToughnessRegenParams {
   regenRateModifier?: number;
   replenishModifier?: number;
   replenishMultiplier?: number;
+  /** Product of toughness_regen_delay_multiplier buffs (player_unit_toughness_extension.lua:390-392). */
+  regenDelayMultiplier?: number;
 }
 
 export interface ToughnessRegenResult {
@@ -117,6 +130,8 @@ interface ClassBaseStatsData {
 interface BuildSlot {
   canonical_entity_id?: string;
   resolution_status?: string;
+  /** Rolled value range of a perk or curio trait row, shown units (0.17 for "+17%"). */
+  value?: { min: number; max: number } | null;
 }
 
 interface BuildWeapon {
@@ -184,11 +199,17 @@ interface ConditionFlags {
 
 // -- Difficulty mapping -------------------------------------------------------
 
+/**
+ * 0-based index into challenge-indexed arrays (archetype_wounds).
+ * DifficultyManager.player_wounds reads `wounds[math.min(#wounds, challenge)]`
+ * and danger_settings.lua gives uprising=2, malice=3, heresy=4, damnation=5,
+ * auric=5.
+ */
 const DIFFICULTY_INDEX: Record<string, number> = {
-  uprising: 0,
-  malice: 1,
-  heresy: 2,
-  damnation: 3,
+  uprising: 1,
+  malice: 2,
+  heresy: 3,
+  damnation: 4,
   auric: 4,
 };
 
@@ -211,6 +232,7 @@ const TOUGHNESS_POOL_STATS = new Set([
 
 const TOUGHNESS_REGEN_STATS = new Set([
   "toughness_regen_rate_modifier",
+  "toughness_regen_delay_multiplier",
   "toughness_replenish_modifier",
   "toughness_replenish_multiplier",
 ]);
@@ -220,12 +242,20 @@ const HEALTH_POOL_STATS = new Set([
   "extra_max_amount_of_wounds",
 ]);
 
+const STAMINA_STATS = new Set([
+  "stamina_modifier",
+]);
+
+/** Per-breed damage taken multipliers (buff_settings.lua:1042), kept apart from generic DR. */
+const ENEMY_DAMAGE_TAKEN_RE = /^damage_taken_by_(.+)_multiplier$/;
+
 /** All toughness-relevant stats -- union of all categories above. */
 const ALL_TOUGHNESS_STATS = new Set([
   ...TOUGHNESS_DR_STATS,
   ...TOUGHNESS_POOL_STATS,
   ...TOUGHNESS_REGEN_STATS,
   ...HEALTH_POOL_STATS,
+  ...STAMINA_STATS,
 ]);
 
 // -- Data Loading -------------------------------------------------------------
@@ -255,8 +285,10 @@ export function collectDefensiveSources(
   const edges = index.edges ?? [];
   const classDomain = build.class?.canonical_entity_id?.split(".").pop() ?? null;
 
-  // Step 1: Collect all resolved entity IDs (same as assembleBuildBuffStack)
+  // Step 1: Collect all resolved entity IDs (same as assembleBuildBuffStack); curio rows
+  // keep their rolled value, which sizes the trait.
   const entityIds: string[] = [];
+  const curioValues = new Map<number, BuildSlot["value"]>();
 
   // Structural slots
   for (const field of ["ability", "blitz", "aura", "keystone"] as const) {
@@ -291,6 +323,7 @@ export function collectDefensiveSources(
   for (const c of build.curios ?? []) {
     for (const p of c.perks ?? []) {
       if (p.canonical_entity_id && p.resolution_status === "resolved") {
+        curioValues.set(entityIds.length, p.value ?? null);
         entityIds.push(p.canonical_entity_id);
       }
     }
@@ -312,20 +345,28 @@ export function collectDefensiveSources(
     toughness_flat: 0,
     toughness_bonus: 0,
     toughness_regen_rate_modifier: 0,
+    toughness_regen_delay_multiplier: 1,
     toughness_replenish_modifier: 0,
     toughness_replenish_multiplier: 1,
     max_health_modifier: 0,
     extra_wounds: 0,
+    stamina_modifier: 0,
+    enemy_damage_taken_multipliers: {},
   };
 
-  for (const entityId of entityIds) {
+  for (const [position, entityId] of entityIds.entries()) {
     const entity = entities.get(entityId);
     if (!entity) continue;
 
     // Resolve effects -- direct or via name_family traversal
     let effects: EntityCalcEffect[] = [];
 
-    if (entity.calc?.effects && entity.calc.effects.length > 0) {
+    if (curioValues.has(position) && entity.kind === "gadget_trait") {
+      // A curio trait applies its rank or main-stat value, not the buff template's
+      // default stat_buffs (trait_override replaces those), sized by the row's value.
+      const statValues = curioTraitStatValues(entity.internal_name ?? "", curioValues.get(position));
+      effects = Object.entries(statValues ?? {}).map(([stat, magnitude]) => ({ stat, magnitude, type: "stat_buff" }));
+    } else if (entity.calc?.effects && entity.calc.effects.length > 0) {
       effects = entity.calc.effects;
     } else if (entity.kind === "name_family") {
       const fromIds = instanceOfIndex.get(entityId) ?? [];
@@ -380,7 +421,9 @@ export function collectDefensiveSources(
     for (const effect of effects) {
       if (effect.magnitude == null) continue;
       const { stat, magnitude, type, condition } = effect;
-      if (!stat || !ALL_TOUGHNESS_STATS.has(stat)) continue;
+      if (!stat) continue;
+      const enemyBreed = stat.match(ENEMY_DAMAGE_TAKEN_RE)?.[1] ?? null;
+      if (!ALL_TOUGHNESS_STATS.has(stat) && enemyBreed == null) continue;
 
       // Filter by type + flags (same logic as assembleBuildBuffStack)
       let effectiveMagnitude = magnitude!;
@@ -432,6 +475,8 @@ export function collectDefensiveSources(
         result.toughness_bonus += effectiveMagnitude;
       } else if (stat === "toughness_regen_rate_modifier") {
         result.toughness_regen_rate_modifier += effectiveMagnitude;
+      } else if (stat === "toughness_regen_delay_multiplier") {
+        result.toughness_regen_delay_multiplier *= effectiveMagnitude;
       } else if (stat === "toughness_replenish_modifier") {
         result.toughness_replenish_modifier += effectiveMagnitude;
       } else if (stat === "toughness_replenish_multiplier") {
@@ -440,6 +485,11 @@ export function collectDefensiveSources(
         result.max_health_modifier += effectiveMagnitude;
       } else if (stat === "extra_max_amount_of_wounds") {
         result.extra_wounds += effectiveMagnitude;
+      } else if (stat === "stamina_modifier") {
+        result.stamina_modifier += effectiveMagnitude;
+      } else if (enemyBreed != null) {
+        result.enemy_damage_taken_multipliers[enemyBreed] =
+          (result.enemy_damage_taken_multipliers[enemyBreed] ?? 1) * effectiveMagnitude;
       }
     }
   }
@@ -606,6 +656,7 @@ export function computeToughnessRegen({
   regenRateModifier = 0,
   replenishModifier = 0,
   replenishMultiplier = 1,
+  regenDelayMultiplier = 1,
 }: ToughnessRegenParams): ToughnessRegenResult {
   const baseRate = regenData.base_rate_per_second;
   const coherencyMults = regenData.coherency_regen_rate_multipliers;
@@ -630,7 +681,7 @@ export function computeToughnessRegen({
   return {
     base_rate: baseRate,
     modified_rate: round2(baseRate * (1 + regenRateModifier)),
-    delay_seconds: regenData.regeneration_delay_seconds,
+    delay_seconds: round2(regenData.regeneration_delay_seconds * regenDelayMultiplier),
     coherency,
     melee_kill_recovery_percent: round4(meleeKillRecoveryPercent),
     melee_kill_recovery: meleeKillRecovery,
@@ -655,6 +706,10 @@ export interface SurvivabilityResult {
   health_pool: number;
   effective_hp: number;
   max_health_modifier: number;
+  /** Base stamina plus stamina_modifier (curio main stat "+1-3 Max Stamina"). */
+  max_stamina: number;
+  /** Damage taken multiplier per breed from damage_taken_by_<breed>_multiplier buffs; 1 when absent. */
+  enemy_damage_taken_multipliers: Record<string, number>;
   state_modifiers: Record<string, { tdr: number; damage_multiplier: number; effective_toughness: number }>;
   toughness_regen: ToughnessRegenResult;
 }
@@ -669,7 +724,7 @@ export function computeSurvivability(
 ): SurvivabilityResult {
   const opts = options ?? {};
   const difficulty = opts.difficulty ?? "damnation";
-  const difficultyIdx = DIFFICULTY_INDEX[difficulty] ?? 3;
+  const difficultyIdx = DIFFICULTY_INDEX[difficulty] ?? DIFFICULTY_INDEX.damnation;
   const flags = opts.flags ?? {};
 
   // Load class base stats
@@ -728,6 +783,7 @@ export function computeSurvivability(
     toughnessFlat: sources.toughness_flat,
     toughnessBonus: sources.toughness_bonus,
     regenRateModifier: sources.toughness_regen_rate_modifier,
+    regenDelayMultiplier: sources.toughness_regen_delay_multiplier,
     replenishModifier: sources.toughness_replenish_modifier,
     replenishMultiplier: sources.toughness_replenish_multiplier,
   });
@@ -748,6 +804,10 @@ export function computeSurvivability(
     health_pool: ehp.health_pool,
     effective_hp: ehp.effective_hp,
     max_health_modifier: round4(sources.max_health_modifier),
+    max_stamina: baseStamina + sources.stamina_modifier,
+    enemy_damage_taken_multipliers: Object.fromEntries(
+      Object.entries(sources.enemy_damage_taken_multipliers).map(([breed, multiplier]) => [breed, round4(multiplier)]),
+    ),
     state_modifiers: stateResults,
     toughness_regen: regen,
   };

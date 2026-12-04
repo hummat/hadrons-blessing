@@ -9,13 +9,12 @@ import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  findBalancedBrace,
-  countBraceDepth,
   parseArmorTypeValues,
   parseAttackImpactPair,
   applyCloneOverrides,
   extractProfilesFromAction,
 } from "../cli/extract-damage-profiles.js";
+import { findBalancedBrace, countBraceDepth } from "./lua-blocks.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const GENERATED_DIR = join(__dirname, "..", "..", "data", "ground-truth", "generated");

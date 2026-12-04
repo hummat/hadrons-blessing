@@ -119,6 +119,21 @@
       "duration": 1.5,
       "keywords": [
         "buff_keywords.bleeding"
+      ],
+      "procs": [
+        {
+          "template": "veteran_frag_grenade_bleed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_explosion_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit",
+            "damage_type"
+          ]
+        }
       ]
     }
   },
@@ -213,6 +228,98 @@
       "duration": 10,
       "keywords": [
         "invisible"
+      ],
+      "procs": [
+        {
+          "template": "veteran_invisibility_on_combat_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_action_start",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        }
       ]
     }
   },
@@ -312,7 +419,19 @@
         "veteran_aura_gain_ammo_on_elite_kill_improved"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "veteran_aura_gain_ammo_on_elite_kill_improved",
+          "trigger": "on_minion_death",
+          "checks": [
+            "on_elite_or_special_minion_death"
+          ],
+          "params": [
+            "attacking_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -438,6 +557,20 @@
       "max_stacks": 1,
       "keywords": [
         "veteran_tag"
+      ],
+      "procs": [
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_tag_unit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -462,10 +595,56 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
+      "effects": [
+        {
+          "stat": "ranged_finesse_modifier_bonus",
+          "magnitude": 0.075,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "reload_speed",
+          "magnitude": 0.01,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "toughness_replenish_modifier",
+          "magnitude": 0.04,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "unknown_condition",
+          "trigger": "on_hit",
+          "type": "conditional_stat_buff"
+        }
+      ],
       "buff_template_names": [
         "veteran_snipers_focus"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": 5,
+      "procs": [
+        {
+          "template": "veteran_snipers_focus",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "hit_weakspot"
+          ]
+        }
+      ]
     }
   },
   {
@@ -492,7 +671,27 @@
       "buff_template_names": [
         "veteran_weapon_switch_passive_buff"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_wield_melee",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -520,7 +719,26 @@
       "tree_widget_name": "node_92793f3d-46d0-4a20-a4af-b5fe7ea28b22",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_combat_ability_stance_master",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "breed_name"
+          ]
+        },
+        {
+          "template": "veteran_combat_ability_stance_master_increased_duration",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "breed_name"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_combat_ability_extra_charge",
@@ -656,7 +874,26 @@
       "tree_widget_name": "node_3843e597-be1c-44dc-b07f-e7b0b2f779dd",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_combat_ability_stance_master",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "breed_name"
+          ]
+        },
+        {
+          "template": "veteran_combat_ability_stance_master_increased_duration",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "breed_name"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_combat_ability_revive_nearby_allies",
@@ -739,7 +976,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "veteran_combat_ability_cooldown_reduction_on_elite_kills",
+          "trigger": "on_kill",
+          "checks": [
+            "on_special_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -886,7 +1133,22 @@
       "tree_widget_name": "node_a7ec533f-0efa-450a-b45d-02b8c7f61861",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_tag_unit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_improved_tag_dead_coherency_bonus",
@@ -913,7 +1175,22 @@
       "tree_widget_name": "node_ac52f1fe-53d7-4e5a-8872-21c6db29db9e",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_tag_unit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_improved_tag_more_damage",
@@ -940,7 +1217,22 @@
       "tree_widget_name": "node_97953f03-3524-42f4-b653-da2e3468823f",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_tag_unit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_improved_tag",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_increased_close_damage_after_combat_ability",
@@ -1005,7 +1297,15 @@
       ],
       "class_name": "veteran_stealth_bonuses_buff",
       "max_stacks": 1,
-      "duration": 10
+      "duration": 10,
+      "procs": [
+        {
+          "template": "veteran_buffs_after_combat_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1066,7 +1366,15 @@
       ],
       "class_name": "veteran_stealth_bonuses_buff",
       "max_stacks": 1,
-      "duration": 10
+      "duration": 10,
+      "procs": [
+        {
+          "template": "veteran_buffs_after_combat_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1132,7 +1440,15 @@
       ],
       "class_name": "veteran_stealth_bonuses_buff",
       "max_stacks": 1,
-      "duration": 10
+      "duration": 10,
+      "procs": [
+        {
+          "template": "veteran_buffs_after_combat_ability",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1194,7 +1510,20 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_snipers_focus",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "hit_weakspot"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_snipers_focus_rending_bonus",
@@ -1243,7 +1572,20 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_snipers_focus",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "hit_weakspot"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_toughness_bonus_leaving_invisibility",
@@ -1265,7 +1607,94 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_action_start",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_rescue",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_pull_up",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        },
+        {
+          "template": "veteran_invisibility",
+          "trigger": "on_remove_net",
+          "checks": [],
+          "params": [
+            "action_name",
+            "attack_instigator_unit",
+            "attack_result",
+            "damage",
+            "damage_type"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_weapon_switch_replenish_ammo",
@@ -1287,7 +1716,28 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_wield_melee",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_weapon_switch_replenish_stamina",
@@ -1314,7 +1764,22 @@
       "tree_widget_name": "node_78c14d65-e167-4148-ac90-b53c00f2d4f4",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_weapon_switch_melee_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_weapon_switch_melee_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent_modifier.veteran_weapon_switch_replenish_toughness",
@@ -1341,7 +1806,28 @@
       "tree_widget_name": "node_18ddfb8a-8035-4232-90b2-c114a1451ac7",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_wield_ranged",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_weapon_switch_passive_buff",
+          "trigger": "on_wield_melee",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "veteran.talent.base_melee_damage_node_buff_high_2",
@@ -1541,7 +2027,15 @@
       "buff_template_names": [
         "veteran_ads_stamina_boost"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "veteran_ads_stamina_boost",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1568,7 +2062,17 @@
       "buff_template_names": [
         "veteran_all_kills_replenish_bonus_toughness"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_all_kills_replenish_bonus_toughness",
+          "trigger": "on_hit",
+          "checks": [
+            "on_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1612,7 +2116,19 @@
       "buff_template_names": [
         "veteran_share_toughness_gained"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_share_toughness_gained",
+          "trigger": "on_toughness_replenished",
+          "checks": [],
+          "params": [
+            "amount",
+            "reason",
+            "triggering_proc_event"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1678,7 +2194,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "veteran_allies_kills_chance_to_trigger_increased_damage",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1801,7 +2327,19 @@
         "veteran_aura_gain_grenade_on_elite_kill"
       ],
       "class_name": "server_only_proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "veteran_aura_gain_grenade_on_elite_kill",
+          "trigger": "on_minion_death",
+          "checks": [
+            "on_elite_or_special_minion_death"
+          ],
+          "params": [
+            "attacking_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1997,7 +2535,27 @@
       "buff_template_names": [
         "veteran_consecutive_hits_apply_rending"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_consecutive_hits_apply_rending",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_consecutive_hits_apply_rending",
+          "trigger": "on_shoot",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "veteran_consecutive_hits_apply_rending",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2042,7 +2600,17 @@
         "veteran_melee_crits_increase_damage"
       ],
       "class_name": "proc_buff",
-      "active_duration": 6
+      "active_duration": 6,
+      "procs": [
+        {
+          "template": "veteran_melee_crits_increase_damage",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_crit_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2088,7 +2656,15 @@
       ],
       "class_name": "buff",
       "max_stacks": 5,
-      "duration": 8
+      "duration": 8,
+      "procs": [
+        {
+          "template": "veteran_dodging_grants_crit",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2132,7 +2708,15 @@
       "buff_template_names": [
         "veteran_stamina_on_ranged_dodges"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "veteran_stamina_on_ranged_dodges",
+          "trigger": "on_ranged_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2166,7 +2750,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "veteran_toughness_on_elite_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2247,6 +2841,20 @@
       "duration": 1.5,
       "keywords": [
         "buff_keywords.bleeding"
+      ],
+      "procs": [
+        {
+          "template": "veteran_hits_cause_bleed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_melee_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
       ]
     }
   },
@@ -2677,7 +3285,25 @@
         "veteran_ranged_kills_grant_melee_damage"
       ],
       "class_name": "proc_buff",
-      "active_duration": 6
+      "active_duration": 6,
+      "procs": [
+        {
+          "template": "veteran_melee_kills_grant_range_damage",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "veteran_ranged_kills_grant_melee_damage",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2753,7 +3379,26 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "veteran_increased_move_speed_when_moving_towards_disabled_allies",
+          "trigger": "on_revive",
+          "checks": [],
+          "params": [
+            "target_unit",
+            "unit"
+          ]
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "stun_immune"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2780,7 +3425,15 @@
       "buff_template_names": [
         "veteran_no_ammo_consumption_on_lasweapon_crit"
       ],
-      "class_name": "buff"
+      "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "no_ammo_consumption_on_crits"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2819,7 +3472,19 @@
       "buff_template_names": [
         "veteran_ranged_power_out_of_melee"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_ranged_power_out_of_melee",
+          "trigger": "on_player_hit_received",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2947,7 +3612,23 @@
         "veteran_reload_speed_on_elite_kill"
       ],
       "class_name": "server_only_proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "veteran_reload_speed_on_elite_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "veteran_reload_speed_on_elite_kill_effect",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -3037,7 +3718,20 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "veteran_replenish_toughness_of_ally_close_to_victim",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": [
+            "attacked_unit",
+            "hit_world_position"
+          ]
+        }
+      ]
     }
   },
   {
@@ -3083,7 +3777,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "veteran_ranged_weakspot_toughness_recovery",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_weakspot_kills"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -3115,7 +3819,19 @@
       "buff_template_names": [
         "veteran_toughness_regen_out_of_melee"
       ],
-      "class_name": "server_only_proc_buff"
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "veteran_toughness_regen_out_of_melee",
+          "trigger": "on_player_hit_received",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {

@@ -119,7 +119,7 @@ function difficultyDegradations(detail: DimensionScoreDetail | null): string[] {
   const breakdown = detail?.breakdown;
   if (!breakdown || typeof breakdown !== "object" || !Array.isArray((breakdown as Record<string, unknown>).per_entry)) return [];
   return ((breakdown as Record<string, unknown>).per_entry as Array<Record<string, unknown>>)
-    .filter((entry) => entry.damnation_met === true && entry.auric_met === false)
+    .filter((entry) => entry.damnation_met === true && entry.havoc_met === false)
     .map((entry) => String(entry.label));
 }
 
@@ -262,7 +262,7 @@ function talentCard(detail: BuildDetailData): PhaseAScoreHoverCard {
       { label: "Range", value: "1 (scattered picks) to 5 (tightly amplifying core)" },
       {
         label: "Derivation",
-        value: "Count talent-to-talent synergies, divide by talent count, then adjust for focus and talents that do not interact with anything.",
+        value: "Count talent-to-talent synergies, divide by talent count, place that against the meta builds, then subtract for talents that do not interact with anything.",
       },
       {
         label: "This build",
@@ -305,7 +305,7 @@ function blessingCard(detail: BuildDetailData): PhaseAScoreHoverCard {
       { label: "Range", value: "1 (blessings work in isolation) to 5 (deeply woven in)" },
       {
         label: "Derivation",
-        value: "Count synergies that involve at least one blessing, per blessing. Bonus if two blessings cooperate; penalty per blessing that does not interact with anything.",
+        value: "Count synergies that involve at least one blessing, per blessing, and place that against the meta builds. Penalty per blessing that does not interact with anything.",
       },
       {
         label: "This build",
@@ -437,33 +437,34 @@ function difficultyCard(detail: BuildDetailData): PhaseAScoreHoverCard {
   const dimension = qualitativeDetail(detail, "difficulty_scaling");
   const breakdown = (dimension?.breakdown ?? {}) as Record<string, unknown>;
   const damnationMet = Number(breakdown.damnation_met ?? 0);
-  const auricMet = Number(breakdown.auric_met ?? 0);
+  const havocMet = Number(breakdown.havoc_met ?? 0);
+  const havocLabel = `Havoc ${Number(breakdown.havoc_rank ?? 40)}`;
   const total = Number(breakdown.total ?? 0);
   const degraded = difficultyDegradations(dimension);
   const facts: HoverCardFact[] = [
     { label: "Score", value: `${score ?? "—"}/5 — ${tierLabelForScore(score)}` },
-    { label: "Range", value: "1 (breaks at Damnation already) to 5 (holds through Auric)" },
+    { label: "Range", value: `1 (breaks at Damnation already) to 5 (holds through ${havocLabel})` },
     {
       label: "Derivation",
-      value: "Tracks only the high-priority breakpoints and compares whether they still land at Damnation versus Auric.",
+      value: `Tracks only the high-priority breakpoints: the share that still land at Damnation and at ${havocLabel} enemy health, placed against the meta builds.`,
     },
     {
       label: "This build",
-      value: `High-priority breakpoints met: ${damnationMet}/${total} at Damnation · ${auricMet}/${total} at Auric${degraded.length > 0 ? ` · breaks at Auric: ${degraded.join(", ")}` : ""}`,
+      value: `High-priority breakpoints met: ${damnationMet}/${total} at Damnation · ${havocMet}/${total} at ${havocLabel}${degraded.length > 0 ? ` · breaks at ${havocLabel}: ${degraded.join(", ")}` : ""}`,
     },
     {
       label: "Implies",
       value:
           score === 5
-            ? "Stable through Auric scaling — Crushers and Ragers die on schedule."
+            ? `Holds more of the key breakpoints through ${havocLabel} health scaling than most meta builds.`
             : score != null && score >= 3
-              ? "Holds at Damnation; some key breakpoints break at Auric."
-              : "Already under-killing at Damnation — elites will feel noticeably slower.",
+              ? `Some key breakpoints land; ${havocMet < damnationMet ? `${damnationMet - havocMet} break at ${havocLabel}` : "the rest miss at both difficulties"}.`
+              : "Few key breakpoints land even at Damnation: elites will feel noticeably slower than in most meta builds.",
     },
     {
       label: "Important caveat",
       value:
-        "Auric is our proxy for high-intensity play. Havoc layers extra resistance modifiers we do not model — holding at Auric is a good sign, not a guarantee.",
+        `Only ${havocLabel} enemy health is modelled (elite, specialist and horde health bonuses). Havoc's higher stagger thresholds, heavier hordes and mutators are not, so holding at ${havocLabel} is a good sign, not a guarantee.`,
     },
   ];
 
@@ -471,7 +472,7 @@ function difficultyCard(detail: BuildDetailData): PhaseAScoreHoverCard {
     detail,
     "difficulty_scaling",
     "calculator",
-    "Do your key breakpoints still hold at Auric, or do they break down on the harder difficulty?",
+    "Do your key breakpoints still hold at Havoc enemy health, or do they break down on the harder difficulty?",
     "Difficulty Scaling",
     `${score ?? "—"}/5 ${tierLabelForScore(score)}`,
     facts,
@@ -527,14 +528,13 @@ function compositeCard(detail: BuildDetailData): PhaseAScoreHoverCard {
   const composite = detail.summary.scores.composite;
   const coverage = detail.synergy.metadata.calc_coverage_pct;
   const { hasSurvivabilityAxis, compositeMax, dimensionCount } = scoreAxisMeta(detail.summary.scores);
+  const { cutoffs, corpus_size: corpusSize } = detail.scorecard.grade_scale;
   const facts: HoverCardFact[] = [
     { label: "Score", value: `${composite}/${compositeMax} · Grade ${detail.summary.scores.grade}` },
     { label: "Dimensions contributing", value: `${activeScoreCount(detail)}/${dimensionCount}` },
     {
       label: "Grading bands",
-      value: hasSurvivabilityAxis
-        ? "S ≥36 · A ≥31 · B ≥25 · C ≥19 · D <19"
-        : "S ≥32 · A ≥27 · B ≥22 · C ≥17 · D <17",
+      value: `S ≥${cutoffs.S} · A ≥${cutoffs.A} · B ≥${cutoffs.B} · C ≥${cutoffs.C} · D <${cutoffs.C}`,
     },
     {
       label: "Dimensions",
@@ -553,7 +553,7 @@ function compositeCard(detail: BuildDetailData): PhaseAScoreHoverCard {
     },
     {
       label: "Caveat",
-      value: "Our grading, not community consensus. The cutoffs are calibrated against the 24 fixture meta builds.",
+      value: `Our grading, not community consensus. Grades rank a build against the ${corpusSize} Games Lantern meta builds: S is roughly their top 10%, D their bottom 5%.`,
     },
   ];
 

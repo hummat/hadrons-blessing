@@ -72,6 +72,18 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.keystone.zealot_fanatic_rage",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.keystone.zealot_fanatic_rage",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -511,6 +523,28 @@
       "explanation": "Both selections contribute persistent effects to the toughness family"
     },
     {
+      "type": "trigger_target",
+      "selections": [
+        "zealot.talent.zealot_crits_reduce_toughness_damage",
+        "shared.name_family.blessing.cranial_grounding"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_hit"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_crits_reduce_toughness_damage",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
       "type": "stat_alignment",
       "selections": [
         "zealot.talent.zealot_crits_reduce_toughness_damage",
@@ -704,6 +738,18 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.talent.zealot_reduced_damage_after_dodge",
+        "shared.gadget_trait.gadget_innate_health_increase"
+      ],
+      "families": [
+        "damage_reduction"
+      ],
+      "strength": 3,
+      "explanation": "Both selections contribute dynamic effects to the damage_reduction family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_reduced_damage_after_dodge",
         "shared.gadget_trait.gadget_health_increase"
       ],
       "families": [
@@ -761,6 +807,16 @@
       "explanation": "Both selections contribute persistent effects to the melee_offense family"
     },
     {
+      "type": "trigger_target",
+      "selections": [
+        "zealot.talent.zealot_hits_grant_stacking_damage",
+        "shared.name_family.blessing.cranial_grounding"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_hit"
+    },
+    {
       "type": "stat_alignment",
       "selections": [
         "shared.stat_node.toughness_damage_reduction",
@@ -776,6 +832,18 @@
       "type": "stat_alignment",
       "selections": [
         "shared.stat_node.toughness_damage_reduction",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.stat_node.toughness_damage_reduction",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -783,6 +851,18 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_revive_speed",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -964,6 +1044,18 @@
       "type": "stat_alignment",
       "selections": [
         "zealot.talent.zealot_weakspot_damage_reduction",
+        "shared.gadget_trait.gadget_innate_health_increase"
+      ],
+      "families": [
+        "damage_reduction"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_weakspot_damage_reduction",
         "shared.gadget_trait.gadget_health_increase"
       ],
       "families": [
@@ -1089,6 +1181,18 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "zealot.talent.zealot_reduced_damage_from_ranged",
+        "shared.gadget_trait.gadget_innate_health_increase"
+      ],
+      "families": [
+        "damage_reduction"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -1369,6 +1473,18 @@
     {
       "type": "stat_alignment",
       "selections": [
+        "shared.gadget_trait.gadget_innate_toughness_increase",
+        "shared.gadget_trait.gadget_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
         "shared.gadget_trait.gadget_block_cost_reduction",
         "shared.gadget_trait.gadget_damage_reduction_vs_gunners"
       ],
@@ -1377,6 +1493,18 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.gadget_trait.gadget_block_cost_reduction",
+        "shared.gadget_trait.gadget_innate_health_increase"
+      ],
+      "families": [
+        "damage_reduction"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -1406,6 +1534,18 @@
       "type": "stat_alignment",
       "selections": [
         "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+        "shared.gadget_trait.gadget_innate_health_increase"
+      ],
+      "families": [
+        "damage_reduction"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
         "shared.gadget_trait.gadget_health_increase"
       ],
       "families": [
@@ -1413,6 +1553,18 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.gadget_trait.gadget_innate_health_increase",
+        "shared.gadget_trait.gadget_health_increase"
+      ],
+      "families": [
+        "damage_reduction"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
     }
   ],
   "anti_synergies": [],
@@ -1427,13 +1579,14 @@
         ]
       },
       "toughness": {
-        "count": 5,
+        "count": 6,
         "total_magnitude": 2.15,
         "selections": [
           "zealot.keystone.zealot_fanatic_rage",
           "zealot.talent.zealot_crits_reduce_toughness_damage",
           "shared.stat_node.toughness_damage_reduction",
           "zealot.talent.zealot_revive_speed",
+          "shared.gadget_trait.gadget_innate_toughness_increase",
           "shared.gadget_trait.gadget_toughness_increase"
         ]
       },
@@ -1465,7 +1618,7 @@
         ]
       },
       "damage_reduction": {
-        "count": 6,
+        "count": 7,
         "total_magnitude": 5.65,
         "selections": [
           "zealot.talent.zealot_reduced_damage_after_dodge",
@@ -1473,6 +1626,7 @@
           "zealot.talent.zealot_reduced_damage_from_ranged",
           "shared.gadget_trait.gadget_block_cost_reduction",
           "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "shared.gadget_trait.gadget_innate_health_increase",
           "shared.gadget_trait.gadget_health_increase"
         ]
       },
@@ -1586,10 +1740,12 @@
     "shared.name_family.blessing.penetrating_flame",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_super_armor_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_toughness_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
     "shared.gadget_trait.gadget_block_cost_reduction",
     "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+    "shared.gadget_trait.gadget_innate_health_increase",
     "shared.gadget_trait.gadget_health_increase",
     "shared.gadget_trait.gadget_stamina_regeneration"
   ],
@@ -1619,10 +1775,12 @@
     "shared.name_family.blessing.penetrating_flame",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_super_armor_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_toughness_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
     "shared.gadget_trait.gadget_block_cost_reduction",
     "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+    "shared.gadget_trait.gadget_innate_health_increase",
     "shared.gadget_trait.gadget_health_increase",
     "shared.gadget_trait.gadget_stamina_regeneration"
   ],
@@ -1748,8 +1906,10 @@
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage": [
       "10-25% Damage (Flak Armoured Enemies)"
     ],
+    "shared.gadget_trait.gadget_innate_toughness_increase": [
+      "+13-17% Toughness"
+    ],
     "shared.gadget_trait.gadget_toughness_increase": [
-      "+13-17% Toughness",
       "+2-5% Toughness"
     ],
     "shared.gadget_trait.gadget_cooldown_reduction": [
@@ -1761,8 +1921,10 @@
     "shared.gadget_trait.gadget_damage_reduction_vs_gunners": [
       "+5-20% Damage Resistance (Gunners)"
     ],
+    "shared.gadget_trait.gadget_innate_health_increase": [
+      "+17-21% Max Health"
+    ],
     "shared.gadget_trait.gadget_health_increase": [
-      "+17-21% Max Health",
       "+2-5% Health"
     ],
     "shared.gadget_trait.gadget_stamina_regeneration": [
@@ -1771,11 +1933,11 @@
   },
   "metadata": {
     "entities_analyzed": 52,
-    "unique_entities_with_calc": 31,
-    "unique_entities_with_linked_source": 38,
+    "unique_entities_with_calc": 33,
+    "unique_entities_with_linked_source": 40,
     "entities_without_calc": 12,
     "opaque_conditions": 0,
-    "calc_coverage_pct": 0.72,
-    "linked_coverage_pct": 0.88
+    "calc_coverage_pct": 0.73,
+    "linked_coverage_pct": 0.89
   }
 }

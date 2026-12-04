@@ -1,7 +1,14 @@
 // Build quality scoring from synergy model output and calculator output.
+// Metric -> 1-5 cutoffs come from data/scoring-calibration.json (see scoring-calibration.ts).
 
-import { scoreBreakpointRelevance, scoreDifficultyScaling } from "./breakpoint-checklist.js";
-import type { ScoreResult } from "./breakpoint-checklist.js";
+import {
+  measureBreakpointRelevance,
+  measureDifficultyScaling,
+  scoreBreakpointRelevance,
+  scoreDifficultyScaling,
+} from "./breakpoint-checklist.js";
+import type { BreakpointMatrix as ChecklistMatrix, ScoreResult } from "./breakpoint-checklist.js";
+import { loadScoringCalibration, scoreFromCutoffs, type CalibratedDimension } from "./scoring-calibration.js";
 import type { AnalyzeBuildResult, CoverageResult } from "./synergy-model.js";
 import type { SynergyEdge } from "./synergy-rules.js";
 
@@ -23,7 +30,7 @@ interface DimensionScore {
 
 // Synergy output shape consumed by scoring functions —
 // may come from analyzeBuild() or from a test helper with extra fields
-interface SynergyOutput {
+export interface SynergyOutput {
   synergy_edges?: SynergyEdge[];
   coverage?: Partial<CoverageResult>;
   _resolvedIds?: string[];
@@ -37,7 +44,7 @@ interface BreakpointMatrix {
   metadata?: { scenarios: string[] };
 }
 
-interface CalcOutput {
+export interface CalcOutput {
   matrix: BreakpointMatrix;
 }
 
@@ -50,7 +57,7 @@ interface SurvivabilityProfile {
   };
 }
 
-interface SurvivabilityOutput {
+export interface SurvivabilityOutput {
   profile: SurvivabilityProfile;
   baseline: SurvivabilityProfile;
 }
@@ -85,21 +92,16 @@ export function classifySelection(id: string): SelectionCategory {
 // ---------------------------------------------------------------------------
 
 /**
- * Score talent-to-talent synergy coherence.
+ * Measure talent-to-talent synergy coherence.
  *
- * Algorithm:
- *   1. Collect all talent-side IDs from _talentSideIds (if present) or from
- *      synergy_edges participants. These form the full talent population.
+ *   1. Collect all talent-side IDs from _resolvedIds / _talentSideIds (or, failing both,
+ *      from synergy_edges participants). These form the full talent population.
  *   2. Count edges where BOTH participants are talent-side (stat_alignment and
  *      trigger_target types both count).
- *   3. Compute edges_per_talent = talent_edges / max(talent_count, 1).
- *   4. Map to 1-5 base score:
- *        >= 1.5 -> 5, >= 1.0 -> 4, >= 0.5 -> 3, >= 0.2 -> 2, else -> 1
- *   5. Penalty: -0.5 per graph-isolated talent (appears in zero synergy_edges).
- *   6. Bonus: concentration > 0.06 -> +0.5.
- *   7. Clamp [1, 5], round to nearest integer.
+ *   3. Metric: edges_per_talent = talent_edges / measurable talent count.
+ *   4. Penalty: -0.5 per graph-isolated measurable talent (appears in zero synergy_edges).
  */
-function scoreTalentCoherence(synergyOutput: SynergyOutput): DimensionScore {
+function measureTalentCoherence(synergyOutput: SynergyOutput) {
   const {
     synergy_edges = [],
     coverage = {},
@@ -162,57 +164,53 @@ function scoreTalentCoherence(synergyOutput: SynergyOutput): DimensionScore {
     }
   }
 
-  // --- Base score from edges_per_talent ---
   const edges_per_talent = measurable_talent_count > 0 ? talent_edges / measurable_talent_count : 0;
-  let base_score: number;
-  if (edges_per_talent >= 1.5) {
-    base_score = 5;
-  } else if (edges_per_talent >= 1.0) {
-    base_score = 4;
-  } else if (edges_per_talent >= 0.5) {
-    base_score = 3;
-  } else if (edges_per_talent >= 0.2) {
-    base_score = 2;
-  } else {
-    base_score = 1;
-  }
-
-  // --- Penalties and bonuses ---
   const penalties = graph_isolated_count * -0.5;
-  const bonuses = concentration > 0.06 ? 0.5 : 0;
 
-  const raw = base_score + penalties + bonuses;
+  return {
+    edges_per_talent,
+    penalties,
+    talent_count,
+    measurable_talent_count,
+    talent_edges,
+    graph_isolated_count,
+    concentration,
+    hasMeasurableSubset: measurableTalentPopulation !== null,
+  };
+}
+
+/**
+ * Score talent coherence: the calibrated edges_per_talent bucket plus the isolation
+ * penalty, clamped to [1, 5] and rounded.
+ */
+function scoreTalentCoherence(synergyOutput: SynergyOutput): DimensionScore {
+  const m = measureTalentCoherence(synergyOutput);
+  const base_score = scoreFromCutoffs(m.edges_per_talent, loadScoringCalibration().dimensions.talent_coherence.cutoffs);
+  const raw = base_score + m.penalties;
   const score = Math.round(Math.min(5, Math.max(1, raw)));
 
   const explanations: string[] = [];
-  if (graph_isolated_count > 0) {
+  if (m.graph_isolated_count > 0) {
     explanations.push(
-      `${graph_isolated_count} measurable talent(s) participate in no synergy edges (-0.5 each)`
+      `${m.graph_isolated_count} measurable talent(s) participate in no synergy edges (-0.5 each)`
     );
   }
-  if (bonuses > 0) {
-    explanations.push(`High stat concentration (${concentration.toFixed(3)}) +0.5`);
-  }
-  if (
-    measurableTalentPopulation !== null &&
-    measurable_talent_count < talent_count
-  ) {
+  if (m.hasMeasurableSubset && m.measurable_talent_count < m.talent_count) {
     explanations.push(
-      `${talent_count - measurable_talent_count} talent(s) without calc data excluded from isolation penalty`
+      `${m.talent_count - m.measurable_talent_count} talent(s) without calc data excluded from isolation penalty`
     );
   }
 
   return {
     score,
     breakdown: {
-      talent_edges,
-      talent_count,
-      measurable_talent_count,
-      edges_per_talent: Math.round(edges_per_talent * 1000) / 1000,
-      graph_isolated_count,
-      concentration,
-      penalties,
-      bonuses,
+      talent_edges: m.talent_edges,
+      talent_count: m.talent_count,
+      measurable_talent_count: m.measurable_talent_count,
+      edges_per_talent: Math.round(m.edges_per_talent * 1000) / 1000,
+      graph_isolated_count: m.graph_isolated_count,
+      concentration: m.concentration,
+      penalties: m.penalties,
     },
     explanations,
   };
@@ -223,10 +221,11 @@ function scoreTalentCoherence(synergyOutput: SynergyOutput): DimensionScore {
 // ---------------------------------------------------------------------------
 
 /**
- * Score blessing-to-talent and blessing-to-blessing synergy.
+ * Measure blessing-to-talent and blessing-to-blessing synergy: edges per blessing, and a
+ * -1 penalty per blessing in no synergy edge. Null when the build has no blessings.
  */
-function scoreBlessingSynergy(synergyOutput: SynergyOutput): DimensionScore {
-  const { synergy_edges = [], _resolvedIds, _selectionLabelsById } = synergyOutput;
+function measureBlessingSynergy(synergyOutput: SynergyOutput) {
+  const { synergy_edges = [], _resolvedIds } = synergyOutput;
 
   // --- Collect blessing population ---
   let blessingPopulation: Set<string>;
@@ -245,17 +244,7 @@ function scoreBlessingSynergy(synergyOutput: SynergyOutput): DimensionScore {
 
   const blessing_count = blessingPopulation.size;
   if (blessing_count === 0) {
-    return {
-      score: 1,
-      breakdown: {
-        blessing_edges: 0,
-        blessing_count: 0,
-        edges_per_blessing: 0,
-        blessing_blessing_edges: 0,
-        orphaned_blessings: 0,
-      },
-      explanations: [],
-    };
+    return null;
   }
 
   // --- Count edges involving blessings ---
@@ -289,31 +278,48 @@ function scoreBlessingSynergy(synergyOutput: SynergyOutput): DimensionScore {
     }
   }
 
-  // --- Base score from edges_per_blessing ---
   const edges_per_blessing = blessing_edges / blessing_count;
-  let base_score: number;
-  if (edges_per_blessing >= 3.5) {
-    base_score = 5;
-  } else if (edges_per_blessing >= 2.5) {
-    base_score = 4;
-  } else if (edges_per_blessing >= 1.5) {
-    base_score = 3;
-  } else if (edges_per_blessing >= 0.5) {
-    base_score = 2;
-  } else {
-    base_score = 1;
-  }
-
-  // --- Bonus and penalties ---
-  const bonus = blessing_blessing_edges > 0 ? 0.5 : 0;
   const penalty = orphaned_blessings * -1;
+  return {
+    edges_per_blessing,
+    penalty,
+    blessing_edges,
+    blessing_count,
+    blessing_blessing_edges,
+    orphaned_blessings,
+    blessingsInAnyEdge,
+  };
+}
 
-  const raw = base_score + bonus + penalty;
+/**
+ * Score blessing synergy: the calibrated edges_per_blessing bucket plus the orphan
+ * penalty, clamped to [1, 5] and rounded. A build without blessings scores 1.
+ */
+function scoreBlessingSynergy(synergyOutput: SynergyOutput): DimensionScore {
+  const { _selectionLabelsById } = synergyOutput;
+  const m = measureBlessingSynergy(synergyOutput);
+  if (m == null) {
+    return {
+      score: 1,
+      breakdown: {
+        blessing_edges: 0,
+        blessing_count: 0,
+        edges_per_blessing: 0,
+        blessing_blessing_edges: 0,
+        orphaned_blessings: 0,
+      },
+      explanations: [],
+    };
+  }
+  const { blessing_edges, blessing_count, edges_per_blessing, blessing_blessing_edges, orphaned_blessings } = m;
+
+  const base_score = scoreFromCutoffs(edges_per_blessing, loadScoringCalibration().dimensions.blessing_synergy.cutoffs);
+  const raw = base_score + m.penalty;
   const score = Math.round(Math.min(5, Math.max(1, raw)));
 
   // --- Explanations ---
   const explanations: string[] = [];
-  const connectedBlessings = [...blessingsInAnyEdge];
+  const connectedBlessings = [...m.blessingsInAnyEdge];
   if (connectedBlessings.length > 0) {
     const names = [
       ...new Set(
@@ -327,7 +333,7 @@ function scoreBlessingSynergy(synergyOutput: SynergyOutput): DimensionScore {
     explanations.push(`Blessings with synergy edges: ${names}`);
   }
   if (blessing_blessing_edges > 0) {
-    explanations.push(`${blessing_blessing_edges} blessing-blessing edge(s) +0.5`);
+    explanations.push(`${blessing_blessing_edges} blessing-blessing edge(s)`);
   }
   if (orphaned_blessings > 0) {
     explanations.push(`${orphaned_blessings} blessing(s) participate in no synergy edges (-1 each)`);
@@ -351,7 +357,8 @@ function scoreBlessingSynergy(synergyOutput: SynergyOutput): DimensionScore {
 // ---------------------------------------------------------------------------
 
 /**
- * Score how well the build covers key role-level stat families.
+ * Score how well the build covers key role-level stat families: the calibrated bucket
+ * of active families, -1 per coverage gap, -1 for severe slot imbalance.
  */
 function scoreRoleCoverage(synergyOutput: SynergyOutput): DimensionScore {
   const { coverage = {} } = synergyOutput;
@@ -360,20 +367,7 @@ function scoreRoleCoverage(synergyOutput: SynergyOutput): DimensionScore {
   const slot_balance = coverage.slot_balance ?? {};
 
   const active_families = Object.keys(family_profile).length;
-
-  // Base score from active family count
-  let base_score: number;
-  if (active_families >= 9) {
-    base_score = 5;
-  } else if (active_families >= 7) {
-    base_score = 4;
-  } else if (active_families >= 5) {
-    base_score = 3;
-  } else if (active_families >= 3) {
-    base_score = 2;
-  } else {
-    base_score = 1;
-  }
+  const base_score = scoreFromCutoffs(active_families, loadScoringCalibration().dimensions.role_coverage.cutoffs);
 
   // Gap penalty
   const gap_penalty = coverage_gaps.length * -1;
@@ -444,6 +438,28 @@ export function scoreFromCalculator(calcOutput: CalcOutput): {
   };
 }
 
+/**
+ * The unbucketed metric each calibrated dimension scores, before penalties; null when
+ * the input that dimension needs is missing. The calibration script places the cutoffs
+ * on these values.
+ */
+export function calibrationMetrics(
+  synergyOutput: SynergyOutput | null,
+  calcOutput: CalcOutput | null,
+  survivabilityOutput: SurvivabilityOutput | null,
+): Record<CalibratedDimension, number | null> {
+  // Same matrix the calculator scorers read; build-scoring only types its outer shape.
+  const matrix = calcOutput ? (calcOutput.matrix as unknown as ChecklistMatrix) : null;
+  return {
+    talent_coherence: synergyOutput ? measureTalentCoherence(synergyOutput).edges_per_talent : null,
+    blessing_synergy: synergyOutput ? measureBlessingSynergy(synergyOutput)?.edges_per_blessing ?? 0 : null,
+    role_coverage: synergyOutput ? Object.keys(synergyOutput.coverage?.family_profile ?? {}).length : null,
+    breakpoint_relevance: matrix ? measureBreakpointRelevance(matrix)?.ratio ?? null : null,
+    difficulty_scaling: matrix ? measureDifficultyScaling(matrix)?.hold_ratio ?? null : null,
+    survivability: survivabilityOutput ? measureSurvivability(survivabilityOutput)?.scoreIndex ?? null : null,
+  };
+}
+
 function safeRatio(value: number, baseline: number): number | null {
   if (!Number.isFinite(value) || !Number.isFinite(baseline) || baseline <= 0) {
     return null;
@@ -465,9 +481,11 @@ function average(values: number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-export function scoreFromSurvivability(
-  survivabilityOutput: SurvivabilityOutput,
-): DimensionScore | null {
+/**
+ * Class-relative survivability index: 0.5 x effective-HP ratio + 0.25 x movement-toughness
+ * ratio + 0.25 x recovery ratio, each capped at 3. Null without a usable HP baseline.
+ */
+function measureSurvivability(survivabilityOutput: SurvivabilityOutput) {
   const { profile, baseline } = survivabilityOutput;
 
   const effectiveHpRatio = safeRatio(profile.effective_hp, baseline.effective_hp);
@@ -503,18 +521,19 @@ export function scoreFromSurvivability(
     + 0.25 * cappedRatio(stateToughnessRatio)
     + 0.25 * cappedRatio(recoveryRatio);
 
-  let score: number;
-  if (scoreIndex >= 2.3) {
-    score = 5;
-  } else if (scoreIndex >= 1.8) {
-    score = 4;
-  } else if (scoreIndex >= 1.45) {
-    score = 3;
-  } else if (scoreIndex >= 1.15) {
-    score = 2;
-  } else {
-    score = 1;
+  return { scoreIndex, effectiveHpRatio, stateToughnessRatio, recoveryRatio, coherencyRatio, meleeRecoveryRatio };
+}
+
+export function scoreFromSurvivability(
+  survivabilityOutput: SurvivabilityOutput,
+): DimensionScore | null {
+  const { profile, baseline } = survivabilityOutput;
+  const m = measureSurvivability(survivabilityOutput);
+  if (m == null) {
+    return null;
   }
+  const { scoreIndex, effectiveHpRatio, stateToughnessRatio, recoveryRatio, coherencyRatio, meleeRecoveryRatio } = m;
+  const score = scoreFromCutoffs(scoreIndex, loadScoringCalibration().dimensions.survivability.cutoffs);
 
   const explanations = [
     `Effective HP x${effectiveHpRatio.toFixed(2)} vs class baseline`,

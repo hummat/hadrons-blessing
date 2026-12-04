@@ -104,13 +104,15 @@ How durable is the build relative to the class baseline at Damnation?
 
 ## Letter Grades
 
+Grades rank a build against the Games Lantern meta corpus (58 builds). `npm run scoring:calibrate` derives the cutoffs from that corpus into `data/scoring-calibration.json`, which is the source of truth; the table shows the 8-dimension scale at the time of writing. Builds scored without survivability use the file's 7-dimension scale.
+
 | Grade | Score Range | Meaning |
 |-------|-------------|---------|
-| S | 36-40 | Meta-defining, no meaningful weakness |
-| A | 31-35 | Strong, minor optimization gaps |
-| B | 25-30 | Functional, clear room for improvement |
-| C | 19-24 | Underperforming, multiple weak dimensions |
-| D | <19 | Fundamentally flawed or incoherent |
+| S | 33-40 | Top ~10% of the meta corpus |
+| A | 29-32 | Next ~30% |
+| B | 25-28 | Next ~35% |
+| C | 22-24 | Next ~20% |
+| D | <22 | Bottom ~5% |
 
 ## Per-Class Weights
 
@@ -125,18 +127,16 @@ Dimensions are weighted equally in the raw score, but class context shifts which
 
 ## Bot-Awareness Flags
 
-Appended to each scorecard. Track where build assumptions break for bots. These are conservative automated heuristics based on resolved canonical IDs, weapon metadata, blessing internals, and current BetterBots support as of 2026-04-22. They are decision signals, not score penalties.
+Appended to each scorecard. Track where build assumptions break for bots. `src/lib/bot-flags.ts` derives them from the extracted buff data of each selection; each flag names a limitation BetterBots bots still have. AGENTS.md lists the BetterBots source behind each premise. They are decision signals, not score penalties.
 
 | Flag | Trigger | Example Talents/Mechanics |
 |------|---------|---------------------------|
-| `BOT:NO_DODGE` | Build relies on dodge for damage or survival | Quickness, dodge-crit blessings, dodge-count talents |
-| `BOT:NO_WEAKSPOT` | Build strongly depends on weakspot-hit or weakspot-kill chains | Sniper's Focus, weakspot-kill reset chains |
-| `BOT:NO_PERIL_MGT` | Build depends on unsupported manual peril control | Reserved for manual vent/quell-sensitive mechanics outside current BetterBots support |
+| `BOT:DODGE_CENTRIC_PLAYSTYLE` | Two or more selections proc on or scale dodges or slides; bots dodge only at random and never slide | Dodge-crit blessings, dodge-count talents, Slippery Customer |
+| `BOT:NO_WEAKSPOT` | Two or more selections pay out on melee weakspot hits; bots aim melee at the chest | Headtaker-style melee blessings, Precision Violence |
 | `BOT:NO_POSITIONING` | Build relies on backstab/flanking positioning | Backstab talents, stacked flanking bonuses |
-| `BOT:NO_BLOCK_TIMING` | Build relies on perfect blocks | Arbites perfect-block synergies, Riposte |
-| `BOT:AIM_DEPENDENT` | Effectiveness scales with precision ADS / weakspot execution | Sniper's Focus, Deadshot, precision weakspot buffs |
-| `BOT:ABILITY_OK` | The build's active ability/blitz path is inside current BetterBots support | Current shout/charge/stance/blitz shipped paths, including Scrier's, Martyrdom, Focus Target, and Point-Blank Barrage support work |
-| `BOT:ABILITY_MISSING` | The build depends on an unresolved or unsupported active-mechanic path | Missing active ability/blitz resolution, mechanics outside current BetterBots support surface |
+| `BOT:NO_BLOCK_TIMING` | Build relies on perfect blocks; bots hold block and never time it | Arbites perfect-block synergies, Float Like a Butterfly |
+| `BOT:ABILITY_OK` | Both the ability and the blitz resolved | Any complete build |
+| `BOT:ABILITY_MISSING` | Only one of ability and blitz resolved | Incomplete or unresolved selections |
 
 A build with 3+ negative bot flags is poorly suited for bot use without BetterBots improvements targeting those gaps.
 

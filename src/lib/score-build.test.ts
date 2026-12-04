@@ -376,18 +376,19 @@ describe("scoreCurios", () => {
 
   it("rates unclassified perks as neutral", () => {
     const curios = [
-      { name: "Blessed Bullet", perks: ["+1-3% Max Stamina"] },
+      { name: "Blessed Bullet", perks: ["+6-12% Block Efficiency"] },
     ];
     const result = scoreCurios(curios, "veteran");
     assert.equal(result.perks[0].rating, "neutral");
   });
 
-  it("rates Revive Speed (Ally) as good (universal)", () => {
+  it("rates by the class domain of the canonical class, before the universal fallback", () => {
     const curios = [
-      { name: "Blessed Bullet", perks: ["+6-12% Revive Speed (Ally)"] },
+      { name: "C1", perks: [{ raw_label: "Max Health", canonical_entity_id: "shared.gadget_trait.gadget_health_increase" }] },
     ];
-    const result = scoreCurios(curios, "veteran");
-    assert.equal(result.perks[0].rating, "good");
+    const skitarius = { raw_label: "Skitarius", canonical_entity_id: "shared.class.cryptic", resolution_status: "resolved" };
+    assert.equal(scoreCurios(curios, skitarius).perks[0].rating, "optimal");
+    assert.equal(scoreCurios(curios, "veteran").perks[0].rating, "good");
   });
 
   it("scores multiple curios together", () => {
@@ -411,7 +412,7 @@ describe("scoreCurios", () => {
       },
     ];
     const result = scoreCurios(curios, "veteran");
-    assert.deepEqual(result.perks.map((perk) => [perk.tier, perk.rating]), [[0, "optimal"], [4, "optimal"]]);
+    assert.deepEqual(result.perks.map((perk) => [perk.tier, perk.rating]), [[null, "optimal"], [4, "optimal"]]);
     assert.equal(result.score, 5);
   });
 
@@ -427,8 +428,8 @@ describe("scoreCurios", () => {
     ];
     const result = scoreCurios(curios, "veteran");
     assert.deepEqual(result.perks.map((perk) => [perk.name, perk.tier, perk.rating]), [
-      ["Ferrocrete Hide", 0, "optimal"],
-      ["DR vs Gunners", 0, "optimal"],
+      ["Ferrocrete Hide", null, "optimal"],
+      ["DR vs Gunners", null, "optimal"],
     ]);
     assert.equal(result.score, 5);
   });
@@ -682,7 +683,6 @@ describe("generateScorecard", () => {
     assert.ok(veteranCard.curios.perks.length > 0);
     assert.ok(psykerCard.bot_flags.includes("BOT:ABILITY_OK"));
     assert.ok(!psykerCard.bot_flags.includes("BOT:ABILITY_MISSING"));
-    assert.ok(!psykerCard.bot_flags.includes("BOT:NO_PERIL_MGT"));
   });
 
   it("keeps non-BetterBots empty curios at the punitive baseline", () => {
@@ -697,93 +697,6 @@ describe("generateScorecard", () => {
     const card = generateScorecard(build);
 
     assert.equal(card.curio_efficiency, 1);
-  });
-
-  it("flags weakspot- and aim-dependent sharpshooter builds", () => {
-    const build = JSON.parse(readFileSync("data/builds/03-veteran-sharpshooter-2026.json", "utf-8"));
-    const card = generateScorecard(build);
-
-    assert.ok(card.bot_flags.includes("BOT:NO_WEAKSPOT"));
-    assert.ok(card.bot_flags.includes("BOT:AIM_DEPENDENT"));
-  });
-
-  it("flags dodge-dependent mechanics from canonical ids", () => {
-    const build = {
-      title: "Dodge Dependency",
-      class: "zealot",
-      ability: { raw_label: "Fury Of The Faithful", canonical_entity_id: "zealot.ability.zealot_dash", resolution_status: "resolved" },
-      blitz: { raw_label: "Throwing Knives", canonical_entity_id: "zealot.ability.zealot_throwing_knives", resolution_status: "resolved" },
-      aura: { raw_label: "Benediction", canonical_entity_id: "zealot.aura.zealot_toughness_damage_reduction_coherency_improved", resolution_status: "resolved" },
-      keystone: null,
-      talents: [
-        {
-          raw_label: "Dance Of Death",
-          canonical_entity_id: "zealot.talent.zealot_stacking_melee_damage_after_dodge",
-          resolution_status: "resolved",
-        },
-      ],
-      weapons: [],
-      curios: [],
-    };
-    const card = generateScorecard(build);
-
-    assert.ok(card.bot_flags.includes("BOT:NO_DODGE"));
-  });
-
-  it("flags positioning-dependent mechanics from canonical ids", () => {
-    const build = {
-      title: "Backstab Dependency",
-      class: "zealot",
-      ability: { raw_label: "Fury Of The Faithful", canonical_entity_id: "zealot.ability.zealot_dash", resolution_status: "resolved" },
-      blitz: { raw_label: "Throwing Knives", canonical_entity_id: "zealot.ability.zealot_throwing_knives", resolution_status: "resolved" },
-      aura: { raw_label: "Benediction", canonical_entity_id: "zealot.aura.zealot_toughness_damage_reduction_coherency_improved", resolution_status: "resolved" },
-      keystone: null,
-      talents: [
-        {
-          raw_label: "Backstabber",
-          canonical_entity_id: "zealot.talent.zealot_backstab_damage",
-          resolution_status: "resolved",
-        },
-      ],
-      weapons: [],
-      curios: [],
-    };
-    const card = generateScorecard(build);
-
-    assert.ok(card.bot_flags.includes("BOT:NO_POSITIONING"));
-  });
-
-  it("flags block-timing-dependent blessings", () => {
-    const build = {
-      title: "Riposte Dependency",
-      class: "psyker",
-      ability: { raw_label: "Scrier's Gaze", canonical_entity_id: "psyker.ability.psyker_combat_ability_stance", resolution_status: "resolved" },
-      blitz: { raw_label: "Brain Rupture", canonical_entity_id: "psyker.ability.psyker_brain_burst_improved", resolution_status: "resolved" },
-      aura: { raw_label: "Seers Presence", canonical_entity_id: "psyker.aura.psyker_cooldown_aura_improved", resolution_status: "resolved" },
-      keystone: null,
-      talents: [],
-      weapons: [
-        {
-          name: {
-            raw_label: "Deimos Mk IV Blaze Force Sword",
-            canonical_entity_id: "shared.weapon.forcesword_p1_m1",
-            resolution_status: "resolved",
-          },
-          perks: [],
-          blessings: [
-            {
-              raw_label: "Riposte",
-              canonical_entity_id: "shared.name_family.blessing.riposte",
-              resolution_status: "resolved",
-            },
-          ],
-        },
-      ],
-      curios: [],
-    };
-    const card = generateScorecard(build);
-
-    assert.ok(card.bot_flags.includes("BOT:NO_BLOCK_TIMING"));
   });
 
   it("includes canonical weapon metadata from ground-truth resolution", () => {
@@ -1035,13 +948,6 @@ describe("curated scoring opinion", () => {
     const rated = [ratings.universal, ...Object.values(ratings.classes)]
       .flatMap((set) => [...(set.optimal ?? []), ...(set.good ?? []), ...(set.avoid ?? [])]);
     assert.deepEqual(rated.filter((trait) => !traits.has(trait)), []);
-  });
-
-  it("assigns roles only to weapon patterns that exist", () => {
-    const patterns = new Set(
-      entities.filter((entity) => entity.kind === "weapon").map((entity) => entity.internal_name.replace(/_m\d+$/, "")),
-    );
-    assert.deepEqual(Object.keys(opinion.weapon_roles).filter((pattern) => !patterns.has(pattern)), []);
   });
 });
 

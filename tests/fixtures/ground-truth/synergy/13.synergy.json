@@ -11,8 +11,8 @@
       "families": [
         "melee_offense"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the melee_offense family"
     },
     {
       "type": "stat_alignment",
@@ -119,8 +119,8 @@
       "families": [
         "melee_offense"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the melee_offense family"
     },
     {
       "type": "stat_alignment",
@@ -225,8 +225,8 @@
       "families": [
         "melee_offense"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the melee_offense family"
     },
     {
       "type": "stat_alignment",
@@ -271,8 +271,8 @@
       "families": [
         "melee_offense"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the melee_offense family"
     },
     {
       "type": "stat_alignment",
@@ -283,8 +283,8 @@
       "families": [
         "melee_offense"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the melee_offense family"
     },
     {
       "type": "stat_alignment",
@@ -295,8 +295,18 @@
       "families": [
         "melee_offense"
       ],
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the melee_offense family"
+    },
+    {
+      "type": "trigger_target",
+      "selections": [
+        "ogryn.keystone.ogryn_passive_heavy_hitter",
+        "shared.name_family.blessing.increase_power_on_hit"
+      ],
+      "families": [],
       "strength": 2,
-      "explanation": "Selections contribute different-category effects to the melee_offense family"
+      "explanation": "Both activate on on_hit"
     },
     {
       "type": "stat_alignment",
@@ -357,6 +367,18 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the general_offense family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "ogryn.keystone.ogryn_passive_heavy_hitter",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 3,
+      "explanation": "Both selections contribute dynamic effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -554,13 +576,13 @@
       "type": "stat_alignment",
       "selections": [
         "ogryn.talent.ogryn_ogryn_killer",
-        "shared.gadget_trait.gadget_health_increase"
+        "shared.gadget_trait.gadget_innate_health_increase"
       ],
       "families": [
         "damage_reduction"
       ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -693,6 +715,16 @@
       "explanation": "Both activate on on_hit"
     },
     {
+      "type": "trigger_target",
+      "selections": [
+        "ogryn.talent.ogryn_targets_recieve_damage_taken_increase_debuff",
+        "shared.name_family.blessing.increase_power_on_hit"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_hit"
+    },
+    {
       "type": "stat_alignment",
       "selections": [
         "ogryn.talent.ogryn_targets_recieve_damage_taken_increase_debuff",
@@ -804,13 +836,13 @@
       "type": "stat_alignment",
       "selections": [
         "ogryn.talent.ogryn_windup_reduces_damage_taken",
-        "shared.gadget_trait.gadget_health_increase"
+        "shared.gadget_trait.gadget_innate_health_increase"
       ],
       "families": [
         "damage_reduction"
       ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -823,6 +855,18 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.stat_node.toughness_damage_reduction",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -1162,6 +1206,18 @@
       "type": "stat_alignment",
       "selections": [
         "ogryn.talent.ogryn_damage_taken_by_all_increases_strength_tdr",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "ogryn.talent.ogryn_damage_taken_by_all_increases_strength_tdr",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -1210,13 +1266,13 @@
       "type": "stat_alignment",
       "selections": [
         "ogryn.talent.ogryn_ranged_damage_immunity",
-        "shared.gadget_trait.gadget_health_increase"
+        "shared.gadget_trait.gadget_innate_health_increase"
       ],
       "families": [
         "damage_reduction"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the damage_reduction family"
+      "strength": 3,
+      "explanation": "Both selections contribute dynamic effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -1246,13 +1302,13 @@
       "type": "stat_alignment",
       "selections": [
         "ogryn.talent.ogryn_damage_reduction_on_high_stamina",
-        "shared.gadget_trait.gadget_health_increase"
+        "shared.gadget_trait.gadget_innate_health_increase"
       ],
       "families": [
         "damage_reduction"
       ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -1373,6 +1429,16 @@
       "explanation": "Selections contribute different-category effects to the melee_offense family"
     },
     {
+      "type": "trigger_target",
+      "selections": [
+        "ogryn.talent.ogryn_damage_reduction_after_elite_kill",
+        "shared.name_family.blessing.increase_power_on_hit"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_hit"
+    },
+    {
       "type": "stat_alignment",
       "selections": [
         "ogryn.talent.ogryn_damage_reduction_after_elite_kill",
@@ -1388,13 +1454,13 @@
       "type": "stat_alignment",
       "selections": [
         "ogryn.talent.ogryn_damage_reduction_after_elite_kill",
-        "shared.gadget_trait.gadget_health_increase"
+        "shared.gadget_trait.gadget_innate_health_increase"
       ],
       "families": [
         "damage_reduction"
       ],
-      "strength": 2,
-      "explanation": "Selections contribute different-category effects to the damage_reduction family"
+      "strength": 3,
+      "explanation": "Both selections contribute dynamic effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -1615,14 +1681,26 @@
     {
       "type": "stat_alignment",
       "selections": [
+        "shared.gadget_trait.gadget_innate_toughness_increase",
+        "shared.gadget_trait.gadget_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
         "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
-        "shared.gadget_trait.gadget_health_increase"
+        "shared.gadget_trait.gadget_innate_health_increase"
       ],
       "families": [
         "damage_reduction"
       ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the damage_reduction family"
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the damage_reduction family"
     },
     {
       "type": "stat_alignment",
@@ -1643,7 +1721,7 @@
     "family_profile": {
       "melee_offense": {
         "count": 9,
-        "total_magnitude": 0.875,
+        "total_magnitude": 0.905,
         "selections": [
           "ogryn.aura.ogryn_melee_damage_coherency_improved",
           "ogryn.keystone.ogryn_passive_heavy_hitter",
@@ -1675,18 +1753,19 @@
         ]
       },
       "toughness": {
-        "count": 4,
+        "count": 5,
         "total_magnitude": 0.8,
         "selections": [
           "ogryn.keystone.ogryn_passive_heavy_hitter",
           "shared.stat_node.toughness_damage_reduction",
           "ogryn.talent.ogryn_damage_taken_by_all_increases_strength_tdr",
+          "shared.gadget_trait.gadget_innate_toughness_increase",
           "shared.gadget_trait.gadget_toughness_increase"
         ]
       },
       "damage_reduction": {
         "count": 7,
-        "total_magnitude": 7.275,
+        "total_magnitude": 7.225,
         "selections": [
           "ogryn.talent.ogryn_ogryn_killer",
           "ogryn.talent.ogryn_windup_reduces_damage_taken",
@@ -1694,7 +1773,14 @@
           "ogryn.talent.ogryn_damage_reduction_on_high_stamina",
           "ogryn.talent.ogryn_damage_reduction_after_elite_kill",
           "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
-          "shared.gadget_trait.gadget_health_increase"
+          "shared.gadget_trait.gadget_innate_health_increase"
+        ]
+      },
+      "mobility": {
+        "count": 1,
+        "total_magnitude": 0.2,
+        "selections": [
+          "ogryn.talent.ogryn_ally_movement_boost_on_ability"
         ]
       },
       "stamina": {
@@ -1777,11 +1863,12 @@
     "shared.name_family.blessing.inspiring_barrage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_unarmored_damage",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_toughness_increase",
     "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
     "shared.gadget_trait.gadget_revive_speed_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
-    "shared.gadget_trait.gadget_health_increase"
+    "shared.gadget_trait.gadget_innate_health_increase"
   ],
   "_entitiesWithCalcIds": [
     "ogryn.aura.ogryn_melee_damage_coherency_improved",
@@ -1791,6 +1878,7 @@
     "ogryn.talent.ogryn_targets_recieve_damage_taken_increase_debuff",
     "ogryn.talent.ogryn_windup_reduces_damage_taken",
     "shared.stat_node.toughness_damage_reduction",
+    "ogryn.talent.ogryn_ally_movement_boost_on_ability",
     "ogryn.talent.ogryn_windup_is_uninterruptible",
     "ogryn.talent.ogryn_revenge_damage",
     "ogryn.talent.ogryn_blocking_reduces_push_cost",
@@ -1810,11 +1898,12 @@
     "shared.name_family.blessing.blaze_away",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_unarmored_damage",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_toughness_increase",
     "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
     "shared.gadget_trait.gadget_revive_speed_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
-    "shared.gadget_trait.gadget_health_increase"
+    "shared.gadget_trait.gadget_innate_health_increase"
   ],
   "_selectionLabelsById": {
     "shared.class.ogryn": [
@@ -1938,8 +2027,10 @@
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_unarmored_damage": [
       "10-25% Damage (Unarmoured Enemies)"
     ],
+    "shared.gadget_trait.gadget_innate_toughness_increase": [
+      "+13-17% Toughness"
+    ],
     "shared.gadget_trait.gadget_toughness_increase": [
-      "+13-17% Toughness",
       "+2-5% Toughness"
     ],
     "shared.gadget_trait.gadget_damage_reduction_vs_gunners": [
@@ -1951,17 +2042,17 @@
     "shared.gadget_trait.gadget_cooldown_reduction": [
       "+1-4% Combat Ability Regeneration"
     ],
-    "shared.gadget_trait.gadget_health_increase": [
+    "shared.gadget_trait.gadget_innate_health_increase": [
       "+17-21% Max Health"
     ]
   },
   "metadata": {
     "entities_analyzed": 52,
-    "unique_entities_with_calc": 31,
-    "unique_entities_with_linked_source": 40,
-    "entities_without_calc": 11,
+    "unique_entities_with_calc": 33,
+    "unique_entities_with_linked_source": 41,
+    "entities_without_calc": 10,
     "opaque_conditions": 0,
-    "calc_coverage_pct": 0.74,
+    "calc_coverage_pct": 0.77,
     "linked_coverage_pct": 0.95
   }
 }

@@ -60,6 +60,7 @@ function makeDetail(): BuildDetailData {
           resolution_source: "ground_truth",
           perks: { score: 5, perks: [] },
           blessings: { valid: null, blessings: [] },
+          throughput: null,
         },
         {
           name: "Rifthaven Mk II Inferno Force Staff",
@@ -70,6 +71,7 @@ function makeDetail(): BuildDetailData {
           resolution_source: "ground_truth",
           perks: { score: 5, perks: [] },
           blessings: { valid: null, blessings: [] },
+          throughput: null,
         },
       ],
       curios: { score: 3, perks: [] },
@@ -81,6 +83,7 @@ function makeDetail(): BuildDetailData {
         difficulty_scaling: { score: 4, breakdown: {}, explanations: [] },
       },
       bot_flags: [],
+      grade_scale: { cutoffs: { S: 33, A: 29, B: 25, C: 22 }, corpus_size: 58 },
     },
     synergy: {
       build: "Psyker Build 2026",

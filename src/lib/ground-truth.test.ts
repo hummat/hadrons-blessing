@@ -1385,9 +1385,10 @@ describe("auditBuildFile", () => {
     const rampageResult = await auditBuildFile("data/builds/22-hivescum-rampage.json");
 
     for (const [result, field, expectedEntityId] of [
-      [arbitesResult, "curios[0].perks[0]", "shared.gadget_trait.gadget_toughness_increase"],
-      [arbitesResult, "curios[1].perks[0]", "shared.gadget_trait.gadget_toughness_increase"],
-      [rampageResult, "curios[0].perks[0]", "shared.gadget_trait.gadget_health_increase"],
+      // Main stats: "+13-17% Toughness" and "+17-21% Max Health" are the innate curio rolls.
+      [arbitesResult, "curios[0].perks[0]", "shared.gadget_trait.gadget_innate_toughness_increase"],
+      [arbitesResult, "curios[1].perks[0]", "shared.gadget_trait.gadget_innate_toughness_increase"],
+      [rampageResult, "curios[0].perks[0]", "shared.gadget_trait.gadget_innate_health_increase"],
     ]) {
       assert.equal(
         result.resolved.some(

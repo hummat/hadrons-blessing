@@ -12,6 +12,27 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, basename } from "node:path";
 import { validateSourceSnapshot } from "../lib/validate.js";
 import { isCliEntryPoint, runCliMain } from "../lib/cli.js";
+import { findBalancedBrace, countBraceDepth, tableAssignedAt } from "../lib/lua-blocks.js";
+import { parseLuaTable } from "../lib/lua-data-reader.js";
+import {
+  actionModes,
+  classifyAction,
+  actionProfileEntries,
+  chainEdges,
+  evalNumber,
+  isObj,
+  lerpable,
+  parseRegistries,
+  parseTimingRegistries,
+  parseWeaponTemplateFile,
+  refName,
+  specialSummary,
+  variantMode,
+  type AoeFacts,
+  type Registries,
+  type TimingRegistries,
+  type WeaponTemplateFacts,
+} from "../lib/weapon-action-facts.js";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyRecord = Record<string, any>;
@@ -116,6 +137,9 @@ if (isCliEntryPoint(import.meta.url)) {
     // -- Phase 3: Parse all damage profile template files -----------------------
     const profiles = parseAllDamageProfiles(sourceRoot, lerpValues, cleavePresets, presetAdmVars);
     profiles.sort((a, b) => a.id.localeCompare(b.id));
+    // Profiles without power_distribution use the global default
+    // (damage_profile.lua:425, power_level_settings.lua:115-118).
+    for (const profile of profiles) profile.power_distribution ??= constants.default_power_distribution;
     console.log(`Parsed ${profiles.length} damage profiles`);
 
     // -- Phase 4: Parse projectile templates for ranged profile resolution ------
@@ -130,18 +154,22 @@ if (isCliEntryPoint(import.meta.url)) {
 
     // -- Phase 5: Parse weapon templates for action -> profile mapping -----------
     const profileIds = new Set(profiles.map((p) => p.id));
-    const actionMaps = parseAllWeaponTemplates(
+    const registries = parseRegistries(sourceRoot);
+    console.log(`Parsed ${registries.explosions.size} explosion, ${registries.shouts.size} shout, ${registries.chainLightning.size} chain lightning templates`);
+    const { actionMaps, timing } = parseAllWeaponTemplates(
       sourceRoot,
       hitscanMap,
       shotshellMap,
       flamerGasMap,
       projectileMap,
       profileIds,
+      registries,
     );
     actionMaps.sort((a, b) => a.weapon_template.localeCompare(b.weapon_template));
+    timing.sort((a, b) => a.weapon_template.localeCompare(b.weapon_template));
     console.log(`Parsed ${actionMaps.length} weapon action maps`);
 
-    // -- Phase 6: Write damage-profiles.json ------------------------------------
+    // -- Phase 6: Write damage-profiles.json and weapon-timing.json -------------
     const output = {
       profiles,
       action_maps: actionMaps,
@@ -155,6 +183,12 @@ if (isCliEntryPoint(import.meta.url)) {
       JSON.stringify(output, null, 2) + "\n",
     );
     console.log(`Wrote damage-profiles.json`);
+
+    writeFileSync(
+      join(GENERATED_DIR, "weapon-timing.json"),
+      JSON.stringify(buildTimingOutput(timing, parseTimingRegistries(sourceRoot), snapshotId), null, 2) + "\n",
+    );
+    console.log(`Wrote weapon-timing.json (${timing.length} weapons)`);
   });
 }
 
@@ -332,6 +366,10 @@ export function parseConstants(sourceRoot: string) {
     rending_boost_amount: rendingBoostAmount,
     boost_damage_armor_conversion: boostConversion,
     default_armor_damage_modifier: defaultAdm,
+    // Used when a profile has no power_distribution (damage_profile.lua:425).
+    default_power_distribution: parseAttackImpactPair(
+      tableAssignedAt(plsLua, "power_level_settings.default_power_distribution") ?? "{}",
+    ),
     overdamage_rending_multiplier: overdamageRendingMult,
     rending_armor_type_multiplier: rendingArmorTypeMult,
   };
@@ -861,6 +899,8 @@ export function parseProfileBlock(id: string, block: string, sourceFile: string,
     resolvedBoostFinesse = lerpValues[boostCurveMultFinesse] || null;
   }
 
+  const powerDistributionRanged = parsePowerDistributionRanged(block, lerpValues);
+
   return {
     id,
     source_file: sourceFile,
@@ -868,6 +908,7 @@ export function parseProfileBlock(id: string, block: string, sourceFile: string,
     stagger_category: staggerCategory,
     melee_attack_strength: meleeAttackStrength,
     power_distribution: finalPowerDist,
+    ...(powerDistributionRanged ? { power_distribution_ranged: powerDistributionRanged } : {}),
     armor_damage_modifier: finalAdm,
     armor_damage_modifier_ranged: admRanged,
     boost_curve_multiplier_finesse: resolvedBoostFinesse,
@@ -1052,6 +1093,46 @@ function parseRanges(block: string) {
 function parsePowerDistribution(block: string) {
   // Find top-level (shallowest) power_distribution
   return parseShallowField(block, "power_distribution");
+}
+
+/**
+ * Parse the shallowest `power_distribution_ranged = { attack = { near, far }, impact = { near, far } }`.
+ * Hits that pass a dropoff scalar (hitscan, explosions, shouts) use it in
+ * place of power_distribution (damage_profile.lua:386-419). Entries are
+ * numbers or `[min, max]` quality lerps.
+ */
+function parsePowerDistributionRanged(block: string, lerpValues: AnyRecord) {
+  const re = /(?<!\w)power_distribution_ranged\s*=\s*\{/g;
+  let best: RegExpExecArray | null = null;
+  let bestDepth = Infinity;
+  let m;
+  while ((m = re.exec(block)) !== null) {
+    const depth = countBraceDepth(block, m.index);
+    if (depth < bestDepth) {
+      bestDepth = depth;
+      best = m;
+    }
+  }
+  if (!best) return null;
+  const braceStart = best.index + best[0].length - 1;
+  const braceEnd = findBalancedBrace(block, braceStart);
+  if (braceEnd === -1) return null;
+  const parsed = parseLuaTable(block.slice(braceStart, braceEnd + 1));
+  if (!isObj(parsed)) return null;
+  const entry = (v: unknown): number | number[] | null => {
+    const lerpName = refName(v)?.split(".").pop();
+    if (lerpName && Array.isArray(lerpValues[lerpName])) return lerpValues[lerpName];
+    return lerpable(v);
+  };
+  const out: Record<string, { near: number | number[]; far: number | number[] }> = {};
+  for (const powerType of ["attack", "impact"]) {
+    const table = parsed[powerType];
+    if (!isObj(table)) continue;
+    const near = entry(table.near);
+    const far = entry(table.far);
+    if (near !== null && far !== null) out[powerType] = { near, far };
+  }
+  return Object.keys(out).length > 0 ? out : null;
 }
 
 /**
@@ -1740,14 +1821,36 @@ function parseProjectileFile(lua: string, map: AnyRecord) {
 
 // -- Phase 5: Weapon action maps ----------------------------------------------
 
+interface ActionVariant {
+  /** Key in `actions`: `<category>` for plain hits, `<category>:<mode>` for mode variants. */
+  key: string;
+  /** Source action name in weapon_template.actions. */
+  action: string;
+  /** Weapon state or trigger that selects this profile ("base" for plain hits). */
+  mode: string;
+  profile: string;
+  aoe?: AoeFacts;
+}
+
+interface WeaponActionMap {
+  weapon_template: string;
+  actions: Record<string, string[]>;
+  variants?: ActionVariant[];
+  weapon_special?: Record<string, unknown>;
+}
+
+interface WeaponTiming {
+  weapon_template: string;
+  ammo_template: string | null;
+  reload_template: string | null;
+  size_of_flame_template: string | null;
+  weapon_special: Record<string, unknown> | null;
+  actions: Record<string, Record<string, unknown>>;
+}
+
 /**
- * Parse all weapon template files and extract action -> profile mappings.
- *
- * @param {string} sourceRoot
- * @param {Map<string, string>} hitscanMap
- * @param {Map<string, string>} shotshellMap
- * @param {Set<string>} profileIds
- * @returns {object[]}
+ * Parse all weapon template files and extract action -> profile mappings
+ * plus per-action timing facts.
  */
 function parseAllWeaponTemplates(
   sourceRoot: string,
@@ -1756,8 +1859,10 @@ function parseAllWeaponTemplates(
   flamerGasMap: AnyRecord,
   projectileMap: AnyRecord,
   profileIds: Set<string>,
+  registries: Registries,
 ) {
-  const actionMaps = [];
+  const actionMaps: WeaponActionMap[] = [];
+  const timing: WeaponTiming[] = [];
   const weaponBaseDir = join(sourceRoot, "scripts", "settings", "equipment", "weapon_templates");
 
   for (const family of WEAPON_FAMILIES) {
@@ -1781,96 +1886,202 @@ function parseAllWeaponTemplates(
     for (const f of weaponFiles) {
       const lua = readFileSync(join(familyDir, f), "utf8");
       const weaponName = f.replace(".lua", "");
-      const actions = parseWeaponActions(
+      const facts = parseWeaponTemplateFile(lua);
+      const parsed = parseWeaponActions(
         lua,
+        facts,
         hitscanMap,
         shotshellMap,
         flamerGasMap,
         projectileMap,
         profileIds,
+        registries,
       );
-      if (Object.keys(actions).length > 0) {
+      const special = facts ? specialSummary(facts) : null;
+      if (Object.keys(parsed.actions).length > 0) {
         actionMaps.push({
           weapon_template: weaponName,
-          actions,
+          actions: parsed.actions,
+          ...(parsed.variants.length > 0 ? { variants: parsed.variants } : {}),
+          ...(special ? { weapon_special: special } : {}),
+        });
+      }
+      if (facts) {
+        timing.push({
+          weapon_template: weaponName,
+          ammo_template: facts.ammoTemplate,
+          reload_template: facts.reloadTemplate,
+          size_of_flame_template: facts.sizeOfFlameTemplate,
+          weapon_special: special,
+          actions: actionTimings(facts),
         });
       }
     }
   }
 
-  return actionMaps;
+  return { actionMaps, timing };
 }
 
 /**
- * Parse weapon_template.actions to extract action -> profile mappings.
+ * Per-action timing facts: kind, total_time (null when `math.huge`, i.e. held
+ * until released), allowed_chain_actions chain times, handling and charge
+ * templates, ammunition use, shotgun-style reload refills and the sweep
+ * damage window (action_sweep.lua:896-913, scaled by the action time scale).
+ */
+function actionTimings(facts: WeaponTemplateFacts): Record<string, Record<string, unknown>> {
+  const modes = actionModes(facts.actions);
+  const out: Record<string, Record<string, unknown>> = {};
+  for (const [name, action] of Object.entries(facts.actions)) {
+    if (action.kind === "inspect") continue;
+    const totalTime = evalNumber(action.total_time);
+    const reloadSettings = isObj(action.reload_settings) ? action.reload_settings : null;
+    const entry: Record<string, unknown> = {
+      kind: typeof action.kind === "string" ? action.kind : null,
+      mode: modes[name],
+      start_input: typeof action.start_input === "string" ? action.start_input : null,
+      total_time: totalTime !== null && Number.isFinite(totalTime) ? totalTime : null,
+      weapon_handling_template: typeof action.weapon_handling_template === "string" ? action.weapon_handling_template : null,
+      charge_template: typeof action.charge_template === "string" ? action.charge_template : null,
+      ammunition_usage: evalNumber(action.ammunition_usage ?? action.ammunition_usage_min),
+      chains: chainEdges(action),
+    };
+    if (reloadSettings) entry.refill_amount = evalNumber(reloadSettings.refill_amount);
+    const windowStart = evalNumber(action.damage_window_start);
+    const windowEnd = evalNumber(action.damage_window_end);
+    if (windowStart !== null && windowEnd !== null) entry.damage_window = [windowStart, windowEnd];
+    out[name] = entry;
+  }
+  return out;
+}
+
+/**
+ * weapon-timing.json: per-weapon action timing plus the handling, charge,
+ * ammo and reload templates those actions reference.
+ */
+function buildTimingOutput(timing: WeaponTiming[], registries: TimingRegistries, snapshotId: string) {
+  const handling = new Set<string>();
+  const charge = new Set<string>();
+  const ammo = new Set<string>();
+  const reload = new Set<string>();
+  const flame = new Set<string>();
+  for (const weapon of timing) {
+    if (weapon.ammo_template) ammo.add(weapon.ammo_template);
+    if (weapon.reload_template) reload.add(weapon.reload_template);
+    if (weapon.size_of_flame_template) flame.add(weapon.size_of_flame_template);
+    for (const action of Object.values(weapon.actions)) {
+      if (typeof action.weapon_handling_template === "string") handling.add(action.weapon_handling_template);
+      if (typeof action.charge_template === "string") charge.add(action.charge_template);
+    }
+  }
+  const pick = <T>(map: Map<string, T>, names: Set<string>) =>
+    Object.fromEntries([...names].sort().filter((n) => map.has(n)).map((n) => [n, map.get(n)!]));
+  return {
+    tick_rate: registries.tickRate,
+    handling_templates: pick(registries.handling, handling),
+    charge_templates: pick(registries.charge, charge),
+    ammo_templates: pick(registries.ammo, ammo),
+    reload_templates: pick(registries.reload, reload),
+    size_of_flame_templates: pick(registries.flame, flame),
+    weapons: timing,
+    source_snapshot_id: snapshotId,
+    generated_at: new Date().toISOString(),
+  };
+}
+
+/**
+ * Map weapon_template.actions to damage profiles.
  *
- * For melee: look for `damage_profile = DamageProfileTemplates.X` directly in action blocks.
- * For ranged: look for `hit_scan_template = HitScanTemplates.X`, then resolve via hitscanMap.
- *
- * @param {string} lua
- * @param {Map<string, string>} hitscanMap
- * @param {Map<string, string>} shotshellMap
- * @param {Set<string>} profileIds
- * @returns {Record<string, string[]>}
+ * Plain hits land under their category (light_attack, heavy_attack, push, ...).
+ * Hits that need a weapon state or trigger land under `<category>:<mode>`,
+ * where mode names that state: special_active, sticky, special_active_sticky,
+ * special_active_arc, explosion, special_active_explosion, toggle, ...
+ * Ranged template lookups (hitscan, shotshell, flamer gas, projectile) still
+ * come from the raw action text via extractProfilesFromAction.
  */
 function parseWeaponActions(
   lua: string,
+  facts: WeaponTemplateFacts | null,
   hitscanMap: AnyRecord,
   shotshellMap: AnyRecord,
   flamerGasMap: AnyRecord,
   projectileMap: AnyRecord,
   profileIds: Set<string>,
-) {
-  const result: AnyRecord = {};
+  registries: Registries,
+): { actions: Record<string, string[]>; variants: ActionVariant[] } {
+  const actions: Record<string, string[]> = {};
+  const variants: ActionVariant[] = [];
 
-  // Find weapon_template.actions block
+  const rawBlocks = new Map<string, string>();
   const actionsStart = lua.indexOf("weapon_template.actions = {");
-  if (actionsStart === -1) return result;
-
-  const braceStart = actionsStart + "weapon_template.actions = ".length;
-  const braceEnd = findBalancedBrace(lua, braceStart);
-  if (braceEnd === -1) return result;
-
-  const actionsBlock = lua.slice(braceStart, braceEnd + 1);
-
-  // Find each action_X = { ... } block at depth 1
-  const actionRe = /\t(\w+)\s*=\s*\{/g;
-  let m;
-  while ((m = actionRe.exec(actionsBlock)) !== null) {
-    const actionName = m[1];
-    const actionBraceStart = m.index + m[0].length - 1;
-
-    // Check we're at depth 1 (inside the actions table, not deeper)
-    const depth = countBraceDepth(actionsBlock, m.index);
-    if (depth !== 1) continue;
-
-    const actionBraceEnd = findBalancedBrace(actionsBlock, actionBraceStart);
-    if (actionBraceEnd === -1) continue;
-
-    const actionBlock = actionsBlock.slice(actionBraceStart, actionBraceEnd + 1);
-    const profiles = extractProfilesFromAction(
-      actionBlock,
-      hitscanMap,
-      shotshellMap,
-      flamerGasMap,
-      projectileMap,
-      profileIds,
-    );
-
-    if (profiles.length > 0) {
-      const category = classifyAction(actionName, actionBlock);
-      if (!result[category]) {
-        result[category] = [];
-      }
-      for (const p of profiles) {
-        if (!result[category].includes(p)) {
-          result[category].push(p);
-        }
+  if (actionsStart !== -1) {
+    const braceStart = actionsStart + "weapon_template.actions = ".length;
+    const braceEnd = findBalancedBrace(lua, braceStart);
+    if (braceEnd !== -1) {
+      const actionsBlock = lua.slice(braceStart, braceEnd + 1);
+      const actionRe = /\t(\w+)\s*=\s*\{/g;
+      let m;
+      while ((m = actionRe.exec(actionsBlock)) !== null) {
+        if (countBraceDepth(actionsBlock, m.index) !== 1) continue;
+        const actionBraceStart = m.index + m[0].length - 1;
+        const actionBraceEnd = findBalancedBrace(actionsBlock, actionBraceStart);
+        if (actionBraceEnd === -1) continue;
+        rawBlocks.set(m[1], actionsBlock.slice(actionBraceStart, actionBraceEnd + 1));
       }
     }
   }
 
-  return result;
+  const modes = facts ? actionModes(facts.actions) : {};
+  const names = [...new Set([...rawBlocks.keys(), ...Object.keys(facts?.actions ?? {})])];
+
+  const push = (key: string, profile: string) => {
+    if (!profileIds.has(profile)) return;
+    actions[key] ??= [];
+    if (!actions[key].includes(profile)) actions[key].push(profile);
+  };
+
+  for (const name of names) {
+    const raw = rawBlocks.get(name) ?? "";
+    const action = facts?.actions[name];
+    const mode = modes[name] ?? "base";
+    const kind = typeof action?.kind === "string"
+      ? action.kind
+      : raw.match(/^[\s\t]*kind\s*=\s*"([^"]+)"/m)?.[1] ?? "";
+    const category = mode === "toggle" ? "weapon_special" : classifyAction(name, kind);
+    const entries = action && facts ? actionProfileEntries(action, facts, registries) : [];
+
+    const plainStructured = new Set(entries.filter((e) => e.sub === "").map((e) => e.profile));
+    const modeOnly = new Set(entries.filter((e) => e.sub !== "" && !plainStructured.has(e.profile)).map((e) => e.profile));
+    const plain = [
+      ...extractProfilesFromAction(raw, hitscanMap, shotshellMap, flamerGasMap, projectileMap, profileIds)
+        .filter((p) => !modeOnly.has(p)),
+      ...plainStructured,
+    ];
+
+    // A special-gated action that also names damage_profile_special_active
+    // falls back to its plain damage_profile once the special has lapsed
+    // (action_sweep.lua:1381-1390), so that profile is a base hit.
+    const lapsedFallback = mode === "special_active" && entries.some((e) => e.sub === "special_active");
+    const plainMode = lapsedFallback ? "" : variantMode(mode, "");
+    const plainKey = plainMode === "" ? category : `${category}:${plainMode}`;
+    for (const profile of plain) push(plainKey, profile);
+
+    for (const e of entries) {
+      const variant = e.sub === "" ? plainMode : variantMode(mode, e.sub);
+      const key = variant === "" ? category : `${category}:${variant}`;
+      if (e.sub !== "") push(key, e.profile);
+      if (!profileIds.has(e.profile) || (variant === "" && !e.aoe)) continue;
+      if (variants.some((v) => v.key === key && v.action === name && v.profile === e.profile)) continue;
+      variants.push({ key, action: name, mode: variant || "base", profile: e.profile, ...(e.aoe ? { aoe: e.aoe } : {}) });
+    }
+    if (plainMode !== "") {
+      for (const profile of plain) {
+        if (!profileIds.has(profile) || variants.some((v) => v.key === plainKey && v.action === name && v.profile === profile)) continue;
+        variants.push({ key: plainKey, action: name, mode: plainMode, profile });
+      }
+    }
+  }
+
+  return { actions, variants };
 }
 
 /**
@@ -1960,59 +2171,6 @@ export function extractProfilesFromAction(
   }
 
   return profiles;
-}
-
-/**
- * Classify an action name into a category.
- *
- * @param {string} actionName
- * @returns {string}
- */
-function classifyAction(actionName: string, actionBlock = "") {
-  // Anchor to line-start so we pick the action's top-level kind, not nested
-  // table keys (e.g. sub-blocks inside allowed_chain_actions / buff_keywords).
-  const kind = actionBlock.match(/^[\s\t]*kind\s*=\s*"([^"]+)"/m)?.[1] ?? "";
-
-  // Ranged shoot actions
-  if (actionName.includes("shoot_hip") || actionName === "action_shoot") return "shoot_hip";
-  if (actionName.includes("shoot_zoomed") || actionName.includes("zoom_shoot")) return "shoot_zoomed";
-  if (actionName.includes("shoot_braced") || actionName.includes("braced_shoot")) return "shoot_braced";
-  if (actionName.includes("charge_shoot") || actionName.includes("shoot_charged") || actionName.includes("charged_shoot")) return "shoot_charged";
-  if (kind === "shoot_pellets") {
-    return actionName.includes("zoomed") ? "shoot_zoomed" : "shoot_hip";
-  }
-  if (kind === "spawn_projectile") {
-    if (actionName.includes("charge") || actionName.includes("charged") || actionName.includes("heavy")) {
-      return "shoot_charged";
-    }
-    if (actionName.includes("zoomed")) return "shoot_zoomed";
-    return "shoot_hip";
-  }
-  if (kind === "flamer_gas" || kind === "flamer_gas_burst") return "shoot_hip";
-
-  // Push followup (must check before "light" — action_pushfollow_light would match "light" first)
-  if (actionName.includes("pushfollow")) return "push_followup";
-
-  // Melee light attacks
-  if (actionName.includes("light")) return "light_attack";
-  if (actionName.includes("stab") || actionName.includes("slash")) return "light_attack";
-  if (actionName.includes("swipe") || actionName.includes("fling")) return "light_attack";
-
-  // Melee heavy attacks
-  if (actionName.includes("heavy")) return "heavy_attack";
-
-  // Weapon special
-  if (actionName.includes("special") || actionName.includes("parry")) return "weapon_special";
-  if (actionName.includes("bash") || actionName.includes("pistol_whip")) return "weapon_special";
-
-  // Push
-  if (actionName === "action_push" || (actionName.includes("push") && !actionName.includes("pushfollow"))) return "push";
-
-  // Melee start (windup) -- these contain the damage_profile for the chain
-  if (actionName.includes("melee_start")) return "light_attack";
-
-  // Fallback
-  return actionName;
 }
 
 // -- Utility parsers ----------------------------------------------------------
@@ -2241,95 +2399,4 @@ function extractNumber(lua: string, re: RegExp, { critical = false } = {}) {
     return 0;
   }
   return Number(m[1]);
-}
-
-/**
- * Find the index of the closing brace matching the opening brace at `startIdx`.
- *
- * @param {string} str
- * @param {number} startIdx - Index of the opening `{`
- * @returns {number} Index of the matching `}`, or -1 if not found
- */
-export function findBalancedBrace(str: string, startIdx: number) {
-  if (str[startIdx] !== "{") return -1;
-  let depth = 0;
-  // Skip string literals, line comments, multiline comments, and long strings
-  for (let i = startIdx; i < str.length; i++) {
-    const ch = str[i];
-    if (ch === "-" && str[i + 1] === "-") {
-      if (str[i + 2] === "[" && str[i + 3] === "[") {
-        // Skip multiline comment --[[ ... ]]
-        const closing = str.indexOf("]]", i + 4);
-        if (closing === -1) return -1;
-        i = closing + 1;
-        continue;
-      }
-      // Skip line comment
-      const newline = str.indexOf("\n", i);
-      if (newline === -1) return -1;
-      i = newline;
-      continue;
-    }
-    if (ch === "[" && str[i + 1] === "[") {
-      // Skip long string [[ ... ]]
-      const closing = str.indexOf("]]", i + 2);
-      if (closing === -1) return -1;
-      i = closing + 1;
-      continue;
-    }
-    if (ch === '"') {
-      // Skip string literal
-      const closing = str.indexOf('"', i + 1);
-      if (closing === -1) return -1;
-      i = closing;
-      continue;
-    }
-    if (ch === "{") depth++;
-    if (ch === "}") {
-      depth--;
-      if (depth === 0) return i;
-    }
-  }
-  return -1;
-}
-
-/**
- * Count the brace nesting depth at a given position.
- *
- * @param {string} str
- * @param {number} position
- * @returns {number}
- */
-export function countBraceDepth(str: string, position: number) {
-  let depth = 0;
-  for (let i = 0; i < position; i++) {
-    const ch = str[i];
-    if (ch === "-" && str[i + 1] === "-") {
-      if (str[i + 2] === "[" && str[i + 3] === "[") {
-        const closing = str.indexOf("]]", i + 4);
-        if (closing === -1 || closing >= position) break;
-        i = closing + 1;
-        continue;
-      }
-      const newline = str.indexOf("\n", i);
-      if (newline === -1 || newline >= position) break;
-      i = newline;
-      continue;
-    }
-    if (ch === "[" && str[i + 1] === "[") {
-      const closing = str.indexOf("]]", i + 2);
-      if (closing === -1 || closing >= position) break;
-      i = closing + 1;
-      continue;
-    }
-    if (ch === '"') {
-      const closing = str.indexOf('"', i + 1);
-      if (closing === -1 || closing >= position) break;
-      i = closing;
-      continue;
-    }
-    if (ch === "{") depth++;
-    if (ch === "}") depth--;
-  }
-  return depth;
 }

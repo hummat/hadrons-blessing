@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "title": "Skitarii Anti-Tank Ranger",
+  "class": {
+    "raw_label": "skitarii",
+    "canonical_entity_id": "shared.class.cryptic",
+    "resolution_status": "resolved"
+  },
+  "provenance": {
+    "source_kind": "gameslantern",
+    "source_url": "https://darktide.gameslantern.com/builds/a21caf57-a74c-4d25-b66c-98d376416679/skitarii-anti-tank-ranger",
+    "author": "saintrykenxiv",
+    "scraped_at": "2026-12-04T09:57:16.676Z"
+  },
+  "ability": {
+    "raw_label": "Voltaic Emitter",
+    "canonical_entity_id": "skitarii.ability.cryptic_discharge",
+    "resolution_status": "resolved"
+  },
+  "blitz": {
+    "raw_label": "Artificer Servo Skull",
+    "canonical_entity_id": "skitarii.ability.cryptic_servo_skull_improved",
+    "resolution_status": "resolved"
+  },
+  "aura": {
+    "raw_label": "Ammunition Deposit",
+    "canonical_entity_id": "skitarii.aura.cryptic_ammo_aura",
+    "resolution_status": "resolved"
+  },
+  "keystone": {
+    "raw_label": "Redline Capacitors",
+    "canonical_entity_id": "skitarii.keystone.cryptic_redline",
+    "resolution_status": "resolved"
+  },
+  "talents": [
+    {
+      "raw_label": "Power Redistribution Uplink",
+      "canonical_entity_id": "skitarii.talent.cryptic_crits_grant_tdr",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Sureshot Cogitator Sync",
+      "canonical_entity_id": "skitarii.talent.cryptic_weakspot_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Rad Sink",
+      "canonical_entity_id": "skitarii.talent.cryptic_stacking_ranged_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Retribution Conduit",
+      "canonical_entity_id": "skitarii.talent.cryptic_damage_vs_electrocuted_scaling_on_charge",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Galvanic Marking Array",
+      "canonical_entity_id": "skitarii.talent.cryptic_elite_kills_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Auto Repair Doctrines",
+      "canonical_entity_id": "skitarii.talent.cryptic_toughness_per_charge",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Weakness Analysis Doctrine",
+      "canonical_entity_id": "skitarii.talent.cryptic_afflicted_increased_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Binary Ballistics Protocol",
+      "canonical_entity_id": "skitarii.talent.cryptic_elite_kills_toughness",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Voltaic Arcs",
+      "canonical_entity_id": "skitarii.talent_modifier.cryptic_discharge_generates_arcs",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Voltaic Motivator",
+      "canonical_entity_id": "skitarii.talent_modifier.cryptic_discharge_attack_speed_increase",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Capacitory Limit Override",
+      "canonical_entity_id": "skitarii.talent_modifier.cryptic_redline_rending",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Resource Optimisation Canticles",
+      "canonical_entity_id": "skitarii.talent_modifier.cryptic_redline_extra_max_stacks",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Gunsmith",
+      "canonical_entity_id": "skitarii.talent.cryptic_auto_reload",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Reactor Coil Recharge",
+      "canonical_entity_id": "skitarii.talent_modifier.cryptic_weakspot_kills_grant_power",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Assassination Protocols",
+      "canonical_entity_id": "skitarii.talent.cryptic_ranged_vs_bfg",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Augmented Power Cycle",
+      "canonical_entity_id": "skitarii.talent_modifier.cryptic_increased_passive_cooldown_regen",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "System Shock",
+      "canonical_entity_id": "skitarii.talent.cryptic_electrocution_applies_brittleness",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Ammo Cell Augury",
+      "canonical_entity_id": "skitarii.talent.cryptic_ammo_reserve",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Medicae Servo Skull",
+      "canonical_entity_id": "skitarii.talent_modifier.cryptic_servo_skull_inject_ally",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Ammunition Restoration Pod",
+      "canonical_entity_id": "skitarii.talent.cryptic_passive_ammo_replenishment",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Galvanized Coating",
+      "canonical_entity_id": "skitarii.talent.cryptic_stun_dr_power",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Moebian Conductor",
+      "canonical_entity_id": "skitarii.talent.cryptic_damage_on_ability",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Superior Defence Engrams",
+      "canonical_entity_id": "skitarii.talent.cryptic_ranged_stacking_toughness",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Target Prioritization Psalms",
+      "canonical_entity_id": "skitarii.talent.cryptic_specials_marking",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Data Sensor Protocol",
+      "canonical_entity_id": "skitarii.talent.cryptic_ally_coherency_defenses",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Sequenced Charge",
+      "canonical_entity_id": "skitarii.talent.cryptic_strength_on_charge_gain",
+      "resolution_status": "resolved"
+    }
+  ],
+  "weapons": [
+    {
+      "slot": "melee",
+      "name": {
+        "raw_label": "Branx Mk XI Paired Transonic Blades",
+        "canonical_entity_id": "shared.weapon.transonic_sword_transonic_knife_p1_m1",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "10-25% Damage (Flak Armoured Enemies)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.1,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "10-25% Damage (Maniacs)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_berserker_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.1,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Shred",
+          "canonical_entity_id": "shared.name_family.blessing.shred",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Savage Sweep",
+          "canonical_entity_id": "shared.name_family.blessing.wrath",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "slot": "ranged",
+      "name": {
+        "raw_label": "Branx Mk CV Galvanic Rifle",
+        "canonical_entity_id": "shared.weapon.galvanic_rifle_p1_m1",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "10-25% Damage (Carapace Armoured Enemies)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_super_armor_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.1,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "5-10% Reload Speed",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increased_reload_speed",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.05,
+            "max": 0.1,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Opening Salvo",
+          "canonical_entity_id": "shared.name_family.blessing.power_bonus_on_first_shot",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Headhunter",
+          "canonical_entity_id": "shared.name_family.blessing.stacking_crit_chance_on_weakspot",
+          "resolution_status": "resolved"
+        }
+      ]
+    }
+  ],
+  "curios": [
+    {
+      "name": {
+        "raw_label": "Blessed Bullet",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "+13-17% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.13,
+            "max": 0.17,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+1-4% Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.01,
+            "max": 0.04,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.05,
+            "max": 0.2,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+4-10% Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.04,
+            "max": 0.1,
+            "unit": "percent"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Blessed Bullet",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "+13-17% Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.13,
+            "max": 0.17,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+1-4% Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.01,
+            "max": 0.04,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.05,
+            "max": 0.2,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+4-10% Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.04,
+            "max": 0.1,
+            "unit": "percent"
+          }
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Blessed Bullet",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "+17-21% Max Health",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_health_increase",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.17,
+            "max": 0.21,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+1-4% Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.01,
+            "max": 0.04,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+5-20% Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.05,
+            "max": 0.2,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+6-12% Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.06,
+            "max": 0.12,
+            "unit": "percent"
+          }
+        }
+      ]
+    }
+  ]
+}

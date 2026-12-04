@@ -19,6 +19,9 @@ import {
   loadCalculatorData,
   adaptBreed,
 } from "./damage-calculator.js";
+import { actionCategory } from "./action-category.js";
+import { areaHit, resolveAoe, variantAoe, type ActionVariant } from "./action-aoe.js";
+import { hitActivation } from "./activation-kind.js";
 
 // -- Types --------------------------------------------------------------------
 
@@ -65,6 +68,8 @@ interface BreedData {
 interface ActionMap {
   weapon_template: string;
   actions: Record<string, string[]>;
+  variants?: ActionVariant[];
+  weapon_special?: Record<string, unknown> | null;
 }
 
 interface CalculatorData {
@@ -342,7 +347,15 @@ function resolveProfileForQuality(profile: DamageProfile, quality: number): Dama
     resolved.impact = (pd.impact as number[])[0] + ((pd.impact as number[])[1] - (pd.impact as number[])[0]) * quality;
   }
 
-  return { ...profile, power_distribution: resolved };
+  // Raw JSON entries may be [min, max] quality lerps.
+  const pdrImpact = profile.power_distribution_ranged?.impact as { near?: number | number[]; far?: number | number[] } | undefined;
+  const lerpEntry = (entry: number | number[] | undefined) =>
+    Array.isArray(entry) ? entry[0] + (entry[1] - entry[0]) * quality : entry;
+  const resolvedPdr = pdrImpact
+    ? { ...profile.power_distribution_ranged, impact: { near: lerpEntry(pdrImpact.near), far: lerpEntry(pdrImpact.far) } }
+    : profile.power_distribution_ranged;
+
+  return { ...profile, power_distribution: resolved, power_distribution_ranged: resolvedPdr };
 }
 
 function isWeaponRanged(weapon: BuildWeapon): boolean {
@@ -351,23 +364,8 @@ function isWeaponRanged(weapon: BuildWeapon): boolean {
   return false;
 }
 
-// -- Action Category Map ------------------------------------------------------
-
-const ACTION_CATEGORY: Record<string, string> = {
-  light_attack: "light",
-  action_swing: "light",
-  action_swing_right: "light",
-  action_swing_up: "light",
-  push_followup: "light",
-  heavy_attack: "heavy",
-  shoot_hip: "light",
-  shoot_zoomed: "light",
-  shoot_charged: "heavy",
-  weapon_special: "special",
-  push: "push",
-  action_overheat_explode: "special",
-};
-
+// Havoc is deliberately excluded: its stagger-threshold overrides
+// (havoc_higher_stagger_thresholds mutator) are not modelled.
 const DIFFICULTIES = ["uprising", "malice", "heresy", "damnation", "auric"];
 
 // -- Stagger Matrix -----------------------------------------------------------
@@ -432,6 +430,15 @@ export function computeStaggerMatrix(
         const profile = resolveProfileForQuality(rawProfile, quality);
         if (!profile.power_distribution) continue;
 
+        // Explosions and shouts hit by area: see areaHit for the source rules.
+        const aoe = variantAoe(actionMap.variants, actionType, profileId);
+        const area = areaHit(aoe);
+        const hitRanged = area
+          ? Boolean(rawProfile.armor_damage_modifier_ranged || rawProfile.power_distribution_ranged)
+          : isRanged;
+        const hitDropoff = area ? area.dropoffScalar : dropoffScalar;
+        const rangedReduction = area ? false : isRanged;
+
         const breedResults: unknown[] = [];
 
         for (const breed of breeds) {
@@ -443,16 +450,16 @@ export function computeStaggerMatrix(
               profile,
               armorType,
               constants: calcData.constants,
-              isRanged,
-              dropoffScalar,
+              isRanged: hitRanged,
+              dropoffScalar: hitDropoff,
             });
 
             const impactAdm = resolveImpactADM({
               profile: rawProfile,
               armorType,
               quality,
-              isRanged,
-              dropoffScalar,
+              isRanged: hitRanged,
+              dropoffScalar: hitDropoff,
             });
 
             const breedStagger = breed.stagger ?? {};
@@ -465,7 +472,7 @@ export function computeStaggerMatrix(
               rawStrength,
               impactADM: impactAdm,
               breedStagger,
-              isRanged,
+              isRanged: rangedReduction,
             });
 
             const staggerResistance =
@@ -501,7 +508,9 @@ export function computeStaggerMatrix(
         actionResults.push({
           type: actionType,
           profileId,
+          activation: hitActivation(actionMap, actionType, profileId),
           stagger_category: staggerCategory,
+          ...(aoe ? { aoe: resolveAoe(aoe, quality) } : {}),
           breeds: breedResults,
         });
       }
@@ -553,7 +562,7 @@ export function summarizeStagger(
     const summary: Record<string, { actionType: string; profileId: string; stagger_category: string; damnation: Record<string, { tier: string | null; strength: number }>; _avgRank: number }> = {};
 
     for (const action of weapon.actions) {
-      const category = ACTION_CATEGORY[action.type] ?? null;
+      const category = actionCategory(action.type);
       if (!category || category === "push") continue;
 
       const damnationEntries = action.breeds.filter(

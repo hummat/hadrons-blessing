@@ -91,7 +91,7 @@ export function buildRiskBullets(detail: BuildDetailData, blessingMap: Record<st
     risks.push({ kind: "scoring_unavailable", text: "Qualitative scoring unavailable" });
   } else {
     const lowest = pickLowestQualitative(qualitativeEntries);
-    if (lowest && lowest.score <= 2) {
+    if (lowest && lowest.score <= 1) {
       const label = QUALITATIVE_LABELS[lowest.key];
       const explanation = rewriteExplanation(lowest.key, lowest.detail.explanations[0] ?? "", blessingMap);
       risks.push({

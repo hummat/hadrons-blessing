@@ -24,7 +24,50 @@
       "tree_widget_name": null,
       "exclusive_group": "ability_1"
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "broker_focus_stance",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance_improved",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance_improved",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance_improved",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "hive_scum.ability.broker_ability_punk_rage",
@@ -191,7 +234,17 @@
         "broker_aura_gunslinger_improved"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_aura_gunslinger_improved",
+          "trigger": "on_ammo_pickup",
+          "checks": [],
+          "params": [
+            "pickup_name"
+          ]
+        }
+      ]
     }
   },
   {
@@ -313,7 +366,25 @@
       "buff_template_names": [
         "broker_keystone_adrenaline_junkie"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_keystone_adrenaline_junkie",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_keystone_adrenaline_junkie",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -379,7 +450,15 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "broker_keystone_chemical_dependency",
+          "trigger": "on_syringe_used",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -411,7 +490,32 @@
       "buff_template_names": [
         "broker_keystone_vultures_mark_on_kill"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_keystone_vultures_mark_on_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_keystone_vultures_mark_on_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_keystone_vultures_mark_on_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -439,7 +543,50 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "broker_focus_stance",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance_improved",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance_improved",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance_improved",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "hive_scum.talent_modifier.broker_ability_focus_sub_3",
@@ -466,7 +613,50 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "broker_focus_stance",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance_improved",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance_improved",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_focus_stance_improved",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "hive_scum.talent_modifier.broker_ability_punk_rage_sub_1",
@@ -493,7 +683,16 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "broker_punk_rage_stance",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "hive_scum.talent_modifier.broker_ability_punk_rage_sub_2",
@@ -520,7 +719,16 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "broker_punk_rage_stance",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "hive_scum.talent_modifier.broker_ability_punk_rage_sub_3",
@@ -547,7 +755,16 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "broker_punk_rage_stance",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "hive_scum.talent_modifier.broker_ability_punk_rage_sub_4",
@@ -574,7 +791,16 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "broker_punk_rage_stance",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "hive_scum.talent_modifier.broker_ability_stimm_field_sub_1",
@@ -849,7 +1075,16 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "broker_keystone_chemical_dependency",
+          "trigger": "on_syringe_used",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "hive_scum.talent_modifier.broker_keystone_chemical_dependency_sub_3",
@@ -907,7 +1142,18 @@
       "buff_template_names": [
         "broker_keystone_vultures_mark_aoe_stagger"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_keystone_vultures_mark_aoe_stagger",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_kill",
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -957,6 +1203,16 @@
       "keywords": [
         "count_as_dodge_vs_melee",
         "count_as_dodge_vs_ranged"
+      ],
+      "procs": [
+        {
+          "template": "broker_keystone_vultures_mark_dodge_on_ranged_crit",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_ranged"
+          ],
+          "params": []
+        }
       ]
     }
   },
@@ -985,7 +1241,20 @@
       "tree_widget_name": null,
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "vultures_mark",
+          "trigger": "on_kill",
+          "checks": [
+            "at_max_stacks",
+            "on_elite_or_special_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "hive_scum.talent_modifier.broker_passive_improved_dodges",
@@ -1280,7 +1549,19 @@
       "buff_template_names": [
         "broker_passive_blitz_inflicts_toxin"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_blitz_inflicts_toxin",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "attacked_unit",
+            "attacking_slot_name"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1334,7 +1615,27 @@
       "buff_template_names": [
         "broker_passive_cleave_on_cleave"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_cleave_on_cleave",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "target_number"
+          ]
+        },
+        {
+          "template": "broker_passive_cleave_on_cleave_buff",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "target_number"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1379,7 +1680,15 @@
         "broker_passive_close_range_damage_on_dodge"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_close_range_damage_on_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1563,7 +1872,23 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_damage_on_reload",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_passive_damage_on_reload_buff",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": [
+            "ammo_usage"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1681,7 +2006,15 @@
       "buff_template_names": [
         "broker_passive_dodge_melee_on_slide"
       ],
-      "class_name": "buff"
+      "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": "sliding",
+          "keywords": [
+            "count_as_dodge_vs_melee"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2039,7 +2372,20 @@
         "broker_passive_knockback_on_taking_melee_damage"
       ],
       "class_name": "buff",
-      "duration": 3
+      "duration": 3,
+      "procs": [
+        {
+          "template": "broker_passive_knockback_on_taking_melee_damage",
+          "trigger": "on_player_hit_received",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attack_instigator_unit",
+            "attacking_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2071,7 +2417,17 @@
       "buff_template_names": [
         "broker_passive_low_ammo_regen"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_low_ammo_regen",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_melee_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2103,7 +2459,19 @@
       "buff_template_names": [
         "broker_passive_melee_attacks_apply_toxin"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_melee_attacks_apply_toxin",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_melee"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2149,7 +2517,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 5,
-      "duration": 5
+      "duration": 5,
+      "procs": [
+        {
+          "template": "broker_passive_melee_cleave_on_melee_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2181,7 +2559,22 @@
       "buff_template_names": [
         "broker_passive_melee_crit_instakill"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_melee_crit_instakill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_crit_melee"
+          ],
+          "params": [
+            "actual_damage_dealt",
+            "attacked_unit",
+            "breed_name",
+            "damage_dealt"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2226,7 +2619,17 @@
         "broker_passive_melee_damage_carry_over"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_melee_damage_carry_over",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "is_instakill"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2272,7 +2675,21 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": null,
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_ninja_grants_crit_chance",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_passive_ninja_grants_crit_chance",
+          "trigger": "on_perfect_block",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2304,7 +2721,19 @@
       "buff_template_names": [
         "broker_passive_ramping_backstabs"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_ramping_backstabs",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "is_backstab"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2397,10 +2826,44 @@
       "exclusive_group": null
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": null,
+          "magnitude_expr": "talent_settings.broker_passive_reduced_damage_by_toxined.default_damage_debuff",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_buff_added",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage",
+          "magnitude": null,
+          "magnitude_expr": "talent_settings.broker_passive_reduced_damage_by_toxined.monster_damage_debuff",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_buff_added",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "broker_passive_reduced_damage_by_toxined"
       ],
-      "class_name": "proc_buff"
+      "class_name": "buff",
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_passive_reduced_damage_by_toxined",
+          "trigger": "on_buff_added",
+          "checks": [],
+          "params": [
+            "template_name",
+            "unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2445,7 +2908,15 @@
         "broker_passive_reduced_toughness_damage_during_reload"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_passive_reduced_toughness_damage_during_reload",
+          "trigger": "on_reload_start",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2478,7 +2949,29 @@
         "broker_passive_reload_speed_on_close_kill"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_passive_reload_speed_on_close_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_passive_reload_speed_on_close_kill",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_passive_reload_speed_on_close_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2527,6 +3020,23 @@
       "duration": null,
       "keywords": [
         "prevent_toughness_regen_when_depleted"
+      ],
+      "procs": [
+        {
+          "template": "broker_passive_replenish_toughness_on_ranged_toughness_damage",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "has_toughness",
+            "on_ranged_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "broker_passive_replenish_toughness_on_ranged_toughness_damage_regen",
+          "trigger": "on_player_toughness_broken",
+          "checks": [],
+          "params": []
+        }
       ]
     }
   },
@@ -2587,7 +3097,19 @@
       "buff_template_names": [
         "broker_passive_restore_toughness_on_close_ranged_kill"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_restore_toughness_on_close_ranged_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_close_kill"
+          ],
+          "params": [
+            "tags"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2619,7 +3141,22 @@
       "buff_template_names": [
         "broker_passive_restore_toughness_on_weakspot_kill"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_restore_toughness_on_weakspot_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "hit_weakspot",
+            "is_critical_strike",
+            "is_instakill",
+            "target_index"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2696,7 +3233,15 @@
       "buff_template_names": [
         "broker_passive_stamina_on_successful_dodge"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_stamina_on_successful_dodge",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2728,7 +3273,17 @@
       "buff_template_names": [
         "broker_passive_stimm_cd_on_kill"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_stimm_cd_on_kill",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2761,7 +3316,21 @@
         "broker_passive_stimm_cleanse_on_kill"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "broker_passive_stimm_cleanse_on_kill",
+          "trigger": "on_syringe_used",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "broker_passive_stimm_cleanse_on_kill_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2838,7 +3407,17 @@
         "broker_passive_stun_immunity_on_toughness_broken"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "broker_passive_stun_immunity_on_toughness_broken",
+          "trigger": "on_player_toughness_broken",
+          "checks": [
+            "is_self"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2879,7 +3458,27 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": 5
+      "duration": 5,
+      "procs": [
+        {
+          "template": "broker_passive_toxin_infected_enemies_take_increased_damage",
+          "trigger": "on_buff_added",
+          "checks": [],
+          "params": [
+            "template_name",
+            "unit"
+          ]
+        },
+        {
+          "template": "broker_passive_toxin_infected_enemies_take_increased_damage",
+          "trigger": "on_buff_stack_added",
+          "checks": [],
+          "params": [
+            "template_name",
+            "unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2906,7 +3505,20 @@
       "buff_template_names": [
         "broker_passive_toxin_spread_on_kills"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "broker_passive_toxin_spread_on_kills",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_kill",
+            "on_melee_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {

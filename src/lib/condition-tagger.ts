@@ -158,8 +158,10 @@ function tagInlineFunc(body: string): string {
     return "threshold:health";
   }
 
+  // Psyker souls live in talent_resource_component, not the warp_charge (peril)
+  // component (psyker_buff_templates.lua:132-137).
   if (/soul_requirement\s*<=\s*num_souls|current_resource\s*>=\s*template_data\.toughness_talent_soul_requirement/.test(body)) {
-    return "threshold:warp_charge";
+    return "threshold:souls";
   }
 
   if (/num_toxined_in_range\s*>\s*0/.test(body)) {

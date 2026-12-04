@@ -66,6 +66,36 @@
       "type": "array",
       "items": { "type": "string", "minLength": 1 },
       "minItems": 1
+    },
+    "procs": {
+      "description": "Every proc event of the buff templates behind this entity, with the CheckProcFunctions gating it and the params fields its proc functions read",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "template": { "type": "string", "minLength": 1 },
+          "trigger": { "type": "string", "minLength": 1 },
+          "checks": { "type": "array", "items": { "type": "string" } },
+          "params": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["template", "trigger", "checks", "params"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "conditional_keywords": {
+      "description": "Keywords granted while a condition holds (conditional_keywords + conditional_keywords_func)",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "condition": { "type": ["string", "null"] },
+          "keywords": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+        },
+        "required": ["condition", "keywords"],
+        "additionalProperties": false
+      },
+      "minItems": 1
     }
   },
   "additionalProperties": false

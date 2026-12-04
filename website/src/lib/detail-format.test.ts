@@ -56,6 +56,7 @@ function makeDetail(): BuildDetailData {
           resolution_source: null,
           perks: { score: 5, perks: [] },
           blessings: { valid: true, blessings: [] },
+          throughput: null,
         },
         {
           name: "Inferno Staff",
@@ -66,6 +67,7 @@ function makeDetail(): BuildDetailData {
           resolution_source: null,
           perks: { score: 4, perks: [] },
           blessings: { valid: true, blessings: [] },
+          throughput: null,
         },
       ],
       curios: { score: 4, perks: [] },
@@ -77,6 +79,7 @@ function makeDetail(): BuildDetailData {
         difficulty_scaling: null,
       },
       bot_flags: [],
+      grade_scale: { cutoffs: { S: 33, A: 29, B: 25, C: 22 }, corpus_size: 58 },
     },
     synergy: {
       build: "Sample",

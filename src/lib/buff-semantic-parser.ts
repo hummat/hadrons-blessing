@@ -748,3 +748,59 @@ export function extractTalentBuffLinks(talentLuaSource: string): Map<string, str
 
   return links;
 }
+
+/**
+ * Extract talent -> special rule names from a talent definition Lua file.
+ * `special_rule_name` is a string, `special_rules.<name>`, or a list of either
+ * (e.g. veteran_talents.lua:2712-2715).
+ */
+export function extractTalentSpecialRules(talentLuaSource: string): Map<string, string[]> {
+  const rules = new Map<string, string[]>();
+  const lines = talentLuaSource.split("\n");
+  const talentsLineIdx = lines.findIndex((line) => /^\s+talents\s*=\s*\{/.test(line) || /\w+\.talents\s*=\s*\{/.test(line.trim()));
+  if (talentsLineIdx === -1) return rules;
+  const talentIndent = lines.slice(talentsLineIdx + 1)
+    .map((line) => line.match(/^(\t+)\w+\s*=\s*\{/)?.[1].length)
+    .find((indent) => indent !== undefined);
+  if (talentIndent === undefined) return rules;
+
+  let currentTalent: string | null = null;
+  let ruleListDepth = 0;
+  const addRules = (text: string) => {
+    if (!currentTalent) return;
+    const names = [...text.matchAll(/special_rules\.(\w+)|"(\w+)"/g)].map((match) => match[1] ?? match[2]);
+    const existing = rules.get(currentTalent) ?? [];
+    rules.set(currentTalent, [...new Set([...existing, ...names])]);
+  };
+
+  for (let i = talentsLineIdx + 1; i < lines.length; i++) {
+    const line = lines[i];
+    const talentMatch = line.match(/^(\t+)(\w+)\s*=\s*\{/);
+    if (talentMatch && talentMatch[1].length === talentIndent) {
+      currentTalent = talentMatch[2];
+      ruleListDepth = 0;
+      continue;
+    }
+    if (ruleListDepth > 0) {
+      addRules(line);
+      for (const ch of line) {
+        if (ch === "{") ruleListDepth++;
+        if (ch === "}") ruleListDepth--;
+      }
+      continue;
+    }
+    const ruleMatch = line.match(/special_rule_name\s*=\s*(.+)$/);
+    if (!ruleMatch) continue;
+    const value = ruleMatch[1].trim();
+    if (value.startsWith("{")) {
+      ruleListDepth = 0;
+      for (const ch of value) {
+        if (ch === "{") ruleListDepth++;
+        if (ch === "}") ruleListDepth--;
+      }
+    }
+    addRules(value);
+  }
+
+  return rules;
+}

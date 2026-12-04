@@ -201,15 +201,15 @@ describe("CLI contract — score and calc output modes", () => {
 
   it("score --text prints computed bot flags instead of manual placeholders", () => {
     const result = runCli("src/cli/score-build.ts", [
-      "data/builds/03-veteran-sharpshooter-2026.json",
+      "data/builds/05-zealot-meta-havoc40.json",
       "--text",
     ]);
 
     assert.equal(result.status, 0, `stderr: ${result.stderr}`);
     assert.equal(result.stdout.includes("BOT FLAGS: (fill manually)"), false);
     assert.equal(result.stdout.includes("QUALITATIVE (fill manually):"), false);
+    assert.match(result.stdout, /BOT:DODGE_CENTRIC_PLAYSTYLE/);
     assert.match(result.stdout, /BOT:NO_WEAKSPOT/);
-    assert.match(result.stdout, /BOT:AIM_DEPENDENT/);
   });
 
   it("calc rejects mutually exclusive --json and --text", () => {

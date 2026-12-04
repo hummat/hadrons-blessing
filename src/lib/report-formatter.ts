@@ -34,7 +34,8 @@ export interface ReportWeapon {
 
 export interface ReportCurioPerk {
   label: string;
-  tier: number;
+  /** null when the trait has no rank ladder or no rolled value (see scoreCurios). */
+  tier: number | null;
   rating: string;
 }
 
@@ -183,7 +184,7 @@ export function formatText(report: BuildReport): string {
       lines.push(`  ${curio.name}:`);
       for (const p of curio.perks) {
         const icon = ratingIcon(p.rating);
-        lines.push(`    +${p.label} T${p.tier} ${icon} ${p.rating}`);
+        lines.push(`    +${p.label} ${p.tier == null ? "untiered" : `T${p.tier}`} ${icon} ${p.rating}`);
       }
     }
     lines.push("");
@@ -295,7 +296,7 @@ export function formatMarkdown(report: BuildReport): string {
         lines.push("| Perk | Tier | Rating |");
         lines.push("|------|------|--------|");
         for (const p of curio.perks) {
-          lines.push(`| ${p.label} | T${p.tier} | ${p.rating} |`);
+          lines.push(`| ${p.label} | ${p.tier == null ? "-" : `T${p.tier}`} | ${p.rating} |`);
         }
       }
     }

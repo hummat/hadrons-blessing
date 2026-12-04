@@ -167,6 +167,7 @@ function makeDetail(overrides: {
         ...(overrides.qualitative ?? {}),
       },
       bot_flags: [],
+      grade_scale: { cutoffs: { S: 33, A: 29, B: 25, C: 22 }, corpus_size: 58 },
     },
     synergy: {
       build: "test",
@@ -214,25 +215,31 @@ function makeDetail(overrides: {
 }
 
 describe("buildRiskBullets", () => {
-  it("adds a low-dimension bullet when a qualitative score is <= 2", () => {
+  it("adds a low-dimension bullet only for a bottom-quintile score (1)", () => {
     const detail = makeDetail({
-      qualitative: { role_coverage: { score: 2, breakdown: {}, explanations: ["Narrow role."] } },
-      scores: { role_coverage: 2 },
+      qualitative: { role_coverage: { score: 1, breakdown: {}, explanations: ["Narrow role."] } },
+      scores: { role_coverage: 1 },
     });
     const bullets = buildRiskBullets(detail);
-    assert.ok(bullets.some((b) => b.kind === "low_dimension" && b.text.includes("Role Coverage 2/5")));
+    assert.ok(bullets.some((b) => b.kind === "low_dimension" && b.text.includes("Role Coverage 1/5")));
+
+    const second = buildRiskBullets(makeDetail({
+      qualitative: { role_coverage: { score: 2, breakdown: {}, explanations: ["Narrow role."] } },
+      scores: { role_coverage: 2 },
+    }));
+    assert.ok(!second.some((b) => b.kind === "low_dimension"), "score 2 is the second quintile, not a risk");
   });
 
   it("humanizes role-coverage low-dimension explanations before rendering", () => {
     const detail = makeDetail({
       qualitative: {
         role_coverage: {
-          score: 2,
+          score: 1,
           breakdown: {},
           explanations: ["Coverage gaps: crit_chance_source, warp_charge_producer (-1 each)"],
         },
       },
-      scores: { role_coverage: 2 },
+      scores: { role_coverage: 1 },
     });
 
     const bullets = buildRiskBullets(detail);
@@ -240,7 +247,7 @@ describe("buildRiskBullets", () => {
 
     assert.equal(
       bullet?.text,
-      "Role Coverage 2/5 \u2014 Coverage gaps: Crit chance source, Warp charge producer (-1 each)",
+      "Role Coverage 1/5 \u2014 Coverage gaps: Crit chance source, Warp charge producer (-1 each)",
     );
   });
 
@@ -248,12 +255,12 @@ describe("buildRiskBullets", () => {
     const detail = makeDetail({
       qualitative: {
         blessing_synergy: {
-          score: 2,
+          score: 1,
           breakdown: {},
           explanations: ["Blessings with synergy edges: increase_power_on_kill, unknown_slug"],
         },
       },
-      scores: { blessing_synergy: 2 },
+      scores: { blessing_synergy: 1 },
     });
 
     const bullets = buildRiskBullets(detail, {
@@ -263,7 +270,7 @@ describe("buildRiskBullets", () => {
 
     assert.equal(
       bullet?.text,
-      "Blessing Synergy 2/5 \u2014 Connected blessings: Headtaker, Unknown Slug",
+      "Blessing Synergy 1/5 \u2014 Connected blessings: Headtaker, Unknown Slug",
     );
   });
 
@@ -383,8 +390,8 @@ describe("buildRiskBullets", () => {
 
   it("places the informational calc_coverage bullet after all risks", () => {
     const bullets = buildRiskBullets(makeDetail({
-      qualitative: { role_coverage: { score: 2, breakdown: {}, explanations: ["Narrow."] } },
-      scores: { role_coverage: 2 },
+      qualitative: { role_coverage: { score: 1, breakdown: {}, explanations: ["Narrow."] } },
+      scores: { role_coverage: 1 },
     }));
     const last = bullets[bullets.length - 1];
     assert.equal(last.kind, "calc_coverage");

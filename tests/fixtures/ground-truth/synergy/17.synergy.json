@@ -42,13 +42,13 @@
       "type": "stat_alignment",
       "selections": [
         "arbites.aura.adamant_companion_coherency",
-        "shared.gadget_trait.gadget_toughness_increase"
+        "shared.gadget_trait.gadget_innate_toughness_increase"
       ],
       "families": [
         "toughness"
       ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -114,13 +114,13 @@
       "type": "stat_alignment",
       "selections": [
         "shared.stat_node.toughness_damage_reduction",
-        "shared.gadget_trait.gadget_toughness_increase"
+        "shared.gadget_trait.gadget_innate_toughness_increase"
       ],
       "families": [
         "toughness"
       ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -138,13 +138,13 @@
       "type": "stat_alignment",
       "selections": [
         "arbites.talent.adamant_armor",
-        "shared.gadget_trait.gadget_toughness_increase"
+        "shared.gadget_trait.gadget_innate_toughness_increase"
       ],
       "families": [
         "toughness"
       ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -488,13 +488,13 @@
       "type": "stat_alignment",
       "selections": [
         "arbites.talent.adamant_plasteel_plates",
-        "shared.gadget_trait.gadget_toughness_increase"
+        "shared.gadget_trait.gadget_innate_toughness_increase"
       ],
       "families": [
         "toughness"
       ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -1911,13 +1911,13 @@
     "family_profile": {
       "toughness": {
         "count": 5,
-        "total_magnitude": 49.875,
+        "total_magnitude": 49.825,
         "selections": [
           "arbites.aura.adamant_companion_coherency",
           "shared.stat_node.toughness_damage_reduction",
           "arbites.talent.adamant_armor",
           "arbites.talent.adamant_plasteel_plates",
-          "shared.gadget_trait.gadget_toughness_increase"
+          "shared.gadget_trait.gadget_innate_toughness_increase"
         ]
       },
       "damage_reduction": {
@@ -2057,7 +2057,7 @@
     "shared.name_family.blessing.deathspitter",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
-    "shared.gadget_trait.gadget_toughness_increase",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
     "shared.gadget_trait.gadget_stamina_regeneration",
     "shared.gadget_trait.gadget_revive_speed_increase",
@@ -2089,7 +2089,7 @@
     "shared.name_family.blessing.deathspitter",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
-    "shared.gadget_trait.gadget_toughness_increase",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
     "shared.gadget_trait.gadget_stamina_regeneration",
     "shared.gadget_trait.gadget_revive_speed_increase",
@@ -2216,7 +2216,7 @@
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage": [
       "10-25% Damage (Maniacs)"
     ],
-    "shared.gadget_trait.gadget_toughness_increase": [
+    "shared.gadget_trait.gadget_innate_toughness_increase": [
       "+13-17% Toughness"
     ],
     "shared.gadget_trait.gadget_cooldown_reduction": [

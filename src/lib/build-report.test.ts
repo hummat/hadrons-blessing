@@ -105,7 +105,7 @@ describe("generateReport", () => {
     assert.ok(curio, "should have curio with perks");
     for (const p of curio.perks) {
       assert.ok(typeof p.label === "string", "curio perk should have label string");
-      assert.ok(typeof p.tier === "number", "curio perk should have tier number");
+      assert.ok(p.tier === null || typeof p.tier === "number", "curio perk tier should be a number, or null when ungraded");
       assert.ok(typeof p.rating === "string", "curio perk should have rating string");
     }
   });

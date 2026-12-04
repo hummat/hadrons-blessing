@@ -12,16 +12,23 @@ import { generateScorecard } from "./score-build.js";
 import { analyzeBuild, loadIndex } from "./synergy-model.js";
 import { loadCalculatorData, computeBreakpoints } from "./damage-calculator.js";
 import { computeSurvivability } from "./toughness-calculator.js";
+import { HAVOC_DIFFICULTY } from "./havoc-difficulty.js";
+import { loadScoringCalibration, scoreFromCutoffs, type CalibratedDimension } from "./scoring-calibration.js";
+
+/** Calibrated lower bounds of scores 2..5 (data/scoring-calibration.json). */
+function cutoffs(dimension: CalibratedDimension): readonly number[] {
+  return loadScoringCalibration().dimensions[dimension].cutoffs;
+}
 
 const HAS_SOURCE = !!process.env.GROUND_TRUTH_SOURCE_ROOT;
 
 describe("build-scoring", () => {
   describe("talent_coherence", () => {
-    it("scores high for dense talent-talent edges", () => {
+    it("scores 5 when edges per talent reach the top calibrated bucket", () => {
       const synergy = makeSynergyOutput({
         talentIds: ["t.talent.a", "t.talent.b", "t.talent.c", "t.talent.d", "t.talent.e"],
         blessingIds: ["shared.name_family.blessing.x"],
-        talentEdges: 10,
+        talentEdges: 15,
         blessingEdges: 3,
         orphans: [],
         concentration: 0.08,
@@ -30,7 +37,8 @@ describe("build-scoring", () => {
         slotBalance: { melee: 5, ranged: 5 },
       });
       const result = scoreFromSynergy(synergy);
-      assert.ok(result.talent_coherence.score >= 4);
+      assert.ok(result.talent_coherence.breakdown.edges_per_talent >= cutoffs("talent_coherence")[3]);
+      assert.equal(result.talent_coherence.score, 5);
     });
 
     it("penalizes graph-isolated talents", () => {
@@ -188,12 +196,12 @@ describe("build-scoring", () => {
   });
 
   describe("blessing_synergy", () => {
-    it("scores high for many blessing-talent edges", () => {
+    it("scores 5 when edges per blessing reach the top calibrated bucket", () => {
       const synergy = makeSynergyOutput({
         talentIds: ["t.talent.a", "t.talent.b", "t.talent.c"],
         blessingIds: ["shared.name_family.blessing.x", "shared.name_family.blessing.y"],
         talentEdges: 3,
-        blessingEdges: 8,
+        blessingEdges: 30,
         blessingBlessingEdges: 1,
         orphans: [],
         concentration: 0.05,
@@ -202,7 +210,8 @@ describe("build-scoring", () => {
         slotBalance: { melee: 5, ranged: 5 },
       });
       const result = scoreFromSynergy(synergy);
-      assert.ok(result.blessing_synergy.score >= 4);
+      assert.ok(result.blessing_synergy.breakdown.edges_per_blessing >= cutoffs("blessing_synergy")[3]);
+      assert.equal(result.blessing_synergy.score, 5);
     });
 
     it("penalizes graph-isolated blessings", () => {
@@ -227,7 +236,7 @@ describe("build-scoring", () => {
       assert.equal(result.blessing_synergy.breakdown.orphaned_blessings, 1);
     });
 
-    it("gives bonus for blessing-blessing edges", () => {
+    it("blessing-blessing edges never lower the score", () => {
       const withBB = makeSynergyOutput({
         talentIds: ["t.talent.a"],
         blessingIds: ["shared.name_family.blessing.x", "shared.name_family.blessing.y"],
@@ -298,7 +307,7 @@ describe("build-scoring", () => {
   });
 
   describe("role_coverage", () => {
-    it("scores 5 for 9+ active families with no gaps", () => {
+    it("scores 5 at the top calibrated family count with no gaps", () => {
       const synergy = makeSynergyOutput({
         talentIds: ["t.talent.a"],
         blessingIds: [],
@@ -306,7 +315,7 @@ describe("build-scoring", () => {
         blessingEdges: 0,
         orphans: [],
         concentration: 0.03,
-        familyCount: 9,
+        familyCount: cutoffs("role_coverage")[3],
         coverageGaps: [],
         slotBalance: { melee: 5, ranged: 5 },
       });
@@ -322,7 +331,7 @@ describe("build-scoring", () => {
         blessingEdges: 0,
         orphans: [],
         concentration: 0.03,
-        familyCount: 9,
+        familyCount: cutoffs("role_coverage")[3],
         coverageGaps: ["survivability"],
         slotBalance: { melee: 5, ranged: 5 },
       });
@@ -338,7 +347,7 @@ describe("build-scoring", () => {
         blessingEdges: 0,
         orphans: [],
         concentration: 0.03,
-        familyCount: 9,
+        familyCount: cutoffs("role_coverage")[3],
         coverageGaps: [],
         slotBalance: { melee: 10, ranged: 1 },  // ratio 0.1 < 0.3
       });
@@ -362,7 +371,7 @@ describe("build-scoring", () => {
       assert.equal(result.role_coverage.breakdown.slot_balance_ratio, 0.5);
     });
 
-    it("scores low for few families", () => {
+    it("scores 1 below the lowest calibrated family count", () => {
       const synergy = makeSynergyOutput({
         talentIds: ["t.talent.a"],
         blessingIds: [],
@@ -375,7 +384,8 @@ describe("build-scoring", () => {
         slotBalance: { melee: 2, ranged: 2 },
       });
       const result = scoreFromSynergy(synergy);
-      assert.equal(result.role_coverage.score, 2);
+      assert.ok(3 < cutoffs("role_coverage")[0]);
+      assert.equal(result.role_coverage.score, 1);
     });
   });
 });
@@ -435,22 +445,20 @@ describe("golden score snapshots", { skip: !HAS_SOURCE && "requires GROUND_TRUTH
 
 // ── Breakpoint checklist tests ──────────────────────────────────────
 
+// Every breed the damage entries of data/curated-breakpoint-checklist.json target.
+const CHECKLIST_BREEDS = [
+  "renegade_berzerker", "cultist_berzerker", "renegade_gunner", "renegade_shocktrooper",
+  "cultist_mutant", "renegade_netgunner", "renegade_flamer", "chaos_ogryn_executor",
+  "renegade_executor", "chaos_hound", "chaos_poxwalker", "chaos_ogryn_gunner",
+  "chaos_ogryn_bulwark", "renegade_grenadier", "renegade_sniper", "chaos_poxwalker_bomber",
+];
+
 describe("breakpoint_relevance", () => {
   it("scores higher when more checklist breakpoints are hit", () => {
     // Matrix where all weapons hit all breakpoints (1 hit for everything)
-    const goodMatrix = makeMatrix({
-      hitsToKill: 1,
-      breeds: ["renegade_berzerker", "chaos_ogryn_executor", "renegade_netgunner",
-        "chaos_hound", "chaos_poxwalker_bomber", "chaos_poxwalker",
-        "renegade_executor", "chaos_ogryn_bulwark", "renegade_sniper"],
-    });
+    const goodMatrix = makeMatrix({ hitsToKill: 1, breeds: CHECKLIST_BREEDS });
     // Matrix where no weapon hits any breakpoint
-    const badMatrix = makeMatrix({
-      hitsToKill: 99,
-      breeds: ["renegade_berzerker", "chaos_ogryn_executor", "renegade_netgunner",
-        "chaos_hound", "chaos_poxwalker_bomber", "chaos_poxwalker",
-        "renegade_executor", "chaos_ogryn_bulwark", "renegade_sniper"],
-    });
+    const badMatrix = makeMatrix({ hitsToKill: 99, breeds: CHECKLIST_BREEDS });
 
     const good = scoreBreakpointRelevance(goodMatrix);
     const bad = scoreBreakpointRelevance(badMatrix);
@@ -460,12 +468,7 @@ describe("breakpoint_relevance", () => {
   });
 
   it("scores in 1-5 range", () => {
-    const matrix = makeMatrix({
-      hitsToKill: 2,
-      breeds: ["renegade_berzerker", "chaos_ogryn_executor", "renegade_netgunner",
-        "chaos_hound", "chaos_poxwalker_bomber", "chaos_poxwalker",
-        "renegade_executor", "chaos_ogryn_bulwark", "renegade_sniper"],
-    });
+    const matrix = makeMatrix({ hitsToKill: 2, breeds: CHECKLIST_BREEDS });
     const result = scoreBreakpointRelevance(matrix);
     assert.ok(result.score >= 1 && result.score <= 5);
   });
@@ -481,18 +484,14 @@ describe("breakpoint_relevance", () => {
 });
 
 describe("difficulty_scaling", () => {
-  it("scores higher when breakpoints hold at auric", () => {
-    // Weapon hits everything at both damnation and auric
-    const resilient = makeMatrix({
-      hitsToKill: 1,
-      breeds: ["renegade_berzerker", "chaos_ogryn_executor"],
-      difficulties: ["damnation", "auric"],
-    });
-    // Weapon hits at damnation but not auric
+  it("scores higher when breakpoints hold at havoc", () => {
+    // Weapon hits everything at both damnation and havoc
+    const resilient = makeMatrix({ hitsToKill: 1, breeds: CHECKLIST_BREEDS });
+    // Weapon hits at damnation but not havoc
     const degraded = makeMatrixWithDifficulties({
-      breeds: ["renegade_berzerker", "chaos_ogryn_executor"],
+      breeds: CHECKLIST_BREEDS,
       damnationHTK: 1,
-      auricHTK: 99,
+      havocHTK: 99,
     });
 
     const rScore = scoreDifficultyScaling(resilient);
@@ -500,12 +499,25 @@ describe("difficulty_scaling", () => {
     assert.ok(rScore.score > dScore.score, `resilient ${rScore.score} should > degraded ${dScore.score}`);
   });
 
-  it("scores lower when breakpoints lost at damnation", () => {
-    const bad = makeMatrix({
-      hitsToKill: 99,
-      breeds: ["renegade_berzerker", "chaos_ogryn_executor"],
-      difficulties: ["damnation", "auric"],
+  it("reports one-shot breakpoints lost to havoc enemy health", () => {
+    // One hit at damnation, two at havoc: the two-hit Rager and Mutant entries
+    // survive, the three one-shot high entries (Gunner, Trapper, Flamer) break.
+    const matrix = makeMatrixWithDifficulties({
+      breeds: CHECKLIST_BREEDS,
+      damnationHTK: 1,
+      havocHTK: 2,
     });
+    const result = scoreDifficultyScaling(matrix);
+    assert.equal(result.breakdown.damnation_met, 5);
+    assert.equal(result.breakdown.havoc_met, 2);
+    // (5 met at Damnation + 2 met at Havoc) / (2 x 5 high-priority entries)
+    assert.equal(result.score, scoreFromCutoffs(0.7, cutoffs("difficulty_scaling")));
+    const lost = result.breakdown.per_entry.filter((e) => e.damnation_met && !e.havoc_met).map((e) => e.label);
+    assert.deepEqual(lost.sort(), ["One-shot Flamer head", "One-shot Scab Gunner head", "One-shot Trapper body"]);
+  });
+
+  it("scores lower when breakpoints lost at damnation", () => {
+    const bad = makeMatrix({ hitsToKill: 99, breeds: CHECKLIST_BREEDS });
     const result = scoreDifficultyScaling(bad);
     assert.equal(result.score, 1);
   });
@@ -548,12 +560,7 @@ describe("cleave_relevance", () => {
 describe("generateScorecard with calcOutput", () => {
   it("includes breakpoint_relevance when calcOutput provided", () => {
     const build = makeMinimalBuild();
-    const matrix = makeMatrix({
-      hitsToKill: 1,
-      breeds: ["renegade_berzerker", "chaos_ogryn_executor", "renegade_netgunner",
-        "chaos_hound", "chaos_poxwalker_bomber", "chaos_poxwalker",
-        "renegade_executor", "chaos_ogryn_bulwark", "renegade_sniper"],
-    });
+    const matrix = makeMatrix({ hitsToKill: 1, breeds: CHECKLIST_BREEDS });
     const card = generateScorecard(build, null, { matrix });
     assert.ok(card.qualitative.breakpoint_relevance != null);
     assert.ok(card.qualitative.breakpoint_relevance.score >= 1);
@@ -580,12 +587,7 @@ describe("generateScorecard with calcOutput", () => {
 
 describe("scoreFromCalculator", () => {
   it("returns both dimensions from matrix", () => {
-    const matrix = makeMatrix({
-      hitsToKill: 1,
-      breeds: ["renegade_berzerker", "chaos_ogryn_executor", "renegade_netgunner",
-        "chaos_hound", "chaos_poxwalker_bomber", "chaos_poxwalker",
-        "renegade_executor", "chaos_ogryn_bulwark", "renegade_sniper"],
-    });
+    const matrix = makeMatrix({ hitsToKill: 1, breeds: CHECKLIST_BREEDS });
     const result = scoreFromCalculator({ matrix });
     assert.ok(result.breakpoint_relevance != null);
     assert.ok(result.difficulty_scaling != null);
@@ -636,7 +638,7 @@ describe("scoreFromSurvivability", () => {
     }));
 
     assert.equal(result.score, 5);
-    assert.ok(result.breakdown.score_index >= 2.3);
+    assert.ok(result.breakdown.score_index >= cutoffs("survivability")[3]);
   });
 
   it("returns null when survivability baseline is unusable", () => {
@@ -675,7 +677,7 @@ function makeMinimalBuild() {
  * Creates a mock breakpoint matrix with uniform hitsToKill for all
  * breed/difficulty/scenario combinations.
  */
-function makeMatrix({ hitsToKill, breeds, difficulties = ["damnation", "auric"] }) {
+function makeMatrix({ hitsToKill, breeds, difficulties = ["damnation", HAVOC_DIFFICULTY] }) {
   const scenarios = ["sustained", "aimed", "burst"];
   const hitZoneMap = { sustained: "torso", aimed: "head", burst: "head" };
 
@@ -714,9 +716,9 @@ function makeMatrix({ hitsToKill, breeds, difficulties = ["damnation", "auric"] 
 }
 
 /**
- * Creates a mock matrix with different HTK at damnation vs auric.
+ * Creates a mock matrix with different HTK at damnation vs havoc.
  */
-function makeMatrixWithDifficulties({ breeds, damnationHTK, auricHTK }) {
+function makeMatrixWithDifficulties({ breeds, damnationHTK, havocHTK }) {
   const scenarios = ["sustained", "aimed", "burst"];
   const hitZoneMap = { sustained: "torso", aimed: "head", burst: "head" };
 
@@ -735,8 +737,8 @@ function makeMatrixWithDifficulties({ breeds, damnationHTK, auricHTK }) {
       });
       entries.push({
         breed_id: breedId,
-        difficulty: "auric",
-        hitsToKill: auricHTK,
+        difficulty: HAVOC_DIFFICULTY,
+        hitsToKill: havocHTK,
         damage: 50,
         hitZone: hitZoneMap[scenario],
         effectiveArmorType: "unarmored",

@@ -246,13 +246,13 @@
       "type": "stat_alignment",
       "selections": [
         "hive_scum.keystone.broker_keystone_chemical_dependency",
-        "shared.gadget_trait.gadget_toughness_increase"
+        "shared.gadget_trait.gadget_innate_toughness_increase"
       ],
       "families": [
         "toughness"
       ],
-      "strength": 3,
-      "explanation": "Both selections contribute persistent effects to the toughness family"
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -277,6 +277,18 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the utility family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "hive_scum.keystone.broker_keystone_chemical_dependency",
+        "shared.gadget_trait.gadget_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 3,
+      "explanation": "Both selections contribute persistent effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -645,6 +657,18 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.stat_node.toughness_boost",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -1080,6 +1104,18 @@
       "type": "stat_alignment",
       "selections": [
         "hive_scum.talent.broker_passive_replenish_toughness_on_ranged_toughness_damage",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "hive_scum.talent.broker_passive_replenish_toughness_on_ranged_toughness_damage",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -1425,6 +1461,16 @@
       "explanation": "Both selections contribute persistent effects to the general_offense family"
     },
     {
+      "type": "trigger_target",
+      "selections": [
+        "shared.name_family.blessing.uncanny_strike",
+        "shared.name_family.blessing.consecutive_hits_increases_close_damage"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_hit"
+    },
+    {
       "type": "stat_alignment",
       "selections": [
         "shared.name_family.blessing.uncanny_strike",
@@ -1583,6 +1629,18 @@
     {
       "type": "stat_alignment",
       "selections": [
+        "shared.gadget_trait.gadget_innate_toughness_increase",
+        "shared.gadget_trait.gadget_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
         "shared.gadget_trait.gadget_cooldown_reduction",
         "shared.gadget_trait.gadget_revive_speed_increase"
       ],
@@ -1639,12 +1697,13 @@
         ]
       },
       "toughness": {
-        "count": 4,
+        "count": 5,
         "total_magnitude": 15.05,
         "selections": [
           "hive_scum.keystone.broker_keystone_chemical_dependency",
           "shared.stat_node.toughness_boost",
           "hive_scum.talent.broker_passive_replenish_toughness_on_ranged_toughness_damage",
+          "shared.gadget_trait.gadget_innate_toughness_increase",
           "shared.gadget_trait.gadget_toughness_increase"
         ]
       },
@@ -1716,11 +1775,11 @@
     },
     "build_identity": [
       "general_offense",
-      "crit",
-      "toughness"
+      "toughness",
+      "crit"
     ],
     "coverage_gaps": [],
-    "concentration": 0.12
+    "concentration": 0.11
   },
   "_resolvedIds": [
     "hive_scum.ability.broker_ability_focus_improved",
@@ -1768,9 +1827,10 @@
     "shared.name_family.blessing.consecutive_hits_increases_close_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_increase_crit_chance",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
-    "shared.gadget_trait.gadget_toughness_increase",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
-    "shared.gadget_trait.gadget_revive_speed_increase"
+    "shared.gadget_trait.gadget_revive_speed_increase",
+    "shared.gadget_trait.gadget_toughness_increase"
   ],
   "_entitiesWithCalcIds": [
     "hive_scum.keystone.broker_keystone_chemical_dependency",
@@ -1800,9 +1860,10 @@
     "shared.name_family.blessing.consecutive_hits_increases_close_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_increase_crit_chance",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
-    "shared.gadget_trait.gadget_toughness_increase",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
-    "shared.gadget_trait.gadget_revive_speed_increase"
+    "shared.gadget_trait.gadget_revive_speed_increase",
+    "shared.gadget_trait.gadget_toughness_increase"
   ],
   "_selectionLabelsById": {
     "shared.class.broker": [
@@ -1943,24 +2004,26 @@
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage": [
       "10-25% Damage (Unyielding Enemies)"
     ],
-    "shared.gadget_trait.gadget_toughness_increase": [
-      "+13-17% Toughness",
-      "+2-5% Toughness"
+    "shared.gadget_trait.gadget_innate_toughness_increase": [
+      "+13-17% Toughness"
     ],
     "shared.gadget_trait.gadget_cooldown_reduction": [
       "+1-4% Combat Ability Regeneration"
     ],
     "shared.gadget_trait.gadget_revive_speed_increase": [
       "+4-10% Revive Speed (Ally)"
+    ],
+    "shared.gadget_trait.gadget_toughness_increase": [
+      "+2-5% Toughness"
     ]
   },
   "metadata": {
     "entities_analyzed": 57,
-    "unique_entities_with_calc": 30,
-    "unique_entities_with_linked_source": 36,
+    "unique_entities_with_calc": 31,
+    "unique_entities_with_linked_source": 37,
     "entities_without_calc": 16,
     "opaque_conditions": 0,
-    "calc_coverage_pct": 0.65,
-    "linked_coverage_pct": 0.78
+    "calc_coverage_pct": 0.66,
+    "linked_coverage_pct": 0.79
   }
 }

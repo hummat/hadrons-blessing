@@ -21,6 +21,8 @@ export { computeHit, computeBreakpoints, assembleBuildBuffStack, loadCalculatorD
 export type { HitResult, BuffStack, CalculatorData, ComputeHitParams } from "./damage-calculator.js";
 export { computeStaggerMatrix, loadStaggerSettings } from "./stagger-calculator.js";
 export { computeCleaveMatrix, simulateCleave, HORDE_COMPOSITIONS } from "./cleave-calculator.js";
+export { dotForAction, dotTickDamage, loadDotData, resolveDotApplications, simulateDot } from "./dot-model.js";
+export type { DotActionResult, DotData, DotOptions, DotType } from "./dot-model.js";
 export { computeSurvivability, loadClassBaseStats } from "./toughness-calculator.js";
 
 // Scoring & analysis

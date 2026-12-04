@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
-import { analyzeGaps, validateTreeReachability, swapTalent, swapWeapon } from "./build-recommendations.js";
+import { analyzeGaps, underinvestedFamilies, validateTreeReachability, swapTalent, swapWeapon } from "./build-recommendations.js";
 import { loadIndex, analyzeBuild } from "./synergy-model.js";
 import { generateScorecard } from "./score-build.js";
 import { loadCalculatorData, computeBreakpoints } from "./damage-calculator.js";
@@ -94,12 +94,19 @@ describe("build-recommendations", { skip: !HAS_SOURCE && "requires GROUND_TRUTH_
       assert.ok(typeof result.scorecard.composite_score === "number");
     });
 
-    it("identifies underinvested families", () => {
-      const build = JSON.parse(readFileSync("data/builds/09-psyker-2026.json", "utf-8"));
-      const result = analyzeGaps(build, getIndex());
-      for (const fam of result.underinvested_families) {
-        assert.ok(typeof fam === "string");
-      }
+    it("flags low-count families only where that is rare among meta builds", () => {
+      const rule = {
+        max_count: 1,
+        max_meta_share: 0.2,
+        meta_share_at_max_count: { stamina: 0.55, crit: 0.1 },
+      };
+      const profile = {
+        stamina: { count: 1 }, // common meta choice: not flagged
+        crit: { count: 1 }, // rare among meta builds: flagged
+        toughness: { count: 1 }, // no meta evidence: plain count rule
+        utility: { count: 2 }, // above max_count
+      };
+      assert.deepEqual(underinvestedFamilies(profile, rule).sort(), ["crit", "toughness"]);
     });
 
     it("returns structured gap entries with type and suggested_families", () => {

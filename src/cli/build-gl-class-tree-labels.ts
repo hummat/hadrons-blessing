@@ -53,8 +53,8 @@ await runCliMain("gl-class-tree:build", async () => {
     console.error(`Scraping ${className} labels from ${sourceUrl}`);
     const rawBuild = await extractBuild(sourceUrl);
     const nodes = [
-      ...postProcessTalentNodes(rawBuild.talents.active),
-      ...postProcessTalentNodes(rawBuild.talents.inactive),
+      ...postProcessTalentNodes(rawBuild.talents.active, rawBuild.class),
+      ...postProcessTalentNodes(rawBuild.talents.inactive, rawBuild.class),
     ];
 
     let skipped = 0;

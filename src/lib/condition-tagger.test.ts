@@ -187,9 +187,16 @@ describe("tagCondition", () => {
     assert.equal(tagCondition(node), "threshold:health_low");
   });
 
-  it("tags Warp Siphon soul requirements as threshold:warp_charge", () => {
+  it("tags Warp Siphon soul requirements as threshold:souls, not peril", () => {
     const node = {
       $func: "function _psyker_passive_conditional_stat_buffs(template_data, template_context)\n\tif template_data.psyker_toughness_regen_soul then\n\t\tlocal soul_requirement = template_data.toughness_talent_soul_requirement\n\t\tlocal num_souls = template_data.talent_resource_component.current_resource\n\n\t\treturn soul_requirement <= num_souls\n\tend\nend",
+    };
+    assert.equal(tagCondition(node), "threshold:souls");
+  });
+
+  it("keeps peril-percentage checks as threshold:warp_charge", () => {
+    const node = {
+      $func: "function (template_data, template_context)\n\t\treturn template_data.warp_charge_component.current_percentage <= talent_settings.reload_speed_warp.threshold\n\tend",
     };
     assert.equal(tagCondition(node), "threshold:warp_charge");
   });

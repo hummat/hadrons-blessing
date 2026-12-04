@@ -177,11 +177,17 @@ describe("synergy-rules", () => {
       assert.ok(edges.length > 0);
     });
 
-    it("detects warp_charge threshold + max_souls producer pairing", () => {
+    it("detects souls threshold + max_souls producer pairing", () => {
       const selA = { id: "a", effects: [{ stat: "max_souls", type: "stat_buff", magnitude: 6 }] };
-      const selB = { id: "b", effects: [{ stat: "melee_damage", type: "conditional_stat_buff", magnitude: 0.1, condition: "threshold:warp_charge" }] };
+      const selB = { id: "b", effects: [{ stat: "toughness_replenish_modifier", type: "conditional_stat_buff", magnitude: 1, condition: "threshold:souls" }] };
       const edges = triggerTargetChain(selA, selB);
       assert.ok(edges.length > 0);
+    });
+
+    it("does not pair max_souls with a peril threshold", () => {
+      const selA = { id: "a", effects: [{ stat: "max_souls", type: "stat_buff", magnitude: 6 }] };
+      const selB = { id: "b", effects: [{ stat: "melee_damage", type: "conditional_stat_buff", magnitude: 0.1, condition: "threshold:warp_charge" }] };
+      assert.equal(triggerTargetChain(selA, selB).length, 0);
     });
   });
 
@@ -197,14 +203,14 @@ describe("synergy-rules", () => {
       assert.equal(result.warp_charge.orphaned_consumers.length, 0);
     });
 
-    it("treats max_souls as a warp_charge producer", () => {
+    it("does not treat max_souls as a warp_charge producer", () => {
       const selections = [
         { id: "producer", effects: [{ stat: "max_souls", type: "stat_buff", magnitude: 6 }] },
         { id: "consumer", effects: [{ stat: "warp_charge_block_cost", type: "stat_buff", magnitude: 0.1 }] },
       ];
       const result = resourceFlow(selections);
-      assert.ok(result.warp_charge.producers.includes("producer"));
-      assert.equal(result.warp_charge.orphaned_consumers.length, 0);
+      assert.ok(!result.warp_charge.producers.includes("producer"));
+      assert.ok(result.warp_charge.orphaned_consumers.includes("consumer"));
     });
 
     it("detects orphaned consumer with no producer", () => {
@@ -242,10 +248,9 @@ describe("synergy-rules", () => {
       assert.equal(detectOrphans(sel, []).length, 0);
     });
 
-    it("does not flag threshold:warp_charge when another selection provides max_souls", () => {
-      const consumer = { id: "consumer", effects: [{ stat: "damage", type: "conditional_stat_buff", magnitude: 0.1, condition: "threshold:warp_charge" }] };
-      const producer = { id: "producer", effects: [{ stat: "max_souls", type: "stat_buff", magnitude: 6 }] };
-      assert.equal(detectOrphans(consumer, [consumer, producer]).length, 0);
+    it("does not flag the self-produced souls threshold as orphan", () => {
+      const consumer = { id: "consumer", effects: [{ stat: "toughness_replenish_modifier", type: "conditional_stat_buff", magnitude: 1, condition: "threshold:souls" }] };
+      assert.equal(detectOrphans(consumer, [consumer]).length, 0);
     });
   });
 });

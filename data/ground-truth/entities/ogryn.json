@@ -45,7 +45,24 @@
       "buff_template_names": [
         "ogryn_frag_grenade_thrown"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "duration": 5,
+      "procs": [
+        {
+          "template": "ogryn_frag_grenade_thrown",
+          "trigger": "on_grenade_thrown",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_kills_during_frag_grenade",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ]
     }
   },
   {
@@ -329,7 +346,27 @@
         "ogryn_carapace_armor_parent"
       ],
       "class_name": "buff",
-      "max_stacks": 10
+      "max_stacks": 10,
+      "procs": [
+        {
+          "template": "ogryn_carapace_armor_parent",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_carapace_armor_parent",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_carapace_armor_parent",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -370,6 +407,24 @@
         "ogryn_blo_new_passive"
       ],
       "class_name": "buff",
+      "procs": [
+        {
+          "template": "ogryn_leadbelcher_aura_tracking_buff",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": [
+            "is_leadbelcher_shot"
+          ]
+        },
+        {
+          "template": "ogryn_blo_new_passive",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ],
       "max_stacks": null,
       "duration": null
     }
@@ -397,6 +452,16 @@
     "calc": {
       "effects": [
         {
+          "stat": "melee_damage",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        },
+        {
           "stat": "attack_speed",
           "magnitude": 0.1,
           "magnitude_expr": null,
@@ -421,7 +486,23 @@
         "ogryn_passive_heavy_hitter"
       ],
       "class_name": "buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "duration": 7.5,
+      "procs": [
+        {
+          "template": "ogryn_passive_heavy_hitter",
+          "trigger": "on_hit",
+          "checks": [
+            "on_heavy_hit",
+            "on_melee_hit"
+          ],
+          "params": [
+            "attack_type",
+            "damage_efficiency",
+            "target_number"
+          ]
+        }
+      ]
     }
   },
   {
@@ -501,7 +582,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_blo_ally_ranged_buffs",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": [
+            "is_leadbelcher_shot"
+          ]
+        }
+      ]
     }
   },
   {
@@ -528,7 +619,21 @@
       "buff_template_names": [
         "ogryn_blo_melee"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_blo_melee",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_blo_melee",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -635,7 +740,28 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "ogryn_carapace_armor_parent",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_carapace_armor_parent",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_carapace_armor_parent",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "ogryn.talent_modifier.ogryn_charge_applies_bleed",
@@ -661,7 +787,21 @@
       "buff_template_names": [
         "ogryn_charge_bleed"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_charge_bleed",
+          "trigger": "on_lunge_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_charge_bleed",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -688,7 +828,17 @@
       "buff_template_names": [
         "ogryn_bull_rush_hits_replenish_toughness"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_bull_rush_hits_replenish_toughness",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ]
     }
   },
   {
@@ -729,7 +879,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 20,
-      "duration": 10
+      "duration": 10,
+      "procs": [
+        {
+          "template": "ogryn_charge_trample",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ]
     }
   },
   {
@@ -792,7 +952,23 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "ogryn_passive_heavy_hitter",
+          "trigger": "on_hit",
+          "checks": [
+            "on_heavy_hit",
+            "on_melee_hit"
+          ],
+          "params": [
+            "attack_type",
+            "damage_efficiency",
+            "target_number"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "ogryn.talent_modifier.ogryn_heavy_hitter_max_stacks_improves_toughness",
@@ -814,7 +990,23 @@
     ],
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "ogryn_passive_heavy_hitter",
+          "trigger": "on_hit",
+          "checks": [
+            "on_heavy_hit",
+            "on_melee_hit"
+          ],
+          "params": [
+            "attack_type",
+            "damage_efficiency",
+            "target_number"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "ogryn.talent_modifier.ogryn_heavy_hitter_stagger",
@@ -908,7 +1100,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_passive_proc_combat_ability_cooldown_reduction",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": [
+            "is_leadbelcher_shot"
+          ]
+        }
+      ]
     }
   },
   {
@@ -991,7 +1193,19 @@
       "buff_template_names": [
         "ogryn_replenish_rock_on_miss"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_replenish_rock_on_miss",
+          "trigger": "on_player_projectile_finished",
+          "checks": [],
+          "params": [
+            "impact_hit",
+            "num_impact_hit_weakspot",
+            "projectile_name"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1086,7 +1300,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_taunt_restore_toughness",
+          "trigger": "on_ogryn_shout",
+          "checks": [],
+          "params": [
+            "num_hits"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1113,7 +1337,19 @@
       "buff_template_names": [
         "ogryn_taunt_staggers_reduce_cooldown"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_taunt_staggers_reduce_cooldown",
+          "trigger": "on_hit",
+          "checks": [
+            "on_stagger_hit"
+          ],
+          "params": [
+            "attack_type"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1186,7 +1422,18 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_cooldown_on_elite_kills_by_coherence",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "breed_name"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1210,10 +1457,36 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
+      "effects": [
+        {
+          "stat": "movement_speed",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "ogryn_charge_grants_allied_movement_speed"
       ],
-      "class_name": "proc_buff"
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "keywords": [
+        "buff_keywords.stun_immune",
+        "buff_keywords.suppression_immune"
+      ],
+      "procs": [
+        {
+          "template": "ogryn_charge_grants_allied_movement_speed",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1254,7 +1527,29 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_block_all_attacks_perfect",
+          "trigger": "on_perfect_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_block_all_attacks_perfect_damage_boost",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": "perfect_block",
+          "keywords": [
+            "buff_keywords.block_unblockable"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1285,6 +1580,26 @@
       "duration": 8,
       "keywords": [
         "buff_keywords.taunted"
+      ],
+      "procs": [
+        {
+          "template": "ogryn_blocking_ranged_taunts",
+          "trigger": "on_block",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "pushed_unit"
+          ]
+        },
+        {
+          "template": "ogryn_blocking_ranged_taunts",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "pushed_unit"
+          ]
+        }
       ]
     }
   },
@@ -1325,7 +1640,15 @@
         "ogryn_empowered_push"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "ogryn_empowered_push",
+          "trigger": "on_push_finish",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1482,7 +1805,17 @@
         "ogryn_damage_reduction_after_elite_kill"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_damage_reduction_after_elite_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_special_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1572,7 +1905,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_damage_taken_by_all_increases_strength_tdr",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1669,7 +2012,23 @@
         "ogryn_explosions_burn"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "ogryn_explosions_burn",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_explosion_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit",
+            "close_explosion_hit",
+            "damage_profile"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1724,7 +2083,21 @@
         "ogryn_windup_increases_power_parent"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "ogryn_windup_increases_power_parent",
+          "trigger": "on_windup_trigger",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_windup_increases_power_parent",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1756,6 +2129,22 @@
       "duration": 1.5,
       "keywords": [
         "buff_keywords.bleeding"
+      ],
+      "procs": [
+        {
+          "template": "ogryn_heavy_attacks_bleed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_heavy_hit",
+            "on_kill",
+            "on_melee_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
       ]
     }
   },
@@ -1915,7 +2304,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_crit_chance_on_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1994,7 +2393,25 @@
         "ogryn_melee_attacks_give_mtdr"
       ],
       "class_name": "proc_buff",
-      "max_stacks": null
+      "max_stacks": null,
+      "procs": [
+        {
+          "template": "ogryn_melee_attacks_give_mtdr",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        },
+        {
+          "template": "ogryn_melee_attacks_give_mtdr_stacking_buff",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2034,7 +2451,18 @@
         "ogryn_melee_damage_after_heavy"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_melee_damage_after_heavy",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "is_heavy",
+            "num_hit_units"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2075,7 +2503,17 @@
       ],
       "class_name": "buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_melee_improves_ranged",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2114,7 +2552,27 @@
       "buff_template_names": [
         "ogryn_passive_stagger"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_passive_stagger",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "stagger_result"
+          ]
+        },
+        {
+          "template": "ogryn_passive_stagger",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "stagger_result"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2153,7 +2611,15 @@
       "buff_template_names": [
         "ogryn_hitting_multiple_with_melee_grants_melee_damage_bonus"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_hitting_multiple_with_melee_grants_melee_damage_bonus",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2193,7 +2659,17 @@
         "ogryn_movement_speed_on_ranged_kill"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_movement_speed_on_ranged_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2220,7 +2696,19 @@
       "buff_template_names": [
         "ogryn_multiple_enemy_heavy_hits_restore_toughness"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_multiple_enemy_heavy_hits_restore_toughness",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "is_heavy",
+            "melee_attack_strength",
+            "num_hit_units"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2244,10 +2732,39 @@
     "source_snapshot_id": "darktide-source.e46b892",
     "attributes": {},
     "calc": {
+      "effects": [
+        {
+          "stat": "reload_speed",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "ogryn_increased_reload_speed_on_multiple_hits"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "ogryn_increased_reload_speed_on_multiple_hits",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        },
+        {
+          "template": "ogryn_increased_reload_speed_on_multiple_hits_effect",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2416,7 +2933,25 @@
         "ogryn_protect_allies_toughness_broken"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_protect_allies",
+          "trigger": "on_ally_knocked_down",
+          "checks": [],
+          "params": [
+            "downed_unit"
+          ]
+        },
+        {
+          "template": "ogryn_protect_allies_toughness_broken",
+          "trigger": "on_player_toughness_broken",
+          "checks": [],
+          "params": [
+            "unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2457,7 +2992,17 @@
       ],
       "class_name": "buff",
       "max_stacks": 16,
-      "duration": 5
+      "duration": 5,
+      "procs": [
+        {
+          "template": "ogryn_pushing_applies_brittleness",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": [
+            "pushed_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2497,7 +3042,18 @@
         "ogryn_ranged_damage_immunity"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_ranged_damage_immunity",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2547,7 +3103,15 @@
         "ogryn_ranged_improves_melee"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_ranged_improves_melee",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2626,7 +3190,15 @@
         "ogryn_increased_damage_after_reload"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "ogryn_increased_damage_after_reload",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2666,7 +3238,17 @@
         "ogryn_rending_on_elite_kills"
       ],
       "class_name": "proc_buff",
-      "active_duration": 10
+      "active_duration": 10,
+      "procs": [
+        {
+          "template": "ogryn_rending_on_elite_kills",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2707,7 +3289,31 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_melee_revenge_damage",
+          "trigger": "on_player_hit_received",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "damage",
+            "damage_absorbed"
+          ]
+        },
+        {
+          "template": "ogryn_melee_revenge_damage",
+          "trigger": "on_successful_dodge",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "damage",
+            "damage_absorbed"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2734,7 +3340,19 @@
       "buff_template_names": [
         "ogryn_heavy_hits_toughness"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_heavy_hits_toughness",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "is_heavy",
+            "melee_attack_strength",
+            "num_hit_units"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2775,7 +3393,25 @@
       ],
       "class_name": "proc_buff",
       "max_stacks": null,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "ogryn_stacking_attack_speed",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        },
+        {
+          "template": "ogryn_stacking_attack_speed_active_buff",
+          "trigger": "on_sweep_finish",
+          "checks": [],
+          "params": [
+            "num_hit_units"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2802,7 +3438,21 @@
       "buff_template_names": [
         "ogryn_staggering_increases_damage_taken"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "ogryn_staggering_increases_damage_taken",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "ogryn_staggering_increases_damage_taken",
+          "trigger": "on_push_hit",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2843,7 +3493,22 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": 5
+      "duration": 5,
+      "procs": [
+        {
+          "template": "ogryn_targets_recieve_damage_taken_increase_debuff",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_kill",
+            "on_melee_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -3026,7 +3691,15 @@
       "buff_template_names": [
         "ogryn_windup_is_uninterruptible"
       ],
-      "class_name": "buff"
+      "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "buff_keywords.uninterruptible"
+          ]
+        }
+      ]
     }
   },
   {

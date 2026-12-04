@@ -1,4 +1,6 @@
-import { loadJsonFile } from "./load.js";
+import { ENTITIES_ROOT, listJsonFiles, loadJsonFile } from "./load.js";
+import { pickTraitByValueRange } from "./perk-tiers.js";
+import { blessingFamilyForWeapon, weaponAcceptsBlessingFamily } from "./blessing-pool.js";
 import { classifyKnownUnresolved as defaultClassifyKnownUnresolved } from "./non-canonical.js";
 import { resolveQuery as defaultResolveQuery } from "./resolve.js";
 import type { ResolveResult } from "./resolve.js";
@@ -104,6 +106,16 @@ interface RawBuild {
 
 const PRESENTATION_MARKUP_RE = /\{#.*?\}/g;
 
+let _traitEntities: Array<Record<string, unknown>> | null = null;
+
+/** Weapon perk and curio trait entities, the pool a labelled value picks its trait from. */
+function traitEntities(): Array<Record<string, unknown>> {
+  _traitEntities ??= listJsonFiles(ENTITIES_ROOT)
+    .flatMap((path) => loadJsonFile(path) as Array<Record<string, unknown>>)
+    .filter((entity) => entity.kind === "weapon_perk" || entity.kind === "gadget_trait");
+  return _traitEntities;
+}
+
 function inferredWeaponFamily(entityId: string | null | undefined): string | null {
   const internalName = entityId?.split(".").pop() ?? null;
   if (internalName == null) {
@@ -164,7 +176,9 @@ async function resolveSelectionFromQueries(
     if (result.resolution_state === "resolved" && result.resolved_entity_id) {
       return {
         raw_label: rawLabel,
-        canonical_entity_id: result.resolved_entity_id,
+        canonical_entity_id: value == null || result.entity == null
+          ? result.resolved_entity_id
+          : pickTraitByValueRange(result.entity, value, traitEntities()),
         resolution_status: "resolved",
         ...(value == null ? {} : { value }),
       };
@@ -207,8 +221,10 @@ async function canonicalizeBlessings(
   rawBlessings: Array<string | { name?: string; [key: string]: unknown }> | undefined,
   queryContext: Record<string, unknown>,
   deps: CanonicalizeDeps = {},
+  weaponEntityId: string | null = null,
 ): Promise<Selection[]> {
   const selections: Selection[] = [];
+  const resolveQuery = deps.resolveQuery ?? defaultResolveQuery;
 
   for (const blessing of rawBlessings ?? []) {
     const label = typeof blessing === "string" ? blessing : (blessing as { name?: string })?.name;
@@ -219,6 +235,19 @@ async function canonicalizeBlessings(
     ) {
       selection.resolution_status = "unresolved";
       selection.canonical_entity_id = null;
+    }
+    if (
+      selection.resolution_status === "resolved"
+      && weaponEntityId != null
+      && !weaponAcceptsBlessingFamily(weaponEntityId, selection.canonical_entity_id!)
+    ) {
+      // The label's best family is not on this weapon: take the family the weapon pools.
+      const candidates = (await resolveQuery(sanitizeRawLabel(label), queryContext)).candidate_trace ?? [];
+      selection.canonical_entity_id = blessingFamilyForWeapon(
+        weaponEntityId,
+        selection.canonical_entity_id!,
+        candidates.map((candidate) => candidate.entity_id),
+      );
     }
     selections.push(selection);
   }
@@ -282,7 +311,7 @@ async function canonicalizeWeapon(
       kind: "weapon_trait",
       slot,
       ...(weaponFamily == null ? {} : { weapon_family: weaponFamily }),
-    }, deps),
+    }, deps, nameSelection.canonical_entity_id),
   };
 }
 

@@ -176,7 +176,27 @@
         "psyker_kills_during_smite_tracking",
         "psyker_increased_chain_lightning_size"
       ],
-      "class_name": "buff"
+      "class_name": "buff",
+      "procs": [
+        {
+          "template": "psyker_kills_during_smite_tracking",
+          "trigger": "on_chain_lightning_jump",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_kills_during_smite_tracking",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_kills_during_smite_tracking",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -402,7 +422,45 @@
       "buff_template_names": [
         "psyker_empowered_grenades_passive"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -434,7 +492,21 @@
       "buff_template_names": [
         "psyker_marked_enemies_passive"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -480,7 +552,7 @@
           "magnitude_expr": "talent_settings_2.defensive_2.toughness_replenish_modifier",
           "magnitude_min": null,
           "magnitude_max": null,
-          "condition": "threshold:warp_charge",
+          "condition": "threshold:souls",
           "trigger": null,
           "type": "conditional_stat_buff"
         }
@@ -489,7 +561,21 @@
         "psyker_souls_increase_damage",
         "psyker_passive_souls_from_elite_kills"
       ],
-      "class_name": "psyker_passive_buff"
+      "class_name": "psyker_passive_buff",
+      "procs": [
+        {
+          "template": "psyker_passive_souls_from_elite_kills",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_passive_souls_from_elite_kills",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -518,7 +604,18 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "psyker_aura_cooldown_reduction_on_elite_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "tags"
+          ]
+        }
+      ]
     }
   },
   {
@@ -547,10 +644,41 @@
       "exclusive_group": null
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "warp_charge_amount_smite",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "smite_attack_speed",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "psyker_ability_increase_brain_burst_speed"
       ],
-      "class_name": "proc_buff"
+      "class_name": "buff",
+      "duration": null,
+      "procs": [
+        {
+          "template": "psyker_ability_increase_brain_burst_speed",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -583,7 +711,24 @@
         "psyker_aura_souls_on_kill"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "psyker_aura_souls_on_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit"
+          ]
+        },
+        {
+          "template": "psyker_souls",
+          "trigger": "$ref",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -642,7 +787,24 @@
       "buff_template_names": [
         "psyker_chain_lightning_heavy_attacks"
       ],
-      "class_name": "proc_buff"
+      "class_name": "interval_buff",
+      "max_stacks": 1,
+      "duration": 2,
+      "keywords": [
+        "buff_keywords.electrocuted_chain_lightning"
+      ],
+      "procs": [
+        {
+          "template": "psyker_chain_lightning_heavy_attacks",
+          "trigger": "on_hit",
+          "checks": [
+            "on_heavy_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
     }
   },
   {
@@ -670,7 +832,20 @@
       "tree_widget_name": "node_8da8c02b-211b-48bc-a170-f06b79b545b9",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_chain_lightning_heavy_attacks",
+          "trigger": "on_hit",
+          "checks": [
+            "on_heavy_hit"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_discharge_damage_debuff",
@@ -724,7 +899,82 @@
       "tree_widget_name": "node_a5fc8414-3a27-4c9b-833c-a5b6c1836a86",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_empowered_chain_lightnings_replenish_toughness_to_allies",
@@ -751,7 +1001,82 @@
       "tree_widget_name": "node_8ff8fcfb-3f13-497f-9288-0afc05b5cb55",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_empowered_grenades_increased_max_stacks",
@@ -778,7 +1103,142 @@
       "tree_widget_name": "node_56a1da66-78b5-4f11-8b20-967dc92650da",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff_increased",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff_increased",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff_increased",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff_increased",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_visual_buff_increased",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_empowered_grenades_passive_improved",
@@ -809,7 +1269,45 @@
       "buff_template_names": [
         "psyker_empowered_grenades_passive_improved"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_chain_lightning_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_action_damage_target",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_empowered_grenades_passive_improved",
+          "trigger": "on_shoot_projectile",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -849,6 +1347,26 @@
           "trigger": null,
           "type": "stat_buff"
         }
+      ],
+      "procs": [
+        {
+          "template": "psyker_aura_souls_on_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit"
+          ]
+        },
+        {
+          "template": "psyker_soul_on_warpfire_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "damage_type",
+            "keywords_on_death_or_nil"
+          ]
+        }
       ]
     }
   },
@@ -877,7 +1395,22 @@
       "tree_widget_name": "node_0ee8a9f7-a62a-4bd7-996e-050a9f445d10",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_mark_increased_max_stacks",
@@ -904,7 +1437,22 @@
       "tree_widget_name": "node_31fbc1eb-b397-449d-adb8-f5c9adb5d883",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_mark_kills_can_vent",
@@ -931,7 +1479,22 @@
       "tree_widget_name": "node_4941c66a-d4ff-4dca-917f-a6bbf2bbdbfc",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_mark_weakspot_kills",
@@ -958,7 +1521,22 @@
       "tree_widget_name": "node_9c95d8c4-7304-4a56-a9fa-6a727d553105",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_marked_enemies_passive",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_overcharge_increased_movement_speed",
@@ -1083,7 +1661,21 @@
       "tree_widget_name": "node_012fb3aa-bcfb-429b-8bd9-376cd7ad7915",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_overcharge_stance",
+          "trigger": "on_hit",
+          "checks": [
+            "on_weakspot_kill"
+          ],
+          "params": [
+            "attack_result",
+            "damage"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_overcharge_weakspot_kill_bonuses",
@@ -1110,7 +1702,21 @@
       "tree_widget_name": "node_17c2bf3f-7235-4e00-be33-5931be3bb011",
       "exclusive_group": null
     },
-    "calc": {}
+    "calc": {
+      "procs": [
+        {
+          "template": "psyker_overcharge_stance",
+          "trigger": "on_hit",
+          "checks": [
+            "on_weakspot_kill"
+          ],
+          "params": [
+            "attack_result",
+            "damage"
+          ]
+        }
+      ]
+    }
   },
   {
     "id": "psyker.talent_modifier.psyker_reduced_warp_charge_cost_and_venting_speed",
@@ -1235,6 +1841,18 @@
       "duration": null,
       "keywords": [
         "electrocuted"
+      ],
+      "procs": [
+        {
+          "template": "psyker_shield_stun_passive",
+          "trigger": "on_unit_touch_force_field",
+          "checks": [],
+          "params": [
+            "force_field_owner_unit",
+            "force_field_unit",
+            "passing_unit"
+          ]
+        }
       ]
     }
   },
@@ -1264,10 +1882,34 @@
       "exclusive_group": null
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "warp_charge_amount",
+          "magnitude": 0.99,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_psyker_shout_finish",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "psyker_shout_reduces_warp_generation"
       ],
-      "class_name": "proc_buff"
+      "class_name": "buff",
+      "max_stacks": 25,
+      "duration": 5,
+      "procs": [
+        {
+          "template": "psyker_shout_reduces_warp_generation",
+          "trigger": "on_psyker_shout_finish",
+          "checks": [],
+          "params": [
+            "num_hits"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1299,7 +1941,20 @@
       "buff_template_names": [
         "psyker_smite_on_hit"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_smite_on_hit",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "attacked_unit",
+            "damage",
+            "tags"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1483,7 +2138,19 @@
       "buff_template_names": [
         "psyker_soul_on_warpfire_kill"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_soul_on_warpfire_kill",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "damage_type",
+            "keywords_on_death_or_nil"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1515,7 +2182,21 @@
       "buff_template_names": [
         "psyker_shout_applies_warpfire"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_shout_applies_warpfire",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_shout_applies_warpfire",
+          "trigger": "on_combat_ability",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1699,7 +2380,21 @@
       "buff_template_names": [
         "psyker_alternative_peril_explosion"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_alternative_peril_explosion",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_alternative_peril_explosion",
+          "trigger": "on_action_finish",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1743,7 +2438,15 @@
       "buff_template_names": [
         "psyker_block_costs_warp_charge"
       ],
-      "class_name": "buff"
+      "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "block_gives_warp_charge"
+          ]
+        }
+      ]
     }
   },
   {
@@ -1787,7 +2490,17 @@
       "buff_template_names": [
         "psyker_chance_to_vent_on_kill"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_chance_to_vent_on_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1907,7 +2620,24 @@
       "buff_template_names": [
         "psyker_crits_empower_warp"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_crits_empower_warp",
+          "trigger": "on_critical_strike",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_crits_empower_warp",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -1936,10 +2666,41 @@
       "exclusive_group": null
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "movement_speed",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_critical_strike",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "psyker_crits_regen_toughness_movement_speed"
       ],
-      "class_name": "proc_buff"
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "psyker_crits_regen_toughness_movement_speed",
+          "trigger": "on_critical_strike",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_crits_regen_toughness_movement_speed",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2027,7 +2788,15 @@
       "buff_template_names": [
         "psyker_damage_resistance_stun_immunity"
       ],
-      "class_name": "buff"
+      "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": "threshold:warp_charge",
+          "keywords": [
+            "stun_immune"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2071,7 +2840,19 @@
       "buff_template_names": [
         "psyker_damage_to_peril_conversion"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_damage_to_peril_conversion",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_amount",
+            "toughness_damage_amount"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2148,7 +2929,25 @@
         "psyker_dodge_after_crits"
       ],
       "class_name": "proc_buff",
-      "active_duration": 1
+      "active_duration": 1,
+      "procs": [
+        {
+          "template": "psyker_dodge_after_crits",
+          "trigger": "on_critical_strike",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        },
+        {
+          "template": "psyker_dodge_after_crits",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2186,6 +2985,21 @@
       "keywords": [
         "buff_keywords.burning",
         "buff_keywords.warpfire_burning"
+      ],
+      "procs": [
+        {
+          "template": "psyker_elite_kills_add_warpfire",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "attack_result",
+            "attack_type",
+            "attacked_unit",
+            "damage_type",
+            "hit_world_position",
+            "tags"
+          ]
+        }
       ]
     }
   },
@@ -2242,7 +3056,18 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "psyker_force_staff_bonus",
+          "trigger": "on_action_finish",
+          "checks": [],
+          "params": [
+            "action_settings",
+            "charge_level"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2288,7 +3113,18 @@
       ],
       "class_name": "buff",
       "max_stacks": 5,
-      "duration": 10
+      "duration": 10,
+      "procs": [
+        {
+          "template": "psyker_force_staff_quick_attack_bonus",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_profile"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2321,7 +3157,38 @@
         "psyker_guaranteed_crit_on_multiple_weakspot_hits"
       ],
       "class_name": "proc_buff",
-      "max_stacks": null
+      "max_stacks": null,
+      "procs": [
+        {
+          "template": "psyker_guaranteed_crit_on_multiple_weakspot_hits",
+          "trigger": "on_hit",
+          "checks": [
+            "on_weakspot_hit"
+          ],
+          "params": [
+            "attack_instigator_unit",
+            "attacking_unit",
+            "damage",
+            "target_index"
+          ]
+        },
+        {
+          "template": "psyker_guaranteed_ranged_shot_on_stacked",
+          "trigger": "on_critical_strike",
+          "checks": [],
+          "params": [
+            "attack_type"
+          ]
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": "active",
+          "keywords": [
+            "guaranteed_ranged_critical_strike"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2549,7 +3416,19 @@
       "buff_template_names": [
         "psyker_killing_enemy_with_warpfire_boosts"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_killing_enemy_with_warpfire_boosts",
+          "trigger": "on_minion_death",
+          "checks": [],
+          "params": [
+            "attacking_unit",
+            "damage_type",
+            "keywords_on_death_or_nil"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2578,10 +3457,54 @@
       "exclusive_group": null
     },
     "calc": {
+      "effects": [
+        {
+          "stat": "warp_damage",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "warp_damage",
+          "magnitude": -0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        }
+      ],
       "buff_template_names": [
         "psyker_kills_stack_other_weapon_damage"
       ],
-      "class_name": "proc_buff"
+      "class_name": "buff",
+      "max_stacks": 5,
+      "duration": 10,
+      "procs": [
+        {
+          "template": "psyker_kills_stack_other_weapon_damage",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "damage_type"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2670,7 +3593,17 @@
         "psyker_melee_weaving"
       ],
       "class_name": "proc_buff",
-      "active_duration": null
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "psyker_melee_weaving",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_weakspot_kills"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2714,7 +3647,21 @@
       "buff_template_names": [
         "psyker_reload_speed_warp"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_reload_speed_warp",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "psyker_reload_speed_warp",
+          "trigger": "on_reload_start",
+          "checks": [],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -2839,7 +3786,21 @@
       ],
       "class_name": "buff",
       "max_stacks": 1,
-      "duration": null
+      "duration": null,
+      "procs": [
+        {
+          "template": "psyker_toughness_on_melee",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": [
+            "attack_result",
+            "hit_weakspot",
+            "target_index"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2873,7 +3834,25 @@
         "psyker_toughness_on_warp_generation"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "psyker_toughness_on_vent",
+          "trigger": "on_warp_charge_changed",
+          "checks": [],
+          "params": [
+            "percentage_change"
+          ]
+        },
+        {
+          "template": "psyker_toughness_on_warp_generation",
+          "trigger": "on_warp_charge_changed",
+          "checks": [],
+          "params": [
+            "percentage_change"
+          ]
+        }
+      ]
     }
   },
   {
@@ -2906,7 +3885,17 @@
         "psyker_toughness_on_warp_kill"
       ],
       "class_name": "proc_buff",
-      "max_stacks": 1
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "psyker_toughness_on_warp_kill",
+          "trigger": "on_hit",
+          "checks": [
+            "on_warp_kill"
+          ],
+          "params": []
+        }
+      ]
     }
   },
   {
@@ -3139,7 +4128,20 @@
       "buff_template_names": [
         "psyker_weapon_attacks_peril_equilibrium"
       ],
-      "class_name": "proc_buff"
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "psyker_weapon_attacks_peril_equilibrium",
+          "trigger": "on_hit",
+          "checks": [],
+          "params": [
+            "attack_type",
+            "attacking_unit",
+            "damage",
+            "damage_type"
+          ]
+        }
+      ]
     }
   }
 ]

@@ -7,8 +7,13 @@ import { readFileSync } from "node:fs";
 import { SCORING_OPINION_PATH } from "./paths.js";
 import { ALIASES_ROOT, EDGES_ROOT, ENTITIES_ROOT, listJsonFiles, loadJsonFile } from "./load.js";
 import { normalizeText } from "./normalize.js";
-import { loadPerkTiers } from "./perk-tiers.js";
+import { loadPerkTiers, pickTraitByValueRange } from "./perk-tiers.js";
 import { scoreFromSynergy, scoreFromCalculator, scoreFromSurvivability } from "./build-scoring.js";
+import { computeBotFlags } from "./bot-flags.js";
+import { weaponKillThroughputFor } from "./weapon-throughput.js";
+import type { WeaponKillThroughput } from "./weapon-throughput.js";
+import { resolveClassDomain } from "./class-domain.js";
+import { letterGrade, loadScoringCalibration, type GradeCutoffs } from "./scoring-calibration.js";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -56,7 +61,8 @@ interface BlessingInput {
 
 interface CurioPerkResult {
   name: string;
-  tier: number;
+  /** Source rank of the roll; null when the trait has no rank ladder or no rolled value, so nothing was graded. */
+  tier: number | null;
   rating: string;
 }
 
@@ -115,7 +121,7 @@ interface WeaponLookup {
 /** Weapon perk and curio trait entities, findable by canonical id, internal name, ui_name or alias. */
 interface PerkLookup {
   candidatesByText: Map<string, Array<{ entityId: string; rankWeight: number }>>;
-  entitiesById: Map<string, { internalName: string; slot: string }>;
+  entitiesById: Map<string, { internalName: string; slot: string; entity: Record<string, unknown> }>;
 }
 
 interface DimensionScore {
@@ -133,6 +139,8 @@ interface ScorecardWeapon {
   resolution_source: string | null;
   perks: WeaponPerkResult;
   blessings: BlessingValidation;
+  /** Calculator-derived kill throughput; display only, read by no score. */
+  throughput: WeaponKillThroughput | null;
 }
 
 interface Qualitative {
@@ -144,13 +152,15 @@ interface Qualitative {
   survivability: DimensionScore | null;
 }
 
-interface Scorecard {
+export interface Scorecard {
   title: string;
   class: string;
   perk_optimality: number;
   curio_efficiency: number;
   composite_score: number;
   letter_grade: string;
+  /** Grade cutoffs the letter came from, calibrated on `corpus_size` Games Lantern meta builds. */
+  grade_scale: { cutoffs: GradeCutoffs; corpus_size: number };
   weapons: ScorecardWeapon[];
   curios: CurioResult;
   qualitative: Qualitative;
@@ -158,64 +168,6 @@ interface Scorecard {
 }
 
 type SurvivabilityOutput = Record<string, unknown>;
-
-const BOT_FLAG_ORDER = [
-  "BOT:NO_DODGE",
-  "BOT:NO_WEAKSPOT",
-  "BOT:NO_PERIL_MGT",
-  "BOT:NO_POSITIONING",
-  "BOT:NO_BLOCK_TIMING",
-  "BOT:AIM_DEPENDENT",
-  "BOT:ABILITY_OK",
-  "BOT:ABILITY_MISSING",
-] as const;
-
-// Pattern lists below are word-start STEMS. `stemPattern()` anchors each at `\b`
-// and allows trailing characters, so "dodg" matches dodge/dodging/dodges,
-// "slid" matches slide/sliding, "ripost" matches riposte/riposting, etc.
-const DODGE_SIGNAL_PATTERNS = [
-  "dodg",
-  "slid",
-  "ripost",
-  "quickness",
-];
-
-const STRONG_WEAKSPOT_SIGNAL_PATTERNS = [
-  "snipers focus",
-  "mark weakspot",
-  "weakspot kill",
-  "count as dodg",
-  "weakspot hit resets dodge",
-];
-
-const AIM_SIGNAL_PATTERNS = [
-  "snipers focus",
-  "ads drain stamina",
-  "weakspot damag",
-  "weakspot power",
-  "weakspot kill",
-  "precision",
-  "headhunter",
-  "deadshot",
-];
-
-const POSITIONING_SIGNAL_PATTERNS = [
-  "backstab",
-  "flank",
-];
-
-const BLOCK_SIGNAL_PATTERNS = [
-  "perfect block",
-  "ripost",
-  "parry",
-  "counterattack",
-];
-
-const PERIL_SIGNAL_PATTERNS = [
-  "manual quell",
-  "manual vent",
-  "uncontrolled peril",
-];
 
 // ---------------------------------------------------------------------------
 // State
@@ -247,128 +199,6 @@ function selectionCanonicalEntityId(value: unknown): string | null {
   }
 
   return null;
-}
-
-function stemPattern(stem: string): RegExp {
-  const normalized = normalizeText(stem).replace(/\s+/g, "\\s+");
-  return new RegExp(`\\b${normalized}`, "u");
-}
-
-function signalsMatchAnyStem(signals: string[], stems: string[]): boolean {
-  const regexes = stems.map(stemPattern);
-  return signals.some((signal) => regexes.some((r) => r.test(signal)));
-}
-
-function countMatchingSignals(signals: string[], stems: string[]): number {
-  const regexes = stems.map(stemPattern);
-  let count = 0;
-  for (const signal of signals) {
-    if (regexes.some((r) => r.test(signal))) {
-      count += 1;
-    }
-  }
-  return count;
-}
-
-function normalizedSignalValues(values: Array<string | null | undefined>): string[] {
-  return [...new Set(
-    values
-      .filter((value): value is string => typeof value === "string" && value.length > 0)
-      .map((value) => normalizeText(value)),
-  )];
-}
-
-function normalizedTalentSelections(value: unknown): unknown[] {
-  if (Array.isArray(value)) {
-    return value;
-  }
-
-  if (value != null && typeof value === "object" && Array.isArray((value as { active?: unknown[] }).active)) {
-    return (value as { active: unknown[] }).active;
-  }
-
-  return [];
-}
-
-function computeBotFlags(
-  build: Record<string, unknown>,
-  weaponResults: ScorecardWeapon[],
-): string[] {
-  const weapons = ((build.weapons as Array<Record<string, unknown>>) || []).map(normalizedWeaponInput);
-  const talents = normalizedTalentSelections(build.talents);
-  const activeAbilityId = selectionCanonicalEntityId(build.ability);
-  const activeBlitzId = selectionCanonicalEntityId(build.blitz);
-  const activeAuraId = selectionCanonicalEntityId(build.aura);
-  const activeKeystoneId = selectionCanonicalEntityId(build.keystone);
-
-  const signalValues = normalizedSignalValues([
-    activeAbilityId,
-    activeBlitzId,
-    activeAuraId,
-    activeKeystoneId,
-    selectionLabel(build.ability),
-    selectionLabel(build.blitz),
-    selectionLabel(build.aura),
-    selectionLabel(build.keystone),
-    ...talents.map(selectionCanonicalEntityId),
-    ...talents.map(selectionLabel),
-    ...weapons.map((weapon) => weapon.canonical_entity_id ?? null),
-    ...weapons.map((weapon) => weapon.name),
-    ...weapons.flatMap((weapon) => weapon.blessings.map((blessing) => blessing.canonical_entity_id ?? null)),
-    ...weapons.flatMap((weapon) => weapon.blessings.map((blessing) => blessing.name)),
-    ...weaponResults.map((weapon) => weapon.internal_name),
-    ...weaponResults.map((weapon) => weapon.weapon_family),
-    ...weaponResults.flatMap((weapon) => weapon.blessings.blessings.map((blessing) => blessing.internal)),
-    ...weaponResults.flatMap((weapon) => weapon.blessings.blessings.map((blessing) => blessing.name)),
-  ]);
-
-  const flags = new Set<string>();
-  const dodgeSignalCount = countMatchingSignals(signalValues, DODGE_SIGNAL_PATTERNS);
-  const strongWeakspotSignalCount = countMatchingSignals(signalValues, STRONG_WEAKSPOT_SIGNAL_PATTERNS);
-  const aimSignalCount = countMatchingSignals(signalValues, AIM_SIGNAL_PATTERNS);
-  const positioningSignalCount = countMatchingSignals(signalValues, POSITIONING_SIGNAL_PATTERNS);
-  const blockSignalCount = countMatchingSignals(signalValues, BLOCK_SIGNAL_PATTERNS);
-  const perilSignalCount = countMatchingSignals(signalValues, PERIL_SIGNAL_PATTERNS);
-
-  if (dodgeSignalCount > 0) {
-    flags.add("BOT:NO_DODGE");
-  }
-
-  if (strongWeakspotSignalCount >= 2 || signalsMatchAnyStem(signalValues, ["snipers focus"])) {
-    flags.add("BOT:NO_WEAKSPOT");
-  }
-
-  if (perilSignalCount > 0) {
-    flags.add("BOT:NO_PERIL_MGT");
-  }
-
-  if (
-    signalsMatchAnyStem(signalValues, ["backstab"])
-    || positioningSignalCount >= 2
-  ) {
-    flags.add("BOT:NO_POSITIONING");
-  }
-
-  if (blockSignalCount > 0) {
-    flags.add("BOT:NO_BLOCK_TIMING");
-  }
-
-  if (
-    aimSignalCount >= 2
-    || signalsMatchAnyStem(signalValues, ["snipers focus", "ads drain stamina"])
-  ) {
-    flags.add("BOT:AIM_DEPENDENT");
-  }
-
-  const hasActiveMechanics = activeAbilityId != null || activeBlitzId != null;
-  const hasSupportedAbilityKit = activeAbilityId != null && activeBlitzId != null;
-  if (hasActiveMechanics && hasSupportedAbilityKit) {
-    flags.add("BOT:ABILITY_OK");
-  } else if (hasActiveMechanics) {
-    flags.add("BOT:ABILITY_MISSING");
-  }
-
-  return BOT_FLAG_ORDER.filter((flag) => flags.has(flag));
 }
 
 function normalizedWeaponInput(weapon: Record<string, unknown>): WeaponInput {
@@ -417,7 +247,7 @@ function loadPerkLookup(): PerkLookup {
   }
 
   const candidatesByText = new Map<string, Array<{ entityId: string; rankWeight: number }>>();
-  const entitiesById = new Map<string, { internalName: string; slot: string }>();
+  const entitiesById = new Map<string, { internalName: string; slot: string; entity: Record<string, unknown> }>();
 
   function addCandidate(text: unknown, entityId: string, rankWeight: number): void {
     if (typeof text !== "string" || text.length === 0) {
@@ -438,7 +268,7 @@ function loadPerkLookup(): PerkLookup {
     if (typeof slot !== "string" || typeof entity.internal_name !== "string") {
       continue;
     }
-    entitiesById.set(id, { internalName: entity.internal_name, slot });
+    entitiesById.set(id, { internalName: entity.internal_name, slot, entity });
     addCandidate(id, id, 1000);
     addCandidate(entity.internal_name, id, 900);
     addCandidate(entity.ui_name, id, 800);
@@ -479,9 +309,25 @@ function resolvePerkEntityId(texts: string[], slot: string): string | null {
   return null;
 }
 
-/** A canonicalized perk keeps its entity id; a raw label resolves by full text, then by perk name. */
+/**
+ * A canonicalized perk keeps its entity id; a raw label resolves by full text, then by
+ * perk name, and its value picks between traits of one stat (see pickTraitByValueRange).
+ */
 function perkEntityId(perk: PerkEntry, parsed: ParsedPerk, slot: string): string | null {
-  return selectionCanonicalEntityId(perk) ?? resolvePerkEntityId([selectionLabel(perk), parsed.name], slot);
+  const canonical = selectionCanonicalEntityId(perk);
+  if (canonical != null) {
+    return canonical;
+  }
+  const resolved = resolvePerkEntityId([selectionLabel(perk), parsed.name], slot);
+  if (resolved == null) {
+    return null;
+  }
+  const { entitiesById } = loadPerkLookup();
+  return pickTraitByValueRange(
+    entitiesById.get(resolved)!.entity,
+    parsed,
+    [...entitiesById.values()].map((entry) => entry.entity),
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -857,13 +703,25 @@ export function scoreBlessings(
 // Curio scoring
 // ---------------------------------------------------------------------------
 
-export function scoreCurios(curios: Array<Record<string, unknown>>, className: unknown): CurioResult {
-  const ratings = loadOpinion().curio_ratings;
-  const classRatings = ratings.classes[selectionLabel(className)] ?? {};
+/** Opinion class key: the HB class domain from the canonical class id, else the label as a domain (bare strings in tests). */
+function curioClassKey(classSelection: unknown): string {
+  return resolveClassDomain(selectionCanonicalEntityId(classSelection))
+    ?? selectionLabel(classSelection).toLowerCase().replace(/\s+/g, "_");
+}
 
-  const optimalSet = new Set([...(classRatings.optimal ?? []), ...(ratings.universal.optimal ?? [])]);
-  const goodSet = new Set([...(classRatings.good ?? []), ...(ratings.universal.good ?? [])]);
-  const avoidSet = new Set(ratings.universal.avoid ?? []);
+/** The class entry rates a trait if it lists it; the universal entry is the fallback. */
+function curioRating(trait: string, classRatings: CurioRatingSet, universal: CurioRatingSet): string {
+  for (const set of [classRatings, universal]) {
+    if (set.avoid?.includes(trait)) return "avoid";
+    if (set.optimal?.includes(trait)) return "optimal";
+    if (set.good?.includes(trait)) return "good";
+  }
+  return "neutral";
+}
+
+export function scoreCurios(curios: Array<Record<string, unknown>>, classSelection: unknown): CurioResult {
+  const ratings = loadOpinion().curio_ratings;
+  const classRatings = ratings.classes[curioClassKey(classSelection)] ?? {};
 
   const { entitiesById } = loadPerkLookup();
   const sourceTiers = loadPerkTiers().perks;
@@ -887,24 +745,14 @@ export function scoreCurios(curios: Array<Record<string, unknown>>, className: u
 
       const scored = parsed ? scorePerk(parsed.name, parsed.max, "curio", entityId) : null;
       const tier = scored ? scored.tier : 0;
-      if (parsed && (trait == null || sourceTiers[trait]?.tiers !== null)) {
+      const graded = parsed != null && (trait == null || sourceTiers[trait]?.tiers !== null);
+      if (graded) {
         gradedTiers.push(tier);
       }
 
-      let rating: string;
-      if (trait == null) {
-        rating = "neutral";
-      } else if (avoidSet.has(trait)) {
-        rating = "avoid";
-      } else if (optimalSet.has(trait)) {
-        rating = "optimal";
-      } else if (goodSet.has(trait)) {
-        rating = "good";
-      } else {
-        rating = "neutral";
-      }
+      const rating = trait == null ? "neutral" : curioRating(trait, classRatings, ratings.universal);
 
-      perkResults.push({ name: parsed?.name ?? label, tier, rating });
+      perkResults.push({ name: parsed?.name ?? label, tier: graded ? tier : null, rating });
     }
   }
 
@@ -988,10 +836,11 @@ export function generateScorecard(
       resolution_source: found?.resolution_source ?? null,
       perks: perkResult,
       blessings: blessingResult,
+      throughput: weaponKillThroughputFor(found?.internal_name),
     });
   }
 
-  const curioResult = scoreCurios((build.curios as Array<Record<string, unknown>>) || [], normalizedClassName);
+  const curioResult = scoreCurios((build.curios as Array<Record<string, unknown>>) || [], build.class);
 
   const perkOptimality =
     perkScores.length > 0
@@ -1040,20 +889,10 @@ export function generateScorecard(
   const totalDimensions = qualitative.survivability != null ? 8 : 7;
   const compositeScore = Math.round(rawSum * totalDimensions / scoredCount);
 
-  let letterGrade: string;
-  if (totalDimensions === 8) {
-    if (compositeScore >= 36) letterGrade = "S";
-    else if (compositeScore >= 31) letterGrade = "A";
-    else if (compositeScore >= 25) letterGrade = "B";
-    else if (compositeScore >= 19) letterGrade = "C";
-    else letterGrade = "D";
-  } else {
-    if (compositeScore >= 32) letterGrade = "S";
-    else if (compositeScore >= 27) letterGrade = "A";
-    else if (compositeScore >= 22) letterGrade = "B";
-    else if (compositeScore >= 17) letterGrade = "C";
-    else letterGrade = "D";
-  }
+  const calibration = loadScoringCalibration();
+  const gradeCutoffs = totalDimensions === 8
+    ? calibration.grades.eight_dimensions.cutoffs
+    : calibration.grades.seven_dimensions.cutoffs;
 
   return {
     title: build.title as string,
@@ -1061,7 +900,8 @@ export function generateScorecard(
     perk_optimality: perkOptimality,
     curio_efficiency: curioResult.score,
     composite_score: compositeScore,
-    letter_grade: letterGrade,
+    letter_grade: letterGrade(compositeScore, gradeCutoffs),
+    grade_scale: { cutoffs: gradeCutoffs, corpus_size: calibration.corpus.size },
     weapons: weaponResults,
     curios: curioResult,
     qualitative,

@@ -3,8 +3,17 @@
   "class": "zealot",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 30,
+  "composite_score": 25,
   "letter_grade": "B",
+  "grade_scale": {
+    "cutoffs": {
+      "S": 33,
+      "A": 29,
+      "B": 25,
+      "C": 22
+    },
+    "corpus_size": 58
+  },
   "weapons": [
     {
       "name": "Catachan Mk VI Combat Blade",
@@ -42,6 +51,10 @@
             "internal": "shared.weapon_trait.weapon_trait_bespoke_combatknife_p1_stacking_rending_on_weakspot"
           }
         ]
+      },
+      "throughput": {
+        "horde_s_per_kill": 0.6752234374219023,
+        "elite_s_per_kill": 2.4618319915924425
       }
     },
     {
@@ -80,6 +93,10 @@
             "internal": "shared.weapon_trait.weapon_trait_bespoke_flamer_p1_ammo_from_reserve_on_crit"
           }
         ]
+      },
+      "throughput": {
+        "horde_s_per_kill": 0.2655598374683386,
+        "elite_s_per_kill": 3.1824911404246805
       }
     }
   ],
@@ -88,18 +105,18 @@
     "perks": [
       {
         "name": "Toughness",
-        "tier": 4,
+        "tier": null,
         "rating": "optimal"
       },
       {
         "name": "Stamina Regeneration",
         "tier": 4,
-        "rating": "good"
+        "rating": "optimal"
       },
       {
         "name": "Combat Ability Regeneration",
         "tier": 4,
-        "rating": "good"
+        "rating": "optimal"
       },
       {
         "name": "Toughness",
@@ -108,13 +125,13 @@
       },
       {
         "name": "Toughness",
-        "tier": 4,
+        "tier": null,
         "rating": "optimal"
       },
       {
         "name": "Stamina Regeneration",
         "tier": 4,
-        "rating": "good"
+        "rating": "optimal"
       },
       {
         "name": "Toughness",
@@ -124,33 +141,33 @@
       {
         "name": "Revive Speed (Ally)",
         "tier": 3,
-        "rating": "good"
+        "rating": "optimal"
       },
       {
         "name": "Max Stamina",
-        "tier": 0,
-        "rating": "neutral"
+        "tier": null,
+        "rating": "good"
       },
       {
         "name": "Stamina Regeneration",
         "tier": 4,
-        "rating": "good"
+        "rating": "optimal"
       },
       {
         "name": "Combat Ability Regeneration",
         "tier": 4,
-        "rating": "good"
+        "rating": "optimal"
       },
       {
         "name": "Revive Speed (Ally)",
         "tier": 3,
-        "rating": "good"
+        "rating": "optimal"
       }
     ]
   },
   "qualitative": {
     "blessing_synergy": {
-      "score": 5,
+      "score": 2,
       "breakdown": {
         "blessing_edges": 33,
         "blessing_count": 4,
@@ -160,12 +177,12 @@
       },
       "explanations": [
         "Blessings with synergy edges: Riposte, Uncanny Strike, Blaze Away",
-        "3 blessing-blessing edge(s) +0.5",
+        "3 blessing-blessing edge(s)",
         "1 blessing(s) participate in no synergy edges (-1 each)"
       ]
     },
     "talent_coherence": {
-      "score": 5,
+      "score": 2,
       "breakdown": {
         "talent_edges": 23,
         "talent_count": 26,
@@ -173,11 +190,9 @@
         "edges_per_talent": 1.533,
         "graph_isolated_count": 0,
         "concentration": 0.07,
-        "penalties": 0,
-        "bonuses": 0.5
+        "penalties": 0
       },
       "explanations": [
-        "High stat concentration (0.070) +0.5",
         "11 talent(s) without calc data excluded from isolation penalty"
       ]
     },
@@ -185,70 +200,112 @@
       "score": 1,
       "breakdown": [
         {
-          "label": "One-shot Rager head",
+          "label": "Two-hit Scab Rager head",
+          "met": false,
+          "best_htk": 6,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Scab Gunner head",
           "met": false,
           "best_htk": 5,
           "max_hits": 1,
           "weight": "high"
         },
         {
-          "label": "Two-hit Rager body",
+          "label": "Two-hit Mutant head",
           "met": false,
-          "best_htk": 7,
+          "best_htk": 9,
           "max_hits": 2,
           "weight": "high"
         },
         {
-          "label": "Two-hit Crusher",
+          "label": "One-shot Trapper body",
           "met": false,
-          "best_htk": 10,
-          "max_hits": 2,
+          "best_htk": 4,
+          "max_hits": 1,
           "weight": "high"
         },
         {
-          "label": "One-shot Trapper",
+          "label": "One-shot Flamer head",
           "met": false,
-          "best_htk": 2,
+          "best_htk": 4,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Dreg Rager head",
+          "met": false,
+          "best_htk": 5,
+          "max_hits": 2,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Scab Shotgunner head",
+          "met": false,
+          "best_htk": 4,
           "max_hits": 1,
           "weight": "medium"
         },
         {
-          "label": "One-shot Hound",
-          "met": true,
-          "best_htk": 1,
-          "max_hits": 1,
-          "weight": "medium"
-        },
-        {
-          "label": "One-shot Bomber body",
+          "label": "Three-hit Crusher head",
           "met": false,
-          "best_htk": 2,
-          "max_hits": 1,
-          "weight": "medium"
-        },
-        {
-          "label": "Horde one-shot body",
-          "met": false,
-          "best_htk": 2,
-          "max_hits": 1,
-          "weight": "medium"
-        },
-        {
-          "label": "Three-hit Mauler",
-          "met": false,
-          "best_htk": 6,
+          "best_htk": 14,
           "max_hits": 3,
-          "weight": "low"
+          "weight": "medium"
         },
         {
-          "label": "Two-hit Bulwark",
+          "label": "Three-hit Mauler head",
+          "met": false,
+          "best_htk": 8,
+          "max_hits": 3,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Pox Hound body",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Poxwalker body",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Two-hit Reaper head",
           "met": false,
           "best_htk": 7,
           "max_hits": 2,
           "weight": "low"
         },
         {
-          "label": "One-shot Sniper",
+          "label": "Four-hit Bulwark head",
+          "met": false,
+          "best_htk": 9,
+          "max_hits": 4,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Scab Bomber head",
+          "met": false,
+          "best_htk": 3,
+          "max_hits": 1,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Sniper head",
+          "met": false,
+          "best_htk": 2,
+          "max_hits": 1,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Poxburster body",
           "met": false,
           "best_htk": 2,
           "max_hits": 1,
@@ -256,8 +313,8 @@
         }
       ],
       "explanations": [
-        "1/10 breakpoints met (weighted 2/20)",
-        "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
+        "0/16 breakpoints met (weighted 0/32)",
+        "Missed high-priority: Two-hit Scab Rager head, One-shot Scab Gunner head, Two-hit Mutant head, One-shot Trapper body, One-shot Flamer head"
       ]
     },
     "role_coverage": {
@@ -273,59 +330,73 @@
     "difficulty_scaling": {
       "score": 1,
       "breakdown": {
-        "auric_met": 0,
+        "havoc_rank": 40,
+        "havoc_met": 0,
         "damnation_met": 0,
-        "total": 3,
+        "total": 5,
         "per_entry": [
           {
-            "label": "One-shot Rager head",
+            "label": "Two-hit Scab Rager head",
+            "damnation_htk": 6,
+            "havoc_htk": 9,
+            "damnation_met": false,
+            "havoc_met": false
+          },
+          {
+            "label": "One-shot Scab Gunner head",
             "damnation_htk": 5,
-            "auric_htk": 6,
+            "havoc_htk": 7,
             "damnation_met": false,
-            "auric_met": false
+            "havoc_met": false
           },
           {
-            "label": "Two-hit Rager body",
-            "damnation_htk": 7,
-            "auric_htk": 9,
+            "label": "Two-hit Mutant head",
+            "damnation_htk": 9,
+            "havoc_htk": 14,
             "damnation_met": false,
-            "auric_met": false
+            "havoc_met": false
           },
           {
-            "label": "Two-hit Crusher",
-            "damnation_htk": 10,
-            "auric_htk": 14,
+            "label": "One-shot Trapper body",
+            "damnation_htk": 4,
+            "havoc_htk": 5,
             "damnation_met": false,
-            "auric_met": false
+            "havoc_met": false
+          },
+          {
+            "label": "One-shot Flamer head",
+            "damnation_htk": 4,
+            "havoc_htk": 5,
+            "damnation_met": false,
+            "havoc_met": false
           }
         ]
       },
       "explanations": [
-        "High-priority: 0/3 at damnation, 0/3 at auric"
+        "High-priority: 0/5 at damnation, 0/5 at havoc 40"
       ]
     },
     "survivability": {
-      "score": 4,
+      "score": 5,
       "breakdown": {
-        "score_index": 2.108,
-        "effective_hp_ratio": 2.115,
-        "state_toughness_ratio": 5.685,
-        "recovery_ratio": 1.2,
-        "effective_hp": 1110.56,
+        "score_index": 2.303,
+        "effective_hp_ratio": 2.386,
+        "state_toughness_ratio": 6.821,
+        "recovery_ratio": 1.44,
+        "effective_hp": 1252.68,
         "baseline_effective_hp": 525,
         "coherency_one_ally_ratio": 1,
-        "melee_kill_recovery_ratio": 1.2
+        "melee_kill_recovery_ratio": 1.44
       },
       "explanations": [
-        "Effective HP x2.12 vs class baseline",
-        "Movement toughness x5.68 from dodge/slide states",
-        "Recovery x1.20 from coherency or melee-kill sustain"
+        "Effective HP x2.39 vs class baseline",
+        "Movement toughness x6.82 from dodge/slide states",
+        "Recovery x1.44 from coherency or melee-kill sustain"
       ]
     }
   },
   "bot_flags": [
-    "BOT:NO_DODGE",
-    "BOT:NO_BLOCK_TIMING",
+    "BOT:DODGE_CENTRIC_PLAYSTYLE",
     "BOT:ABILITY_OK"
   ]
 }

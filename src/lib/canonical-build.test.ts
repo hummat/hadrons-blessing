@@ -4,7 +4,7 @@ import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { assertValidCanonicalBuild, validateCanonicalBuild } from "./build-shape.js";
-import { canonicalizeScrapedBuild, toSelection } from "./build-canonicalize.js";
+import { canonicalizeBlessings, canonicalizeScrapedBuild, toSelection } from "./build-canonicalize.js";
 import { canonicalizeBuildFile } from "../cli/canonicalize-build.js";
 
 function makeSelection(overrides = {}) {
@@ -832,6 +832,59 @@ describe("canonicalizeScrapedBuild", () => {
       },
     ]);
   });
+});
+
+describe("canonicalizeBlessings", () => {
+  function resolvesTo(familyIds: string[]) {
+    return {
+      resolveQuery: async () => ({
+        resolution_state: "resolved",
+        resolved_entity_id: familyIds[0],
+        candidate_trace: familyIds.map((entity_id) => ({ entity_id })),
+      }),
+    } as never;
+  }
+
+  it("moves a label to the family sharing its catalog item when the weapon pool lacks the resolved one", async () => {
+    const deps = resolvesTo(["shared.name_family.blessing.elite_kills_grants_stackable_power"]);
+    const context = { kind: "weapon_trait", slot: "melee" };
+
+    const [powerSword] = await canonicalizeBlessings(["Superiority"], context, deps, "shared.weapon.powersword_p3_m1");
+    const [crowbar] = await canonicalizeBlessings(["Superiority"], context, deps, "shared.weapon.crowbar_p1_m1");
+
+    assert.equal(powerSword.canonical_entity_id, "shared.name_family.blessing.elite_kills_grants_stackable_melee_power");
+    assert.equal(powerSword.resolution_status, "resolved");
+    assert.equal(crowbar.canonical_entity_id, "shared.name_family.blessing.elite_kills_grants_stackable_power");
+  });
+
+  it("takes the best-ranked candidate family the weapon pools", async () => {
+    const [selection] = await canonicalizeBlessings(
+      ["Pinpointing target"],
+      { kind: "weapon_trait", slot: "ranged" },
+      resolvesTo([
+        "shared.name_family.blessing.thunderous",
+        "shared.name_family.blessing.increases_power_while_aiming",
+      ]),
+      "shared.weapon.galvanic_rifle_p1_m1",
+    );
+
+    assert.equal(selection.canonical_entity_id, "shared.name_family.blessing.increases_power_while_aiming");
+  });
+});
+
+describe("curio values pick the trait whose source range holds them", () => {
+  const curio = { kind: "gadget_trait", slot: "curio" };
+  for (const [label, min, max, expected] of [
+    ["+13-17% Toughness", 0.13, 0.17, "shared.gadget_trait.gadget_innate_toughness_increase"],
+    ["+2-5% Toughness", 0.02, 0.05, "shared.gadget_trait.gadget_toughness_increase"],
+    ["+17-21% Max Health", 0.17, 0.21, "shared.gadget_trait.gadget_innate_health_increase"],
+    ["+2-5% Health", 0.02, 0.05, "shared.gadget_trait.gadget_health_increase"],
+  ] as const) {
+    it(`${label} resolves to ${expected}`, async () => {
+      const selection = await toSelection(label, curio, { value: { min, max, unit: "percent" } });
+      assert.equal(selection.canonical_entity_id, expected);
+    });
+  }
 });
 
 describe("canonicalizeBuildFile", () => {

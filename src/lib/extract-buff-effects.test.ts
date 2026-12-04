@@ -340,7 +340,7 @@ describe("effects:build pipeline", () => {
     assert.equal(sustainedFire.calc?.tiers?.[3]?.effects?.[0]?.condition, "follow_up_shots");
   });
 
-  it("tags Warp Siphon toughness regen gating as threshold:warp_charge", { skip: !sourceRoot }, () => {
+  it("tags Warp Siphon toughness regen gating as threshold:souls", { skip: !sourceRoot }, () => {
     const result = runEffectsBuildFixture();
     assert.equal(result.status, 0, `Pipeline failed:\n${result.stderr}`);
 
@@ -355,7 +355,7 @@ describe("effects:build pipeline", () => {
     const toughnessEffect = warpSiphon.calc?.effects?.find(
       (effect) => effect.stat === "toughness_replenish_modifier",
     );
-    assert.equal(toughnessEffect?.condition, "threshold:warp_charge");
+    assert.equal(toughnessEffect?.condition, "threshold:souls");
   });
 
   it("refreshes existing generated buff entities instead of leaving stale unknown conditions", { skip: !sourceRoot }, () => {
@@ -376,7 +376,7 @@ describe("effects:build pipeline", () => {
     assert.ok(brokerStaminaBuff, "Expected to find shared buff entity for broker stamina dodge buff");
     assert.equal(
       warpSiphonBuff.calc?.effects?.find((effect) => effect.stat === "toughness_replenish_modifier")?.condition,
-      "threshold:warp_charge",
+      "threshold:souls",
     );
     assert.equal(
       brokerStaminaBuff.calc?.effects?.find((effect) => effect.stat === "dodge_cooldown_reset_modifier")?.condition,
@@ -528,6 +528,77 @@ describe("effects:build pipeline", () => {
     assert.ok(ogrynAds, "Expected to find ogryn ADS stamina buff entity");
     assert.equal(veteranAds.calc?.effects?.[0]?.condition, "ads_with_stamina");
     assert.equal(ogrynAds.calc?.effects?.[0]?.condition, "ads_with_stamina");
+  });
+
+  // Each pattern test first strips the entity's calc in the fixture, so an extractor
+  // that cannot derive the data leaves the field missing instead of keeping the copy.
+  function rebuiltEntity(file: string, id: string) {
+    const path = join(fixtureEntitiesRoot(), file);
+    const records = JSON.parse(readFileSync(path, "utf8"));
+    const entity = records.find((e) => e.id === id);
+    assert.ok(entity, `Expected fixture entity ${id}`);
+    entity.calc = {};
+    writeFileSync(path, JSON.stringify(records, null, 2) + "\n");
+
+    const result = runEffectsBuildFixture();
+    assert.equal(result.status, 0, `Pipeline failed:\n${result.stderr}`);
+    return JSON.parse(readFileSync(path, "utf8")).find((e) => e.id === id);
+  }
+
+  it("reads templates from files whose first empty local is not the returned table (cryptic_buff_templates.lua:60, 114)", { skip: !sourceRoot }, () => {
+    const sureshot = rebuiltEntity("skitarii.json", "skitarii.talent.cryptic_weakspot_damage");
+    assert.deepEqual(
+      sureshot.calc.effects?.map((effect) => [effect.stat, effect.magnitude]),
+      [["weakspot_damage", 0.25]],
+    );
+  });
+
+  it("keeps every proc event, not only the first (broker_buff_templates.lua:1073-1074)", { skip: !sourceRoot }, () => {
+    const butterfly = rebuiltEntity("hive_scum.json", "hive_scum.talent.broker_passive_ninja_grants_crit_chance");
+    assert.deepEqual(
+      butterfly.calc.procs?.map((proc) => proc.trigger),
+      ["on_successful_dodge", "on_perfect_block"],
+    );
+  });
+
+  it("records the CheckProcFunctions gating a proc (zealot_buff_templates.lua:2129)", { skip: !sourceRoot }, () => {
+    const hubris = rebuiltEntity("zealot.json", "zealot.talent.zealot_weakspot_damage_reduction");
+    assert.deepEqual(hubris.calc.procs, [{
+      template: "zealot_weakspot_damage_reduction",
+      trigger: "on_kill",
+      checks: ["on_weakspot_kill"],
+      params: [],
+    }]);
+  });
+
+  it("records the hit params a proc function reads (broker_buff_templates.lua:1198-1200)", { skip: !sourceRoot }, () => {
+    const violence = rebuiltEntity("hive_scum.json", "hive_scum.talent.broker_passive_restore_toughness_on_weakspot_kill");
+    assert.ok(violence.calc.procs?.[0]?.params.includes("hit_weakspot"));
+  });
+
+  it("applies a blessing's tiers to the buff template its tier table names (weapon_traits_bespoke_lasgun_p1.lua:152)", { skip: !sourceRoot }, () => {
+    const headhunter = rebuiltEntity(
+      "shared-weapons.json",
+      "shared.weapon_trait.weapon_trait_bespoke_lasgun_p1_stacking_crit_chance_on_weakspot",
+    );
+    assert.equal(headhunter.calc.effects?.[0]?.condition, "wielded");
+    assert.ok(headhunter.calc.procs?.some((proc) => proc.checks.includes("on_weakspot_hit")));
+  });
+
+  it("follows buffs added through a variable assigned from literals (veteran_buff_templates.lua:2768, 2782)", { skip: !sourceRoot }, () => {
+    const focus = rebuiltEntity("veteran.json", "veteran.keystone.veteran_snipers_focus");
+    assert.ok(focus.calc.effects?.some((effect) => effect.stat === "ranged_finesse_modifier_bonus"));
+  });
+
+  it("extracts conditional keywords with their tagged condition (broker_buff_templates.lua:1141-1146)", { skip: !sourceRoot }, () => {
+    const slippery = rebuiltEntity("hive_scum.json", "hive_scum.talent.broker_passive_dodge_melee_on_slide");
+    assert.deepEqual(slippery.calc.conditional_keywords, [{ condition: "sliding", keywords: ["count_as_dodge_vs_melee"] }]);
+  });
+
+  it("gives a special-rule-only talent the procs of the template reading its rule (veteran_buff_templates.lua:2765)", { skip: !sourceRoot }, () => {
+    const assassin = rebuiltEntity("veteran.json", "veteran.talent_modifier.veteran_snipers_focus_increased_stacks");
+    assert.equal(assassin.calc.procs?.[0]?.template, "veteran_snipers_focus");
+    assert.ok(assassin.calc.procs?.[0]?.params.includes("hit_weakspot"));
   });
 
   it("generates grants_buff edges", { skip: !sourceRoot }, () => {

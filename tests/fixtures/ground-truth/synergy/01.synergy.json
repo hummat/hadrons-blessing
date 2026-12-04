@@ -625,6 +625,16 @@
       "explanation": "Selections contribute different-category effects to the melee_offense family"
     },
     {
+      "type": "trigger_target",
+      "selections": [
+        "veteran.talent.veteran_kill_grants_damage_to_other_slot",
+        "shared.name_family.blessing.increase_power_on_kill"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_kill"
+    },
+    {
       "type": "stat_alignment",
       "selections": [
         "veteran.talent.veteran_kill_grants_damage_to_other_slot",
@@ -796,6 +806,18 @@
       "type": "stat_alignment",
       "selections": [
         "veteran.talent.veteran_reduced_toughness_damage_in_coherency",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 3,
+      "explanation": "Both selections contribute dynamic effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "veteran.talent.veteran_reduced_toughness_damage_in_coherency",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -904,6 +926,18 @@
       "type": "stat_alignment",
       "selections": [
         "veteran.talent.veteran_tdr_on_high_toughness",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "veteran.talent.veteran_tdr_on_high_toughness",
         "shared.gadget_trait.gadget_toughness_increase"
       ],
       "families": [
@@ -911,6 +945,18 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
+        "shared.stat_node.toughness_boost",
+        "shared.gadget_trait.gadget_innate_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
     },
     {
       "type": "stat_alignment",
@@ -1251,6 +1297,18 @@
     {
       "type": "stat_alignment",
       "selections": [
+        "shared.gadget_trait.gadget_innate_toughness_increase",
+        "shared.gadget_trait.gadget_toughness_increase"
+      ],
+      "families": [
+        "toughness"
+      ],
+      "strength": 2,
+      "explanation": "Selections contribute different-category effects to the toughness family"
+    },
+    {
+      "type": "stat_alignment",
+      "selections": [
         "shared.gadget_trait.gadget_cooldown_reduction",
         "shared.gadget_trait.gadget_revive_speed_increase"
       ],
@@ -1334,12 +1392,13 @@
         ]
       },
       "toughness": {
-        "count": 4,
+        "count": 5,
         "total_magnitude": 15.55,
         "selections": [
           "veteran.talent.veteran_reduced_toughness_damage_in_coherency",
           "veteran.talent.veteran_tdr_on_high_toughness",
           "shared.stat_node.toughness_boost",
+          "shared.gadget_trait.gadget_innate_toughness_increase",
           "shared.gadget_trait.gadget_toughness_increase"
         ]
       }
@@ -1364,8 +1423,8 @@
     },
     "build_identity": [
       "general_offense",
-      "utility",
-      "melee_offense"
+      "toughness",
+      "utility"
     ],
     "coverage_gaps": [],
     "concentration": 0.05
@@ -1410,8 +1469,9 @@
     "shared.name_family.blessing.gets_hot",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
-    "shared.gadget_trait.gadget_toughness_increase",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
+    "shared.gadget_trait.gadget_toughness_increase",
     "shared.gadget_trait.gadget_revive_speed_increase"
   ],
   "_entitiesWithCalcIds": [
@@ -1441,8 +1501,9 @@
     "shared.name_family.blessing.gets_hot",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
-    "shared.gadget_trait.gadget_toughness_increase",
+    "shared.gadget_trait.gadget_innate_toughness_increase",
     "shared.gadget_trait.gadget_cooldown_reduction",
+    "shared.gadget_trait.gadget_toughness_increase",
     "shared.gadget_trait.gadget_revive_speed_increase"
   ],
   "_selectionLabelsById": {
@@ -1567,12 +1628,14 @@
     "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage": [
       "10-25% Damage (Unyielding Enemies)"
     ],
-    "shared.gadget_trait.gadget_toughness_increase": [
-      "+13-17% Toughness",
-      "+2-5% Toughness"
+    "shared.gadget_trait.gadget_innate_toughness_increase": [
+      "+13-17% Toughness"
     ],
     "shared.gadget_trait.gadget_cooldown_reduction": [
       "+1-4% Combat Ability Regeneration"
+    ],
+    "shared.gadget_trait.gadget_toughness_increase": [
+      "+2-5% Toughness"
     ],
     "shared.gadget_trait.gadget_revive_speed_increase": [
       "+4-10% Revive Speed (Ally)"
@@ -1580,8 +1643,8 @@
   },
   "metadata": {
     "entities_analyzed": 52,
-    "unique_entities_with_calc": 29,
-    "unique_entities_with_linked_source": 34,
+    "unique_entities_with_calc": 30,
+    "unique_entities_with_linked_source": 35,
     "entities_without_calc": 11,
     "opaque_conditions": 0,
     "calc_coverage_pct": 0.73,

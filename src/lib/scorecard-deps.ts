@@ -101,11 +101,14 @@ function toErrorMessage(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
 
-export function analyzeScorecard(
+export type ScorecardInputs = Omit<ScorecardAnalysis, "scorecard">;
+
+/** Synergy, breakpoint and survivability outputs a scorecard is computed from. */
+export function analyzeScorecardInputs(
   build: AnyRecord,
   deps: ScorecardDeps,
   options: AnalyzeScorecardOptions = {},
-): ScorecardAnalysis {
+): ScorecardInputs {
   const index = options.index ?? deps.index;
   const buildTitle = typeof build.title === "string" ? build.title : "<unknown build>";
   const errors: ScorecardAnalysis["errors"] = { synergy: null, calc: null, survivability: null };
@@ -158,12 +161,18 @@ export function analyzeScorecard(
     }
   }
 
+  return { synergyOutput, calcOutput, survivabilityOutput, errors };
+}
+
+export function analyzeScorecard(
+  build: AnyRecord,
+  deps: ScorecardDeps,
+  options: AnalyzeScorecardOptions = {},
+): ScorecardAnalysis {
+  const inputs = analyzeScorecardInputs(build, deps, options);
   return {
-    synergyOutput,
-    calcOutput,
-    survivabilityOutput,
-    scorecard: generateScorecard(build, synergyOutput, calcOutput, survivabilityOutput) as unknown as AnyRecord,
-    errors,
+    ...inputs,
+    scorecard: generateScorecard(build, inputs.synergyOutput, inputs.calcOutput, inputs.survivabilityOutput) as unknown as AnyRecord,
   };
 }
 

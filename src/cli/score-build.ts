@@ -35,6 +35,11 @@ function formatScorecardText(card: AnyRecord): string {
   for (const w of card.weapons) {
     const slotTag = w.slot ? `[${w.slot}]` : "[?]";
     lines.push(`  ${slotTag} ${w.name}`);
+    if (w.throughput) {
+      lines.push(
+        `    Throughput: ${w.throughput.horde_s_per_kill.toFixed(2)} s/horde kill, ${w.throughput.elite_s_per_kill.toFixed(2)} s/elite kill (not scored)`,
+      );
+    }
 
     // Perks line
     const perkParts: string[] = [];
@@ -62,7 +67,7 @@ function formatScorecardText(card: AnyRecord): string {
   lines.push("");
   lines.push("CURIOS:");
   for (const p of card.curios.perks) {
-    const tierStr = p.tier > 0 ? `(T${p.tier})` : "(?)";
+    const tierStr = p.tier == null ? "(ungraded)" : p.tier > 0 ? `(T${p.tier})` : "(?)";
     const check = p.rating === "avoid" ? "\u2717" : "\u2713";
     lines.push(`  ${p.name} ${tierStr} ${check} ${p.rating}`);
   }
