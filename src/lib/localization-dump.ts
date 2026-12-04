@@ -1,5 +1,5 @@
-// Fills entity ui_name / loc_key from the in-game localization dump written by the HbLocDump mod
-// (tools/hb-loc-dump). The decompiled source carries only loc keys; the dump holds the English
+// Fills entity ui_name / loc_key from the in-game localization dump written by the loc_dump mod
+// (darktide-devkit mods/loc_dump). The decompiled source carries only loc keys; the dump holds the English
 // text the running game resolved for them.
 
 import { normalizeText } from "./normalize.js";

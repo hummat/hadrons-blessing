@@ -183,8 +183,9 @@ rest are six curio cosmetic base labels whose concrete runtime variants are
 collapsed by the
 Games Lantern scrape: `Blessed Bullet`, `Gilded Inquisitorial Rosette`,
 `Gilded Mandible`, `Guardian Nocturnus`, `Laurel of the Righteous`, and
-`Scrap of Scripture`. The live dump helper in `tools/darktide-mods/curio_dump/`
-confirms 21 such ambiguous base labels in the full curio catalog.
+`Scrap of Scripture`. The `curio_dump` live dump mod in
+[darktide-devkit](https://github.com/hummat/darktide-devkit) confirms 21 such
+ambiguous base labels in the full curio catalog.
 
 ## Roadmap
 

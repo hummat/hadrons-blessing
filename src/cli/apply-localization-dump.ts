@@ -1,5 +1,5 @@
-// Set entity ui_name (and fill missing loc_key) from the English localization dump the HbLocDump
-// mod writes in-game (tools/hb-loc-dump/README.md). The dump wins: a differing existing name is
+// Set entity ui_name (and fill missing loc_key) from the English localization dump the loc_dump
+// mod writes in-game (darktide-devkit mods/loc_dump/README.md). The dump wins: a differing existing name is
 // replaced and listed as renamed. A blessing name_family whose blessings carry different
 // in-game names gets one alias per weapon family instead (provenance "loc-dump", regenerated
 // on every run).

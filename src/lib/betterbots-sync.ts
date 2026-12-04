@@ -820,7 +820,7 @@ function resolveModifierEntity(
   const traitName = registryContext.traitByItemId.get(itemId);
   if (!traitName) {
     throw new Error(
-      `${itemId} is not in the item trait map; rerun npm run item-traits:build after starting the current Darktide once`,
+      `${itemId} is not in the item trait map; start the current Darktide once, export its item catalog with darktide-devkit tools/item_catalog.py and rerun npm run item-traits:build -- <item-catalog.json>`,
     );
   }
 

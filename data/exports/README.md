@@ -23,7 +23,7 @@ Related checked-in fixtures:
 Each artifact has a `generated_at` timestamp. Regenerate after:
 - BetterBots profile changes in `bot_profile_templates.lua`
 - Entity data changes affecting the export/build resolution
-- New BetterBots blessing, perk or curio ids: start Darktide once so it caches the current item catalog, run `npm run item-traits:build`, then sync
+- New BetterBots blessing, perk or curio ids: start Darktide once so it caches the current item catalog, export it with `python3 ../darktide-devkit/tools/item_catalog.py export --out <item-catalog.json>`, run `npm run item-traits:build -- <item-catalog.json>`, then sync
 - Before any BetterBots release consuming the data
 
 ## Adding new exports
