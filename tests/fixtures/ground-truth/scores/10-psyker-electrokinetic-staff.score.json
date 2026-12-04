@@ -3,7 +3,7 @@
   "class": "psyker",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 30,
+  "composite_score": 29,
   "letter_grade": "B",
   "weapons": [
     {
@@ -34,7 +34,7 @@
           {
             "name": "Flesh Tearer",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_combatknife_p1_increased_weakspot_damage_against_bleeding"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_combatknife_p1_bleed_on_crit"
           },
           {
             "name": "Riposte",
@@ -88,7 +88,7 @@
     "perks": [
       {
         "name": "Max Stamina",
-        "tier": 4,
+        "tier": 0,
         "rating": "neutral"
       },
       {
@@ -108,7 +108,7 @@
       },
       {
         "name": "Max Stamina",
-        "tier": 4,
+        "tier": 0,
         "rating": "neutral"
       },
       {
@@ -172,12 +172,12 @@
         "measurable_talent_count": 10,
         "edges_per_talent": 1,
         "graph_isolated_count": 0,
-        "concentration": 0.09,
+        "concentration": 0.08,
         "penalties": 0,
         "bonuses": 0.5
       },
       "explanations": [
-        "High stat concentration (0.090) +0.5",
+        "High stat concentration (0.080) +0.5",
         "16 talent(s) without calc data excluded from isolation penalty"
       ]
     },
@@ -261,12 +261,12 @@
       ]
     },
     "role_coverage": {
-      "score": 5,
+      "score": 4,
       "breakdown": {
-        "active_families": 9,
+        "active_families": 8,
         "total_families": 11,
         "coverage_gaps": [],
-        "slot_balance_ratio": 0.9166666666666666
+        "slot_balance_ratio": 1
       },
       "explanations": []
     },
@@ -326,7 +326,6 @@
   "bot_flags": [
     "BOT:NO_DODGE",
     "BOT:NO_BLOCK_TIMING",
-    "BOT:AIM_DEPENDENT",
     "BOT:ABILITY_OK"
   ]
 }

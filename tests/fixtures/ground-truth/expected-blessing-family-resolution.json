@@ -91,9 +91,10 @@
     "query": "Thunderous",
     "query_context": {
       "kind": "weapon_trait",
-      "slot": "melee"
+      "slot": "melee",
+      "weapon_family": "ogryn_club_p2"
     },
-    "expected_entity_id": "shared.name_family.blessing.thunderous"
+    "expected_entity_id": "shared.name_family.blessing.shattering_impact"
   },
   {
     "query": "Stripped Down",
@@ -144,7 +145,7 @@
     "expected_entity_id": "shared.name_family.blessing.confident_strike"
   },
   {
-    "query": "Energy Leakage",
+    "query": "Energy Transfer",
     "query_context": {
       "kind": "weapon_trait",
       "slot": "melee"

@@ -39,7 +39,7 @@
           {
             "name": "Thunderous",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_ogryn_club_p2_windup_increases_power"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_ogryn_club_p2_targets_receive_rending_debuff"
           }
         ]
       }
@@ -152,14 +152,14 @@
     "blessing_synergy": {
       "score": 5,
       "breakdown": {
-        "blessing_edges": 48,
-        "blessing_count": 4,
-        "edges_per_blessing": 12,
+        "blessing_edges": 43,
+        "blessing_count": 3,
+        "edges_per_blessing": 14.333,
         "blessing_blessing_edges": 4,
         "orphaned_blessings": 0
       },
       "explanations": [
-        "Blessings with synergy edges: Thunderous, Skullcrusher, Adhesive Charge, Shattering Impact",
+        "Blessings with synergy edges: Skullcrusher, Thunderous, Shattering Impact, Adhesive Charge",
         "4 blessing-blessing edge(s) +0.5"
       ]
     },
@@ -171,12 +171,12 @@
         "measurable_talent_count": 12,
         "edges_per_talent": 1.917,
         "graph_isolated_count": 0,
-        "concentration": 0.13,
+        "concentration": 0.14,
         "penalties": 0,
         "bonuses": 0.5
       },
       "explanations": [
-        "High stat concentration (0.130) +0.5",
+        "High stat concentration (0.140) +0.5",
         "14 talent(s) without calc data excluded from isolation penalty"
       ]
     },
@@ -264,7 +264,7 @@
         "active_families": 6,
         "total_families": 11,
         "coverage_gaps": [],
-        "slot_balance_ratio": 0.7368421052631579
+        "slot_balance_ratio": 0.7777777777777778
       },
       "explanations": []
     },

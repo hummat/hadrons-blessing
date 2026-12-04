@@ -3,7 +3,7 @@
   "class": "zealot",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 31,
+  "composite_score": 32,
   "letter_grade": "A",
   "weapons": [
     {
@@ -34,7 +34,7 @@
           {
             "name": "Thunderous",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_thunderhammer_2h_p1_windup_increases_power"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_thunderhammer_2h_p1_targets_receive_rending_debuff"
           },
           {
             "name": "Thrust",
@@ -88,7 +88,7 @@
     "perks": [
       {
         "name": "Wound(s)",
-        "tier": 1,
+        "tier": 0,
         "rating": "good"
       },
       {
@@ -108,7 +108,7 @@
       },
       {
         "name": "Wound(s)",
-        "tier": 1,
+        "tier": 0,
         "rating": "good"
       },
       {
@@ -150,16 +150,17 @@
   },
   "qualitative": {
     "blessing_synergy": {
-      "score": 4,
+      "score": 5,
       "breakdown": {
-        "blessing_edges": 13,
-        "blessing_count": 3,
-        "edges_per_blessing": 4.333,
-        "blessing_blessing_edges": 0,
+        "blessing_edges": 25,
+        "blessing_count": 4,
+        "edges_per_blessing": 6.25,
+        "blessing_blessing_edges": 1,
         "orphaned_blessings": 1
       },
       "explanations": [
-        "Blessings with synergy edges: Thunderous, Thrust, Penetrating Flame",
+        "Blessings with synergy edges: Thrust, Thunderous, Penetrating Flame",
+        "1 blessing-blessing edge(s) +0.5",
         "1 blessing(s) participate in no synergy edges (-1 each)"
       ]
     },
@@ -171,13 +172,13 @@
         "measurable_talent_count": 17,
         "edges_per_talent": 1.824,
         "graph_isolated_count": 1,
-        "concentration": 0.11,
+        "concentration": 0.12,
         "penalties": -0.5,
         "bonuses": 0.5
       },
       "explanations": [
         "1 measurable talent(s) participate in no synergy edges (-0.5 each)",
-        "High stat concentration (0.110) +0.5",
+        "High stat concentration (0.120) +0.5",
         "9 talent(s) without calc data excluded from isolation penalty"
       ]
     },
@@ -201,7 +202,7 @@
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 5,
+          "best_htk": 4,
           "max_hits": 2,
           "weight": "high"
         },
@@ -266,7 +267,7 @@
         "active_families": 10,
         "total_families": 11,
         "coverage_gaps": [],
-        "slot_balance_ratio": 0.8666666666666667
+        "slot_balance_ratio": 0.875
       },
       "explanations": []
     },
@@ -293,7 +294,7 @@
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 5,
+            "damnation_htk": 4,
             "auric_htk": 6,
             "damnation_met": false,
             "auric_met": false

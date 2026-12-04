@@ -3,7 +3,7 @@
   "class": "veteran",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 35,
+  "composite_score": 33,
   "letter_grade": "A",
   "weapons": [
     {
@@ -47,8 +47,8 @@
     {
       "name": "Lucius MK IIIa Helbore Lasgun",
       "slot": "ranged",
-      "canonical_entity_id": "shared.weapon.lasgun_p2_m3",
-      "internal_name": "lasgun_p2_m3",
+      "canonical_entity_id": "shared.weapon.lasgun_p2_m1",
+      "internal_name": "lasgun_p2_m1",
       "weapon_family": "lasgun_p2",
       "resolution_source": "ground_truth",
       "perks": {
@@ -118,7 +118,7 @@
       },
       {
         "name": "Max Stamina",
-        "tier": 4,
+        "tier": 0,
         "rating": "neutral"
       },
       {
@@ -166,12 +166,12 @@
       ]
     },
     "breakpoint_relevance": {
-      "score": 5,
+      "score": 4,
       "breakdown": [
         {
           "label": "One-shot Rager head",
-          "met": true,
-          "best_htk": 1,
+          "met": false,
+          "best_htk": 2,
           "max_hits": 1,
           "weight": "high"
         },
@@ -185,7 +185,7 @@
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 3,
+          "best_htk": 4,
           "max_hits": 2,
           "weight": "high"
         },
@@ -220,7 +220,7 @@
         {
           "label": "Three-hit Mauler",
           "met": true,
-          "best_htk": 2,
+          "best_htk": 3,
           "max_hits": 3,
           "weight": "low"
         },
@@ -240,8 +240,8 @@
         }
       ],
       "explanations": [
-        "9/10 breakpoints met (weighted 17/20)",
-        "Missed high-priority: Two-hit Crusher"
+        "8/10 breakpoints met (weighted 14/20)",
+        "Missed high-priority: One-shot Rager head, Two-hit Crusher"
       ]
     },
     "role_coverage": {
@@ -255,38 +255,38 @@
       "explanations": []
     },
     "difficulty_scaling": {
-      "score": 2,
+      "score": 1,
       "breakdown": {
-        "auric_met": 1,
-        "damnation_met": 2,
+        "auric_met": 0,
+        "damnation_met": 1,
         "total": 3,
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 1,
+            "damnation_htk": 2,
             "auric_htk": 2,
-            "damnation_met": true,
+            "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Rager body",
             "damnation_htk": 2,
-            "auric_htk": 2,
+            "auric_htk": 3,
             "damnation_met": true,
-            "auric_met": true
+            "auric_met": false
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 3,
-            "auric_htk": 4,
+            "damnation_htk": 4,
+            "auric_htk": 5,
             "damnation_met": false,
             "auric_met": false
           }
         ]
       },
       "explanations": [
-        "High-priority: 2/3 at damnation, 1/3 at auric",
-        "Degrades at auric: One-shot Rager head"
+        "High-priority: 1/3 at damnation, 0/3 at auric",
+        "Degrades at auric: Two-hit Rager body"
       ]
     },
     "survivability": {

@@ -9,9 +9,9 @@
     {
       "name": "Turtolsky Mk VI Heavy Sword",
       "slot": "melee",
-      "canonical_entity_id": "shared.weapon.combatsword_p3_m1",
-      "internal_name": "combatsword_p3_m1",
-      "weapon_family": "combatsword_p3",
+      "canonical_entity_id": "shared.weapon.combatsword_p2_m1",
+      "internal_name": "combatsword_p2_m1",
+      "weapon_family": "combatsword_p2",
       "resolution_source": "ground_truth",
       "perks": {
         "score": 5,
@@ -29,17 +29,17 @@
         ]
       },
       "blessings": {
-        "valid": false,
+        "valid": true,
         "blessings": [
           {
             "name": "Deathblow",
-            "known": false,
-            "internal": null
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_combatsword_p2_infinite_melee_cleave_on_weakspot_kill"
           },
           {
             "name": "Headtaker",
-            "known": false,
-            "internal": null
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_combatsword_p2_increase_power_on_hit"
           }
         ]
       }
@@ -187,21 +187,21 @@
         {
           "label": "One-shot Rager head",
           "met": false,
-          "best_htk": 2,
+          "best_htk": 3,
           "max_hits": 1,
           "weight": "high"
         },
         {
           "label": "Two-hit Rager body",
           "met": false,
-          "best_htk": 6,
+          "best_htk": 13,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 8,
+          "best_htk": 18,
           "max_hits": 2,
           "weight": "high"
         },
@@ -236,14 +236,14 @@
         {
           "label": "Three-hit Mauler",
           "met": false,
-          "best_htk": 5,
+          "best_htk": 12,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
           "met": false,
-          "best_htk": 4,
+          "best_htk": 5,
           "max_hits": 2,
           "weight": "low"
         },
@@ -279,22 +279,22 @@
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 2,
-            "auric_htk": 3,
+            "damnation_htk": 3,
+            "auric_htk": 4,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 6,
-            "auric_htk": 7,
+            "damnation_htk": 13,
+            "auric_htk": 18,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 8,
-            "auric_htk": 10,
+            "damnation_htk": 18,
+            "auric_htk": 24,
             "damnation_met": false,
             "auric_met": false
           }
@@ -325,6 +325,8 @@
   },
   "bot_flags": [
     "BOT:NO_DODGE",
+    "BOT:NO_WEAKSPOT",
+    "BOT:AIM_DEPENDENT",
     "BOT:ABILITY_OK"
   ]
 }

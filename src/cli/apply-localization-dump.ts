@@ -1,21 +1,28 @@
-// Fill missing entity ui_name / loc_key values from the English localization dump the HbLocDump
-// mod writes in-game (tools/hb-loc-dump/README.md). Existing names are never overwritten;
-// differing ones are listed as conflicts.
+// Set entity ui_name (and fill missing loc_key) from the English localization dump the HbLocDump
+// mod writes in-game (tools/hb-loc-dump/README.md). The dump wins: a differing existing name is
+// replaced and listed as renamed. A blessing name_family whose blessings carry different
+// in-game names gets one alias per weapon family instead (provenance "loc-dump", regenerated
+// on every run).
 //
 // Usage: npm run loc:apply -- <loc-dump.json> [--dry-run]
 
 import { writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { isCliEntryPoint, runCliMain } from "../lib/cli.js";
 import { loadItemTraitMap } from "../lib/item-trait-map.js";
 import { ALIASES_ROOT, EDGES_ROOT, ENTITIES_ROOT, listJsonFiles, loadJsonFile } from "../lib/load.js";
 import type { AliasSchemaJson } from "../generated/schema-types.js";
 import {
   applyLocalizationDump,
+  LOC_ALIAS_PROVENANCE,
   LocDumpIndex,
   type LocDump,
   type LocEdge,
   type LocEntity,
 } from "../lib/localization-dump.js";
+import { normalizeText } from "../lib/normalize.js";
+
+const LOC_ALIAS_FILE = join(ALIASES_ROOT, "shared-guides.json");
 
 export function main(argv: string[] = process.argv.slice(2)): void {
   const dryRun = argv.includes("--dry-run");
@@ -54,14 +61,36 @@ export function main(argv: string[] = process.argv.slice(2)): void {
     filesWritten++;
   }
 
+  const familyAliases: AliasSchemaJson[] = result.familyNames.map((familyName) => ({
+    text: familyName.name,
+    normalized_text: normalizeText(familyName.name),
+    candidate_entity_id: familyName.id,
+    alias_kind: "ui_name",
+    match_mode: "exact_only",
+    provenance: LOC_ALIAS_PROVENANCE,
+    confidence: "high",
+    context_constraints: {
+      require_all: [{ key: "weapon_family", value: familyName.weaponFamily }],
+      prefer: [{ key: "kind", value: "weapon_trait" }],
+    },
+    rank_weight: 100,
+    notes: `${familyName.locKey ?? "dump name"} on ${familyName.weaponFamily} blessings; the family's blessings carry several in-game names.`,
+  }));
+  const aliasFile = loadJsonFile(LOC_ALIAS_FILE) as AliasSchemaJson[];
+  const nextAliases = [...aliasFile.filter((alias) => alias.provenance !== LOC_ALIAS_PROVENANCE), ...familyAliases];
+  const aliasesChanged = JSON.stringify(nextAliases) !== JSON.stringify(aliasFile);
+  if (!dryRun && aliasesChanged) {
+    writeFileSync(LOC_ALIAS_FILE, JSON.stringify(nextAliases, null, 2) + "\n");
+  }
+
   console.log(
     `Dump: game ${dump.game_version ?? "?"}, content ${dump.content_revision ?? "?"}, catalog ${dump.catalog_version ?? "?"}`,
   );
-  console.log("domain/kind: ui_name set, loc_key set, already named, conflicts, unresolved");
+  console.log("domain/kind: ui_name set, loc_key set, already named, renamed, unresolved");
   for (const key of Object.keys(result.stats).sort()) {
     const stats = result.stats[key];
     console.log(
-      `  ${key}: ${stats.ui_name_set}, ${stats.loc_key_set}, ${stats.already_named}, ${stats.conflicts}, ${stats.unresolved}`,
+      `  ${key}: ${stats.ui_name_set}, ${stats.loc_key_set}, ${stats.already_named}, ${stats.renamed}, ${stats.unresolved}`,
     );
   }
 
@@ -70,9 +99,9 @@ export function main(argv: string[] = process.argv.slice(2)): void {
   console.log(`Unresolved: ${result.unresolved.length}${[...reasons].map(([reason, count]) => `, ${reason} ${count}`).join("")}`);
   for (const { id, reason } of result.unresolved) console.log(`  ${id}: ${reason}`);
 
-  console.log(`Conflicts (kept existing ui_name): ${result.conflicts.length}`);
-  for (const conflict of result.conflicts) {
-    console.log(`  ${conflict.id}: "${conflict.ui_name}" vs dump "${conflict.dump_name}"`);
+  console.log(`Renamed (dump replaced or dropped existing ui_name): ${result.renamed.length}`);
+  for (const rename of result.renamed) {
+    console.log(`  ${rename.id}: "${rename.previous}" -> ${rename.ui_name == null ? "null (no blessing in the family carries it)" : `"${rename.ui_name}"`}`);
   }
 
   console.log(`Dropped as duplicate names (ui_name left null, index forbids two entities per name): ${result.duplicates.length}`);
@@ -80,7 +109,14 @@ export function main(argv: string[] = process.argv.slice(2)): void {
     console.log(`  ${duplicate.id}: "${duplicate.name}" already used by ${duplicate.other_ids.join(", ")}`);
   }
 
-  console.log(dryRun ? "Dry run: no files written" : `Wrote ${filesWritten} entity files`);
+  console.log(`Per-weapon-family names for blessing families with several in-game names: ${result.familyNames.length}`);
+  for (const familyName of result.familyNames) {
+    console.log(`  ${familyName.id} [${familyName.weaponFamily}]: "${familyName.name}"`);
+  }
+
+  console.log(dryRun
+    ? "Dry run: no files written"
+    : `Wrote ${filesWritten} entity files${aliasesChanged ? ` and ${LOC_ALIAS_FILE}` : ""}`);
 }
 
 if (isCliEntryPoint(import.meta.url)) {

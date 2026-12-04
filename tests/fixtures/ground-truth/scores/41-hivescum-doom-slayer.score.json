@@ -3,7 +3,7 @@
   "class": "hive scum",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 33,
+  "composite_score": 34,
   "letter_grade": "A",
   "weapons": [
     {
@@ -39,7 +39,7 @@
           {
             "name": "Thunderous",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_chainaxe_p1_windup_increases_power"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_chainaxe_p1_targets_receive_rending_debuff"
           }
         ]
       }
@@ -128,7 +128,7 @@
       },
       {
         "name": "Max Stamina",
-        "tier": 4,
+        "tier": 0,
         "rating": "neutral"
       },
       {
@@ -152,14 +152,14 @@
     "blessing_synergy": {
       "score": 5,
       "breakdown": {
-        "blessing_edges": 16,
+        "blessing_edges": 23,
         "blessing_count": 4,
-        "edges_per_blessing": 4,
+        "edges_per_blessing": 5.75,
         "blessing_blessing_edges": 1,
         "orphaned_blessings": 0
       },
       "explanations": [
-        "Blessings with synergy edges: Deathspitter, Speedload, Headtaker, Thunderous",
+        "Blessings with synergy edges: Thunderous, Deathspitter, Speedload, Headtaker",
         "1 blessing-blessing edge(s) +0.5"
       ]
     },
@@ -171,12 +171,13 @@
         "measurable_talent_count": 16,
         "edges_per_talent": 0.938,
         "graph_isolated_count": 1,
-        "concentration": 0.05,
+        "concentration": 0.07,
         "penalties": -0.5,
-        "bonuses": 0
+        "bonuses": 0.5
       },
       "explanations": [
         "1 measurable talent(s) participate in no synergy edges (-0.5 each)",
+        "High stat concentration (0.070) +0.5",
         "20 talent(s) without calc data excluded from isolation penalty"
       ]
     },
@@ -193,14 +194,14 @@
         {
           "label": "Two-hit Rager body",
           "met": true,
-          "best_htk": 2,
+          "best_htk": 1,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
-          "met": false,
-          "best_htk": 5,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 2,
           "weight": "high"
         },
@@ -235,7 +236,7 @@
         {
           "label": "Three-hit Mauler",
           "met": true,
-          "best_htk": 3,
+          "best_htk": 1,
           "max_hits": 3,
           "weight": "low"
         },
@@ -255,8 +256,7 @@
         }
       ],
       "explanations": [
-        "9/10 breakpoints met (weighted 17/20)",
-        "Missed high-priority: Two-hit Crusher"
+        "10/10 breakpoints met (weighted 20/20)"
       ]
     },
     "role_coverage": {
@@ -265,15 +265,15 @@
         "active_families": 10,
         "total_families": 11,
         "coverage_gaps": [],
-        "slot_balance_ratio": 0.9285714285714286
+        "slot_balance_ratio": 1
       },
       "explanations": []
     },
     "difficulty_scaling": {
-      "score": 4,
+      "score": 5,
       "breakdown": {
-        "auric_met": 2,
-        "damnation_met": 2,
+        "auric_met": 3,
+        "damnation_met": 3,
         "total": 3,
         "per_entry": [
           {
@@ -285,22 +285,22 @@
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 2,
-            "auric_htk": 2,
+            "damnation_htk": 1,
+            "auric_htk": 1,
             "damnation_met": true,
             "auric_met": true
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 5,
-            "auric_htk": 6,
-            "damnation_met": false,
-            "auric_met": false
+            "damnation_htk": 1,
+            "auric_htk": 1,
+            "damnation_met": true,
+            "auric_met": true
           }
         ]
       },
       "explanations": [
-        "High-priority: 2/3 at damnation, 2/3 at auric"
+        "High-priority: 3/3 at damnation, 3/3 at auric"
       ]
     },
     "survivability": {

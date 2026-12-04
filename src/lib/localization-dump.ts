@@ -68,28 +68,43 @@ export type UnresolvedReason =
   | "placeholder_text" // unfinished game text: dev markers like "*Arc rifle" or "++REDACTED++"
   | "ambiguous"; // several different names map to this entity
 
-export interface LocConflict {
+export interface LocRename {
   id: string;
-  ui_name: string;
-  dump_name: string;
+  previous: string;
+  // null: the name matched none of the in-game names of the family's blessings.
+  ui_name: string | null;
 }
 
 export interface LocKindStats {
   ui_name_set: number;
   loc_key_set: number;
   already_named: number;
-  conflicts: number;
+  renamed: number;
   unresolved: number;
+}
+
+// A name_family whose blessings carry different in-game names ("Flesh Tearer" on knives,
+// "Flechette" on shotguns) gets no ui_name; each name holds only on its weapon family.
+export interface LocFamilyName {
+  id: string;
+  name: string;
+  locKey: string | null;
+  weaponFamily: string;
 }
 
 export interface LocApplyResult {
   stats: Record<string, LocKindStats>;
-  conflicts: LocConflict[];
+  // Existing ui_names the dump replaced: the game's English text wins over any other source.
+  renamed: LocRename[];
   unresolved: Array<{ id: string; reason: UnresolvedReason }>;
   // Names not set because another entity has, gets, or is aliased to the same normalized text.
   duplicates: Array<{ id: string; name: string; other_ids: string[] }>;
+  familyNames: LocFamilyName[];
   changedIds: Set<string>;
 }
+
+// Provenance of the per-weapon-family aliases loc:apply writes for `familyNames`.
+export const LOC_ALIAS_PROVENANCE = "loc-dump";
 
 type NameMatch = { name: string; locKey: string | null } | { reason: UnresolvedReason };
 
@@ -101,6 +116,9 @@ const PLACEHOLDER = /[{$]/;
 const DEV_TEXT = /\*|\+\+/;
 // {name} or {name:%s}, the interpolation syntax LocalizationManager._process_string substitutes.
 const PARAM = /\{([A-Za-z0-9_]*):?([A-Za-z0-9.%]*)\}/g;
+// weapon_trait_bespoke_<weapon family>_<blessing>: "combatknife_p1" in
+// weapon_trait_bespoke_combatknife_p1_bleed_on_crit, matching weapon templates combatknife_p1_m*.
+const BESPOKE_TRAIT = /^weapon_trait_bespoke_(.+?_p\d+)_/;
 
 function textMatch(
   key: string | null | undefined,
@@ -197,20 +215,24 @@ export class LocDumpIndex {
 }
 
 function emptyStats(): LocKindStats {
-  return { ui_name_set: 0, loc_key_set: 0, already_named: 0, conflicts: 0, unresolved: 0 };
+  return { ui_name_set: 0, loc_key_set: 0, already_named: 0, renamed: 0, unresolved: 0 };
 }
 
 /**
- * Sets ui_name and loc_key on entities where they are null, in place. Never overwrites a
- * non-null value; a differing existing ui_name is reported as a conflict.
+ * Sets ui_name from the dump in place, replacing a differing existing name (reported in
+ * `renamed`), and fills a null loc_key. An entity the dump has no usable name for keeps
+ * its ui_name.
  *
  * The ground-truth index rejects two entities whose ui_names normalize to the same text
  * (detectUnsafeAliasCollisions in ground-truth-index.ts), so:
  * - weapon_trait entities get only a loc_key: every weapon's copy of a blessing shares its
  *   in-game name, which belongs to the blessing's name_family (via instance_of edges);
- * - a name that another entity already has, is also proposed for, or that a fuzzy curated
- *   alias (`reservedNames`) gives to a different entity, is not set and is reported in
- *   `duplicates` and as `duplicate_name`.
+ * - a dump name that another entity keeps, is also given, or that a fuzzy curated alias
+ *   (`reservedNames`) gives to a different entity, is not set and is reported in
+ *   `duplicates`; an unnamed entity is also reported as `duplicate_name`;
+ * - a name_family whose blessings carry different in-game names gets no new ui_name and
+ *   loses one that none of its blessings carry; `familyNames` lists each name with the
+ *   weapon family it holds on.
  */
 export function applyLocalizationDump(
   entities: LocEntity[],
@@ -218,7 +240,14 @@ export function applyLocalizationDump(
   index: LocDumpIndex,
   reservedNames: Map<string, Set<string>> = new Map(),
 ): LocApplyResult {
-  const result: LocApplyResult = { stats: {}, conflicts: [], unresolved: [], duplicates: [], changedIds: new Set() };
+  const result: LocApplyResult = {
+    stats: {},
+    renamed: [],
+    unresolved: [],
+    duplicates: [],
+    familyNames: [],
+    changedIds: new Set(),
+  };
   const byId = new Map(entities.map((entity) => [entity.id, entity]));
   const familyMembers = new Map<string, string[]>();
   for (const edge of edges) {
@@ -232,6 +261,13 @@ export function applyLocalizationDump(
     const member = byId.get(id);
     return member?.internal_name ? index.trait(member.internal_name) : { reason: "no_dump_entry" };
   };
+  // Weapon families as build canonicalization derives them: the weapon template minus `_m<n>`.
+  const weaponFamilies = new Set(
+    entities.filter((entity) => entity.kind === "weapon" && entity.internal_name)
+      .map((entity) => entity.internal_name!.replace(/_m\d+$/, "")),
+  );
+  // Ambiguous name_family -> every in-game name its blessings carry.
+  const splitFamilyNames = new Map<string, Set<string>>();
 
   const matches: Array<[LocEntity, NameMatch]> = [];
   for (const entity of entities) {
@@ -244,11 +280,31 @@ export function applyLocalizationDump(
     } else if (TRAIT_KINDS[entity.kind] && entity.internal_name) {
       matches.push([entity, index.trait(entity.internal_name)]);
     } else if (entity.kind === "name_family" && familyMembers.has(entity.id)) {
-      matches.push([entity, agreeOn(familyMembers.get(entity.id)!.map(traitMatch), "no_dump_entry")]);
+      const memberIds = familyMembers.get(entity.id)!;
+      const match = agreeOn(memberIds.map(traitMatch), "no_dump_entry");
+      matches.push([entity, match]);
+      if ("reason" in match && match.reason === "ambiguous") {
+        const names = new Set<string>();
+        const seen = new Set<string>();
+        for (const memberId of memberIds) {
+          const memberMatch = traitMatch(memberId);
+          if (!("name" in memberMatch)) continue;
+          names.add(memberMatch.name);
+          const weaponFamily = BESPOKE_TRAIT.exec(byId.get(memberId)?.internal_name ?? "")?.[1];
+          if (!weaponFamily || !weaponFamilies.has(weaponFamily) || seen.has(`${weaponFamily}\n${memberMatch.name}`)) continue;
+          seen.add(`${weaponFamily}\n${memberMatch.name}`);
+          result.familyNames.push({ id: entity.id, name: memberMatch.name, locKey: memberMatch.locKey, weaponFamily });
+        }
+        splitFamilyNames.set(entity.id, names);
+      }
     }
   }
 
-  // Normalized name -> every entity that has, gets, or is aliased to it.
+  const named = (entity: LocEntity, match: NameMatch): match is { name: string; locKey: string | null } =>
+    entity.kind !== "weapon_trait" && "name" in match;
+
+  // Normalized name -> every entity that keeps, gets, or is aliased to it. An entity the dump
+  // names claims the dump name only: its current ui_name is about to be replaced.
   const owners = new Map<string, Set<string>>();
   const claim = (name: string, id: string) => {
     const key = normalizeText(name);
@@ -256,14 +312,18 @@ export function applyLocalizationDump(
     ids.add(id);
     owners.set(key, ids);
   };
-  for (const [name, ids] of reservedNames) for (const id of ids) claim(name, id);
-  for (const entity of entities) if (entity.ui_name) claim(entity.ui_name, entity.id);
+  const dumpNamed = new Set<string>();
   for (const [entity, match] of matches) {
-    if (entity.ui_name == null && entity.kind !== "weapon_trait" && "name" in match) claim(match.name, entity.id);
+    if (named(entity, match)) {
+      claim(match.name, entity.id);
+      dumpNamed.add(entity.id);
+    }
   }
+  for (const [name, ids] of reservedNames) for (const id of ids) claim(name, id);
+  for (const entity of entities) if (entity.ui_name && !dumpNamed.has(entity.id)) claim(entity.ui_name, entity.id);
 
   for (let [entity, match] of matches) {
-    if (entity.ui_name == null && entity.kind !== "weapon_trait" && "name" in match) {
+    if (named(entity, match)) {
       const others = [...owners.get(normalizeText(match.name))!].filter((id) => id !== entity.id);
       if (others.length > 0) {
         result.duplicates.push({ id: entity.id, name: match.name, other_ids: others.sort() });
@@ -275,6 +335,13 @@ export function applyLocalizationDump(
     const stats = (result.stats[statsKey] ??= emptyStats());
 
     if (!("name" in match)) {
+      const splitNames = splitFamilyNames.get(entity.id);
+      if (entity.ui_name != null && splitNames && !splitNames.has(entity.ui_name)) {
+        stats.renamed++;
+        result.renamed.push({ id: entity.id, previous: entity.ui_name, ui_name: null });
+        result.changedIds.add(entity.id);
+        entity.ui_name = null;
+      }
       if (entity.ui_name == null) {
         stats.unresolved++;
         result.unresolved.push({ id: entity.id, reason: match.reason });
@@ -287,16 +354,16 @@ export function applyLocalizationDump(
     // weapon_trait names live on their name_family; see the function comment.
     if (entity.kind !== "weapon_trait") {
       if (entity.ui_name == null) {
-        entity.ui_name = match.name;
         stats.ui_name_set++;
+        result.changedIds.add(entity.id);
+      } else if (entity.ui_name !== match.name) {
+        stats.renamed++;
+        result.renamed.push({ id: entity.id, previous: entity.ui_name, ui_name: match.name });
         result.changedIds.add(entity.id);
       } else {
         stats.already_named++;
-        if (entity.ui_name !== match.name) {
-          stats.conflicts++;
-          result.conflicts.push({ id: entity.id, ui_name: entity.ui_name, dump_name: match.name });
-        }
       }
+      entity.ui_name = match.name;
     }
 
     if (entity.loc_key == null && match.locKey) {

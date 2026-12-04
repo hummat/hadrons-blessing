@@ -1,10 +1,13 @@
-// Score Darktide build data (output of extract-build) against build-scoring-data.json.
-// Perk parsing/scoring, blessing validation, curio scoring, and scorecard generation.
+// Score Darktide build data (output of extract-build).
+// Perk tiers come from the source-generated perk-tiers.json, blessing validation from the
+// ground-truth edge graph, curio ratings from the curated opinion file
+// (data/curated-scoring-opinion.json).
 
 import { readFileSync } from "node:fs";
-import { SCORING_DATA_PATH } from "./paths.js";
+import { SCORING_OPINION_PATH } from "./paths.js";
 import { ALIASES_ROOT, EDGES_ROOT, ENTITIES_ROOT, listJsonFiles, loadJsonFile } from "./load.js";
 import { normalizeText } from "./normalize.js";
+import { loadPerkTiers } from "./perk-tiers.js";
 import { scoreFromSynergy, scoreFromCalculator, scoreFromSurvivability } from "./build-scoring.js";
 
 // ---------------------------------------------------------------------------
@@ -62,9 +65,12 @@ interface CurioResult {
   perks: CurioPerkResult[];
 }
 
+/** A perk as a raw label or as a canonicalized build selection. */
+type PerkEntry = string | { raw_label: string; canonical_entity_id?: string | null };
+
 interface WeaponInput {
   name: string;
-  perks: string[];
+  perks: PerkEntry[];
   blessings: BlessingInput[];
   slot?: string;
   canonical_entity_id?: string | null;
@@ -73,36 +79,25 @@ interface WeaponInput {
 
 interface CurioInput {
   name: string;
-  perks: string[];
+  perks: PerkEntry[];
   [key: string]: unknown;
 }
 
-interface ScoringDataEntry {
-  internal?: string;
-  slot?: string;
-  blessings?: Record<string, { internal: string }> | null;
-  [key: string]: unknown;
+interface CurioRatingSet {
+  optimal?: string[];
+  good?: string[];
+  avoid?: string[];
 }
 
-interface ScoringData {
-  weapons?: Record<string, ScoringDataEntry>;
-  melee_perks?: Record<string, { tiers: number[] }>;
-  ranged_perks?: Record<string, { tiers: number[] }>;
-  curio_perks?: Record<string, { tiers: number[] }>;
-  curio_ratings?: Record<string, {
-    optimal?: string[];
-    good?: string[];
-  } & {
-    _universal_optimal?: string[];
-    _universal_good?: string[];
-    _universal_avoid?: string[];
-  }>;
-  [key: string]: unknown;
+/** data/curated-scoring-opinion.json; curio traits keyed by gadget_trait internal_name. */
+interface ScoringOpinion {
+  curio_ratings: {
+    universal: CurioRatingSet;
+    classes: Record<string, CurioRatingSet>;
+  };
 }
 
 interface WeaponMatch {
-  key: string | null;
-  entry: ScoringDataEntry | null;
   canonical_entity_id: string | null;
   internal_name: string | null;
   weapon_family: string | null;
@@ -112,10 +107,15 @@ interface WeaponMatch {
 
 interface WeaponLookup {
   aliasesByNormalizedText: Map<string, Array<{ candidateEntityId: string; rankWeight: number; source: string }>>;
-  scoringWeaponsByInternal: Map<string, { key: string; entry: ScoringDataEntry }>;
   weaponEntitiesById: Map<string, Record<string, unknown>>;
   weaponBlessingPool: Map<string, Map<string, string>>;
   blessingFamilyByName: Map<string, string>;
+}
+
+/** Weapon perk and curio trait entities, findable by canonical id, internal name, ui_name or alias. */
+interface PerkLookup {
+  candidatesByText: Map<string, Array<{ entityId: string; rankWeight: number }>>;
+  entitiesById: Map<string, { internalName: string; slot: string }>;
 }
 
 interface DimensionScore {
@@ -221,8 +221,9 @@ const PERIL_SIGNAL_PATTERNS = [
 // State
 // ---------------------------------------------------------------------------
 
-let _data: ScoringData | null = null;
+let _opinion: ScoringOpinion | null = null;
 let _weaponLookup: WeaponLookup | null = null;
+let _perkLookup: PerkLookup | null = null;
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -375,11 +376,13 @@ function normalizedWeaponInput(weapon: Record<string, unknown>): WeaponInput {
     ...weapon,
     name: selectionLabel(weapon?.name),
     canonical_entity_id: selectionCanonicalEntityId(weapon?.name),
-    perks: ((weapon?.perks as unknown[]) ?? []).map((perk) => selectionLabel(perk)),
+    perks: (weapon?.perks as PerkEntry[] | undefined) ?? [],
     blessings: ((weapon?.blessings as unknown[]) ?? []).map((blessing) => ({
       name: selectionLabel((blessing as Record<string, unknown>)?.name ?? blessing),
       description: typeof (blessing as Record<string, unknown>)?.description === "string" ? (blessing as { description: string }).description : "",
-      canonical_entity_id: selectionCanonicalEntityId((blessing as Record<string, unknown>)?.name ?? blessing),
+      // A blessing that was normalized already carries canonical_entity_id beside its name string.
+      canonical_entity_id: selectionCanonicalEntityId(blessing)
+        ?? selectionCanonicalEntityId((blessing as Record<string, unknown>)?.name ?? blessing),
     })),
   };
 }
@@ -388,7 +391,7 @@ function normalizedCurioInput(curio: Record<string, unknown>): CurioInput {
   return {
     ...curio,
     name: selectionLabel(curio?.name),
-    perks: ((curio?.perks as unknown[]) ?? []).map((perk) => selectionLabel(perk)),
+    perks: (curio?.perks as PerkEntry[] | undefined) ?? [],
   };
 }
 
@@ -401,18 +404,85 @@ function extractTemplateBasename(text: string): string | null {
   return basename.length > 0 ? basename : null;
 }
 
-function loadData(): ScoringData {
-  if (!_data) {
-    _data = JSON.parse(readFileSync(SCORING_DATA_PATH, "utf-8")) as ScoringData;
+function loadOpinion(): ScoringOpinion {
+  if (!_opinion) {
+    _opinion = JSON.parse(readFileSync(SCORING_OPINION_PATH, "utf-8")) as ScoringOpinion;
   }
-  return _data;
+  return _opinion;
 }
 
-const SLOT_TO_KEY: Record<string, string> = {
-  melee: "melee_perks",
-  ranged: "ranged_perks",
-  curio: "curio_perks",
-};
+function loadPerkLookup(): PerkLookup {
+  if (_perkLookup) {
+    return _perkLookup;
+  }
+
+  const candidatesByText = new Map<string, Array<{ entityId: string; rankWeight: number }>>();
+  const entitiesById = new Map<string, { internalName: string; slot: string }>();
+
+  function addCandidate(text: unknown, entityId: string, rankWeight: number): void {
+    if (typeof text !== "string" || text.length === 0) {
+      return;
+    }
+    const key = normalizeText(text);
+    const bucket = candidatesByText.get(key) ?? [];
+    bucket.push({ entityId, rankWeight });
+    candidatesByText.set(key, bucket);
+  }
+
+  for (const entity of listJsonFiles(ENTITIES_ROOT).flatMap((path) => loadJsonFile(path) as Array<Record<string, unknown>>)) {
+    if (entity.kind !== "weapon_perk" && entity.kind !== "gadget_trait") {
+      continue;
+    }
+    const id = entity.id as string;
+    const slot = (entity.attributes as Record<string, unknown> | undefined)?.slot;
+    if (typeof slot !== "string" || typeof entity.internal_name !== "string") {
+      continue;
+    }
+    entitiesById.set(id, { internalName: entity.internal_name, slot });
+    addCandidate(id, id, 1000);
+    addCandidate(entity.internal_name, id, 900);
+    addCandidate(entity.ui_name, id, 800);
+  }
+
+  for (const alias of listJsonFiles(ALIASES_ROOT).flatMap((path) => loadJsonFile(path) as Array<Record<string, unknown>>)) {
+    const entityId = alias.candidate_entity_id as string;
+    if (entitiesById.has(entityId)) {
+      addCandidate(alias.text, entityId, (alias.rank_weight as number) ?? 0);
+    }
+  }
+
+  _perkLookup = { candidatesByText, entitiesById };
+  return _perkLookup;
+}
+
+/** First of `texts` that names a weapon perk or curio trait of `slot`; highest rank wins. */
+function resolvePerkEntityId(texts: string[], slot: string): string | null {
+  const { candidatesByText, entitiesById } = loadPerkLookup();
+  for (const text of texts) {
+    let best: { entityId: string; rankWeight: number } | null = null;
+    for (const candidate of candidatesByText.get(normalizeText(text)) ?? []) {
+      if (entitiesById.get(candidate.entityId)?.slot !== slot) {
+        continue;
+      }
+      if (
+        !best
+        || candidate.rankWeight > best.rankWeight
+        || (candidate.rankWeight === best.rankWeight && candidate.entityId < best.entityId)
+      ) {
+        best = candidate;
+      }
+    }
+    if (best) {
+      return best.entityId;
+    }
+  }
+  return null;
+}
+
+/** A canonicalized perk keeps its entity id; a raw label resolves by full text, then by perk name. */
+function perkEntityId(perk: PerkEntry, parsed: ParsedPerk, slot: string): string | null {
+  return selectionCanonicalEntityId(perk) ?? resolvePerkEntityId([selectionLabel(perk), parsed.name], slot);
+}
 
 // ---------------------------------------------------------------------------
 // Perk parsing/scoring
@@ -477,7 +547,7 @@ export function parsePerkString(str: string): ParsedPerk | null {
 }
 
 /**
- * Normalize GL perk display names to match scoring data catalog keys.
+ * Normalize GL perk display names to the community labels the perk aliases carry.
  */
 function normalizePerkName(name: string): string {
   return name
@@ -497,20 +567,18 @@ function normalizePerkName(name: string): string {
 }
 
 /**
- * Look up a perk by name and value in the scoring data, determine its tier.
+ * Place a perk value on its source rank (1-4) from the generated perk tiers. `name` is a
+ * perk label or canonical entity id; pass `entityId` when the perk is already resolved.
+ * Returns null when no perk of `slot` matches or the source defines no rank values.
  */
-export function scorePerk(name: string, value: number, slot: string): ScoredPerk | null {
-  const data = loadData();
-  const key = SLOT_TO_KEY[slot];
-  if (!key) return null;
+export function scorePerk(name: string, value: number, slot: string, entityId: string | null = null): ScoredPerk | null {
+  const id = entityId ?? resolvePerkEntityId([name], slot);
+  const perk = id == null ? undefined : loadPerkLookup().entitiesById.get(id);
+  if (!perk || perk.slot !== slot) return null;
 
-  const catalog = data[key] as Record<string, { tiers: number[] }> | undefined;
-  if (!catalog) return null;
+  const tiers = loadPerkTiers().perks[perk.internalName]?.tiers;
+  if (!tiers) return null;
 
-  const perkDef = catalog[name];
-  if (!perkDef) return null;
-
-  const tiers = perkDef.tiers;
   let bestTier = 1;
   let bestDist = Math.abs(value - tiers[0]);
 
@@ -534,12 +602,12 @@ export function scoreWeaponPerks(weapon: WeaponInput, slot: string): WeaponPerkR
   }
 
   const scored: ScoredPerk[] = [];
-  for (const perkStr of weapon.perks) {
-    const parsed = parsePerkString(perkStr);
+  for (const perk of weapon.perks) {
+    const parsed = parsePerkString(selectionLabel(perk));
     if (!parsed) {
       continue;
     }
-    const result = scorePerk(parsed.name, parsed.max, slot);
+    const result = scorePerk(parsed.name, parsed.max, slot, perkEntityId(perk, parsed, slot));
     if (result) scored.push(result);
   }
 
@@ -573,13 +641,6 @@ function loadWeaponLookup(): WeaponLookup {
   if (_weaponLookup) {
     return _weaponLookup;
   }
-
-  const data = loadData();
-  const scoringWeaponsByInternal = new Map(
-    Object.entries(data.weapons || {})
-      .filter(([, entry]) => typeof entry.internal === "string" && entry.internal!.length > 0)
-      .map(([key, entry]) => [entry.internal!, { key, entry }]),
-  );
 
   const allEntities = listJsonFiles(ENTITIES_ROOT)
     .flatMap((path) => loadJsonFile(path) as Array<Record<string, unknown>>);
@@ -677,7 +738,6 @@ function loadWeaponLookup(): WeaponLookup {
 
   _weaponLookup = {
     aliasesByNormalizedText,
-    scoringWeaponsByInternal,
     weaponEntitiesById,
     weaponBlessingPool,
     blessingFamilyByName,
@@ -686,7 +746,7 @@ function loadWeaponLookup(): WeaponLookup {
 }
 
 function resolveGroundTruthWeapon(weaponName: string): WeaponMatch | null {
-  const { aliasesByNormalizedText, scoringWeaponsByInternal, weaponEntitiesById } = loadWeaponLookup();
+  const { aliasesByNormalizedText, weaponEntitiesById } = loadWeaponLookup();
   const candidateQueries = [weaponName];
   const templateBasename = extractTemplateBasename(weaponName);
 
@@ -716,24 +776,13 @@ function resolveGroundTruthWeapon(weaponName: string): WeaponMatch | null {
     return null;
   }
 
-  const scoringRecord = scoringWeaponsByInternal.get(entity.internal_name as string) ?? null;
-
   return {
-    key: scoringRecord?.key ?? null,
-    entry: scoringRecord?.entry ?? null,
     canonical_entity_id: entity.id as string,
     internal_name: entity.internal_name as string,
     weapon_family: ((entity.attributes as Record<string, unknown>)?.weapon_family as string) ?? null,
     slot: ((entity.attributes as Record<string, unknown>)?.slot as string) ?? null,
     resolution_source: "ground_truth",
   };
-}
-
-/**
- * Normalize a weapon name for fallback fuzzy matching against scoring data.
- */
-function normalizeName(name: unknown): string {
-  return selectionLabel(name).toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 function weaponLookupTarget(value: unknown): {
@@ -751,7 +800,7 @@ function weaponLookupTarget(value: unknown): {
 }
 
 /**
- * Find a weapon in the data by name, using fuzzy matching.
+ * Find a weapon in the ground-truth graph by canonical id, alias, internal name or ui_name.
  */
 function findWeapon(weaponName: unknown): WeaponMatch | null {
   const { canonicalEntityId, label } = weaponLookupTarget(weaponName);
@@ -762,70 +811,7 @@ function findWeapon(weaponName: unknown): WeaponMatch | null {
     }
   }
 
-  const normalizedName = label;
-  const groundTruthMatch = resolveGroundTruthWeapon(normalizedName);
-  if (groundTruthMatch?.entry) {
-    return groundTruthMatch;
-  }
-
-  if (groundTruthMatch) {
-    return groundTruthMatch;
-  }
-
-  const data = loadData();
-  const weapons = data.weapons;
-  if (!weapons) return null;
-
-  if (weapons[normalizedName]) {
-    return {
-      key: normalizedName,
-      entry: weapons[normalizedName],
-      canonical_entity_id: null,
-      internal_name: weapons[normalizedName].internal ?? null,
-      weapon_family: null,
-      slot: weapons[normalizedName].slot ?? null,
-      resolution_source: "legacy_scoring",
-    };
-  }
-
-  const normalized = normalizeName(normalizedName);
-  const inputWords = normalized.split(" ");
-
-  for (const [key, entry] of Object.entries(weapons)) {
-    const normKey = normalizeName(key);
-
-    if (normalized.includes(normKey) || normKey.includes(normalized)) {
-      return {
-        key,
-        entry,
-        canonical_entity_id: null,
-        internal_name: entry.internal ?? null,
-        weapon_family: null,
-        slot: entry.slot ?? null,
-        resolution_source: "legacy_scoring",
-      };
-    }
-
-    const keyWords = normKey.split(" ");
-    const shorter = keyWords.length <= inputWords.length ? keyWords : inputWords;
-    const longer = keyWords.length <= inputWords.length ? inputWords : keyWords;
-    if (shorter.length >= 2 && shorter.every((w) => longer.includes(w))) {
-      const matchRatio = shorter.length / longer.length;
-      if (matchRatio >= 0.5) {
-        return {
-          key,
-          entry,
-          canonical_entity_id: null,
-          internal_name: entry.internal ?? null,
-          weapon_family: null,
-          slot: entry.slot ?? null,
-          resolution_source: "legacy_scoring",
-        };
-      }
-    }
-  }
-
-  return null;
+  return resolveGroundTruthWeapon(label);
 }
 
 // ---------------------------------------------------------------------------
@@ -847,29 +833,24 @@ export function scoreBlessings(
   const edgePool = found.canonical_entity_id
     ? weaponBlessingPool.get(found.canonical_entity_id) ?? null
     : null;
-  const blessingData = found.entry?.blessings;
 
-  if (!edgePool && (blessingData === null || blessingData === undefined)) {
+  if (!edgePool) {
     return { valid: null, blessings: [] };
   }
 
   const results: BlessingResult[] = [];
   for (const blessing of normalizedWeapon.blessings) {
     let match: { internal: string } | null = null;
-    if (edgePool) {
-      if (
-        typeof blessing.canonical_entity_id === "string"
-        && edgePool.has(blessing.canonical_entity_id)
-      ) {
-        match = { internal: edgePool.get(blessing.canonical_entity_id)! };
-      } else {
-        const familyId = blessingFamilyByName.get(normalizeText(blessing.name));
-        if (familyId && edgePool.has(familyId)) {
-          match = { internal: edgePool.get(familyId)! };
-        }
+    if (
+      typeof blessing.canonical_entity_id === "string"
+      && edgePool.has(blessing.canonical_entity_id)
+    ) {
+      match = { internal: edgePool.get(blessing.canonical_entity_id)! };
+    } else {
+      const familyId = blessingFamilyByName.get(normalizeText(blessing.name));
+      if (familyId && edgePool.has(familyId)) {
+        match = { internal: edgePool.get(familyId)! };
       }
-    } else if (blessingData) {
-      match = blessingData[blessing.name] ?? null;
     }
 
     results.push({
@@ -888,49 +869,53 @@ export function scoreBlessings(
 // ---------------------------------------------------------------------------
 
 export function scoreCurios(curios: Array<Record<string, unknown>>, className: unknown): CurioResult {
-  const data = loadData();
-  const ratings = data.curio_ratings;
-  if (!ratings) return { score: 1, perks: [] };
+  const ratings = loadOpinion().curio_ratings;
+  const classRatings = ratings.classes[selectionLabel(className)] ?? {};
 
-  const normalizedClassName = selectionLabel(className);
-  const classRatings = ratings[normalizedClassName] || {};
-  const universalOptimal = (ratings as Record<string, unknown>)._universal_optimal as string[] || [];
-  const universalGood = (ratings as Record<string, unknown>)._universal_good as string[] || [];
-  const universalAvoid = (ratings as Record<string, unknown>)._universal_avoid as string[] || [];
+  const optimalSet = new Set([...(classRatings.optimal ?? []), ...(ratings.universal.optimal ?? [])]);
+  const goodSet = new Set([...(classRatings.good ?? []), ...(ratings.universal.good ?? [])]);
+  const avoidSet = new Set(ratings.universal.avoid ?? []);
 
-  const classOptimal = classRatings.optimal || [];
-  const classGood = classRatings.good || [];
-
-  const optimalSet = new Set([...classOptimal, ...universalOptimal]);
-  const goodSet = new Set([...classGood, ...universalGood]);
-  const avoidSet = new Set(universalAvoid);
-
+  const { entitiesById } = loadPerkLookup();
+  const sourceTiers = loadPerkTiers().perks;
   const perkResults: CurioPerkResult[] = [];
+  // Tiers that grade the roll. A trait whose source rank buffs are empty (innate curio
+  // stats, Max Stamina) has no rank to place a value on, and a canonical trait listed
+  // without a value (BetterBots curios) has no roll, so neither is graded.
+  const gradedTiers: number[] = [];
 
   for (const curio of curios.map(normalizedCurioInput)) {
-    if (!curio.perks) continue;
-    for (const perkStr of curio.perks) {
-      const parsed = parsePerkString(perkStr);
-      if (!parsed) {
-        perkResults.push({ name: perkStr, tier: 0, rating: "neutral" });
+    for (const perk of curio.perks) {
+      const label = selectionLabel(perk);
+      const parsed = parsePerkString(label);
+      const entityId = parsed ? perkEntityId(perk, parsed, "curio") : selectionCanonicalEntityId(perk);
+      const trait = entityId == null ? null : entitiesById.get(entityId)?.internalName ?? null;
+      if (!parsed && trait == null) {
+        perkResults.push({ name: label, tier: 0, rating: "neutral" });
+        gradedTiers.push(0);
         continue;
       }
 
-      const scored = scorePerk(parsed.name, parsed.max, "curio");
+      const scored = parsed ? scorePerk(parsed.name, parsed.max, "curio", entityId) : null;
       const tier = scored ? scored.tier : 0;
+      if (parsed && (trait == null || sourceTiers[trait]?.tiers !== null)) {
+        gradedTiers.push(tier);
+      }
 
       let rating: string;
-      if (avoidSet.has(parsed.name)) {
+      if (trait == null) {
+        rating = "neutral";
+      } else if (avoidSet.has(trait)) {
         rating = "avoid";
-      } else if (optimalSet.has(parsed.name)) {
+      } else if (optimalSet.has(trait)) {
         rating = "optimal";
-      } else if (goodSet.has(parsed.name)) {
+      } else if (goodSet.has(trait)) {
         rating = "good";
       } else {
         rating = "neutral";
       }
 
-      perkResults.push({ name: parsed.name, tier, rating });
+      perkResults.push({ name: parsed?.name ?? label, tier, rating });
     }
   }
 
@@ -946,7 +931,10 @@ export function scoreCurios(curios: Array<Record<string, unknown>>, className: u
   const optimalCount = perkResults.filter((p) => p.rating === "optimal").length;
   const goodCount = perkResults.filter((p) => p.rating === "good").length;
   const total = perkResults.length;
-  const avgTier = perkResults.reduce((sum, p) => sum + p.tier, 0) / total;
+  // No graded roll at all: the tier puts no ceiling on the score and the rating mix decides.
+  const avgTier = gradedTiers.length > 0
+    ? gradedTiers.reduce((sum, tier) => sum + tier, 0) / gradedTiers.length
+    : Number.POSITIVE_INFINITY;
   const desirableRatio = (optimalCount + goodCount) / total;
 
   let score: number;

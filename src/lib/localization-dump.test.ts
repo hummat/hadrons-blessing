@@ -92,16 +92,26 @@ describe("applyLocalizationDump", () => {
     assert.equal(result.changedIds.size, 0);
   });
 
-  it("keeps an existing ui_name and reports the differing dump name as a conflict", () => {
+  it("replaces an existing ui_name with the dump name and reports the rename", () => {
     const talent = entity("zealot.talent.zealot_fanatic_rage", "talent", "zealot_fanatic_rage", "Fanatic Rage");
 
     const result = run([talent]);
 
-    assert.equal(talent.ui_name, "Fanatic Rage");
+    assert.equal(talent.ui_name, "Blazing Piety");
     assert.equal(talent.loc_key, "loc_talent_zealot_fanatic_rage");
-    assert.deepEqual(result.conflicts, [
-      { id: "zealot.talent.zealot_fanatic_rage", ui_name: "Fanatic Rage", dump_name: "Blazing Piety" },
+    assert.deepEqual(result.renamed, [
+      { id: "zealot.talent.zealot_fanatic_rage", previous: "Fanatic Rage", ui_name: "Blazing Piety" },
     ]);
+  });
+
+  it("lets a renamed entity free its old name for the entity the dump gives it to", () => {
+    const family = entity("shared.name_family.blessing.overflow", "name_family", null);
+    const talent = entity("zealot.talent.zealot_fanatic_rage", "talent", "zealot_fanatic_rage", "Overflow");
+
+    const result = run([entity(`shared.weapon_trait.${BLESSING_TRAIT}`, "weapon_trait", BLESSING_TRAIT), family, talent]);
+
+    assert.deepEqual([family.ui_name, talent.ui_name], ["Overflow", "Blazing Piety"]);
+    assert.deepEqual(result.duplicates, []);
   });
 
   it("reports a name another entity already carries instead of setting it", () => {
@@ -116,5 +126,65 @@ describe("applyLocalizationDump", () => {
       { id: "shared.name_family.blessing.overflow", name: "Overflow", other_ids: ["shared.name_family.blessing.ammo_refill"] },
     ]);
     assert.deepEqual(result.unresolved, [{ id: "shared.name_family.blessing.overflow", reason: "duplicate_name" }]);
+  });
+
+  it("leaves a family whose blessings differ in name unnamed and names it per weapon family", () => {
+    const knife = "weapon_trait_bespoke_combatknife_p1_bleed_on_crit";
+    const shotgun = "weapon_trait_bespoke_shotgun_p1_bleed_on_crit";
+    const splitDump: LocDump = {
+      language: "en",
+      talents: {},
+      items: {
+        "content/items/traits/bespoke_combatknife_p1/bleed_on_crit": {
+          display_name_key: "loc_trait_bespoke_bleed_on_crit_melee", display_name: "Flesh Tearer", trait: knife,
+        },
+        "content/items/traits/bespoke_shotgun_p1/bleed_on_crit": {
+          display_name_key: "loc_trait_bespoke_bleed_on_crit_ranged", display_name: "Flechette", trait: shotgun,
+        },
+      },
+    };
+    const family = entity("shared.name_family.blessing.bleed_on_crit", "name_family", null);
+    const result = applyLocalizationDump(
+      [
+        entity(`shared.weapon_trait.${knife}`, "weapon_trait", knife),
+        entity(`shared.weapon_trait.${shotgun}`, "weapon_trait", shotgun),
+        entity("shared.weapon.combatknife_p1_m1", "weapon", "combatknife_p1_m1"),
+        entity("shared.weapon.shotgun_p1_m1", "weapon", "shotgun_p1_m1"),
+        family,
+      ],
+      [knife, shotgun].map((trait) => ({ type: "instance_of", from_entity_id: `shared.weapon_trait.${trait}`, to_entity_id: family.id })),
+      new LocDumpIndex(splitDump, new Map()),
+    );
+
+    assert.equal(family.ui_name, null);
+    assert.deepEqual(result.unresolved.filter((entry) => entry.id === family.id), [{ id: family.id, reason: "ambiguous" }]);
+    assert.deepEqual(result.familyNames, [
+      { id: family.id, name: "Flesh Tearer", locKey: "loc_trait_bespoke_bleed_on_crit_melee", weaponFamily: "combatknife_p1" },
+      { id: family.id, name: "Flechette", locKey: "loc_trait_bespoke_bleed_on_crit_ranged", weaponFamily: "shotgun_p1" },
+    ]);
+  });
+
+  it("drops a split family's ui_name that none of its blessings carry", () => {
+    const thrust = "weapon_trait_bespoke_combataxe_p1_thrust";
+    const pinpoint = "weapon_trait_bespoke_ogryn_gauntlet_p1_pinpoint";
+    const splitDump: LocDump = {
+      language: "en",
+      talents: {},
+      items: {
+        "content/items/traits/bespoke_combataxe_p1/thrust": { display_name_key: "loc_thrust", display_name: "Thrust", trait: thrust },
+        "content/items/traits/bespoke_ogryn_gauntlet_p1/pinpoint": {
+          display_name_key: "loc_pinpoint", display_name: "Pinpointing target", trait: pinpoint,
+        },
+      },
+    };
+    const family = entity("shared.name_family.blessing.thunderous", "name_family", null, "Thunderous");
+    const result = applyLocalizationDump(
+      [entity(`shared.weapon_trait.${thrust}`, "weapon_trait", thrust), entity(`shared.weapon_trait.${pinpoint}`, "weapon_trait", pinpoint), family],
+      [thrust, pinpoint].map((trait) => ({ type: "instance_of", from_entity_id: `shared.weapon_trait.${trait}`, to_entity_id: family.id })),
+      new LocDumpIndex(splitDump, new Map()),
+    );
+
+    assert.equal(family.ui_name, null);
+    assert.deepEqual(result.renamed, [{ id: family.id, previous: "Thunderous", ui_name: null }]);
   });
 });

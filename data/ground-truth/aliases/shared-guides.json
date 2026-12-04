@@ -560,30 +560,6 @@
     "notes": "Live Games Lantern weapon perk label variant."
   },
   {
-    "text": "Blaze Away",
-    "normalized_text": "blaze away",
-    "candidate_entity_id": "shared.name_family.blessing.blaze_away",
-    "alias_kind": "guide_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "Family-level mapping backed by bespoke plasmagun trait source."
-  },
-  {
     "text": "Blazing Spirit",
     "normalized_text": "blazing spirit",
     "candidate_entity_id": "shared.name_family.blessing.blazing_spirit",
@@ -672,86 +648,6 @@
     },
     "rank_weight": 90,
     "notes": "Corrected via MasterItems dump: forcestaff_p1_m1 is Voidblast, not p4."
-  },
-  {
-    "text": "Lawbringer Mk IIb Power Falchion",
-    "normalized_text": "lawbringer mk iib power falchion",
-    "candidate_entity_id": "shared.weapon.powersword_p2_m1",
-    "alias_kind": "guide_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 90,
-    "notes": "Display label comes from structured build data; canonical internal weapon template is source-backed as powersword_p2_m1, while build-scoring data still carries the stale non-source id powerfalchion_p1_m1."
-  },
-  {
-    "text": "M35 Magnacore Mk II Plasma Gun",
-    "normalized_text": "m35 magnacore mk ii plasma gun",
-    "candidate_entity_id": "shared.weapon.plasmagun_p1_m1",
-    "alias_kind": "guide_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 90,
-    "notes": "Display label comes from structured build data; canonical internal weapon template is source-backed as plasmagun_p1_m1."
-  },
-  {
-    "text": "Godwyn-Branx Mk IV Bolt Pistol",
-    "normalized_text": "godwyn branx mk iv bolt pistol",
-    "candidate_entity_id": "shared.weapon.boltpistol_p1_m1",
-    "alias_kind": "guide_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 95,
-    "notes": "Display label comes from structured build data and build-scoring data; canonical internal weapon template is source-backed as boltpistol_p1_m1 and BetterBots weapon-blessings.md maps boltpistol_p1 to Godwyn-Branx Bolt Pistol."
-  },
-  {
-    "text": "Maccabian Mk IV Duelling Sword",
-    "normalized_text": "maccabian mk iv duelling sword",
-    "candidate_entity_id": "shared.weapon.combatsword_p1_m1",
-    "alias_kind": "guide_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 95,
-    "notes": "Display label comes from structured build data and build-scoring data; canonical internal weapon template is source-backed as combatsword_p1_m1 while BetterBots weapon-blessings.md maps combatsword_p1 to Maccabian Mk IV Duelling Sword."
   },
   {
     "text": "Artemia Mk III Purgation Flamer",
@@ -1041,30 +937,6 @@
     "notes": "Display label comes from structured build data; shotpistol_shield_p1_m1 is the only source-backed shotpistol shield template."
   },
   {
-    "text": "Pinning Fire",
-    "normalized_text": "pinning fire",
-    "candidate_entity_id": "shared.name_family.blessing.pinning_fire",
-    "alias_kind": "guide_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "Family-level mapping backed by bespoke bolter stacking_power_bonus_on_staggering_enemies trait source."
-  },
-  {
     "text": "Puncture",
     "normalized_text": "puncture",
     "candidate_entity_id": "shared.name_family.blessing.bleed_on_ranged",
@@ -1089,54 +961,6 @@
     "notes": "Family-level mapping backed by bespoke boltpistol/bolter bleed_on_ranged trait source and Enhanced Descriptions loc_trait_bespoke_bleed_on_ranged label."
   },
   {
-    "text": "Lethal Proximity",
-    "normalized_text": "lethal proximity",
-    "candidate_entity_id": "shared.name_family.blessing.lethal_proximity",
-    "alias_kind": "guide_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "Family-level mapping backed by bespoke boltpistol crit_weakspot_finesse trait source."
-  },
-  {
-    "text": "Penetrating Flame",
-    "normalized_text": "penetrating flame",
-    "candidate_entity_id": "shared.name_family.blessing.penetrating_flame",
-    "alias_kind": "guide_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "Family-level mapping backed by bespoke flamer burned_targets_receive_rending_debuff trait source."
-  },
-  {
     "text": "Skullcrusher",
     "normalized_text": "skullcrusher",
     "candidate_entity_id": "shared.name_family.blessing.skullcrusher",
@@ -1159,31 +983,6 @@
     },
     "rank_weight": 100,
     "notes": "Family-level mapping backed by bespoke ogryn power maul staggered_targets_receive_increased_damage_debuff trait source."
-  },
-  {
-    "text": "Precognition",
-    "normalized_text": "precognition",
-    "candidate_entity_id": "shared.name_family.blessing.precognition",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "weapon_family",
-          "value": "forcesword_2h"
-        }
-      ],
-      "prefer": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        }
-      ]
-    },
-    "rank_weight": 100,
-    "notes": "Family-level mapping backed by dodge_grants_finesse_bonus trait source."
   },
   {
     "text": "Precognition",
@@ -1319,30 +1118,6 @@
     },
     "rank_weight": 100,
     "notes": "Family-level mapping backed by bespoke needlepistol increased_sprint_speed trait source."
-  },
-  {
-    "text": "Thunderous",
-    "normalized_text": "thunderous",
-    "candidate_entity_id": "shared.name_family.blessing.thunderous",
-    "alias_kind": "guide_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-fixture",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "Family-level mapping backed by bespoke ogryn pickaxe windup_increases_power trait source."
   },
   {
     "text": "Uncanny Strike",
@@ -2099,7 +1874,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2111,7 +1886,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Maniacs)",
@@ -2119,7 +1894,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_berserker_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2131,7 +1906,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Infested)",
@@ -2139,7 +1914,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_disgustingly_resilient_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2151,7 +1926,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Unyielding)",
@@ -2159,7 +1934,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_resistant_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2171,7 +1946,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Carapace)",
@@ -2179,7 +1954,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2191,7 +1966,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Unarmoured)",
@@ -2199,7 +1974,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_unarmored_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2211,7 +1986,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Elites)",
@@ -2219,7 +1994,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_damage_elites",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2231,7 +2006,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Flak Armoured)",
@@ -2239,7 +2014,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2251,7 +2026,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Maniacs)",
@@ -2259,7 +2034,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2271,7 +2046,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Unyielding)",
@@ -2279,7 +2054,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2291,7 +2066,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Reload Speed",
@@ -2299,7 +2074,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increased_reload_speed",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2311,7 +2086,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Carapace)",
@@ -2319,7 +2094,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_super_armor_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2331,7 +2106,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Unarmoured)",
@@ -2339,7 +2114,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_unarmored_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2351,7 +2126,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Infested)",
@@ -2359,7 +2134,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2371,7 +2146,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Stamina",
@@ -2379,7 +2154,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_stamina",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2391,7 +2166,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Critical Hit Chance",
@@ -2399,7 +2174,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_crit_chance",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2411,7 +2186,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Critical Hit Damage",
@@ -2419,7 +2194,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_crit_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2431,7 +2206,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Weakspot Damage",
@@ -2439,7 +2214,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_weakspot_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2451,7 +2226,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (flat)",
@@ -2459,7 +2234,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2471,7 +2246,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Finesse",
@@ -2479,7 +2254,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_finesse",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2491,7 +2266,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Power Level",
@@ -2499,7 +2274,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_power",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2511,7 +2286,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Impact",
@@ -2519,7 +2294,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_impact",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2531,7 +2306,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Block Efficiency",
@@ -2539,7 +2314,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_reduced_block_cost",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2551,7 +2326,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Hordes)",
@@ -2559,7 +2334,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_damage_hordes",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2571,7 +2346,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Specialists)",
@@ -2579,7 +2354,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_damage_specials",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2591,7 +2366,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Sprint Efficiency",
@@ -2599,7 +2374,7 @@
     "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_reduce_sprint_cost",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2611,7 +2386,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Critical Hit Chance",
@@ -2619,7 +2394,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_crit_chance",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2631,7 +2406,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Critical Hit Damage",
@@ -2639,7 +2414,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_crit_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2651,7 +2426,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Stamina (while active)",
@@ -2659,7 +2434,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_stamina",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2671,7 +2446,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Weakspot Damage",
@@ -2679,7 +2454,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_weakspot_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2691,7 +2466,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (flat)",
@@ -2699,7 +2474,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_damage",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2711,7 +2486,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Finesse",
@@ -2719,7 +2494,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_finesse",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2731,7 +2506,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Power Level",
@@ -2739,7 +2514,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_power",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2751,7 +2526,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Elites)",
@@ -2759,7 +2534,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_damage_elites",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2771,7 +2546,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Hordes)",
@@ -2779,7 +2554,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_damage_hordes",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2791,7 +2566,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Damage (Specialists)",
@@ -2799,7 +2574,7 @@
     "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_damage_specials",
     "alias_kind": "community_name",
     "match_mode": "fuzzy_allowed",
-    "provenance": "build-scoring-data",
+    "provenance": "manual",
     "confidence": "high",
     "context_constraints": {
       "require_all": [
@@ -2811,7 +2586,7 @@
       "prefer": []
     },
     "rank_weight": 150,
-    "notes": ""
+    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Maccabian Mk IV Duelling Sword",
@@ -2854,202 +2629,6 @@
     "notes": ""
   },
   {
-    "text": "Power Cycler",
-    "normalized_text": "power cycler",
-    "candidate_entity_id": "shared.name_family.blessing.extended_activation_duration_on_chained_attacks",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        },
-        {
-          "key": "weapon_family",
-          "value": "powersword_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Legacy power sword blessing label. Source-backed family is bespoke powersword_p1 extended_activation_duration_on_chained_attacks, currently enriched as Cycler."
-  },
-  {
-    "text": "Slaughterer",
-    "normalized_text": "slaughterer",
-    "candidate_entity_id": "shared.name_family.blessing.increase_power_on_kill",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        },
-        {
-          "key": "weapon_family",
-          "value": "powersword_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Source-backed power-on-kill blessing label. Enhanced Descriptions maps loc_trait_bespoke_increase_power_on_kill to Slaughterer."
-  },
-  {
-    "text": "Thrust",
-    "normalized_text": "thrust",
-    "candidate_entity_id": "shared.name_family.blessing.thunderous",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        },
-        {
-          "key": "weapon_family",
-          "value": "thunderhammer_2h_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Legacy thunder hammer blessing label. Source-backed family is bespoke thunderhammer_2h_p1 windup_increases_power, enriched as Thunderous."
-  },
-  {
-    "text": "Thrust",
-    "normalized_text": "thrust",
-    "candidate_entity_id": "shared.name_family.blessing.thunderous",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        },
-        {
-          "key": "weapon_family",
-          "value": "ogryn_pickaxe_2h_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Legacy pickaxe blessing label. Source-backed family is bespoke ogryn_pickaxe_2h_p1 windup_increases_power, enriched as Thunderous."
-  },
-  {
-    "text": "Headtaker",
-    "normalized_text": "headtaker",
-    "candidate_entity_id": "shared.name_family.blessing.increase_power_on_hit",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        },
-        {
-          "key": "weapon_family",
-          "value": "ogryn_pickaxe_2h_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Source-backed power-on-hit blessing label. Enhanced Descriptions maps loc_trait_bespoke_increase_power_on_hit to Headtaker."
-  },
-  {
-    "text": "Hand-Cannon",
-    "normalized_text": "hand cannon",
-    "candidate_entity_id": "shared.name_family.blessing.puncture",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "stubrevolver_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Source-backed revolver rending-on-crit blessing label. Enhanced Descriptions maps loc_trait_bespoke_rending_on_crit to Hand-Cannon."
-  },
-  {
-    "text": "Everlasting Flame",
-    "normalized_text": "everlasting flame",
-    "candidate_entity_id": "shared.name_family.blessing.ammo_from_reserve_on_crit",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "flamer_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Everlasting Flame blessing text matches the bespoke flamer_p1 ammo_from_reserve_on_crit trait exactly."
-  },
-  {
     "text": "Charmed Reload",
     "normalized_text": "charmed reload",
     "candidate_entity_id": "shared.name_family.blessing.ammo_from_reserve_on_crit",
@@ -3068,426 +2647,6 @@
     },
     "rank_weight": 140,
     "notes": "Games Lantern Charmed Reload and Enhanced Descriptions loc_trait_bespoke_ammo_refill_from_reserve_on_crit both describe reserve ammo loaded on critical hit for Twin-Linked Stubbers."
-  },
-  {
-    "text": "Surge",
-    "normalized_text": "surge",
-    "candidate_entity_id": "shared.name_family.blessing.double_shot_on_crit",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "forcestaff_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Surge blessing text matches the bespoke forcestaff_p1 double_shot_on_crit trait exactly."
-  },
-  {
-    "text": "Surge",
-    "normalized_text": "surge",
-    "candidate_entity_id": "shared.name_family.blessing.double_shot_on_crit",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "forcestaff_p3"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Surge blessing text matches the bespoke forcestaff_p3 double_shot_on_crit trait exactly."
-  },
-  {
-    "text": "Deadly Accurate",
-    "normalized_text": "deadly accurate",
-    "candidate_entity_id": "shared.name_family.blessing.deadly_accurate",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "lasgun_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Deadly Accurate blessing text matches the bespoke lasgun_p1 crit_weakspot_finesse trait exactly."
-  },
-  {
-    "text": "Headhunter",
-    "normalized_text": "headhunter",
-    "candidate_entity_id": "shared.name_family.blessing.stacking_crit_chance_on_weakspot",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "lasgun_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Headhunter blessing text matches the bespoke lasgun_p1 stacking_crit_chance_on_weakspot trait exactly."
-  },
-  {
-    "text": "Desperado",
-    "normalized_text": "desperado",
-    "candidate_entity_id": "shared.name_family.blessing.riposte",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "needlepistol_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Desperado blessing text matches the bespoke needlepistol_p1 dodge_grants_critical_strike_chance trait exactly. The shared family is currently enriched as Riposte from another weapon line."
-  },
-  {
-    "text": "Dumdum",
-    "normalized_text": "dumdum",
-    "candidate_entity_id": "shared.name_family.blessing.consecutive_hits_increases_close_damage",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "autogun_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Dumdum blessing text matches the bespoke autogun_p1 consecutive_hits_increases_close_damage trait exactly."
-  },
-  {
-    "text": "Hammerblow",
-    "normalized_text": "hammerblow",
-    "candidate_entity_id": "shared.name_family.blessing.stacking_increase_impact_on_hit",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        },
-        {
-          "key": "weapon_family",
-          "value": "powermaul_shield_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Hammerblow blessing text matches the bespoke powermaul_shield_p1 stacking_increase_impact_on_hit trait exactly."
-  },
-  {
-    "text": "Last Guard",
-    "normalized_text": "last guard",
-    "candidate_entity_id": "shared.name_family.blessing.block_break_pushes",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        },
-        {
-          "key": "weapon_family",
-          "value": "ogryn_powermaul_slabshield_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Last Guard blessing text matches the bespoke ogryn_powermaul_slabshield_p1 block_break_pushes trait exactly."
-  },
-  {
-    "text": "Disruptive",
-    "normalized_text": "disruptive",
-    "candidate_entity_id": "shared.name_family.blessing.melee_power_after_ranged_explosion",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "ogryn_gauntlet_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Disruptive blessing text matches the bespoke ogryn_gauntlet_p1 melee_power_after_ranged_explosion trait exactly."
-  },
-  {
-    "text": "Pinpointing target",
-    "normalized_text": "pinpointing target",
-    "candidate_entity_id": "shared.name_family.blessing.thunderous",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "ogryn_gauntlet_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Pinpointing target blessing text matches the bespoke ogryn_gauntlet_p1 windup_increases_power trait exactly. The shared family is currently enriched as Thunderous from another weapon line."
-  },
-  {
-    "text": "Man-Stopper",
-    "normalized_text": "man stopper",
-    "candidate_entity_id": "shared.name_family.blessing.cleave_on_crit",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "medium",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "shotgun_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 135,
-    "notes": "Games Lantern Man-Stopper text is best aligned with the bespoke shotgun_p1 cleave_on_crit trait; the secondary ranged-stagger rider is not separately modeled in the current family graph."
-  },
-  {
-    "text": "Unstable Power",
-    "normalized_text": "unstable power",
-    "candidate_entity_id": "shared.name_family.blessing.warp_charge_power_bonus",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        },
-        {
-          "key": "weapon_family",
-          "value": "forcesword_2h_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Unstable Power blessing text matches the bespoke forcesword_2h_p1 warp_charge_power_bonus trait exactly."
-  },
-  {
-    "text": "Thrust",
-    "normalized_text": "thrust",
-    "candidate_entity_id": "shared.name_family.blessing.thunderous",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "melee"
-        },
-        {
-          "key": "weapon_family",
-          "value": "combatsword_p3"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Legacy duelling sword blessing label. Source-backed family is bespoke combatsword_p3 windup_increases_power, enriched as Thunderous."
-  },
-  {
-    "text": "Surge",
-    "normalized_text": "surge",
-    "candidate_entity_id": "shared.name_family.blessing.double_shot_on_crit",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "forcestaff_p4"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Surge blessing text matches the bespoke forcestaff_p4 double_shot_on_crit trait exactly."
-  },
-  {
-    "text": "Rending Shockwave",
-    "normalized_text": "rending shockwave",
-    "candidate_entity_id": "shared.name_family.blessing.rend_armor_on_aoe_charge",
-    "alias_kind": "stale_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual_source_review",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "weapon_trait"
-        },
-        {
-          "key": "slot",
-          "value": "ranged"
-        },
-        {
-          "key": "weapon_family",
-          "value": "forcestaff_p1"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 140,
-    "notes": "Games Lantern Rending Shockwave blessing text matches the bespoke forcestaff_p1 rend_armor_on_aoe_charge trait exactly."
   },
   {
     "text": "Opening Salvo",
@@ -5996,5 +5155,1730 @@
     },
     "rank_weight": 140,
     "notes": "Generated from https://darktide.gameslantern.com/weapon-blessing-traits"
+  },
+  {
+    "text": "Brutal Momentum",
+    "normalized_text": "brutal momentum",
+    "candidate_entity_id": "shared.name_family.blessing.brutal_momentum",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_powermaul_slabshield_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_infinite_cleave_on_weakspot_kill on ogryn_powermaul_slabshield_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Brutal Momentum",
+    "normalized_text": "brutal momentum",
+    "candidate_entity_id": "shared.name_family.blessing.brutal_momentum",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combataxe_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_infinite_cleave_on_weakspot_kill on combataxe_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Brutal Momentum",
+    "normalized_text": "brutal momentum",
+    "candidate_entity_id": "shared.name_family.blessing.brutal_momentum",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combataxe_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_infinite_cleave_on_weakspot_kill on combataxe_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Deathblow",
+    "normalized_text": "deathblow",
+    "candidate_entity_id": "shared.name_family.blessing.brutal_momentum",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatsword_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_infinite_melee_cleave_on_weakspot_kill on combatsword_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Brutal Momentum",
+    "normalized_text": "brutal momentum",
+    "candidate_entity_id": "shared.name_family.blessing.brutal_momentum",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_club_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_infinite_cleave_on_weakspot_kill on ogryn_club_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Brutal Momentum",
+    "normalized_text": "brutal momentum",
+    "candidate_entity_id": "shared.name_family.blessing.brutal_momentum",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_powermaul_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_infinite_cleave_on_weakspot_kill on ogryn_powermaul_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Brutal Momentum",
+    "normalized_text": "brutal momentum",
+    "candidate_entity_id": "shared.name_family.blessing.brutal_momentum",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powersword_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_infinite_cleave_on_weakspot_kill on powersword_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Riposte",
+    "normalized_text": "riposte",
+    "candidate_entity_id": "shared.name_family.blessing.riposte",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "forcesword_2h_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_dodge_grants_crit_chance on forcesword_2h_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Riposte",
+    "normalized_text": "riposte",
+    "candidate_entity_id": "shared.name_family.blessing.riposte",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatknife_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_dodge_grants_crit_chance on combatknife_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Riposte",
+    "normalized_text": "riposte",
+    "candidate_entity_id": "shared.name_family.blessing.riposte",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatsword_p3"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_dodge_grants_crit_chance on combatsword_p3 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Riposte",
+    "normalized_text": "riposte",
+    "candidate_entity_id": "shared.name_family.blessing.riposte",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "dual_shivs_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_dodge_grants_crit_chance on dual_shivs_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Desperado",
+    "normalized_text": "desperado",
+    "candidate_entity_id": "shared.name_family.blessing.riposte",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "dual_stubpistols_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_crit_chance_on_successful_dodge on dual_stubpistols_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Riposte",
+    "normalized_text": "riposte",
+    "candidate_entity_id": "shared.name_family.blessing.riposte",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "forcesword_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_dodge_grants_crit_chance on forcesword_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Desperado",
+    "normalized_text": "desperado",
+    "candidate_entity_id": "shared.name_family.blessing.riposte",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "laspistol_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_crit_chance_on_successful_dodge on laspistol_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Desperado",
+    "normalized_text": "desperado",
+    "candidate_entity_id": "shared.name_family.blessing.riposte",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "needlepistol_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_crit_chance_on_successful_dodge on needlepistol_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Riposte",
+    "normalized_text": "riposte",
+    "candidate_entity_id": "shared.name_family.blessing.riposte",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "transonic_sword_transonic_knife_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_dodge_grants_crit_chance on transonic_sword_transonic_knife_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Shattering Impact",
+    "normalized_text": "shattering impact",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "bolter_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_armor_rend_on_projectile_hit on bolter_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thunderous",
+    "normalized_text": "thunderous",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "chainaxe_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_targets_receive_rending_debuff on chainaxe_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thunderous",
+    "normalized_text": "thunderous",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combataxe_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_targets_receive_rending_debuff on combataxe_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thunderous",
+    "normalized_text": "thunderous",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_club_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_targets_receive_rending_debuff on ogryn_club_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thunderous",
+    "normalized_text": "thunderous",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_club_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_targets_receive_rending_debuff on ogryn_club_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Shattering Impact",
+    "normalized_text": "shattering impact",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_gauntlet_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_armor_rend_on_projectile_hit on ogryn_gauntlet_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thunderous",
+    "normalized_text": "thunderous",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_pickaxe_2h_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_targets_receive_rending_debuff on ogryn_pickaxe_2h_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Shattering Impact",
+    "normalized_text": "shattering impact",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "plasmagun_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_armor_rend_on_projectile_hit on plasmagun_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thunderous",
+    "normalized_text": "thunderous",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powermaul_2h_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_targets_receive_rending_debuff on powermaul_2h_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thunderous",
+    "normalized_text": "thunderous",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powermaul_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_targets_receive_rending_debuff on powermaul_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thunderous",
+    "normalized_text": "thunderous",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "thunderhammer_2h_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_targets_receive_rending_debuff on thunderhammer_2h_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thunderous",
+    "normalized_text": "thunderous",
+    "candidate_entity_id": "shared.name_family.blessing.shattering_impact",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powermaul_p3"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_targets_receive_rending_debuff on powermaul_p3 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_pickaxe_2h_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on ogryn_pickaxe_2h_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "chainaxe_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on chainaxe_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combataxe_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on combataxe_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combataxe_p3"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on combataxe_p3 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatsword_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on combatsword_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatsword_p3"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on combatsword_p3 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_club_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on ogryn_club_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_club_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on ogryn_club_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_combatblade_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on ogryn_combatblade_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Pinpointing target",
+    "normalized_text": "pinpointing target",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_gauntlet_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time_ranged on ogryn_gauntlet_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powermaul_2h_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on powermaul_2h_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powermaul_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on powermaul_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powersword_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on powersword_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Pinpointing target",
+    "normalized_text": "pinpointing target",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "shotpistol_shield_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time_ranged on shotpistol_shield_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Thrust",
+    "normalized_text": "thrust",
+    "candidate_entity_id": "shared.name_family.blessing.thunderous",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "thunderhammer_2h_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_based_on_charge_time on thunderhammer_2h_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Warp Flurry",
+    "normalized_text": "warp flurry",
+    "candidate_entity_id": "shared.name_family.blessing.warp_flurry",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "forcestaff_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_faster_charge_on_chained_secondary_attacks on forcestaff_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Warp Flurry",
+    "normalized_text": "warp flurry",
+    "candidate_entity_id": "shared.name_family.blessing.warp_flurry",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "forcestaff_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_faster_charge_on_chained_secondary_attacks on forcestaff_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Weight of Fire",
+    "normalized_text": "weight of fire",
+    "candidate_entity_id": "shared.name_family.blessing.warp_flurry",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "lasgun_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_faster_charge_on_chained_attacks on lasgun_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Point Blank",
+    "normalized_text": "point blank",
+    "candidate_entity_id": "shared.name_family.blessing.crit_chance_bonus_on_melee_kills",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "boltpistol_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_crit_chance_bonus_on_melee_kills on boltpistol_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Point Blank",
+    "normalized_text": "point blank",
+    "candidate_entity_id": "shared.name_family.blessing.crit_chance_bonus_on_melee_kills",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "needlepistol_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_crit_chance_bonus_on_melee_kills on needlepistol_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Pulverise",
+    "normalized_text": "pulverise",
+    "candidate_entity_id": "shared.name_family.blessing.crit_chance_bonus_on_melee_kills",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_gauntlet_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_crit_chance_on_melee_kill on ogryn_gauntlet_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Point Blank",
+    "normalized_text": "point blank",
+    "candidate_entity_id": "shared.name_family.blessing.crit_chance_bonus_on_melee_kills",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "stubrevolver_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_crit_chance_bonus_on_melee_kills on stubrevolver_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Executor",
+    "normalized_text": "executor",
+    "candidate_entity_id": "shared.name_family.blessing.chained_weakspot_hits_increases_power",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatknife_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_chained_weakspot_hits_increases_power on combatknife_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Executor",
+    "normalized_text": "executor",
+    "candidate_entity_id": "shared.name_family.blessing.chained_weakspot_hits_increases_power",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "dual_shivs_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_chained_weakspot_hits_increases_power on dual_shivs_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Executor",
+    "normalized_text": "executor",
+    "candidate_entity_id": "shared.name_family.blessing.chained_weakspot_hits_increases_power",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "forcesword_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_chained_weakspot_hits_increases_power on forcesword_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Trickshooter",
+    "normalized_text": "trickshooter",
+    "candidate_entity_id": "shared.name_family.blessing.chained_weakspot_hits_increases_power",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "stubrevolver_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_on_chained_weakspot_hits on stubrevolver_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Trickshooter",
+    "normalized_text": "trickshooter",
+    "candidate_entity_id": "shared.name_family.blessing.chained_weakspot_hits_increases_power",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "galvanic_rifle_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_power_bonus_on_chained_weakspot_hits on galvanic_rifle_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Flesh Tearer",
+    "normalized_text": "flesh tearer",
+    "candidate_entity_id": "shared.name_family.blessing.bleed_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatknife_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_bleed_on_crit_melee on combatknife_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Flesh Tearer",
+    "normalized_text": "flesh tearer",
+    "candidate_entity_id": "shared.name_family.blessing.bleed_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "dual_shivs_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_bleed_on_crit_melee on dual_shivs_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Flechette",
+    "normalized_text": "flechette",
+    "candidate_entity_id": "shared.name_family.blessing.bleed_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_rippergun_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_bleed_on_crit_ranged on ogryn_rippergun_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Flechette",
+    "normalized_text": "flechette",
+    "candidate_entity_id": "shared.name_family.blessing.bleed_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "shotgun_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_bleed_on_crit_ranged on shotgun_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Flechette",
+    "normalized_text": "flechette",
+    "candidate_entity_id": "shared.name_family.blessing.bleed_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "shotgun_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_bleed_on_crit_ranged on shotgun_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Flechette",
+    "normalized_text": "flechette",
+    "candidate_entity_id": "shared.name_family.blessing.bleed_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "shotgun_p3"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_bleed_on_crit_ranged on shotgun_p3 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Everlasting Flame",
+    "normalized_text": "everlasting flame",
+    "candidate_entity_id": "shared.name_family.blessing.ammo_from_reserve_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "flamer_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_ammo_spent_from_reserve_on_crit on flamer_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Charmed Reload",
+    "normalized_text": "charmed reload",
+    "candidate_entity_id": "shared.name_family.blessing.ammo_from_reserve_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_heavystubber_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_ammo_refill_from_reserve_on_crit on ogryn_heavystubber_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Charmed Reload",
+    "normalized_text": "charmed reload",
+    "candidate_entity_id": "shared.name_family.blessing.ammo_from_reserve_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "arc_rifle_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_ammo_refill_from_reserve_on_crit on arc_rifle_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Tenderiser",
+    "normalized_text": "tenderiser",
+    "candidate_entity_id": "shared.name_family.blessing.increased_power_on_weapon_special_follow_up_hits",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_combatblade_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_increased_power_on_weapon_special_follow_up_hits on ogryn_combatblade_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Deadly Frequencies",
+    "normalized_text": "deadly frequencies",
+    "candidate_entity_id": "shared.name_family.blessing.increased_power_on_weapon_special_follow_up_hits",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "transonic_sword_transonic_knife_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_increased_melee_power_on_weapon_special_follow_up_hits on transonic_sword_transonic_knife_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Pierce",
+    "normalized_text": "pierce",
+    "candidate_entity_id": "shared.name_family.blessing.pass_past_armor_on_weapon_special",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "ogryn_thumper_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_pass_trough_armor_on_weapon_special on ogryn_thumper_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Sunder",
+    "normalized_text": "sunder",
+    "candidate_entity_id": "shared.name_family.blessing.pass_past_armor_on_weapon_special",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powersword_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_infinite_armor_cleave_on_activated_attacks on powersword_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Sunder",
+    "normalized_text": "sunder",
+    "candidate_entity_id": "shared.name_family.blessing.pass_past_armor_on_weapon_special",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powersword_p3"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_infinite_armor_cleave_on_activated_attacks on powersword_p3 blessings; the family's blessings carry several in-game names."
   }
 ]

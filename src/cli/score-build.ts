@@ -1,4 +1,4 @@
-// Score Darktide build data (output of extract-build.mjs) against build-scoring-data.json.
+// Score Darktide build data (output of extract-build.mjs).
 // CLI entry point — library functions live in ../lib/score-build.ts.
 
 import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from "node:fs";

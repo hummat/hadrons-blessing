@@ -494,12 +494,12 @@
                     <div class="hb-trait-row hb-trait-row--italic">
                       <span>{blessing.name}</span>
                       {#if !blessing.known}
-                        <span class="hb-trait-gap">Catalog gap</span>
+                        <span class="hb-trait-gap">Not in pool</span>
                       {/if}
                     </div>
                   {/each}
                 {:else}
-                  <p class="hb-verdict-note">This weapon family is not yet in the blessing scoring catalog.</p>
+                  <p class="hb-verdict-note">No source-backed blessing pool for this weapon.</p>
                 {/if}
               </div>
             </div>

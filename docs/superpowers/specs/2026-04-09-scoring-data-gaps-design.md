@@ -55,7 +55,7 @@ interface BlessingInput {
    b. Else → normalize `name`, look up in `blessingFamilyByName` to get family ID, check pool → same result
 3. Return `BlessingValidation` with `valid` and per-blessing results
 
-This is the **primary** matching path when a weapon resolves through ground-truth. The hand-curated `build-scoring-data.json` blessings become a fallback only for weapons that don't resolve (should be none after this change).
+This is the **primary** matching path when a weapon resolves through ground-truth. The hand-curated `build-scoring-data.json` blessings become a fallback only for weapons that don't resolve (should be none after this change). **Update:** measured 0 fixture weapons reaching the fallback, so the fallback and `build-scoring-data.json` were deleted. Perk tiers are now generated from source (`npm run perks:build`) and curio ratings / weapon roles live in `data/curated-scoring-opinion.json`.
 
 **`internal` field semantics:** The edge-derived `internal` is the full trait entity suffix (e.g., `weapon_trait_bespoke_forcestaff_p3_faster_charge_on_chained_secondary_attacks_parent`). This differs from the hand-curated shortened form (`crit_chance_scaled_on_heat`). The `internal` field is informational — it appears in text/JSON output but doesn't drive scoring logic. Trait entity ID suffix is more precise and traceable.
 
@@ -63,7 +63,7 @@ This is the **primary** matching path when a weapon resolves through ground-trut
 
 #### What stays in `build-scoring-data.json`
 
-The `weapons` section retains `role`, `classes`, and `slot` metadata. The `blessings` sub-objects become unused but are not deleted (they serve as historical reference; no code path reads them after this change).
+The `weapons` section retains `role`, `classes`, and `slot` metadata. The `blessings` sub-objects become unused but are not deleted (they serve as historical reference; no code path reads them after this change). **Superseded:** the whole file is gone; `classes` was unused and deleted, `slot` comes from the weapon entity, `role` moved to the curated opinion file.
 
 ### Fix 2: Talent coherence — only penalize measurable talents
 

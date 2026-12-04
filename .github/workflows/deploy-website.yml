@@ -53,6 +53,7 @@ jobs:
           npm run profiles:build
           npm run effects:build
           npm run stagger:build
+          npm run perks:build
           npm run index:build
 
       - name: Install website dependencies

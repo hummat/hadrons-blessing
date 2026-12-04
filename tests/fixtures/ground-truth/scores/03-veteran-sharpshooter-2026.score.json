@@ -9,9 +9,9 @@
     {
       "name": "Catachan Mk VII \"Devil's Claw\" Sword",
       "slot": "melee",
-      "canonical_entity_id": "shared.weapon.combatsword_p2_m1",
-      "internal_name": "combatsword_p2_m1",
-      "weapon_family": "combatsword_p2",
+      "canonical_entity_id": "shared.weapon.combatsword_p1_m3",
+      "internal_name": "combatsword_p1_m3",
+      "weapon_family": "combatsword_p1",
       "resolution_source": "ground_truth",
       "perks": {
         "score": 5,
@@ -29,17 +29,17 @@
         ]
       },
       "blessings": {
-        "valid": false,
+        "valid": true,
         "blessings": [
           {
             "name": "Wrath",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_combatsword_p2_chained_hits_increases_melee_cleave"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_combatsword_p1_chained_hits_increases_melee_cleave"
           },
           {
             "name": "Skullcrusher",
-            "known": false,
-            "internal": null
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_combatsword_p1_staggered_targets_receive_increased_damage_debuff"
           }
         ]
       }
@@ -88,7 +88,7 @@
     "perks": [
       {
         "name": "Max Stamina",
-        "tier": 4,
+        "tier": 0,
         "rating": "neutral"
       },
       {
@@ -108,7 +108,7 @@
       },
       {
         "name": "Max Stamina",
-        "tier": 4,
+        "tier": 0,
         "rating": "neutral"
       },
       {
@@ -152,15 +152,15 @@
     "blessing_synergy": {
       "score": 5,
       "breakdown": {
-        "blessing_edges": 49,
+        "blessing_edges": 45,
         "blessing_count": 4,
-        "edges_per_blessing": 12.25,
-        "blessing_blessing_edges": 6,
+        "edges_per_blessing": 11.25,
+        "blessing_blessing_edges": 7,
         "orphaned_blessings": 0
       },
       "explanations": [
         "Blessings with synergy edges: Deadly Accurate, Headhunter, Wrath, Skullcrusher",
-        "6 blessing-blessing edge(s) +0.5"
+        "7 blessing-blessing edge(s) +0.5"
       ]
     },
     "talent_coherence": {
@@ -186,21 +186,21 @@
         {
           "label": "One-shot Rager head",
           "met": false,
-          "best_htk": 3,
+          "best_htk": 2,
           "max_hits": 1,
           "weight": "high"
         },
         {
           "label": "Two-hit Rager body",
           "met": false,
-          "best_htk": 11,
+          "best_htk": 5,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 18,
+          "best_htk": 8,
           "max_hits": 2,
           "weight": "high"
         },
@@ -235,14 +235,14 @@
         {
           "label": "Three-hit Mauler",
           "met": false,
-          "best_htk": 11,
+          "best_htk": 5,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
           "met": false,
-          "best_htk": 4,
+          "best_htk": 3,
           "max_hits": 2,
           "weight": "low"
         },
@@ -278,22 +278,22 @@
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 3,
-            "auric_htk": 4,
+            "damnation_htk": 2,
+            "auric_htk": 2,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 11,
-            "auric_htk": 15,
+            "damnation_htk": 5,
+            "auric_htk": 6,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 18,
-            "auric_htk": 24,
+            "damnation_htk": 8,
+            "auric_htk": 10,
             "damnation_met": false,
             "auric_met": false
           }

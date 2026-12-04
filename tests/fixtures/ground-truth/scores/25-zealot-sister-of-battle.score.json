@@ -3,7 +3,7 @@
   "class": "zealot",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 31,
+  "composite_score": 33,
   "letter_grade": "A",
   "weapons": [
     {
@@ -47,8 +47,8 @@
     {
       "name": "Locke Mk IIb Spearhead Boltgun",
       "slot": "ranged",
-      "canonical_entity_id": "shared.weapon.bolter_p1_m2",
-      "internal_name": "bolter_p1_m2",
+      "canonical_entity_id": "shared.weapon.bolter_p1_m1",
+      "internal_name": "bolter_p1_m1",
       "weapon_family": "bolter_p1",
       "resolution_source": "ground_truth",
       "perks": {
@@ -182,12 +182,12 @@
       ]
     },
     "breakpoint_relevance": {
-      "score": 4,
+      "score": 5,
       "breakdown": [
         {
           "label": "One-shot Rager head",
-          "met": false,
-          "best_htk": 2,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "high"
         },
@@ -256,8 +256,8 @@
         }
       ],
       "explanations": [
-        "8/10 breakpoints met (weighted 14/20)",
-        "Missed high-priority: One-shot Rager head, Two-hit Crusher"
+        "9/10 breakpoints met (weighted 17/20)",
+        "Missed high-priority: Two-hit Crusher"
       ]
     },
     "role_coverage": {
@@ -271,25 +271,25 @@
       "explanations": []
     },
     "difficulty_scaling": {
-      "score": 1,
+      "score": 2,
       "breakdown": {
-        "auric_met": 0,
-        "damnation_met": 1,
+        "auric_met": 1,
+        "damnation_met": 2,
         "total": 3,
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 2,
+            "damnation_htk": 1,
             "auric_htk": 2,
-            "damnation_met": false,
+            "damnation_met": true,
             "auric_met": false
           },
           {
             "label": "Two-hit Rager body",
             "damnation_htk": 2,
-            "auric_htk": 3,
+            "auric_htk": 2,
             "damnation_met": true,
-            "auric_met": false
+            "auric_met": true
           },
           {
             "label": "Two-hit Crusher",
@@ -301,8 +301,8 @@
         ]
       },
       "explanations": [
-        "High-priority: 1/3 at damnation, 0/3 at auric",
-        "Degrades at auric: Two-hit Rager body"
+        "High-priority: 2/3 at damnation, 1/3 at auric",
+        "Degrades at auric: One-shot Rager head"
       ]
     },
     "survivability": {

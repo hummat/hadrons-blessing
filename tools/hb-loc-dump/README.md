@@ -61,3 +61,11 @@ Remove the `HbLocDump` line from `mod_load_order.txt` when done.
 - `talents`: every talent in `ArchetypeTalents`, all archetypes, keyed by talent name.
 - A text field is `null` when the game has no string for the key. Strings with `{param}` placeholders or `$macro$` tokens are written raw, without parameters.
 - The version fields are `null` when the game does not set them.
+
+## Gaps
+
+These entities get no name from the current dump (game 1.13.0-b819406) and keep a `ui_name` that did not come from the game:
+
+- All 36 weapon perks (`weapon_trait_increase_*`, `weapon_trait_ranged_increase_*`, `weapon_trait_{melee,ranged}_common_wield_increased_*_damage`, `weapon_trait_reduce_sprint_cost`, `weapon_trait_reduced_block_cost`, `weapon_trait_ranged_increased_reload_speed`) and the 18 common curio traits (`gadget_block_cost_reduction`, `gadget_cooldown_reduction`, `gadget_corruption_resistance`, `gadget_damage_reduction_vs_{bombers,flamers,gunners,hounds,mutants,snipers}`, `gadget_health_increase`, `gadget_mission_{credits,xp}_increase`, `gadget_mission_reward_gear_instead_of_weapon_increase`, `gadget_revive_speed_increase`, `gadget_sprint_cost_reduction`, `gadget_stamina_regeneration`, `gadget_toughness_increase`, `gadget_toughness_regen_delay`). Their catalog items have an empty `display_name`, so the mod skips them; the game shows their `description` (`loc_trait_gadget_*_desc` and the weapon perk `_desc` keys, a `{param:%s}` template). The mod should also write items whose `display_name` is empty but whose `description_key` is set, with the trait name.
+- `gadget_damage_reduction_vs_grenadiers` and `gadget_permanent_damage_resistance`: no catalog item in the dump.
+- Weapons `high_bot_autogun_killshot`, `high_bot_lasgun_killshot`, `needlepistol_p1_m3`, `ogryn_powermaul_p1_m2`, `ogryn_powermaul_p1_m3`: no catalog item. The `bot_*` weapons have items without English pattern/mark/family strings. `transonic_knife_p1_m1` and `transonic_sword_p1_m1` carry dev placeholder text.

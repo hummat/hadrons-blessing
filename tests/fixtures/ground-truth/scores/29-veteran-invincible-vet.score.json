@@ -3,7 +3,7 @@
   "class": "veteran",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 31,
+  "composite_score": 32,
   "letter_grade": "A",
   "weapons": [
     {
@@ -47,8 +47,8 @@
     {
       "name": "Zarona Mk IIa Quickdraw Stub Revolver",
       "slot": "ranged",
-      "canonical_entity_id": "shared.weapon.stubrevolver_p1_m2",
-      "internal_name": "stubrevolver_p1_m2",
+      "canonical_entity_id": "shared.weapon.stubrevolver_p1_m1",
+      "internal_name": "stubrevolver_p1_m1",
       "weapon_family": "stubrevolver_p1",
       "resolution_source": "ground_truth",
       "perks": {
@@ -181,12 +181,12 @@
       ]
     },
     "breakpoint_relevance": {
-      "score": 2,
+      "score": 3,
       "breakdown": [
         {
           "label": "One-shot Rager head",
-          "met": false,
-          "best_htk": 2,
+          "met": true,
+          "best_htk": 1,
           "max_hits": 1,
           "weight": "high"
         },
@@ -200,7 +200,7 @@
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 6,
+          "best_htk": 4,
           "max_hits": 2,
           "weight": "high"
         },
@@ -234,15 +234,15 @@
         },
         {
           "label": "Three-hit Mauler",
-          "met": false,
-          "best_htk": 4,
+          "met": true,
+          "best_htk": 3,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
-          "met": false,
-          "best_htk": 3,
+          "met": true,
+          "best_htk": 2,
           "max_hits": 2,
           "weight": "low"
         },
@@ -255,8 +255,8 @@
         }
       ],
       "explanations": [
-        "4/10 breakpoints met (weighted 7/20)",
-        "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
+        "7/10 breakpoints met (weighted 12/20)",
+        "Missed high-priority: Two-hit Rager body, Two-hit Crusher"
       ]
     },
     "role_coverage": {
@@ -273,34 +273,35 @@
       "score": 1,
       "breakdown": {
         "auric_met": 0,
-        "damnation_met": 0,
+        "damnation_met": 1,
         "total": 3,
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 2,
+            "damnation_htk": 1,
             "auric_htk": 2,
-            "damnation_met": false,
+            "damnation_met": true,
             "auric_met": false
           },
           {
             "label": "Two-hit Rager body",
             "damnation_htk": 3,
-            "auric_htk": 4,
+            "auric_htk": 3,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 6,
-            "auric_htk": 8,
+            "damnation_htk": 4,
+            "auric_htk": 6,
             "damnation_met": false,
             "auric_met": false
           }
         ]
       },
       "explanations": [
-        "High-priority: 0/3 at damnation, 0/3 at auric"
+        "High-priority: 1/3 at damnation, 0/3 at auric",
+        "Degrades at auric: One-shot Rager head"
       ]
     },
     "survivability": {

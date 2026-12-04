@@ -1,0 +1,131 @@
+{
+  "_curated_opinion": "Hand-curated opinion, not game data. Curio ratings say which curio traits a build should want; weapon roles are a one-word playstyle label. Nothing here comes from the game source or a dump, and no game fact (names, tiers, stats, blessing pools) belongs in this file. Curio traits are keyed by gadget_trait internal_name, weapons by template pattern (internal_name without the _mN mark).",
+  "curio_ratings": {
+    "universal": {
+      "optimal": [
+        "gadget_damage_reduction_vs_gunners",
+        "gadget_damage_reduction_vs_snipers",
+        "gadget_toughness_increase",
+        "gadget_innate_toughness_increase"
+      ],
+      "good": [
+        "gadget_health_increase",
+        "gadget_innate_health_increase",
+        "gadget_cooldown_reduction",
+        "gadget_stamina_regeneration",
+        "gadget_corruption_resistance",
+        "gadget_innate_max_wounds_increase",
+        "gadget_revive_speed_increase",
+        "gadget_damage_reduction_vs_flamers",
+        "gadget_damage_reduction_vs_bombers",
+        "gadget_damage_reduction_vs_mutants",
+        "gadget_damage_reduction_vs_hounds"
+      ],
+      "avoid": [
+        "gadget_mission_xp_increase",
+        "gadget_mission_credits_increase",
+        "gadget_mission_reward_gear_instead_of_weapon_increase"
+      ]
+    },
+    "classes": {
+      "veteran": {
+        "optimal": [
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_damage_reduction_vs_snipers",
+          "gadget_cooldown_reduction"
+        ],
+        "good": [
+          "gadget_stamina_regeneration",
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase"
+        ]
+      },
+      "zealot": {
+        "optimal": [
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_damage_reduction_vs_snipers",
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase"
+        ],
+        "good": [
+          "gadget_stamina_regeneration",
+          "gadget_sprint_cost_reduction"
+        ]
+      },
+      "psyker": {
+        "optimal": [
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_damage_reduction_vs_snipers",
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase"
+        ],
+        "good": [
+          "gadget_cooldown_reduction",
+          "gadget_corruption_resistance"
+        ]
+      },
+      "ogryn": {
+        "optimal": [
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_damage_reduction_vs_snipers",
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase"
+        ],
+        "good": [
+          "gadget_health_increase",
+          "gadget_innate_health_increase",
+          "gadget_block_cost_reduction"
+        ]
+      },
+      "arbites": {
+        "optimal": [
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_damage_reduction_vs_snipers",
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase"
+        ],
+        "good": [
+          "gadget_block_cost_reduction",
+          "gadget_cooldown_reduction"
+        ]
+      },
+      "hive scum": {
+        "optimal": [
+          "gadget_damage_reduction_vs_gunners",
+          "gadget_damage_reduction_vs_snipers",
+          "gadget_toughness_increase",
+          "gadget_innate_toughness_increase"
+        ],
+        "good": [
+          "gadget_cooldown_reduction",
+          "gadget_stamina_regeneration"
+        ]
+      }
+    }
+  },
+  "weapon_roles": {
+    "boltpistol_p1": "elite-killer",
+    "combatknife_p1": "hybrid",
+    "combatsword_p3": "hybrid",
+    "dual_shivs_p1": "hybrid",
+    "dual_stubpistols_p1": "hybrid",
+    "flamer_p1": "horde-clear",
+    "forcestaff_p1": "support",
+    "forcestaff_p2": "horde-clear",
+    "forcestaff_p3": "horde-clear",
+    "forcestaff_p4": "support",
+    "forcesword_p1": "hybrid",
+    "lasgun_p2": "elite-killer",
+    "ogryn_club_p2": "hybrid",
+    "ogryn_heavystubber_p1": "horde-clear",
+    "ogryn_pickaxe_2h_p1": "elite-killer",
+    "ogryn_thumper_p1": "horde-clear",
+    "plasmagun_p1": "elite-killer",
+    "powermaul_p2": "support",
+    "powermaul_shield_p1": "support",
+    "powersword_p1": "hybrid",
+    "powersword_p2": "hybrid",
+    "shotgun_p4": "hybrid",
+    "stubrevolver_p1": "elite-killer"
+  }
+}

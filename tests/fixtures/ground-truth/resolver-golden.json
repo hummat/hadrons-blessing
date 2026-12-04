@@ -64,11 +64,11 @@
   },
   {
     "query": "Precognition",
-    "query_context": { "kind": "weapon_trait", "weapon_family": "forcesword_2h" },
+    "query_context": { "kind": "weapon_trait", "weapon_family": "forcesword_2h_p1" },
     "expected_state": "resolved",
     "expected_entity_id": "shared.name_family.blessing.precognition",
     "expected_match_type": "exact_alias",
-    "expected_confidence": "medium",
+    "expected_confidence": "high",
     "expected_warnings": ["resolved_to_name_family", "partially_resolved_entity"]
   }
 ]

@@ -39,7 +39,7 @@
           {
             "name": "Thunderous",
             "known": true,
-            "internal": "shared.weapon_trait.weapon_trait_bespoke_ogryn_club_p1_windup_increases_power"
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_ogryn_club_p1_targets_receive_rending_debuff"
           }
         ]
       }
@@ -47,9 +47,9 @@
     {
       "name": "Foe-Rend Mk V Ripper Gun",
       "slot": "ranged",
-      "canonical_entity_id": "shared.weapon.ogryn_rippergun_p1_m3",
-      "internal_name": "ogryn_rippergun_p1_m3",
-      "weapon_family": "ogryn_rippergun",
+      "canonical_entity_id": "shared.weapon.ogryn_rippergun_p1_m2",
+      "internal_name": "ogryn_rippergun_p1_m2",
+      "weapon_family": "ogryn_rippergun_p1",
       "resolution_source": "ground_truth",
       "perks": {
         "score": 5,
@@ -152,15 +152,15 @@
     "blessing_synergy": {
       "score": 5,
       "breakdown": {
-        "blessing_edges": 30,
+        "blessing_edges": 38,
         "blessing_count": 4,
-        "edges_per_blessing": 7.5,
-        "blessing_blessing_edges": 1,
+        "edges_per_blessing": 9.5,
+        "blessing_blessing_edges": 4,
         "orphaned_blessings": 1
       },
       "explanations": [
-        "Blessings with synergy edges: Thunderous, Skullcrusher, Blaze Away",
-        "1 blessing-blessing edge(s) +0.5",
+        "Blessings with synergy edges: Skullcrusher, Thunderous, Blaze Away",
+        "4 blessing-blessing edge(s) +0.5",
         "1 blessing(s) participate in no synergy edges (-1 each)"
       ]
     },
@@ -172,13 +172,13 @@
         "measurable_talent_count": 15,
         "edges_per_talent": 1.867,
         "graph_isolated_count": 1,
-        "concentration": 0.09,
+        "concentration": 0.1,
         "penalties": -0.5,
         "bonuses": 0.5
       },
       "explanations": [
         "1 measurable talent(s) participate in no synergy edges (-0.5 each)",
-        "High stat concentration (0.090) +0.5",
+        "High stat concentration (0.100) +0.5",
         "11 talent(s) without calc data excluded from isolation penalty"
       ]
     },
@@ -188,21 +188,21 @@
         {
           "label": "One-shot Rager head",
           "met": false,
-          "best_htk": 3,
+          "best_htk": 2,
           "max_hits": 1,
           "weight": "high"
         },
         {
           "label": "Two-hit Rager body",
           "met": false,
-          "best_htk": 5,
+          "best_htk": 4,
           "max_hits": 2,
           "weight": "high"
         },
         {
           "label": "Two-hit Crusher",
           "met": false,
-          "best_htk": 8,
+          "best_htk": 6,
           "max_hits": 2,
           "weight": "high"
         },
@@ -237,14 +237,14 @@
         {
           "label": "Three-hit Mauler",
           "met": false,
-          "best_htk": 6,
+          "best_htk": 4,
           "max_hits": 3,
           "weight": "low"
         },
         {
           "label": "Two-hit Bulwark",
-          "met": false,
-          "best_htk": 3,
+          "met": true,
+          "best_htk": 2,
           "max_hits": 2,
           "weight": "low"
         },
@@ -257,7 +257,7 @@
         }
       ],
       "explanations": [
-        "5/10 breakpoints met (weighted 9/20)",
+        "6/10 breakpoints met (weighted 10/20)",
         "Missed high-priority: One-shot Rager head, Two-hit Rager body, Two-hit Crusher"
       ]
     },
@@ -267,7 +267,7 @@
         "active_families": 7,
         "total_families": 11,
         "coverage_gaps": [],
-        "slot_balance_ratio": 0.631578947368421
+        "slot_balance_ratio": 0.6842105263157895
       },
       "explanations": []
     },
@@ -280,22 +280,22 @@
         "per_entry": [
           {
             "label": "One-shot Rager head",
-            "damnation_htk": 3,
+            "damnation_htk": 2,
             "auric_htk": 3,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Rager body",
-            "damnation_htk": 5,
-            "auric_htk": 6,
+            "damnation_htk": 4,
+            "auric_htk": 5,
             "damnation_met": false,
             "auric_met": false
           },
           {
             "label": "Two-hit Crusher",
-            "damnation_htk": 8,
-            "auric_htk": 11,
+            "damnation_htk": 6,
+            "auric_htk": 7,
             "damnation_met": false,
             "auric_met": false
           }

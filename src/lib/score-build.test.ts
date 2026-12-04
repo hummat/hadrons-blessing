@@ -168,16 +168,6 @@ describe("scoreBlessings", () => {
     assert.equal(result.blessings[0].known, false);
   });
 
-  it("returns valid=null for weapon with null blessings in data", () => {
-    const weapon = {
-      name: "Voidstrike Staff",
-      blessings: [{ name: "Something", description: "..." }],
-    };
-    const result = scoreBlessings(weapon);
-    assert.equal(result.valid, null);
-    assert.deepEqual(result.blessings, []);
-  });
-
   it("returns valid=null for unknown weapon", () => {
     const weapon = {
       name: "Totally Unknown Weapon XYZ",
@@ -214,7 +204,7 @@ describe("scoreBlessings", () => {
     assert.equal(result.valid, false);
   });
 
-  it("fuzzy matches weapon name (data key substring of weapon name)", () => {
+  it("matches a weapon by its ground-truth ui_name", () => {
     const weapon = {
       name: "Improvised Mk I Shivs",
       blessings: [{ name: "Uncanny Strike", description: "..." }],
@@ -292,8 +282,6 @@ describe("scoreBlessings", () => {
       blessings: [{ name: "Tenderiser", description: "..." }],
     };
     const result = scoreBlessings(weapon, {
-      key: null,
-      entry: null,
       canonical_entity_id: "shared.weapon.ogryn_combatblade_p1_m3",
       internal_name: "ogryn_combatblade_p1_m3",
       weapon_family: "ogryn_combatblade_p1",
@@ -410,6 +398,39 @@ describe("scoreCurios", () => {
     const result = scoreCurios(curios, "veteran");
     assert.ok(result.score >= 4);
     assert.equal(result.perks.length, 4);
+  });
+
+  it("does not grade traits whose source tiers are empty, but still rates them", () => {
+    const curios = [
+      {
+        name: "C1",
+        perks: [
+          { raw_label: "+13-17% Toughness", canonical_entity_id: "shared.gadget_trait.gadget_innate_toughness_increase" },
+          "+15-20% DR vs Gunners",
+        ],
+      },
+    ];
+    const result = scoreCurios(curios, "veteran");
+    assert.deepEqual(result.perks.map((perk) => [perk.tier, perk.rating]), [[0, "optimal"], [4, "optimal"]]);
+    assert.equal(result.score, 5);
+  });
+
+  it("rates canonical traits listed without a value and lets the ratings decide", () => {
+    const curios = [
+      {
+        name: "C1",
+        perks: [
+          { raw_label: "Ferrocrete Hide", canonical_entity_id: "shared.gadget_trait.gadget_innate_toughness_increase" },
+          { raw_label: "DR vs Gunners", canonical_entity_id: "shared.gadget_trait.gadget_damage_reduction_vs_gunners" },
+        ],
+      },
+    ];
+    const result = scoreCurios(curios, "veteran");
+    assert.deepEqual(result.perks.map((perk) => [perk.name, perk.tier, perk.rating]), [
+      ["Ferrocrete Hide", 0, "optimal"],
+      ["DR vs Gunners", 0, "optimal"],
+    ]);
+    assert.equal(result.score, 5);
   });
 });
 
@@ -601,7 +622,7 @@ describe("generateScorecard", () => {
     assert.ok(card.curios);
   });
 
-  it("includes weapon slot from data lookup", () => {
+  it("includes weapon slot from the ground-truth weapon entity", () => {
     const build = {
       title: "Slot Test",
       class: "veteran",
@@ -969,8 +990,6 @@ describe("real build perk normalization (integration)", () => {
     ["+6-15% Corruption Resistance", "Corruption Resistance"],
     ["+6-12% Block Efficiency", "Block Efficiency"],
     ["6-15% Sprint Efficiency", "Sprint Efficiency"],
-    ["+1 Wound(s)", "Wound(s)"],
-    ["+1-3 Max Stamina", "Max Stamina"],
   ];
 
   for (const [raw, expectedName] of CURIO_PERK_EXPECTATIONS) {
@@ -1022,33 +1041,25 @@ describe("real build perk normalization (integration)", () => {
   }
 });
 
-describe("scoring data coverage", () => {
-  const data = JSON.parse(readFileSync("data/build-scoring-data.json", "utf-8"));
-  const catalogWeapons = Object.keys(data.weapons);
+describe("curated scoring opinion", () => {
+  const opinion = JSON.parse(readFileSync("data/curated-scoring-opinion.json", "utf-8"));
+  const entities = readdirSync("data/ground-truth/entities")
+    .filter((file) => file.endsWith(".json"))
+    .flatMap((file) => JSON.parse(readFileSync(`data/ground-truth/entities/${file}`, "utf-8")));
 
-  it("all curio rating entries reference valid curio_perks keys", () => {
-    const curioKeys = new Set(Object.keys(data.curio_perks));
-    const ratingLists = [
-      ...data.curio_ratings._universal_optimal,
-      ...data.curio_ratings._universal_good,
-      ...data.curio_ratings._universal_avoid,
-    ];
-    for (const [cls, ratings] of Object.entries(data.curio_ratings)) {
-      if (cls.startsWith("_")) continue;
-      ratingLists.push(...(ratings.optimal || []), ...(ratings.good || []));
-    }
-    const invalid = ratingLists.filter((name) => !curioKeys.has(name));
-    assert.deepEqual(invalid, [], `Rating keys not in curio_perks catalog: ${invalid.join(", ")}`);
+  it("rates only curio traits that exist as gadget_trait entities", () => {
+    const traits = new Set(entities.filter((entity) => entity.kind === "gadget_trait").map((entity) => entity.internal_name));
+    const ratings = opinion.curio_ratings;
+    const rated = [ratings.universal, ...Object.values(ratings.classes)]
+      .flatMap((set) => [...(set.optimal ?? []), ...(set.good ?? []), ...(set.avoid ?? [])]);
+    assert.deepEqual(rated.filter((trait) => !traits.has(trait)), []);
   });
 
-  it("weapon catalog covers >60% of build weapons (current: ${catalogWeapons.length}/32)", () => {
-    // This test documents the known coverage gap and will fail if coverage
-    // drops below threshold, signaling that new builds added weapons
-    // without updating the scoring catalog.
-    assert.ok(
-      catalogWeapons.length >= 10,
-      `Weapon catalog has only ${catalogWeapons.length} entries (expected >=10)`,
+  it("assigns roles only to weapon patterns that exist", () => {
+    const patterns = new Set(
+      entities.filter((entity) => entity.kind === "weapon").map((entity) => entity.internal_name.replace(/_m\d+$/, "")),
     );
+    assert.deepEqual(Object.keys(opinion.weapon_roles).filter((pattern) => !patterns.has(pattern)), []);
   });
 });
 

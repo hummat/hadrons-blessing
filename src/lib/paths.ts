@@ -39,7 +39,7 @@ export const SOURCE_SNAPSHOT_MANIFEST_PATH = join(
 );
 export const BUILDS_ROOT = join(DATA_ROOT, "builds");
 export const EXPORTS_ROOT = join(DATA_ROOT, "exports");
-export const SCORING_DATA_PATH = join(DATA_ROOT, "build-scoring-data.json");
+export const SCORING_OPINION_PATH = join(DATA_ROOT, "curated-scoring-opinion.json");
 export const BREAKPOINT_CHECKLIST_PATH = join(GROUND_TRUTH_ROOT, "breakpoint-checklist.json");
 export const CLASS_BASE_STATS_PATH = join(GROUND_TRUTH_ROOT, "class-base-stats.json");
 

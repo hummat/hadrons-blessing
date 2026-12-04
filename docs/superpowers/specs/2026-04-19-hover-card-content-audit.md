@@ -96,7 +96,7 @@ Each truth sheet captures: what the code computes, what it inputs, what threshol
 - **Source:** `score-build.ts:315-378` (`scorePerk`, `scoreWeaponPerks`), `:817-820` (`perkOptimality` = round of avg per-weapon scores).
 - **Inputs:**
   - Each scraped perk string parsed to `{ name, max_value }`.
-  - `name` looked up in `data/build-scoring-data.json` → `{ tiers: [...] }`.
+  - `name` (or the perk's `canonical_entity_id`) resolved to a weapon_perk / gadget_trait entity, whose source tiers come from `data/ground-truth/generated/perk-tiers.json` (`npm run perks:build`).
   - `max_value` snapped to the nearest tier → perk tier 1..N (usually 4).
   - Per weapon: avgTier across its perks → mapped to 1..5.
   - Scorecard: avg across weapons, rounded.

@@ -4,6 +4,7 @@ import { assertValidCanonicalBuild } from "./build-shape.js";
 import { resolveClassDomain } from "./class-domain.js";
 import { loadItemTraitMap } from "./item-trait-map.js";
 import { loadJsonFile, REPO_ROOT } from "./load.js";
+import { LOC_ALIAS_PROVENANCE } from "./localization-dump.js";
 import {
   parseLuaTable,
   type LuaCall,
@@ -651,32 +652,6 @@ const BETTERBOTS_INTERNAL_NAME_ALIASES: Record<string, Record<string, string>> =
   },
 };
 
-const ENTITY_DISPLAY_LABEL_OVERRIDES: Record<string, string> = {
-  gadget_innate_health_increase: "Health",
-  gadget_innate_max_wounds_increase: "Wound(s)",
-  gadget_innate_toughness_increase: "Toughness",
-  gadget_stamina_increase: "Max Stamina",
-};
-
-// Keyed by gadget trait template name. Ranges: gadget_traits_common.lua (e46b892) lines
-// 10, 50, 181, 369, 463, 669, 709, 795, 838; innate ranges use GL's display ranges
-// (source lerp bounds in gadget_buff_templates.lua:29-94).
-const BETTERBOTS_CURIO_RAW_LABELS: Record<string, string> = {
-  gadget_block_cost_reduction: "+6-12% Block Efficiency",
-  gadget_cooldown_reduction: "+1-4% Combat Ability Regeneration",
-  gadget_corruption_resistance: "+6-15% Corruption Resistance",
-  gadget_damage_reduction_vs_gunners: "+5-20% Damage Resistance (Gunners)",
-  gadget_damage_reduction_vs_snipers: "+5-20% Damage Resistance (Snipers)",
-  gadget_health_increase: "+2-5% Max Health",
-  gadget_innate_health_increase: "+17-21% Max Health",
-  gadget_innate_max_wounds_increase: "+1 Wound(s)",
-  gadget_innate_toughness_increase: "+13-17% Toughness",
-  gadget_revive_speed_increase: "+6-12% Revive Speed (Ally)",
-  gadget_stamina_increase: "+1-3 Max Stamina",
-  gadget_stamina_regeneration: "+6-12% Stamina Regeneration",
-  gadget_toughness_increase: "+2-5% Toughness",
-};
-
 function classDisplayName(className: string): string {
   return className
     .split("_")
@@ -705,10 +680,6 @@ function entityDisplayLabel(
 
   if (best) {
     return best.text;
-  }
-
-  if (typeof entity.internal_name === "string" && ENTITY_DISPLAY_LABEL_OVERRIDES[entity.internal_name]) {
-    return ENTITY_DISPLAY_LABEL_OVERRIDES[entity.internal_name];
   }
 
   if (typeof entity.internal_name === "string" && entity.internal_name.length > 0) {
@@ -941,6 +912,7 @@ function withPerkRawLabel(
 
 function buildBlessingSelection(
   slot: BetterBotsWeaponSlot,
+  weaponFamily: string,
   override: BetterBotsItemOverride,
   registryContext: RegistryContext,
 ): ResolvedBuildSelection {
@@ -952,11 +924,12 @@ function buildBlessingSelection(
   }
 
   const familyEntity = requireEntity(familyEdge.to_entity_id, registryContext);
-  return selectionFromEntity(
-    familyEntity,
-    { slot, kind: "weapon_trait" },
-    registryContext,
-  );
+  const context = { slot, kind: "weapon_trait", weapon_family: weaponFamily };
+  const selection = selectionFromEntity(familyEntity, context, registryContext);
+  // A family whose blessings carry several in-game names: the dump's name on this weapon wins.
+  const weaponFamilyName = (registryContext.aliasesByEntityId.get(familyEntity.id) ?? [])
+    .find((alias) => alias.provenance === LOC_ALIAS_PROVENANCE && aliasMatchesContext(alias, context));
+  return weaponFamilyName ? { ...selection, raw_label: weaponFamilyName.text } : selection;
 }
 
 function stripCurioVariantSuffix(name: string): string {
@@ -1015,14 +988,6 @@ function buildCurioTraitSelection(
       },
   );
 
-  const rawLabel = typeof entity.internal_name === "string" ? BETTERBOTS_CURIO_RAW_LABELS[entity.internal_name] : undefined;
-  if (rawLabel) {
-    return {
-      ...selection,
-      raw_label: rawLabel,
-    };
-  }
-
   return withPerkRawLabel(selection);
 }
 
@@ -1070,7 +1035,8 @@ function buildBotBuild(
       slot,
       name: selectionFromEntity(weaponEntity, context, registryContext),
       perks: (override?.perks ?? []).map((item) => withPerkRawLabel(buildPerkSelection(slot, item, registryContext))),
-      blessings: (override?.traits ?? []).map((item) => buildBlessingSelection(slot, item, registryContext)),
+      blessings: (override?.traits ?? []).map((item) =>
+        buildBlessingSelection(slot, weaponEntity.internal_name!.replace(/_m\d+$/, ""), item, registryContext)),
     };
   };
 

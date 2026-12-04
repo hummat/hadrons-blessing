@@ -41,6 +41,7 @@
     "breeds:build": "node dist/cli/extract-breed-data.js",
     "profiles:build": "node dist/cli/extract-damage-profiles.js",
     "stagger:build": "node dist/cli/extract-stagger-settings.js",
+    "perks:build": "node dist/cli/extract-perk-tiers.js",
     "report": "node dist/cli/report-build.js",
     "analyze": "node dist/cli/hb.js analyze",
     "export:bot-weapons": "node dist/cli/export-bot-weapons.js",
