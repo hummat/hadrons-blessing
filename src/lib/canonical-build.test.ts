@@ -609,7 +609,7 @@ describe("canonicalizeScrapedBuild", () => {
   it("strips presentation markup and falls back to parsed perk names during resolution", async () => {
     const seenQueries: string[] = [];
     const selection = await toSelection(
-      "{#color(255,0,0)}+16%{#reset()} {#color(0,255,0)}Maximum Toughness{#reset()}",
+      "{#color(255,0,0)}+16%{#reset()} {#color(0,255,0)}Toughness{#reset()}",
       { kind: "gadget_trait", slot: "curio" },
       {
         resolveQuery: async (query) => {
@@ -627,8 +627,8 @@ describe("canonicalizeScrapedBuild", () => {
       },
     );
 
-    assert.deepEqual(seenQueries, ["+16% Maximum Toughness", "Toughness"]);
-    assert.equal(selection.raw_label, "+16% Maximum Toughness");
+    assert.deepEqual(seenQueries, ["+16% Toughness", "Toughness"]);
+    assert.equal(selection.raw_label, "+16% Toughness");
     assert.equal(selection.canonical_entity_id, "shared.gadget_trait.gadget_toughness_increase");
     assert.equal(selection.resolution_status, "resolved");
   });

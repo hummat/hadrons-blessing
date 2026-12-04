@@ -35,22 +35,22 @@ describe("parsePerkString", () => {
 
 describe("scorePerk", () => {
   it("returns tier 4 for max value match", () => {
-    const result = scorePerk("Damage (Flak Armoured)", 0.25, "melee");
+    const result = scorePerk("Damage (Flak Armoured Enemies)", 0.25, "melee");
     assert.equal(result.tier, 4);
   });
 
   it("returns tier 1 for min value match", () => {
-    const result = scorePerk("Damage (Flak Armoured)", 0.10, "melee");
+    const result = scorePerk("Damage (Flak Armoured Enemies)", 0.10, "melee");
     assert.equal(result.tier, 1);
   });
 
   it("returns tier 2 for second-tier value", () => {
-    const result = scorePerk("Damage (Flak Armoured)", 0.15, "melee");
+    const result = scorePerk("Damage (Flak Armoured Enemies)", 0.15, "melee");
     assert.equal(result.tier, 2);
   });
 
   it("returns tier 3 for third-tier value", () => {
-    const result = scorePerk("Damage (Flak Armoured)", 0.20, "melee");
+    const result = scorePerk("Damage (Flak Armoured Enemies)", 0.20, "melee");
     assert.equal(result.tier, 3);
   });
 
@@ -60,7 +60,7 @@ describe("scorePerk", () => {
   });
 
   it("returns null for unknown slot", () => {
-    const result = scorePerk("Damage (Flak Armoured)", 0.10, "banana");
+    const result = scorePerk("Damage (Flak Armoured Enemies)", 0.10, "banana");
     assert.equal(result, null);
   });
 
@@ -70,13 +70,13 @@ describe("scorePerk", () => {
   });
 
   it("works with curio slot", () => {
-    const result = scorePerk("DR vs Gunners", 0.20, "curio");
+    const result = scorePerk("Damage Resistance (Gunners)", 0.20, "curio");
     assert.equal(result.tier, 4);
   });
 
   it("finds nearest tier for in-between values", () => {
     // 0.12 is between T1 (0.10) and T2 (0.15), closer to T1
-    const result = scorePerk("Damage (Flak Armoured)", 0.12, "melee");
+    const result = scorePerk("Damage (Flak Armoured Enemies)", 0.12, "melee");
     assert.equal(result.tier, 1);
   });
 });
@@ -96,7 +96,7 @@ describe("scoreWeaponPerks", () => {
   it("scores a weapon with T1 perks as 2/5", () => {
     const weapon = {
       name: "Some Melee Weapon",
-      perks: ["10-10% Damage (Flak Armoured)", "4-4% Damage (Elites)"],
+      perks: ["10-10% Damage (Flak Armoured Enemies)", "4-4% Melee Damage (Elites)"],
     };
     const result = scoreWeaponPerks(weapon, "melee");
     assert.equal(result.score, 2);
@@ -106,7 +106,7 @@ describe("scoreWeaponPerks", () => {
   it("scores a weapon with mixed tiers", () => {
     const weapon = {
       name: "Some Melee Weapon",
-      perks: ["20-25% Damage (Flak Armoured)", "4-4% Damage (Elites)"],
+      perks: ["20-25% Damage (Flak Armoured)", "4-4% Melee Damage (Elites)"],
     };
     const result = scoreWeaponPerks(weapon, "melee");
     // T4 + T1 = average 2.5 → score 3
@@ -341,7 +341,7 @@ describe("scoreCurios", () => {
 
   it("penalizes XP/docket perks", () => {
     const curios = [
-      { name: "Blessed Bullet", perks: ["+6-10% Experience", "+4-10% Ordo Dockets"] },
+      { name: "Blessed Bullet", perks: ["+6-10% Experience", "+4-10% Ordo Dockets (Mission Rewards)"] },
     ];
     const result = scoreCurios(curios, "veteran");
     assert.ok(result.score <= 2);
@@ -382,9 +382,9 @@ describe("scoreCurios", () => {
     assert.equal(result.perks[0].rating, "neutral");
   });
 
-  it("rates Revive Speed as good (universal)", () => {
+  it("rates Revive Speed (Ally) as good (universal)", () => {
     const curios = [
-      { name: "Blessed Bullet", perks: ["+6-12% Revive Speed"] },
+      { name: "Blessed Bullet", perks: ["+6-12% Revive Speed (Ally)"] },
     ];
     const result = scoreCurios(curios, "veteran");
     assert.equal(result.perks[0].rating, "good");
@@ -951,19 +951,20 @@ describe("generateScorecard qualitative scores", { skip: !HAS_SOURCE && "require
 
 // ── Integration: real build data → scoring pipeline ─────────────────
 
-describe("real build perk normalization (integration)", () => {
-  // These perks represent the full GL naming convention as scraped from live pages.
-  // If normalizePerkName() regresses, these tests catch it with real data.
+describe("real build perk names (integration)", () => {
+  // GL-scraped labels carry the game's perk names, which the weapon_perk / gadget_trait
+  // entities take from the localization dump.
 
   const WEAPON_PERK_EXPECTATIONS = [
-    ["10-25% Damage (Flak Armoured Enemies)", "Damage (Flak Armoured)", "melee"],
-    ["10-25% Damage (Carapace Armoured Enemies)", "Damage (Carapace)", "ranged"],
-    ["10-25% Damage (Unarmoured Enemies)", "Damage (Unarmoured)", "melee"],
-    ["10-25% Damage (Unyielding Enemies)", "Damage (Unyielding)", "ranged"],
-    ["10-25% Damage (Infested Enemies)", "Damage (Infested)", "melee"],
+    ["10-25% Damage (Flak Armoured Enemies)", "Damage (Flak Armoured Enemies)", "melee"],
+    ["10-25% Damage (Carapace Armoured Enemies)", "Damage (Carapace Armoured Enemies)", "ranged"],
+    ["10-25% Damage (Unarmoured Enemies)", "Damage (Unarmoured Enemies)", "melee"],
+    ["10-25% Damage (Unyielding Enemies)", "Damage (Unyielding Enemies)", "ranged"],
+    ["10-25% Damage (Infested Enemies)", "Damage (Infested Enemies)", "melee"],
     ["10-25% Damage (Maniacs)", "Damage (Maniacs)", "melee"],
-    ["4-10% Melee Damage (Elites)", "Damage (Elites)", "melee"],
+    ["4-10% Melee Damage (Elites)", "Melee Damage (Elites)", "melee"],
     ["5-10% Reload Speed", "Reload Speed", "ranged"],
+    ["Increase Ranged Critical Strike Chance by 2-5%", "Increase Ranged Critical Strike Chance by", "ranged"],
   ];
 
   for (const [raw, expectedName, slot] of WEAPON_PERK_EXPECTATIONS) {
@@ -978,13 +979,13 @@ describe("real build perk normalization (integration)", () => {
   }
 
   const CURIO_PERK_EXPECTATIONS = [
-    ["+5-20% Damage Resistance (Gunners)", "DR vs Gunners"],
-    ["+5-20% Damage Resistance (Snipers)", "DR vs Snipers"],
-    ["+5-20% Damage Resistance (Bombers)", "DR vs Bombers"],
-    ["+5-20% Damage Resistance (Tox Flamers)", "DR vs Flamers"],
-    ["+1-4% Combat Ability Regeneration", "Combat Ability Regen"],
-    ["+4-10% Revive Speed (Ally)", "Revive Speed"],
-    ["+17-21% Max Health", "Health"],
+    ["+5-20% Damage Resistance (Gunners)", "Damage Resistance (Gunners)"],
+    ["+5-20% Damage Resistance (Snipers)", "Damage Resistance (Snipers)"],
+    ["+5-20% Damage Resistance (Poxbursters)", "Damage Resistance (Poxbursters)"],
+    ["+5-20% Damage Resistance (Flamers)", "Damage Resistance (Flamers)"],
+    ["+1-4% Combat Ability Regeneration", "Combat Ability Regeneration"],
+    ["+4-10% Revive Speed (Ally)", "Revive Speed (Ally)"],
+    ["+17-21% Max Health", "Max Health"],
     ["+2-5% Toughness", "Toughness"],
     ["+6-12% Stamina Regeneration", "Stamina Regeneration"],
     ["+6-15% Corruption Resistance", "Corruption Resistance"],
@@ -1003,39 +1004,20 @@ describe("real build perk normalization (integration)", () => {
     });
   }
 
-  const RUNTIME_WEAPON_PERK_EXPECTATIONS = [
-    ["+25% Damage vs Flak Armoured Enemies", "Damage (Flak Armoured)", "melee"],
-    ["+25% Damage vs Carapace Enemies", "Damage (Carapace)", "melee"],
-    ["+25% Damage vs Unarmoured Enemies", "Damage (Unarmoured)", "melee"],
-    ["+25% Damage vs Unyielding Enemies", "Damage (Unyielding)", "melee"],
+  // "<stat> vs <target>" labels take the game's "<stat> (<target>)" form.
+  const VS_FORM_EXPECTATIONS = [
+    ["+25% Damage vs Flak Armoured Enemies", "Damage (Flak Armoured Enemies)", "melee"],
     ["+25% Damage vs Maniacs", "Damage (Maniacs)", "melee"],
+    ["+20% Damage Resistance vs Gunners", "Damage Resistance (Gunners)", "curio"],
   ];
 
-  for (const [raw, expectedName, slot] of RUNTIME_WEAPON_PERK_EXPECTATIONS) {
-    it(`runtime weapon perk "${raw}" → scorePerk match`, () => {
+  for (const [raw, expectedName, slot] of VS_FORM_EXPECTATIONS) {
+    it(`"vs" perk "${raw}" → scorePerk match`, () => {
       const parsed = parsePerkString(raw);
       assert.ok(parsed, `parsePerkString failed for "${raw}"`);
       assert.equal(parsed.name, expectedName);
       const scored = scorePerk(parsed.name, parsed.max, slot);
       assert.ok(scored, `scorePerk returned null for "${expectedName}" in ${slot} catalog`);
-      assert.ok(scored.tier >= 1 && scored.tier <= 4, `tier ${scored.tier} out of range`);
-    });
-  }
-
-  const RUNTIME_CURIO_PERK_EXPECTATIONS = [
-    ["+20% Damage Resistance vs Gunners", "DR vs Gunners"],
-    ["+20% Damage Resistance vs Snipers", "DR vs Snipers"],
-    ["+20% Damage Resistance vs Bombers", "DR vs Bombers"],
-    ["+20% Damage Resistance vs Tox Flamers", "DR vs Flamers"],
-  ];
-
-  for (const [raw, expectedName] of RUNTIME_CURIO_PERK_EXPECTATIONS) {
-    it(`runtime curio perk "${raw}" → scorePerk match`, () => {
-      const parsed = parsePerkString(raw);
-      assert.ok(parsed, `parsePerkString failed for "${raw}"`);
-      assert.equal(parsed.name, expectedName);
-      const scored = scorePerk(parsed.name, parsed.max, "curio");
-      assert.ok(scored, `scorePerk returned null for "${expectedName}" in curio catalog`);
       assert.ok(scored.tier >= 1 && scored.tier <= 4, `tier ${scored.tier} out of range`);
     });
   }

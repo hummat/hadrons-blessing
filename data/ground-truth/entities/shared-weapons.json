@@ -72,8 +72,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_block_cost_reduction",
-    "loc_key": null,
-    "ui_name": "Block Efficiency",
+    "loc_key": "loc_gadget_block_cost_reduction_desc",
+    "ui_name": null,
     "status": "source_backed",
     "refs": [
       {
@@ -106,8 +106,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_cooldown_reduction",
-    "loc_key": null,
-    "ui_name": "Combat Ability Regen",
+    "loc_key": "loc_gadget_cooldown_desc",
+    "ui_name": "Combat Ability Regeneration",
     "status": "source_backed",
     "refs": [
       {
@@ -140,7 +140,7 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_corruption_resistance",
-    "loc_key": null,
+    "loc_key": "loc_gadget_corruption_resistance_desc",
     "ui_name": "Corruption Resistance",
     "status": "source_backed",
     "refs": [
@@ -174,8 +174,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_damage_reduction_vs_flamers",
-    "loc_key": null,
-    "ui_name": "DR vs Flamers",
+    "loc_key": "loc_trait_gadget_dr_vs_flamer_desc",
+    "ui_name": "Damage Resistance (Flamers)",
     "status": "source_backed",
     "refs": [
       {
@@ -228,8 +228,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_damage_reduction_vs_gunners",
-    "loc_key": null,
-    "ui_name": "DR vs Gunners",
+    "loc_key": "loc_trait_gadget_dr_vs_gunners_desc",
+    "ui_name": "Damage Resistance (Gunners)",
     "status": "source_backed",
     "refs": [
       {
@@ -282,8 +282,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_damage_reduction_vs_snipers",
-    "loc_key": null,
-    "ui_name": "DR vs Snipers",
+    "loc_key": "loc_trait_gadget_dr_vs_snipers_desc",
+    "ui_name": "Damage Resistance (Snipers)",
     "status": "source_backed",
     "refs": [
       {
@@ -316,8 +316,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_health_increase",
-    "loc_key": null,
-    "ui_name": "Health",
+    "loc_key": "loc_trait_gadget_health_increase_desc",
+    "ui_name": "Max Health",
     "status": "source_backed",
     "refs": [
       {
@@ -350,8 +350,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_revive_speed_increase",
-    "loc_key": null,
-    "ui_name": "Revive Speed",
+    "loc_key": "loc_gadget_revive_speed_desc",
+    "ui_name": "Revive Speed (Ally)",
     "status": "source_backed",
     "refs": [
       {
@@ -384,8 +384,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_sprint_cost_reduction",
-    "loc_key": null,
-    "ui_name": "Sprint Efficiency",
+    "loc_key": "loc_gadget_sprint_cost_reduction_desc",
+    "ui_name": null,
     "status": "source_backed",
     "refs": [
       {
@@ -418,7 +418,7 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_stamina_regeneration",
-    "loc_key": null,
+    "loc_key": "loc_gadget_stamina_regeneration_desc",
     "ui_name": "Stamina Regeneration",
     "status": "source_backed",
     "refs": [
@@ -452,7 +452,7 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_toughness_increase",
-    "loc_key": null,
+    "loc_key": "loc_trait_gadget_toughness_increase_desc",
     "ui_name": "Toughness",
     "status": "source_backed",
     "refs": [
@@ -486,7 +486,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_melee_common_wield_increased_armored_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_melee_common_wield_increased_armored_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -581,7 +581,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_melee_common_wield_increased_berserker_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_melee_common_wield_increased_berserker_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -676,7 +676,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_melee_common_wield_increased_disgustingly_resilient_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_melee_common_wield_increased_disgustingly_resilient_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -771,7 +771,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_melee_common_wield_increased_resistant_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_melee_common_wield_increased_resistant_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -866,7 +866,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_melee_common_wield_increased_super_armor_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_melee_common_wield_increased_super_armor_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -961,7 +961,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_melee_common_wield_increased_unarmored_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_melee_common_wield_increased_unarmored_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -1056,8 +1056,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_damage_elites",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_melee_common_wield_increase_elite_enemy_damage_desc",
+    "ui_name": "Melee Damage (Elites)",
     "status": "source_backed",
     "refs": [
       {
@@ -1151,7 +1151,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_common_wield_increased_armored_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_ranged_common_wield_armored_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -1246,7 +1246,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_common_wield_increased_berserker_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_ranged_common_wield_berserker_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -1341,7 +1341,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_common_wield_increased_resistant_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_ranged_common_wield_resistant_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -1436,8 +1436,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increased_reload_speed",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_reload_speed_desc",
+    "ui_name": "Reload Speed",
     "status": "source_backed",
     "refs": [
       {
@@ -1531,7 +1531,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_common_wield_increased_super_armor_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_ranged_common_wield_superarmor_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -1626,7 +1626,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_common_wield_increased_unarmored_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_ranged_common_wield_unarmored_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -1721,7 +1721,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage",
-    "loc_key": null,
+    "loc_key": "loc_trait_ranged_common_wield_disgustinglyresilient_damage_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -1816,8 +1816,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_stamina",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_melee_common_wield_increase_stamina_desc",
+    "ui_name": "Stamina",
     "status": "source_backed",
     "refs": [
       {
@@ -7365,8 +7365,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_damage_reduction_vs_bombers",
-    "loc_key": null,
-    "ui_name": "DR vs Bombers",
+    "loc_key": "loc_trait_gadget_dr_vs_bursters_desc",
+    "ui_name": "Damage Resistance (Poxbursters)",
     "status": "source_backed",
     "refs": [
       {
@@ -56389,8 +56389,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_crit_chance",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_melee_common_wield_increase_critical_hit_chance_desc",
+    "ui_name": "Melee Critical Hit Chance",
     "status": "source_backed",
     "refs": [
       {
@@ -56484,8 +56484,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_crit_damage",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_melee_common_wield_wield_increase_critical_strike_damage_desc",
+    "ui_name": "Melee Critical Hit Damage",
     "status": "source_backed",
     "refs": [
       {
@@ -56579,8 +56579,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_weakspot_damage",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_melee_common_wield_increase_weakspot_damage_desc",
+    "ui_name": "Melee Weak Spot Damage",
     "status": "source_backed",
     "refs": [
       {
@@ -56674,8 +56674,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_damage",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_melee_common_wield_increase_attack_desc",
+    "ui_name": "Melee Damage",
     "status": "source_backed",
     "refs": [
       {
@@ -56769,7 +56769,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_finesse",
-    "loc_key": null,
+    "loc_key": "loc_trait_melee_common_wield_increase_finesse_modifier_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -56864,7 +56864,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_power",
-    "loc_key": null,
+    "loc_key": "loc_trait_melee_common_wield_increase_power_modifier_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -56959,8 +56959,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_impact",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_melee_common_wield_increased_impact_desc",
+    "ui_name": "Impact (Melee)",
     "status": "source_backed",
     "refs": [
       {
@@ -57054,7 +57054,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_reduced_block_cost",
-    "loc_key": null,
+    "loc_key": "loc_trait_melee_common_wield_reduce_block_cost_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -57149,8 +57149,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_damage_hordes",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_melee_common_wield_increase_horde_enemy_damage_desc",
+    "ui_name": "Melee Damage (Groaners, Poxwalkers)",
     "status": "source_backed",
     "refs": [
       {
@@ -57244,8 +57244,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_increase_damage_specials",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_melee_common_wield_increase_special_enemy_damage_desc",
+    "ui_name": "Increased Melee Damage (Specialists)",
     "status": "source_backed",
     "refs": [
       {
@@ -57339,7 +57339,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_reduce_sprint_cost",
-    "loc_key": null,
+    "loc_key": "loc_gadget_sprint_cost_reduction_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -57434,8 +57434,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_crit_chance",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_crit_chance_desc",
+    "ui_name": "Increase Ranged Critical Strike Chance by",
     "status": "source_backed",
     "refs": [
       {
@@ -57529,8 +57529,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_crit_damage",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_ranged_common_wield_wield_increase_critical_strike_damage_desc",
+    "ui_name": "Ranged Critical Hit Damage",
     "status": "source_backed",
     "refs": [
       {
@@ -57624,8 +57624,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_stamina",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_stamina_desc",
+    "ui_name": "Stamina (Weapon is Active)",
     "status": "source_backed",
     "refs": [
       {
@@ -57719,8 +57719,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_weakspot_damage",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_weakspot_damage_desc",
+    "ui_name": "Ranged Weak Spot Damage",
     "status": "source_backed",
     "refs": [
       {
@@ -57814,8 +57814,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_damage",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_attack_desc",
+    "ui_name": "Ranged Damage",
     "status": "source_backed",
     "refs": [
       {
@@ -57909,7 +57909,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_finesse",
-    "loc_key": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_finesse_modifier_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -58004,7 +58004,7 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_power",
-    "loc_key": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_power_modifier_desc",
     "ui_name": null,
     "status": "source_backed",
     "refs": [
@@ -58099,8 +58099,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_damage_elites",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_elite_enemy_damage_desc",
+    "ui_name": "Ranged Damage (Elites)",
     "status": "source_backed",
     "refs": [
       {
@@ -58194,8 +58194,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_damage_hordes",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_horde_enemy_damage_desc",
+    "ui_name": "Ranged Damage (Groaners, Poxwalkers)",
     "status": "source_backed",
     "refs": [
       {
@@ -58289,8 +58289,8 @@
     "kind": "weapon_perk",
     "domain": "shared",
     "internal_name": "weapon_trait_ranged_increase_damage_specials",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_ranged_common_wield_increase_special_enemy_damage_desc",
+    "ui_name": "Ranged Damage (Specialists)",
     "status": "source_backed",
     "refs": [
       {
@@ -58452,8 +58452,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_damage_reduction_vs_grenadiers",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_trait_gadget_dr_vs_grenadiers_desc",
+    "ui_name": "Damage Resistance (Bombers)",
     "status": "source_backed",
     "refs": [
       {
@@ -58496,8 +58496,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_damage_reduction_vs_hounds",
-    "loc_key": null,
-    "ui_name": "DR vs Pox Hounds",
+    "loc_key": "loc_trait_gadget_dr_vs_hounds_desc",
+    "ui_name": "Damage Resistance (Pox Hounds)",
     "status": "source_backed",
     "refs": [
       {
@@ -58550,8 +58550,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_damage_reduction_vs_mutants",
-    "loc_key": null,
-    "ui_name": "DR vs Mutants",
+    "loc_key": "loc_trait_gadget_dr_vs_mutants_desc",
+    "ui_name": "Damage Resistance (Mutants)",
     "status": "source_backed",
     "refs": [
       {
@@ -58594,7 +58594,7 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_mission_xp_increase",
-    "loc_key": null,
+    "loc_key": "loc_trait_gadget_mission_xp_increase_desc",
     "ui_name": "Experience",
     "status": "source_backed",
     "refs": [
@@ -58614,8 +58614,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_mission_credits_increase",
-    "loc_key": null,
-    "ui_name": "Ordo Dockets",
+    "loc_key": "loc_trait_gadget_mission_credits_increase_desc",
+    "ui_name": "Ordo Dockets (Mission Rewards)",
     "status": "source_backed",
     "refs": [
       {
@@ -58654,8 +58654,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_permanent_damage_resistance",
-    "loc_key": null,
-    "ui_name": null,
+    "loc_key": "loc_gadget_grim_corruption_resistance_desc",
+    "ui_name": "Corruption Resistance (Grimoires)",
     "status": "source_backed",
     "refs": [
       {
@@ -58688,8 +58688,8 @@
     "kind": "gadget_trait",
     "domain": "shared",
     "internal_name": "gadget_toughness_regen_delay",
-    "loc_key": null,
-    "ui_name": "Toughness Regen Speed",
+    "loc_key": "loc_gadget_toughness_regen_delay_desc",
+    "ui_name": "Toughness Regeneration Speed",
     "status": "source_backed",
     "refs": [
       {

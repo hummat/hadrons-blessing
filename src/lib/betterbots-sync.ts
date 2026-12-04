@@ -977,7 +977,7 @@ function buildCurioTraitSelection(
   const resolvedValue = inferPerkValue(entity, override.rarity);
   const selection = selectionFromEntity(
     entity,
-    { kind: "gadget_trait" },
+    { kind: "gadget_trait", slot: "curio" },
     registryContext,
     resolvedValue == null
       ? undefined

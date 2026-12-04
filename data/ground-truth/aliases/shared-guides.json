@@ -160,46 +160,6 @@
     "notes": ""
   },
   {
-    "text": "+5-20% Damage Resistance (Gunners)",
-    "normalized_text": "5 20 damage resistance gunners",
-    "candidate_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "curio"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "Live Games Lantern curio perk label variant."
-  },
-  {
-    "text": "+5-20% Damage Resistance (Snipers)",
-    "normalized_text": "5 20 damage resistance snipers",
-    "candidate_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_snipers",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "curio"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "Live Games Lantern curio perk label variant."
-  },
-  {
     "text": "+3-4% Combat Ability Regen",
     "normalized_text": "3 4 combat ability regen",
     "candidate_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
@@ -538,26 +498,6 @@
     },
     "rank_weight": 100,
     "notes": ""
-  },
-  {
-    "text": "10-25% Damage (Unyielding Enemies)",
-    "normalized_text": "10 25 damage unyielding enemies",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "Live Games Lantern weapon perk label variant."
   },
   {
     "text": "Blazing Spirit",
@@ -1409,26 +1349,6 @@
     "notes": "GL curio perk label for stamina increase."
   },
   {
-    "text": "+2 Maximum Stamina",
-    "normalized_text": "2 maximum stamina",
-    "candidate_entity_id": "shared.gadget_trait.gadget_stamina_increase",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "kind",
-          "value": "gadget_trait"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "Runtime build_dump curio perk label for stamina increase."
-  },
-  {
     "text": "+1 Wound(s)",
     "normalized_text": "1 wound s",
     "candidate_entity_id": "shared.gadget_trait.gadget_innate_max_wounds_increase",
@@ -1847,746 +1767,6 @@
     },
     "rank_weight": 140,
     "notes": "Generated from https://darktide.gameslantern.com/weapon-perks"
-  },
-  {
-    "text": "+5-20% Damage Resistance (Bombers)",
-    "normalized_text": "5 20 damage resistance bombers",
-    "candidate_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_bombers",
-    "alias_kind": "gameslantern_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "build-fixture",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "curio"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 100,
-    "notes": "GL curio perk label for bomber damage resistance."
-  },
-  {
-    "text": "Damage (Flak Armoured)",
-    "normalized_text": "damage flak armoured",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Maniacs)",
-    "normalized_text": "damage maniacs",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_berserker_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Infested)",
-    "normalized_text": "damage infested",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_disgustingly_resilient_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Unyielding)",
-    "normalized_text": "damage unyielding",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_resistant_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Carapace)",
-    "normalized_text": "damage carapace",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Unarmoured)",
-    "normalized_text": "damage unarmoured",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_unarmored_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Elites)",
-    "normalized_text": "damage elites",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_damage_elites",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Flak Armoured)",
-    "normalized_text": "damage flak armoured",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Maniacs)",
-    "normalized_text": "damage maniacs",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Unyielding)",
-    "normalized_text": "damage unyielding",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Reload Speed",
-    "normalized_text": "reload speed",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increased_reload_speed",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Carapace)",
-    "normalized_text": "damage carapace",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_super_armor_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Unarmoured)",
-    "normalized_text": "damage unarmoured",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_unarmored_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Infested)",
-    "normalized_text": "damage infested",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Stamina",
-    "normalized_text": "stamina",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_stamina",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Critical Hit Chance",
-    "normalized_text": "critical hit chance",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_crit_chance",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Critical Hit Damage",
-    "normalized_text": "critical hit damage",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_crit_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Weakspot Damage",
-    "normalized_text": "weakspot damage",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_weakspot_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (flat)",
-    "normalized_text": "damage flat",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Finesse",
-    "normalized_text": "finesse",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_finesse",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Power Level",
-    "normalized_text": "power level",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_power",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Impact",
-    "normalized_text": "impact",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_impact",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Block Efficiency",
-    "normalized_text": "block efficiency",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_reduced_block_cost",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Hordes)",
-    "normalized_text": "damage hordes",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_damage_hordes",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Specialists)",
-    "normalized_text": "damage specialists",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_damage_specials",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Sprint Efficiency",
-    "normalized_text": "sprint efficiency",
-    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_reduce_sprint_cost",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "melee"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Critical Hit Chance",
-    "normalized_text": "critical hit chance",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_crit_chance",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Critical Hit Damage",
-    "normalized_text": "critical hit damage",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_crit_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Stamina (while active)",
-    "normalized_text": "stamina while active",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_stamina",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Weakspot Damage",
-    "normalized_text": "weakspot damage",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_weakspot_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (flat)",
-    "normalized_text": "damage flat",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_damage",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Finesse",
-    "normalized_text": "finesse",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_finesse",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Power Level",
-    "normalized_text": "power level",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_power",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Elites)",
-    "normalized_text": "damage elites",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_damage_elites",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Hordes)",
-    "normalized_text": "damage hordes",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_damage_hordes",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
-  },
-  {
-    "text": "Damage (Specialists)",
-    "normalized_text": "damage specialists",
-    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_damage_specials",
-    "alias_kind": "community_name",
-    "match_mode": "fuzzy_allowed",
-    "provenance": "manual",
-    "confidence": "high",
-    "context_constraints": {
-      "require_all": [
-        {
-          "key": "slot",
-          "value": "ranged"
-        }
-      ],
-      "prefer": []
-    },
-    "rank_weight": 150,
-    "notes": "Community weapon perk label; weapon perk display names are not in the loc dump"
   },
   {
     "text": "Maccabian Mk IV Duelling Sword",
@@ -6880,5 +6060,405 @@
     },
     "rank_weight": 100,
     "notes": "loc_trait_bespoke_infinite_armor_cleave_on_activated_attacks on powersword_p3 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Block Efficiency",
+    "normalized_text": "block efficiency",
+    "candidate_entity_id": "shared.gadget_trait.gadget_block_cost_reduction",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "curio"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_gadget_block_cost_reduction_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Sprint Efficiency",
+    "normalized_text": "sprint efficiency",
+    "candidate_entity_id": "shared.gadget_trait.gadget_sprint_cost_reduction",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "curio"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_gadget_sprint_cost_reduction_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Flak Armoured Enemies)",
+    "normalized_text": "damage flak armoured enemies",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_melee_common_wield_increased_armored_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Maniacs)",
+    "normalized_text": "damage maniacs",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_berserker_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_melee_common_wield_increased_berserker_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Infested Enemies)",
+    "normalized_text": "damage infested enemies",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_disgustingly_resilient_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_melee_common_wield_increased_disgustingly_resilient_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Unyielding Enemies)",
+    "normalized_text": "damage unyielding enemies",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_resistant_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_melee_common_wield_increased_resistant_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Carapace Armoured Enemies)",
+    "normalized_text": "damage carapace armoured enemies",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_super_armor_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_melee_common_wield_increased_super_armor_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Unarmoured Enemies)",
+    "normalized_text": "damage unarmoured enemies",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_unarmored_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_melee_common_wield_increased_unarmored_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Flak Armoured Enemies)",
+    "normalized_text": "damage flak armoured enemies",
+    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "ranged"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_ranged_common_wield_armored_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Maniacs)",
+    "normalized_text": "damage maniacs",
+    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "ranged"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_ranged_common_wield_berserker_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Unyielding Enemies)",
+    "normalized_text": "damage unyielding enemies",
+    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "ranged"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_ranged_common_wield_resistant_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Carapace Armoured Enemies)",
+    "normalized_text": "damage carapace armoured enemies",
+    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_super_armor_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "ranged"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_ranged_common_wield_superarmor_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Unarmoured Enemies)",
+    "normalized_text": "damage unarmoured enemies",
+    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_unarmored_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "ranged"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_ranged_common_wield_unarmored_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Damage (Infested Enemies)",
+    "normalized_text": "damage infested enemies",
+    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_disgustingly_resilient_damage",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "ranged"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_ranged_common_wield_disgustinglyresilient_damage_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Finesse",
+    "normalized_text": "finesse",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_finesse",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_melee_common_wield_increase_finesse_modifier_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Strength",
+    "normalized_text": "strength",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_power",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_melee_common_wield_increase_power_modifier_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Block Efficiency",
+    "normalized_text": "block efficiency",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_reduced_block_cost",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_melee_common_wield_reduce_block_cost_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Sprint Efficiency",
+    "normalized_text": "sprint efficiency",
+    "candidate_entity_id": "shared.weapon_perk.melee.weapon_trait_reduce_sprint_cost",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "melee"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_gadget_sprint_cost_reduction_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Finesse",
+    "normalized_text": "finesse",
+    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_finesse",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "ranged"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_ranged_common_wield_increase_finesse_modifier_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Strength",
+    "normalized_text": "strength",
+    "candidate_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_increase_power",
+    "alias_kind": "ui_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "slot",
+          "value": "ranged"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_ranged_common_wield_increase_power_modifier_desc; perks or curio traits of other slots carry the same in-game name."
   }
 ]

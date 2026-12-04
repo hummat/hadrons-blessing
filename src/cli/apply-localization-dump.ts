@@ -1,8 +1,9 @@
 // Set entity ui_name (and fill missing loc_key) from the English localization dump the loc_dump
 // mod writes in-game (darktide-devkit mods/loc_dump/README.md). The dump wins: a differing existing name is
-// replaced and listed as renamed. A blessing name_family whose blessings carry different
-// in-game names gets one alias per weapon family instead (provenance "loc-dump", regenerated
-// on every run).
+// replaced and listed as renamed. A name that holds only within a scope gets one alias that
+// requires it instead (provenance "loc-dump", regenerated on every run): per weapon family for a
+// blessing name_family whose blessings carry several in-game names, per slot for perks and curio
+// traits of different slots that share one name.
 //
 // Usage: npm run loc:apply -- <loc-dump.json> [--dry-run]
 
@@ -61,23 +62,27 @@ export function main(argv: string[] = process.argv.slice(2)): void {
     filesWritten++;
   }
 
-  const familyAliases: AliasSchemaJson[] = result.familyNames.map((familyName) => ({
-    text: familyName.name,
-    normalized_text: normalizeText(familyName.name),
-    candidate_entity_id: familyName.id,
+  // A blessing name holds on its weapon family's blessings only, so it never matches fuzzily.
+  // A slot-scoped perk name is that perk's ui_name within its slot, fuzzy like any ui_name.
+  const scopedAliases: AliasSchemaJson[] = result.scopedNames.map(({ id, name, locKey, scope }) => ({
+    text: name,
+    normalized_text: normalizeText(name),
+    candidate_entity_id: id,
     alias_kind: "ui_name",
-    match_mode: "exact_only",
+    match_mode: scope.key === "slot" ? "fuzzy_allowed" : "exact_only",
     provenance: LOC_ALIAS_PROVENANCE,
     confidence: "high",
     context_constraints: {
-      require_all: [{ key: "weapon_family", value: familyName.weaponFamily }],
-      prefer: [{ key: "kind", value: "weapon_trait" }],
+      require_all: [{ key: scope.key, value: scope.value }],
+      prefer: scope.key === "weapon_family" ? [{ key: "kind", value: "weapon_trait" }] : [],
     },
     rank_weight: 100,
-    notes: `${familyName.locKey ?? "dump name"} on ${familyName.weaponFamily} blessings; the family's blessings carry several in-game names.`,
+    notes: scope.key === "slot"
+      ? `${locKey ?? "dump name"}; perks or curio traits of other slots carry the same in-game name.`
+      : `${locKey ?? "dump name"} on ${scope.value} blessings; the family's blessings carry several in-game names.`,
   }));
   const aliasFile = loadJsonFile(LOC_ALIAS_FILE) as AliasSchemaJson[];
-  const nextAliases = [...aliasFile.filter((alias) => alias.provenance !== LOC_ALIAS_PROVENANCE), ...familyAliases];
+  const nextAliases = [...aliasFile.filter((alias) => alias.provenance !== LOC_ALIAS_PROVENANCE), ...scopedAliases];
   const aliasesChanged = JSON.stringify(nextAliases) !== JSON.stringify(aliasFile);
   if (!dryRun && aliasesChanged) {
     writeFileSync(LOC_ALIAS_FILE, JSON.stringify(nextAliases, null, 2) + "\n");
@@ -86,11 +91,11 @@ export function main(argv: string[] = process.argv.slice(2)): void {
   console.log(
     `Dump: game ${dump.game_version ?? "?"}, content ${dump.content_revision ?? "?"}, catalog ${dump.catalog_version ?? "?"}`,
   );
-  console.log("domain/kind: ui_name set, loc_key set, already named, renamed, unresolved");
+  console.log("domain/kind: ui_name set, loc_key set, already named, renamed, slot-scoped, unresolved");
   for (const key of Object.keys(result.stats).sort()) {
     const stats = result.stats[key];
     console.log(
-      `  ${key}: ${stats.ui_name_set}, ${stats.loc_key_set}, ${stats.already_named}, ${stats.renamed}, ${stats.unresolved}`,
+      `  ${key}: ${stats.ui_name_set}, ${stats.loc_key_set}, ${stats.already_named}, ${stats.renamed}, ${stats.scoped}, ${stats.unresolved}`,
     );
   }
 
@@ -101,7 +106,7 @@ export function main(argv: string[] = process.argv.slice(2)): void {
 
   console.log(`Renamed (dump replaced or dropped existing ui_name): ${result.renamed.length}`);
   for (const rename of result.renamed) {
-    console.log(`  ${rename.id}: "${rename.previous}" -> ${rename.ui_name == null ? "null (no blessing in the family carries it)" : `"${rename.ui_name}"`}`);
+    console.log(`  ${rename.id}: "${rename.previous}" -> ${rename.ui_name == null ? "null (scoped name, or no blessing in the family carries it)" : `"${rename.ui_name}"`}`);
   }
 
   console.log(`Dropped as duplicate names (ui_name left null, index forbids two entities per name): ${result.duplicates.length}`);
@@ -109,9 +114,9 @@ export function main(argv: string[] = process.argv.slice(2)): void {
     console.log(`  ${duplicate.id}: "${duplicate.name}" already used by ${duplicate.other_ids.join(", ")}`);
   }
 
-  console.log(`Per-weapon-family names for blessing families with several in-game names: ${result.familyNames.length}`);
-  for (const familyName of result.familyNames) {
-    console.log(`  ${familyName.id} [${familyName.weaponFamily}]: "${familyName.name}"`);
+  console.log(`Scoped names (alias requires weapon_family or slot): ${result.scopedNames.length}`);
+  for (const { id, name, scope } of result.scopedNames) {
+    console.log(`  ${id} [${scope.key}=${scope.value}]: "${name}"`);
   }
 
   console.log(dryRun

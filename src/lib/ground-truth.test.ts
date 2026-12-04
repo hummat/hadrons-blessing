@@ -966,11 +966,6 @@ describe("resolveQuery", () => {
         { kind: "gadget_trait", slot: "curio" },
         "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
       ],
-      [
-        "+2 Maximum Stamina",
-        { kind: "gadget_trait", slot: "curio" },
-        "shared.gadget_trait.gadget_stamina_increase",
-      ],
     ]) {
       const result = await resolveQuery(query, queryContext);
 

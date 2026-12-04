@@ -71,7 +71,8 @@ export type UnresolvedReason =
 export interface LocRename {
   id: string;
   previous: string;
-  // null: the name matched none of the in-game names of the family's blessings.
+  // null: the name now holds only within a scope (`scopedNames`), or matched none of the
+  // in-game names of a split family's blessings.
   ui_name: string | null;
 }
 
@@ -80,16 +81,20 @@ export interface LocKindStats {
   loc_key_set: number;
   already_named: number;
   renamed: number;
+  scoped: number;
   unresolved: number;
 }
 
-// A name_family whose blessings carry different in-game names ("Flesh Tearer" on knives,
-// "Flechette" on shotguns) gets no ui_name; each name holds only on its weapon family.
-export interface LocFamilyName {
+// A name that holds only within one scope, written as an alias that requires it:
+// - weapon_family: a name_family whose blessings carry different in-game names ("Flesh Tearer"
+//   on knives, "Flechette" on shotguns) gets no ui_name; each name holds on its weapon family;
+// - slot: perks and curio traits of different slots sharing one in-game name ("Finesse" on
+//   melee and ranged weapons, "Block Efficiency" on melee weapons and curios).
+export interface LocScopedName {
   id: string;
   name: string;
   locKey: string | null;
-  weaponFamily: string;
+  scope: { key: "weapon_family" | "slot"; value: string };
 }
 
 export interface LocApplyResult {
@@ -99,11 +104,11 @@ export interface LocApplyResult {
   unresolved: Array<{ id: string; reason: UnresolvedReason }>;
   // Names not set because another entity has, gets, or is aliased to the same normalized text.
   duplicates: Array<{ id: string; name: string; other_ids: string[] }>;
-  familyNames: LocFamilyName[];
+  scopedNames: LocScopedName[];
   changedIds: Set<string>;
 }
 
-// Provenance of the per-weapon-family aliases loc:apply writes for `familyNames`.
+// Provenance of the scoped aliases loc:apply writes for `scopedNames`.
 export const LOC_ALIAS_PROVENANCE = "loc-dump";
 
 type NameMatch = { name: string; locKey: string | null } | { reason: UnresolvedReason };
@@ -136,6 +141,12 @@ function textMatch(
   if (PLACEHOLDER.test(name)) return { reason: "templated_text" };
   if (DEV_TEXT.test(name)) return { reason: "placeholder_text" };
   return { name, locKey: key?.startsWith("loc_") ? key : null };
+}
+
+// Perk and curio-trait items have no display name; the card shows the description template,
+// "{damage:%s} Damage (Maniacs)". Without its value placeholders that is the perk's name.
+function templateName(template: string | null | undefined): string | undefined {
+  return template?.replace(PARAM, " ").replace(/\s+/g, " ").trim().replace(/\.$/, "");
 }
 
 // Several catalog items (or blessings in a family) may carry one name; they must agree.
@@ -207,15 +218,26 @@ export class LocDumpIndex {
     const matches: NameMatch[] = [];
     for (const itemId of ids) {
       const item = this.dump.items[itemId];
-      // Perk and curio-trait items mostly have an empty display_name, which the mod skips.
-      matches.push(item ? textMatch(item.display_name_key, item.display_name) : { reason: "no_dump_entry" });
+      if (!item) {
+        matches.push({ reason: "no_dump_entry" });
+      } else if (item.display_name_key == null && item.description_key) {
+        matches.push(textMatch(item.description_key, templateName(item.description)));
+      } else {
+        matches.push(textMatch(item.display_name_key, item.display_name));
+      }
     }
     return agreeOn(matches, "no_dump_entry");
   }
 }
 
 function emptyStats(): LocKindStats {
-  return { ui_name_set: 0, loc_key_set: 0, already_named: 0, renamed: 0, unresolved: 0 };
+  return { ui_name_set: 0, loc_key_set: 0, already_named: 0, renamed: 0, scoped: 0, unresolved: 0 };
+}
+
+function entitySlot(entity: LocEntity): string | null {
+  const attributes = entity.attributes;
+  if (attributes == null || typeof attributes !== "object" || !("slot" in attributes)) return null;
+  return typeof attributes.slot === "string" ? attributes.slot : null;
 }
 
 /**
@@ -227,11 +249,13 @@ function emptyStats(): LocKindStats {
  * (detectUnsafeAliasCollisions in ground-truth-index.ts), so:
  * - weapon_trait entities get only a loc_key: every weapon's copy of a blessing shares its
  *   in-game name, which belongs to the blessing's name_family (via instance_of edges);
- * - a dump name that another entity keeps, is also given, or that a fuzzy curated alias
- *   (`reservedNames`) gives to a different entity, is not set and is reported in
+ * - perks and curio traits the dump gives one name, each in a different slot, get no
+ *   ui_name (an existing one is dropped); `scopedNames` lists each with its slot;
+ * - any other dump name that another entity keeps, is also given, or that a fuzzy curated
+ *   alias (`reservedNames`) gives to a different entity, is not set and is reported in
  *   `duplicates`; an unnamed entity is also reported as `duplicate_name`;
  * - a name_family whose blessings carry different in-game names gets no new ui_name and
- *   loses one that none of its blessings carry; `familyNames` lists each name with the
+ *   loses one that none of its blessings carry; `scopedNames` lists each name with the
  *   weapon family it holds on.
  */
 export function applyLocalizationDump(
@@ -245,7 +269,7 @@ export function applyLocalizationDump(
     renamed: [],
     unresolved: [],
     duplicates: [],
-    familyNames: [],
+    scopedNames: [],
     changedIds: new Set(),
   };
   const byId = new Map(entities.map((entity) => [entity.id, entity]));
@@ -293,7 +317,9 @@ export function applyLocalizationDump(
           const weaponFamily = BESPOKE_TRAIT.exec(byId.get(memberId)?.internal_name ?? "")?.[1];
           if (!weaponFamily || !weaponFamilies.has(weaponFamily) || seen.has(`${weaponFamily}\n${memberMatch.name}`)) continue;
           seen.add(`${weaponFamily}\n${memberMatch.name}`);
-          result.familyNames.push({ id: entity.id, name: memberMatch.name, locKey: memberMatch.locKey, weaponFamily });
+          result.scopedNames.push({
+            id: entity.id, name: memberMatch.name, locKey: memberMatch.locKey, scope: { key: "weapon_family", value: weaponFamily },
+          });
         }
         splitFamilyNames.set(entity.id, names);
       }
@@ -322,10 +348,20 @@ export function applyLocalizationDump(
   for (const [name, ids] of reservedNames) for (const id of ids) claim(name, id);
   for (const entity of entities) if (entity.ui_name && !dumpNamed.has(entity.id)) claim(entity.ui_name, entity.id);
 
+  // Slot of a dump-named perk or curio trait; null for any other owner of a name.
+  const traitSlot = (id: string): string | null => {
+    const owner = byId.get(id);
+    return owner && dumpNamed.has(id) && TRAIT_KINDS[owner.kind] ? entitySlot(owner) : null;
+  };
+
   for (let [entity, match] of matches) {
+    let scopedSlot: string | null = null;
     if (named(entity, match)) {
       const others = [...owners.get(normalizeText(match.name))!].filter((id) => id !== entity.id);
-      if (others.length > 0) {
+      const slots = [entity.id, ...others].map(traitSlot);
+      if (others.length > 0 && slots.every(Boolean) && new Set(slots).size === slots.length) {
+        scopedSlot = slots[0];
+      } else if (others.length > 0) {
         result.duplicates.push({ id: entity.id, name: match.name, other_ids: others.sort() });
         match = { reason: "duplicate_name" };
       }
@@ -352,7 +388,15 @@ export function applyLocalizationDump(
     }
 
     // weapon_trait names live on their name_family; see the function comment.
-    if (entity.kind !== "weapon_trait") {
+    if (scopedSlot) {
+      stats.scoped++;
+      result.scopedNames.push({ id: entity.id, name: match.name, locKey: match.locKey, scope: { key: "slot", value: scopedSlot } });
+      if (entity.ui_name != null) {
+        result.renamed.push({ id: entity.id, previous: entity.ui_name, ui_name: null });
+        result.changedIds.add(entity.id);
+        entity.ui_name = null;
+      }
+    } else if (entity.kind !== "weapon_trait") {
       if (entity.ui_name == null) {
         stats.ui_name_set++;
         result.changedIds.add(entity.id);

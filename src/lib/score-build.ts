@@ -526,44 +526,33 @@ export function parsePerkString(str: string): ParsedPerk | null {
     return { min: val, max: val, name: normalizePerkName(m[2]) };
   }
 
-  // Pattern 5: "Increase X by Y-Z%" (GL variant for some weapon perks)
-  m = str.match(/^Increase\s+(.+?)\s+by\s+(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)%$/i);
+  // Pattern 5: "Increase X by Y-Z%" (GL variant for some weapon perks); the name keeps
+  // "Increase ... by", as the game's own description template does.
+  m = str.match(/^(Increase\s+.+?\s+by)\s+(\d+(?:\.\d+)?)-(\d+(?:\.\d+)?)%$/i);
   if (m) {
     return {
       min: parseFloat(m[2]) / 100,
       max: parseFloat(m[3]) / 100,
-      name: normalizePerkName(m[1]),
+      name: m[1],
     };
   }
 
   // Pattern 6: "Increase X by Y%"
-  m = str.match(/^Increase\s+(.+?)\s+by\s+(\d+(?:\.\d+)?)%$/i);
+  m = str.match(/^(Increase\s+.+?\s+by)\s+(\d+(?:\.\d+)?)%$/i);
   if (m) {
     const val = parseFloat(m[2]) / 100;
-    return { min: val, max: val, name: normalizePerkName(m[1]) };
+    return { min: val, max: val, name: m[1] };
   }
 
   return null;
 }
 
 /**
- * Normalize GL perk display names to the community labels the perk aliases carry.
+ * Rewrite the "<stat> vs <target>" label form to the game's "<stat> (<target>)", the form
+ * perk entity names take from the localization dump: "Damage vs Maniacs" -> "Damage (Maniacs)".
  */
 function normalizePerkName(name: string): string {
-  return name
-    .replace(/ Enemies\)$/, ")")
-    .replace(/\(Carapace Armoured\)/, "(Carapace)")
-    .replace(/^(?:Melee|Ranged) /, "")
-    .replace(/^Damage vs (.+?)(?: Enemies)?$/, "Damage ($1)")
-    .replace(/^Damage Resistance \((.+)\)$/, (_, t: string) => `DR vs ${t.replace("Tox ", "")}`)
-    .replace(/^Damage Resistance vs (.+)$/, (_, t: string) => `DR vs ${t.replace("Tox ", "")}`)
-    .replace(/^Combat Ability Regeneration$/, "Combat Ability Regen")
-    .replace(/^Maximum Toughness$/, "Toughness")
-    .replace(/^Maximum Health$/, "Health")
-    .replace(/^Revive Speed \(Ally\)$/, "Revive Speed")
-    .replace(/^Max Health$/, "Health")
-    .replace(/^Critical Strike Chance$/, "Critical Hit Chance")
-    .replace(/^Critical Strike Damage$/, "Critical Hit Damage");
+  return name.replace(/^(Damage|Damage Resistance) vs (.+)$/, "$1 ($2)");
 }
 
 /**

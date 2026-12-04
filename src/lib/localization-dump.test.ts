@@ -158,9 +158,9 @@ describe("applyLocalizationDump", () => {
 
     assert.equal(family.ui_name, null);
     assert.deepEqual(result.unresolved.filter((entry) => entry.id === family.id), [{ id: family.id, reason: "ambiguous" }]);
-    assert.deepEqual(result.familyNames, [
-      { id: family.id, name: "Flesh Tearer", locKey: "loc_trait_bespoke_bleed_on_crit_melee", weaponFamily: "combatknife_p1" },
-      { id: family.id, name: "Flechette", locKey: "loc_trait_bespoke_bleed_on_crit_ranged", weaponFamily: "shotgun_p1" },
+    assert.deepEqual(result.scopedNames, [
+      { id: family.id, name: "Flesh Tearer", locKey: "loc_trait_bespoke_bleed_on_crit_melee", scope: { key: "weapon_family", value: "combatknife_p1" } },
+      { id: family.id, name: "Flechette", locKey: "loc_trait_bespoke_bleed_on_crit_ranged", scope: { key: "weapon_family", value: "shotgun_p1" } },
     ]);
   });
 
@@ -186,5 +186,69 @@ describe("applyLocalizationDump", () => {
 
     assert.equal(family.ui_name, null);
     assert.deepEqual(result.renamed, [{ id: family.id, previous: "Thunderous", ui_name: null }]);
+  });
+
+  it("names a perk by its description template and scopes names shared across slots", () => {
+    const perkDump: LocDump = {
+      language: "en",
+      talents: {},
+      items: {
+        "content/items/perks/melee_common/wield_increase_finesse_modifier": {
+          display_name_key: null, display_name: null, trait: "weapon_trait_increase_finesse",
+          description_key: "loc_melee_finesse_desc", description: "{finesse_modifier:%s} Finesse",
+        },
+        "content/items/perks/ranged_common/wield_increase_finesse_modifier": {
+          display_name_key: null, display_name: null, trait: "weapon_trait_ranged_increase_finesse",
+          description_key: "loc_ranged_finesse_desc", description: "{finesse_modifier:%s} Finesse",
+        },
+        "content/items/perks/gadget_common/trait_gadget_dr_vs_bursters": {
+          display_name_key: null, display_name: null, trait: "gadget_damage_reduction_vs_bombers",
+          description_key: "loc_dr_vs_bursters_desc", description: "{damage_reduction:%s}  Damage Resistance (Poxbursters).",
+        },
+        "content/items/perks/ranged_common/wield_increase_crit_chance": {
+          display_name_key: null, display_name: null, trait: "weapon_trait_ranged_increase_crit_chance",
+          description_key: "loc_ranged_crit_desc", description: "Increase Ranged Critical Strike Chance by {crit_chance:%s}",
+        },
+      },
+    };
+    const perk = (id: string, internalName: string, slot: string, uiName: string | null = null): LocEntity =>
+      ({ ...entity(id, id.includes("gadget") ? "gadget_trait" : "weapon_perk", internalName, uiName), attributes: { slot } });
+    const melee = perk("shared.weapon_perk.melee.weapon_trait_increase_finesse", "weapon_trait_increase_finesse", "melee", "Finesse");
+    const ranged = perk("shared.weapon_perk.ranged.weapon_trait_ranged_increase_finesse", "weapon_trait_ranged_increase_finesse", "ranged");
+    const bursters = perk("shared.gadget_trait.gadget_damage_reduction_vs_bombers", "gadget_damage_reduction_vs_bombers", "curio", "DR vs Bombers");
+    const crit = perk("shared.weapon_perk.ranged.weapon_trait_ranged_increase_crit_chance", "weapon_trait_ranged_increase_crit_chance", "ranged");
+    const result = applyLocalizationDump([melee, ranged, bursters, crit], [], new LocDumpIndex(perkDump, new Map()));
+
+    assert.deepEqual([bursters.ui_name, bursters.loc_key], ["Damage Resistance (Poxbursters)", "loc_dr_vs_bursters_desc"]);
+    assert.equal(crit.ui_name, "Increase Ranged Critical Strike Chance by");
+    assert.deepEqual([melee.ui_name, ranged.ui_name], [null, null]);
+    assert.deepEqual([melee.loc_key, ranged.loc_key], ["loc_melee_finesse_desc", "loc_ranged_finesse_desc"]);
+    assert.deepEqual(result.scopedNames, [
+      { id: melee.id, name: "Finesse", locKey: "loc_melee_finesse_desc", scope: { key: "slot", value: "melee" } },
+      { id: ranged.id, name: "Finesse", locKey: "loc_ranged_finesse_desc", scope: { key: "slot", value: "ranged" } },
+    ]);
+    assert.deepEqual(result.duplicates, []);
+    assert.deepEqual(result.renamed, [
+      { id: melee.id, previous: "Finesse", ui_name: null },
+      { id: bursters.id, previous: "DR vs Bombers", ui_name: "Damage Resistance (Poxbursters)" },
+    ]);
+  });
+
+  it("reports a name two perks of one slot share as a duplicate instead of scoping it", () => {
+    const sameSlotDump: LocDump = {
+      language: "en",
+      talents: {},
+      items: {
+        "content/items/perks/melee_common/a": { display_name_key: null, description_key: "loc_a_desc", description: "{x:%s} Finesse", trait: "trait_a" },
+        "content/items/perks/melee_common/b": { display_name_key: null, description_key: "loc_b_desc", description: "{x:%s} Finesse", trait: "trait_b" },
+      },
+    };
+    const a = { ...entity("shared.weapon_perk.melee.trait_a", "weapon_perk", "trait_a"), attributes: { slot: "melee" } };
+    const b = { ...entity("shared.weapon_perk.melee.trait_b", "weapon_perk", "trait_b"), attributes: { slot: "melee" } };
+    const result = applyLocalizationDump([a, b], [], new LocDumpIndex(sameSlotDump, new Map()));
+
+    assert.deepEqual(result.scopedNames, []);
+    assert.deepEqual(result.duplicates.map((duplicate) => duplicate.id), [a.id, b.id]);
+    assert.deepEqual([a.ui_name, b.ui_name], [null, null]);
   });
 });
