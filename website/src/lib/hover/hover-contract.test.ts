@@ -25,7 +25,7 @@ describe("hover card integration contract", () => {
   it("uses the hover-card adapter on the build detail score strip", () => {
     const detail = read("routes/builds/[slug]/+page.svelte");
 
-    assert.match(detail, /import HoverCard from "\$lib\/HoverCard\.svelte"/);
+    assert.match(detail, /import HoverCard from "#lib\/HoverCard\.svelte"/);
     assert.match(detail, /buildPhaseAScoreHoverCards/);
     assert.match(detail, /<HoverCard \{card\} \/>/);
     assert.doesNotMatch(detail, /card\.explanation/);

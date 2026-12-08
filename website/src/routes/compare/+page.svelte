@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { browser } from "$app/environment";
+  import { browser } from "$app/env";
   import { goto } from "$app/navigation";
-  import { base } from "$app/paths";
+  import { resolve } from "$app/paths";
+  import { staticAsset } from "#lib/static-asset.ts";
   import { page } from "$app/state";
-  import { htkCellClass } from "$lib/builds";
+  import { htkCellClass } from "#lib/builds.ts";
   import {
     computeBreakpointDiff,
     computeCurioPerkDiff,
@@ -13,16 +14,16 @@
     computeSynergyEdgeDiff,
     talentEntries,
     weaponEntries,
-  } from "$lib/compare";
+  } from "#lib/compare.ts";
   import {
     buildSelectionLabelMap,
     formatCoverageFraction,
     formatCoverageLabel,
     formatSelectionList,
     summarizeNameCounts,
-  } from "$lib/detail-format";
-  import { DIMENSIONS } from "$lib/dimensions";
-  import type { BuildDetailData, BuildSummary } from "$lib/types";
+  } from "#lib/detail-format.ts";
+  import { DIMENSIONS } from "#lib/dimensions.ts";
+  import type { BuildDetailData, BuildSummary } from "#lib/types.ts";
 
   type Props = { data: { builds: BuildSummary[] } };
   type TabKey = "overview" | "talents" | "weapons" | "synergy" | "breakpoints";
@@ -159,7 +160,7 @@
     return detail.summary.scores[key as keyof typeof detail.summary.scores] as number | null;
   }
 
-  function buildHref(slug: string): string { return `${base}/builds/${slug}`; }
+  function buildHref(slug: string): string { return resolve("/builds/[slug]", { slug }); }
 
   function sharedWeaponPeer(compareKey: string): ReturnType<typeof weaponEntries>[number] | null {
     if (!buildB) return null;
@@ -181,10 +182,9 @@
   async function syncUrl(nextA: string, nextB: string): Promise<void> {
     const builds = `${nextA},${nextB}`;
     if (page.url.searchParams.get("builds") === builds) return;
-    await goto(`${base}/compare?builds=${builds}`, {
-      replaceState: true,
-      noScroll: true,
-      keepFocus: true,
+    await goto(`${resolve("/compare")}?builds=${builds}`, {
+      replace: true,
+      reset: false,
     });
   }
 
@@ -203,7 +203,7 @@
     if (!slug) return;
 
     try {
-      const res = await fetch(`${base}/data/builds/${slug}.json`);
+      const res = await fetch(staticAsset(`data/builds/${slug}.json`));
       if (!res.ok) throw new Error(res.status === 404 ? "Build not found" : `Failed to load build (${res.status})`);
       const detail = await res.json() as BuildDetailData;
 
@@ -246,7 +246,7 @@
 
 <div class="page-stack page-stack--tight">
   <div class="hb-reveal">
-    <a href={`${base}/`} class="crumb-link">← Back to manifest</a>
+    <a href={resolve("/")} class="crumb-link">← Back to manifest</a>
     <div class="section-heading" style="margin-top: 10px;">
       <h2>Compare Builds</h2>
       <div class="section-rule"></div>

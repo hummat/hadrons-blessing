@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { base } from "$app/paths";
-  import { isTalentTreeNodeSelected } from "$lib/talent-tree";
+  import { asset } from "$app/paths";
+  import { staticAsset } from "#lib/static-asset.ts";
+  import { isTalentTreeNodeSelected } from "#lib/talent-tree.ts";
 
   // Portal action — moves the node to document.body so position: fixed escapes
   // any transformed/animated ancestor (e.g. `.hb-reveal`).
@@ -70,9 +71,9 @@
 
     try {
       const [treeRes, labelsRes, iconsRes] = await Promise.all([
-        fetch(`${base}/data/trees/${requestedTreeId}.json`),
-        fetch(`${base}/data/talent-labels.json`),
-        fetch(`${base}/data/icon-assets.json`),
+        fetch(staticAsset(`data/trees/${requestedTreeId}.json`)),
+        fetch(asset("data/talent-labels.json")),
+        fetch(asset("data/icon-assets.json")),
       ]);
       if (!treeRes.ok) throw new Error(`tree fetch: HTTP ${treeRes.status}`);
       const nextDag = await treeRes.json() as TreeDag;
@@ -150,7 +151,7 @@
 
   function iconFor(node: TreeNode): string | null {
     if (node.entity_id && iconByEntityId[node.entity_id]) {
-      return `${base}${iconByEntityId[node.entity_id]}`;
+      return staticAsset(iconByEntityId[node.entity_id]);
     }
     return null;
   }

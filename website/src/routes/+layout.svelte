@@ -1,14 +1,13 @@
 <script lang="ts">
-  import { base } from "$app/paths";
+  import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import "../app.css";
 
   let { children } = $props();
 
-  const pathname = $derived(page.url?.pathname ?? "");
-  const onManifest = $derived(pathname === `${base}` || pathname === `${base}/`);
-  const onCompare = $derived(pathname.startsWith(`${base}/compare`));
-  const onDossier = $derived(pathname.startsWith(`${base}/builds/`));
+  const onManifest = $derived(page.route.id === "/");
+  const onCompare = $derived(page.route.id === "/compare");
+  const onDossier = $derived(page.route.id === "/builds/[slug]");
 </script>
 
 <div class="hb-atmo" aria-hidden="true"></div>
@@ -16,7 +15,7 @@
 <div class="site-shell">
   <header class="site-header">
     <nav class="site-nav" aria-label="Primary">
-      <a href={`${base}/`} class="site-brand">
+      <a href={resolve("/")} class="site-brand">
         <span class="site-brand-mark" aria-hidden="true">
           <svg viewBox="0 0 32 32">
             <polygon points="16,2 30,16 16,30 2,16" fill="none" stroke="var(--hb-amber)" stroke-width="1.5" />
@@ -32,7 +31,7 @@
 
       <div class="site-nav-links">
         <a
-          href={`${base}/`}
+          href={resolve("/")}
           class="site-nav-link"
           class:active={onManifest}
           aria-current={onManifest ? "page" : undefined}
@@ -40,7 +39,7 @@
           Manifest
         </a>
         <a
-          href={`${base}/compare`}
+          href={resolve("/compare")}
           class="site-nav-link"
           class:active={onCompare}
           aria-current={onCompare ? "page" : undefined}
