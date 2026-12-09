@@ -2,9 +2,10 @@
 
 Last updated: 2026-04-23
 
-**Status note:** development is paused. This document is preserved as the
-record of where the user-facing surfaces stood versus the "real MVP" bar at
-pause time. It is no longer an active spec.
+**Status note:** this document records where the user-facing surfaces stood
+against the "real MVP" bar when development paused on 2026-04-23. Development
+resumed in December 2026 with game-data updates, which closed none of the gaps
+below. It is not an active spec.
 
 ## What "real MVP" meant here
 

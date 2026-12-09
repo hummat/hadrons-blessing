@@ -4,14 +4,16 @@ Darktide build intelligence. Maps community names to canonical game entities,
 computes damage breakpoints via a 13-stage calculator, and scores builds
 across 8 dimensions including survivability.
 
-## Status: paused (2026-04-23)
+## Status
 
-Active development is paused at this boundary. The shipped surface is usable
-as-is:
+Active again since December 2026, after a pause from April. The work since
+then tracks game updates (Darktide 1.13.4 with Skitarii, 1.14.1 with the
+Sister Novitiate) and keeps the data, website and BetterBots exports in step.
+The shipped surface:
 
 - **Engine:** entity resolution, synergy model, 8-dimension scoring,
   damage / stagger / cleave / toughness calculators, build audit / browse /
-  compare. Full test suite green (~1430 tests, 0 failures).
+  compare. Full test suite green (~1440 tests, 0 failures).
 - **Data:** 66 canonical build fixtures (eight classes, at least 8 each),
   3545 resolved / 0 unresolved / 200 non_canonical selections. Entity corpus
   and generated artifacts are pinned to the `Aussiemon/Darktide-Source-Code`
@@ -29,14 +31,10 @@ as-is:
   `data/builds/bot/*.json` are in sync with `../BetterBots`'s
   `bot_profile_templates.lua` as of the last commit.
 
-What's open and parked: see [`docs/roadmap.md`](docs/roadmap.md). The main
-gaps are website bring-your-own-build import (`#6 Plan 4`), the compare-page
-IA pass (`#26`), and the hover-card rollout (`#25`). None block use of the
-existing tooling.
-
-If you're picking this up again later, start with this README and
-[`docs/roadmap.md`](docs/roadmap.md). `AGENTS.md` / `CLAUDE.md` still apply
-for agent sessions.
+What's open: see [`docs/roadmap.md`](docs/roadmap.md). The main gaps are
+website bring-your-own-build import (`#6 Plan 4`), the compare-page IA pass
+(`#26`), and the hover-card rollout (`#25`). None block use of the existing
+tooling. `AGENTS.md` / `CLAUDE.md` apply to agent sessions.
 
 ## User CLI
 
@@ -188,7 +186,7 @@ ambiguous base labels in the full curio catalog.
 
 ## Roadmap
 
-Full roadmap (completed + parked) lives in [`docs/roadmap.md`](docs/roadmap.md).
+Full roadmap (completed and open) lives in [`docs/roadmap.md`](docs/roadmap.md).
 MVP-level gap analysis is in [`docs/mvp.md`](docs/mvp.md).
 
 ## License

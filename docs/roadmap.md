@@ -1,23 +1,23 @@
 # Roadmap
 
-Last updated: 2026-04-23
+Last updated: 2026-12-09
 
-**Status: paused.** Active development is stopped at this boundary. The
-existing engine, CLI, and static website remain functional. The items below
-are preserved so the parked work is discoverable if development resumes.
+**Status: active.** Development paused on 2026-04-23 and resumed in December
+2026 with game-data updates. The open items below are the ones parked at the
+pause; none has been picked up yet.
 
 ## Current state
 
-Core analytical engine complete: entity resolution, synergy model, 8-dimension scoring, damage/stagger/cleave/toughness calculators, build browse/compare, and `hb analyze` for end-to-end CLI analysis. 42 canonical build fixtures, full test suite green (~1115 tests), all 6 classes covered.
+Core analytical engine complete: entity resolution, synergy model, 8-dimension scoring, damage/stagger/cleave/toughness calculators, build browse/compare, and `hb analyze` for end-to-end CLI analysis. 66 canonical build fixtures, full test suite green (~1440 tests), all 8 classes covered, pinned to Darktide 1.14.1 (source snapshot `53cc427`).
 
-Website: SvelteKit static site on GitHub Pages. Build list, detail page, and comparison page functional (Plans 1–3 merged). Imperial Dataslate aesthetic covers the detail page and list route; compare page is still on the original `panel-strong` theme (its verdict-first IA pass was not done before the pause).
+Website: SvelteKit static site on GitHub Pages. Build list, detail page, and comparison page functional (Plans 1–3 merged). Imperial Dataslate aesthetic covers the detail page and list route; compare page is still on the original `panel-strong` theme (its verdict-first IA pass is still open). Build pages draw every class's talent tree with game icons and link to their Games Lantern source.
 
 Product-level gap analysis lives in [docs/mvp.md](docs/mvp.md). The short version: the engine is ahead of the user surfaces; the missing work is website bring-your-own-build import plus deeper recommendation surfacing.
 
-## Open, paused
+## Open
 
-The work below was parked mid-planning when development paused. Issue numbers
-are kept so the tracker stays authoritative.
+The work below was parked mid-planning at the April pause. Issue numbers are
+kept so the tracker stays authoritative.
 
 | Issue | Summary | Blocked by |
 |-------|---------|------------|
@@ -73,3 +73,6 @@ Per CLAUDE.md and design specs:
 | #24 | Damage-profile extraction for non-fixture template variants | 2026-04 |
 | #28 | Survivability scoring dimension | 2026-04 |
 | #29 | Productized CLI with `hb analyze` | 2026-04 |
+| — | Darktide 1.13.4 refresh, Skitarii | 2026-12 |
+| PR #33 | Darktide 1.14.1, Sister Novitiate | 2026-12 |
+| #30 | Resolver keeps talent labels on the queried class | 2026-12 |
