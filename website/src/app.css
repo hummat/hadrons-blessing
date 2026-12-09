@@ -469,6 +469,9 @@ body {
 }
 .stamp-chip.audited { color: var(--hb-sanct); border-color: color-mix(in oklch, var(--hb-sanct) 60%, transparent); }
 .stamp-chip.flag { color: var(--hb-blood); border-color: color-mix(in oklch, var(--hb-blood) 70%, transparent); }
+a.stamp-chip--link { text-decoration: none; }
+a.stamp-chip--link:hover,
+a.stamp-chip--link:focus-visible { color: var(--hb-amber); border-color: var(--hb-amber); }
 
 .grade {
   display: inline-grid; place-items: center;
@@ -979,6 +982,8 @@ body {
   color: var(--hb-ink-faint);
 }
 .hb-provenance .k { color: var(--hb-amber-deep); margin-right: 6px; }
+.hb-provenance a { color: var(--hb-ink-dim); text-decoration: underline dotted; text-underline-offset: 3px; }
+.hb-provenance a:hover { color: var(--hb-amber); }
 
 /* =========================================================================
    LEDGER (index manifest)

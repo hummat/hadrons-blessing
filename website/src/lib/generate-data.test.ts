@@ -4,7 +4,7 @@ import type { BuildSummary } from "./types.ts";
 import { buildDetailRecord } from "../../scripts/generate-data.ts";
 
 describe("buildDetailRecord", () => {
-  it("packages the generated detail payload with the summary, analysis, and structure blocks", () => {
+  it("packages the generated detail payload with the summary, analysis, structure and provenance blocks", () => {
     const summary: BuildSummary = {
       file: "17-arbites-busted.json",
       title: "BUSTED - Havoc 40",
@@ -62,14 +62,21 @@ describe("buildDetailRecord", () => {
       ],
       curio_perks: [{ id: "shared.gadget_trait.gadget_toughness_increase", name: "+17% Toughness" }],
     };
+    const provenance = {
+      source_kind: "gameslantern",
+      source_url: "https://darktide.gameslantern.com/builds/9f510b13-dfcc-4e7e-9850-7b868f140477/busted-havoc-40",
+      author: "Example",
+      scraped_at: "2026-04-01T00:00:00.000Z",
+    };
 
-    assert.deepEqual(buildDetailRecord(summary, scorecard, synergy, breakpoints, structure), {
+    assert.deepEqual(buildDetailRecord(summary, scorecard, synergy, breakpoints, structure, provenance), {
       slug: "17-arbites-busted",
       summary,
       scorecard,
       synergy,
       breakpoints,
       structure,
+      provenance,
     });
   });
 });

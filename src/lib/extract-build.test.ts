@@ -44,6 +44,17 @@ describe("extractBuildFromHtml (saved Games Lantern page, SVG talent tree)", () 
     assert.equal(raw.curios.length, 3);
     assert.match(raw.description, /\S/);
   });
+
+  it("takes the talent slug from ability links that carry a patch segment", async () => {
+    const patched = html.replace(/\/abilities\/([a-z0-9-]+)"/g, '/abilities/depths-of-the-damned/$1"');
+    assert.notEqual(patched, html, "fixture should contain ability links to rewrite");
+    const raw = await extractBuildFromHtml(patched, url);
+
+    const keystone = raw.talents.active.find((t: { slug: string }) => t.slug === "power-overload");
+    assert.equal(keystone?.tier, "keystone", "slug must drop the patch segment to match the class tree");
+    assert.equal(keystone?.name, "Power Overload");
+    assert.equal(raw.talents.active.length + raw.talents.inactive.length, 97);
+  });
 });
 
 describe("slugToName", () => {

@@ -244,6 +244,14 @@ export interface BreakpointMatrixDetail {
   };
 }
 
+/** Where the build was published, the fixture's `provenance`. */
+export interface BuildProvenance {
+  source_kind: string;
+  source_url: string;
+  author: string;
+  scraped_at: string;
+}
+
 export interface BuildDetailData {
   slug: string;
   summary: BuildSummary;
@@ -251,6 +259,7 @@ export interface BuildDetailData {
   synergy: SynergyAnalysisDetail;
   breakpoints: BreakpointMatrixDetail;
   structure: BuildStructure;
+  provenance: BuildProvenance;
 }
 
 export interface CompareScoreDelta {

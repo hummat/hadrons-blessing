@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { buildSlugFromFile } from "../src/lib/builds.ts";
 import type {
   BuildDetailData,
+  BuildProvenance,
   BuildStructure,
   BuildStructureEntry,
   BuildStructureSlot,
@@ -35,6 +36,7 @@ export function buildDetailRecord(
   synergy: AnyRecord,
   breakpoints: AnyRecord,
   structure: BuildStructure,
+  provenance: BuildProvenance,
 ): BuildDetailData {
   return {
     slug: buildSlugFromFile(summary.file),
@@ -43,6 +45,7 @@ export function buildDetailRecord(
     synergy: synergy as BuildDetailData["synergy"],
     breakpoints: breakpoints as BuildDetailData["breakpoints"],
     structure,
+    provenance,
   };
 }
 
@@ -217,7 +220,14 @@ export function generateData(): { summaries: BuildSummary[]; details: BuildDetai
       : null;
     const scorecard = generateScorecard(build, synergy, { matrix: breakpoints }, survivability) as AnyRecord;
     const structure = extractStructure(build);
-    const detail = buildDetailRecord(summaryForBuild, scorecard, synergy, breakpoints, structure);
+    const detail = buildDetailRecord(
+      summaryForBuild,
+      scorecard,
+      synergy,
+      breakpoints,
+      structure,
+      build.provenance as BuildProvenance,
+    );
     details.push(detail);
 
     writeFileSync(

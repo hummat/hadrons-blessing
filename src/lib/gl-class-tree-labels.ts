@@ -1,6 +1,7 @@
 import { basename } from "node:path";
 import { normalizeText } from "./normalize.js";
 import { classifySlugRole, normalizeClassName } from "./build-classification-registry.js";
+import { ENTITIES_ROOT, listJsonFiles, loadJsonFile } from "./load.js";
 
 export interface ScrapedTalentNode {
   slug?: string;
@@ -46,7 +47,8 @@ export function entityKindFromAssetUrl(url: string | undefined): "ability" | "au
     return "talent_modifier";
   }
 
-  if (url.includes("/default/")) {
+  // Hive Scum stimm tree nodes are talents too (`broker/broker_stimm/broker_stimm_celerity_1.webp`).
+  if (url.includes("/default/") || url.includes("/broker_stimm/")) {
     return "talent";
   }
 
@@ -75,7 +77,7 @@ function resolverKindFromAssetUrl(url: string | undefined): "ability" | "blitz" 
     return "keystone";
   }
 
-  if (url.includes("/ability_modifier/") || url.includes("/tactical_modifier/") || url.includes("/keystone_modifier/") || url.includes("/ability_choice_modifier/") || url.includes("/default/")) {
+  if (url.includes("/ability_modifier/") || url.includes("/tactical_modifier/") || url.includes("/keystone_modifier/") || url.includes("/ability_choice_modifier/") || url.includes("/default/") || url.includes("/broker_stimm/")) {
     return "talent";
   }
 
@@ -95,6 +97,41 @@ export function internalNameFromScrapedNode(node: ScrapedTalentNode): string | n
   }
 
   return basename(candidate).replace(/\.webp$/, "");
+}
+
+const CLASS_SIDE_KINDS: Record<string, true> = { ability: true, aura: true, keystone: true, talent: true, talent_modifier: true };
+let classSideEntityIds: Map<string, string[]> | null = null;
+
+/** Class-side entity ids keyed by `<domain>.<internal_name>`. */
+function classSideEntityIdsByName(): Map<string, string[]> {
+  if (classSideEntityIds == null) {
+    classSideEntityIds = new Map();
+    for (const path of listJsonFiles(ENTITIES_ROOT)) {
+      for (const entity of loadJsonFile(path) as Array<{ id: string; kind: string; domain: string; internal_name: string }>) {
+        if (!CLASS_SIDE_KINDS[entity.kind]) continue;
+        const key = `${entity.domain}.${entity.internal_name}`;
+        classSideEntityIds.set(key, [...(classSideEntityIds.get(key) ?? []), entity.id]);
+      }
+    }
+  }
+  return classSideEntityIds;
+}
+
+/**
+ * The class-side entity a GL tree node's icon names, or null when it names none. GL files each icon
+ * under the node type of its own tree export, which lags the game: 1.13 made some talents talent
+ * modifiers that GL still files under `default/` (`veteran/default/veteran_extra_grenade.webp` is
+ * `veteran.talent_modifier.veteran_extra_grenade`). The folder's kind only picks between entities
+ * sharing the internal name.
+ */
+export function iconEntityId(domain: string, node: ScrapedTalentNode): string | null {
+  const internalName = internalNameFromScrapedNode(node);
+  if (internalName == null) return null;
+  const ids = classSideEntityIdsByName().get(`${domain}.${internalName}`) ?? [];
+  const folderKind = entityKindFromAssetUrl(node.icon && !isFrameAsset(node.icon) ? node.icon : node.frame);
+  const folderId = `${domain}.${folderKind}.${internalName}`;
+  if (ids.includes(folderId)) return folderId;
+  return ids.length === 1 ? ids[0] : null;
 }
 
 export function buildClassSideAliasRecord(entry: {
@@ -164,7 +201,7 @@ export function buildGlClassTreeLabelEntry(
     class: domain,
     kind,
     internal_name: internalName,
-    entity_id: `${domain}.${entityKind}.${internalName}`,
+    entity_id: iconEntityId(domain, node) ?? `${domain}.${entityKind}.${internalName}`,
     display_name: node.name,
     normalized_text: normalizeText(node.name),
     source_url: sourceUrl,

@@ -1,24 +1,27 @@
 /**
  * Mirrors GamesLantern talent icons into the website's static folder.
  *
- * Data source: data/ground-truth/generated/gl-class-tree-labels.json — each
- * entry already carries the resolved GL CDN asset_url, so no HTML scraping
- * is needed. Images are downloaded verbatim and an icon-assets.json manifest
- * is emitted so the website can look up the mirrored path per entity_id.
+ * Data source: data/ground-truth/generated/gl-class-tree-labels.json
+ * (`npm run gl-class-tree:build`) — each entry already carries the resolved
+ * GL CDN asset_url, so no HTML scraping is needed. Images are downloaded
+ * verbatim and icon-assets.json maps each node of the generated tree DAGs
+ * (`npm run trees:build`) to its mirrored path by entity_id. Stat nodes are
+ * drawn with a bare frame, in the game and on GL, so they get no icon.
  *
  * Usage:
  *   npm run icons:build              # downloads missing icons
  *   npm run icons:build -- --force   # redownload everything
  */
 
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join, extname } from "node:path";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { basename, extname, join } from "node:path";
 import { REPO_ROOT, GENERATED_ROOT } from "../lib/load.js";
 import { runCliMain } from "../lib/cli.js";
 
 const WEBSITE_STATIC = join(REPO_ROOT, "website", "static");
 const ICONS_DIR = join(WEBSITE_STATIC, "icons", "talents");
 const ASSET_MAP_PATH = join(WEBSITE_STATIC, "data", "icon-assets.json");
+const TREES_DIR = join(GENERATED_ROOT, "trees");
 
 const USER_AGENT = "hadrons-blessing-asset-mirror (+https://github.com/matthiashumt/hadrons-blessing)";
 const REQUEST_DELAY_MS = 120;
@@ -30,6 +33,10 @@ interface GlTreeLabel {
   entity_id: string;
   display_name: string;
   asset_url: string | null;
+}
+
+interface TreeDag {
+  nodes: Array<{ entity_id: string | null; type: string }>;
 }
 
 interface IconRecord {
@@ -65,58 +72,70 @@ await runCliMain("icons:build", async () => {
     if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
   }
 
-  const path = join(GENERATED_ROOT, "gl-class-tree-labels.json");
-  const labels = JSON.parse(readFileSync(path, "utf8")) as GlTreeLabel[];
-  const targets = labels.filter((l): l is GlTreeLabel & { asset_url: string } => l.asset_url !== null);
+  const labels = JSON.parse(readFileSync(join(GENERATED_ROOT, "gl-class-tree-labels.json"), "utf8")) as GlTreeLabel[];
+  const assetByEntity = new Map<string, GlTreeLabel & { asset_url: string }>();
+  for (const label of labels.filter((l): l is GlTreeLabel & { asset_url: string } => l.asset_url !== null)) {
+    assetByEntity.set(label.entity_id, label);
+  }
+  const nodes = readdirSync(TREES_DIR)
+    .filter((file) => file.endsWith(".json"))
+    .flatMap((file): TreeDag["nodes"] => {
+      const dag: TreeDag = JSON.parse(readFileSync(join(TREES_DIR, file), "utf8"));
+      return dag.nodes;
+    });
 
-  console.log(`Preparing to mirror ${targets.length} talent icons across ${new Set(targets.map((l) => l.class)).size} classes.`);
+  console.log(`Mirroring icons for ${nodes.length} tree nodes from ${assetByEntity.size} GL assets.`);
 
   const existing: Record<string, IconRecord> = existsSync(ASSET_MAP_PATH)
     ? JSON.parse(readFileSync(ASSET_MAP_PATH, "utf8"))
     : {};
-  const results: Record<string, IconRecord> = { ...existing };
-
+  const results: Record<string, IconRecord> = {};
+  const fetched = new Set<string>();
+  const missing: string[] = [];
   let downloaded = 0;
-  let skipped = 0;
   const failures: { entity_id: string; reason: string }[] = [];
 
-  for (const label of targets) {
-    const ext = extname(new URL(label.asset_url).pathname).toLowerCase() || ".webp";
-    const subdir = join(ICONS_DIR, label.class, label.kind);
-    const filename = `${label.internal_name}${ext}`;
+  for (const node of nodes) {
+    if (node.entity_id == null || node.type === "stat") continue;
+    const asset = assetByEntity.get(node.entity_id);
+    if (asset == null) {
+      missing.push(node.entity_id);
+      continue;
+    }
+
+    const ext = extname(new URL(asset.asset_url).pathname).toLowerCase() || ".webp";
+    const subdir = join(ICONS_DIR, asset.class, asset.kind);
+    const filename = `${asset.internal_name}${ext}`;
     const destLocal = join(subdir, filename);
-    const publicPath = `/icons/talents/${label.class}/${label.kind}/${filename}`;
+    const record: IconRecord = {
+      entity_id: node.entity_id,
+      class: asset.class,
+      kind: asset.kind,
+      asset_url: asset.asset_url,
+      image_path: `/icons/talents/${asset.class}/${asset.kind}/${filename}`,
+      scraped_at: existing[node.entity_id]?.scraped_at ?? new Date().toISOString(),
+    };
 
-    const existingRecord = results[label.entity_id];
-    const alreadyMirrored = !args.force
-      && existingRecord
-      && existsSync(destLocal)
-      && statSync(destLocal).size > 0;
-
-    if (alreadyMirrored) {
-      skipped++;
+    const onDisk = existsSync(destLocal) && statSync(destLocal).size > 0;
+    if (fetched.has(destLocal) || (onDisk && !args.force)) {
+      results[node.entity_id] = record;
       continue;
     }
 
     if (!existsSync(subdir)) mkdirSync(subdir, { recursive: true });
 
     try {
-      await downloadImage(label.asset_url, destLocal);
+      await downloadImage(asset.asset_url, destLocal);
+      fetched.add(destLocal);
       downloaded++;
-      results[label.entity_id] = {
-        entity_id: label.entity_id,
-        class: label.class,
-        kind: label.kind,
-        asset_url: label.asset_url,
-        image_path: publicPath,
-        scraped_at: new Date().toISOString(),
-      };
+      results[node.entity_id] = { ...record, scraped_at: new Date().toISOString() };
       if (downloaded % 25 === 0) {
-        console.log(`  downloaded ${downloaded}/${targets.length}…`);
+        console.log(`  downloaded ${downloaded}…`);
       }
     } catch (error) {
+      if (onDisk) results[node.entity_id] = record;
       failures.push({
-        entity_id: label.entity_id,
+        entity_id: node.entity_id,
         reason: error instanceof Error ? error.message : String(error),
       });
     }
@@ -129,8 +148,11 @@ await runCliMain("icons:build", async () => {
   writeFileSync(ASSET_MAP_PATH, JSON.stringify(sorted, null, 2) + "\n");
 
   console.log(
-    `\nSummary: downloaded=${downloaded}, skipped=${skipped}, failed=${failures.length}, total-in-map=${Object.keys(sorted).length}`,
+    `\nSummary: downloaded=${downloaded}, failed=${failures.length}, total-in-map=${Object.keys(sorted).length}`,
   );
+  if (missing.length > 0) {
+    console.log(`No GL asset for ${missing.length} tree node icons: ${missing.join(", ")}`);
+  }
   if (failures.length > 0) {
     console.log("First failures:");
     for (const f of failures.slice(0, 8)) console.log(`  ${f.entity_id}: ${f.reason}`);

@@ -51,6 +51,13 @@ describe("entityKindFromAssetUrl", () => {
     );
   });
 
+  it("maps Hive Scum stimm tree assets to talent entities", () => {
+    assert.equal(
+      entityKindFromAssetUrl("https://gameslantern.com/storage/sites/darktide/exporter/talents/broker/broker_stimm/broker_stimm_celerity_1.webp"),
+      "talent",
+    );
+  });
+
   it("returns null for undefined input", () => {
     assert.equal(entityKindFromAssetUrl(undefined), null);
   });
@@ -136,6 +143,21 @@ describe("buildGlClassTreeLabelEntry", () => {
 
     assert.equal(entry?.kind, "talent");
     assert.equal(entry?.entity_id, "arbites.keystone.adamant_companion_focus_ranged");
+  });
+
+  it("takes the entity kind from the ground truth when GL files the icon under a stale tree type", () => {
+    // 1.13 made veteran_extra_grenade a talent modifier; GL still files its icon under default/.
+    const entry = buildGlClassTreeLabelEntry(
+      "veteran",
+      {
+        slug: "grenadier",
+        name: "Grenadier",
+        frame: "https://gameslantern.com/storage/sites/darktide/exporter/talents/veteran/default/veteran_extra_grenade.webp",
+      },
+      "https://darktide.gameslantern.com/builds/example",
+    );
+
+    assert.equal(entry?.entity_id, "veteran.talent_modifier.veteran_extra_grenade");
   });
 
   it("returns null when node has no name", () => {

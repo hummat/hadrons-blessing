@@ -10,7 +10,7 @@ import { BUILD_CLASSIFICATION_REGISTRY, registryForClass } from "./build-classif
 import type { SlotClassification } from "./build-classification-registry.js";
 import { parsePerkString } from "./score-build.js";
 import { resolveClassDomain } from "./class-domain.js";
-import { entityKindFromAssetUrl, internalNameFromScrapedNode } from "./gl-class-tree-labels.js";
+import { iconEntityId, internalNameFromScrapedNode } from "./gl-class-tree-labels.js";
 import type { KnownUnresolvedSchemaJson } from "../generated/schema-types.js";
 
 // ---------------------------------------------------------------------------
@@ -148,9 +148,9 @@ function baseSlotSelection(classEntityId: string | null, slot: "ability" | "blit
 type ScrapedNode = { name: string; icon?: string; frame?: string };
 
 /**
- * A GL tree node as a selection. GL draws each node with the game's icon, named after the talent and
- * filed under its tree type (`.../talents/<archetype>/<type>/<talent>.webp`), so the icon names the
- * entity outright; the display name is resolved only when the icon names no known entity.
+ * A GL tree node as a selection. GL draws each node with the game's icon, named after the talent
+ * (`.../talents/<archetype>/<type>/<talent>.webp`), so the icon names the entity outright; the
+ * display name is resolved only when the icon names no known entity.
  */
 async function nodeSelection(
   node: ScrapedNode,
@@ -158,14 +158,12 @@ async function nodeSelection(
   classEntityId: string | null,
   deps: CanonicalizeDeps,
 ): Promise<Selection> {
-  const internalName = internalNameFromScrapedNode(node);
-  const kind = entityKindFromAssetUrl(node.icon);
   const domain = resolveClassDomain(classEntityId);
-  const iconEntityId = internalName && kind && domain ? `${domain}.${kind}.${internalName}` : null;
-  if (iconEntityId != null && entityRecords().some((entity) => entity.id === iconEntityId)) {
+  const entityId = domain == null ? null : iconEntityId(domain, node);
+  if (entityId != null) {
     return {
-      raw_label: sanitizeRawLabel(node.name) || internalName!,
-      canonical_entity_id: iconEntityId,
+      raw_label: sanitizeRawLabel(node.name) || internalNameFromScrapedNode(node)!,
+      canonical_entity_id: entityId,
       resolution_status: "resolved",
     };
   }

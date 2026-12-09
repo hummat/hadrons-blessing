@@ -417,7 +417,8 @@ function scrapeBuildPage(): AnyRecord {
       const anchor = el.closest("a");
       if (!anchor) continue;
       const href = anchor.getAttribute("href") || "";
-      const match = href.match(/\/abilities\/(.+)$/);
+      // GL may put a patch segment before the talent (`/abilities/depths-of-the-damned/vultures-mark`).
+      const match = href.match(/\/abilities\/(?:[^/]+\/)*([^/]+)$/);
       if (!match) continue;
       const frameHref = el.getAttribute("href") || "";
       const icon = extractTalentIcon(anchor, frameHref);

@@ -264,7 +264,12 @@
         <div class="hb-hero-meta-row">
           <span class={`class-chip ${classKey}`}>{titleCase(data.detail.summary.class)}</span>
           <span class="stamp-chip audited">✓ Audited · 0 unresolved</span>
-          <span class="stamp-chip">Source · Games Lantern</span>
+          <a
+            class="stamp-chip stamp-chip--link"
+            href={data.detail.provenance.source_url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >Source · Games Lantern ↗</a>
         </div>
         <div class="kicker">Tactical Record</div>
         <h1 class="hb-hero-title">{data.detail.summary.title}</h1>
@@ -783,7 +788,7 @@
       <span><span class="k">entities:</span>{data.detail.synergy.metadata.entities_analyzed}</span>
       <span><span class="k">coverage:</span>{formatCoverageFraction(data.detail.synergy.metadata.calc_coverage_pct)}</span>
       <span><span class="k">resolver:</span>Aussiemon/Darktide-Source-Code</span>
-      <span><span class="k">source:</span>games_lantern</span>
+      <span><span class="k">source:</span><a href={data.detail.provenance.source_url} target="_blank" rel="noopener noreferrer">games_lantern · {data.detail.provenance.author}</a></span>
     </div>
   </section>
 </div>
