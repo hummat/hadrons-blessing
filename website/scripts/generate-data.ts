@@ -1,12 +1,4 @@
-import {
-  analyzeBuild,
-  computeBreakpoints,
-  computeSurvivability,
-  generateScorecard,
-  listBuilds,
-  loadCalculatorData,
-  loadSynergyIndex,
-} from "../../dist/lib/index.js";
+import { analyzeScorecard, listBuilds, loadScorecardDeps } from "../../dist/lib/index.js";
 import { copyFileSync, existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,11 +22,12 @@ const TREES_INPUT_DIR = join(__dirname, "..", "..", "data", "ground-truth", "gen
 const GROUND_TRUTH_DIR = join(__dirname, "..", "..", "data", "ground-truth");
 type AnyRecord = Record<string, unknown>;
 
+// The library returns plain JSON-shaped records; the website types describe that JSON.
 export function buildDetailRecord(
   summary: BuildSummary,
-  scorecard: AnyRecord,
-  synergy: AnyRecord,
-  breakpoints: AnyRecord,
+  scorecard: unknown,
+  synergy: unknown,
+  breakpoints: unknown,
   structure: BuildStructure,
   provenance: BuildProvenance,
 ): BuildDetailData {
@@ -178,8 +171,7 @@ export function generateData(): { summaries: BuildSummary[]; details: BuildDetai
 
   const summaries = listBuilds(BUILDS_DIR);
   const summariesByFile = new Map(summaries.map((summary) => [summary.file, summary]));
-  const synergyIndex = loadSynergyIndex();
-  const calcData = loadCalculatorData();
+  const deps = loadScorecardDeps();
 
   const details: BuildDetailData[] = [];
 
@@ -197,34 +189,17 @@ export function generateData(): { summaries: BuildSummary[]; details: BuildDetai
       throw new Error(`Missing summary for build file: ${summary.file}`);
     }
 
-    const synergy = analyzeBuild(build, synergyIndex) as AnyRecord;
-    const breakpoints = computeBreakpoints(build, synergyIndex, calcData) as AnyRecord;
-    const survivability = build.class && typeof build.class === "object"
-      ? {
-          profile: computeSurvivability(build, synergyIndex, { difficulty: "damnation" }) as AnyRecord,
-          baseline: computeSurvivability(
-            {
-              class: build.class,
-              ability: null,
-              blitz: null,
-              aura: null,
-              keystone: null,
-              talents: [],
-              weapons: [],
-              curios: [],
-            },
-            synergyIndex,
-            { difficulty: "damnation" },
-          ) as AnyRecord,
-        }
-      : null;
-    const scorecard = generateScorecard(build, synergy, { matrix: breakpoints }, survivability) as AnyRecord;
+    const { synergyOutput, calcOutput, scorecard, errors } = analyzeScorecard(build, deps);
+    if (!synergyOutput || !calcOutput || Object.values(errors).some(Boolean)) {
+      const reasons = [...Object.values(errors), ...Object.values(deps.errors)].filter(Boolean).join("; ");
+      throw new Error(`Scorecard inputs missing for ${summary.file}: ${reasons || "no synergy or calc output"}`);
+    }
     const structure = extractStructure(build);
     const detail = buildDetailRecord(
       summaryForBuild,
       scorecard,
-      synergy,
-      breakpoints,
+      synergyOutput,
+      calcOutput.matrix,
       structure,
       build.provenance as BuildProvenance,
     );

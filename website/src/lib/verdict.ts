@@ -116,7 +116,7 @@ export function buildRiskBullets(detail: BuildDetailData, blessingMap: Record<st
   }
 
   const pct = detail.synergy.metadata.calc_coverage_pct;
-  if (pct == null || !Number.isFinite(pct)) {
+  if (!Number.isFinite(pct)) {
     risks.push({ kind: "calc_coverage_missing", text: "Effect-modeled coverage unavailable" });
   } else if (pct < CALC_COVERAGE_RISK_THRESHOLD) {
     risks.push({

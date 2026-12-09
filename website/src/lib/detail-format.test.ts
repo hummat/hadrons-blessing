@@ -155,6 +155,12 @@ function makeDetail(): BuildDetailData {
         { id: "shared.gadget_trait.gadget_toughness_increase", name: "+17% Toughness" },
       ],
     },
+    provenance: {
+      source_kind: "gameslantern",
+      source_url: "https://darktide.gameslantern.com/builds/example",
+      author: "Example",
+      scraped_at: "2026-04-01T00:00:00.000Z",
+    },
   };
 }
 

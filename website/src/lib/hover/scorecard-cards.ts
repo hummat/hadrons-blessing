@@ -40,7 +40,7 @@ const GAP_LABELS: Record<string, string> = {
   warp_charge_producer: "Warp-charge consumer with no producer",
 };
 
-const DIMENSION_LABELS = new Map(DIMENSIONS.map((dimension) => [dimension.summary_key, dimension.label]));
+const DIMENSION_LABELS = new Map<string, string>(DIMENSIONS.map((dimension) => [dimension.summary_key, dimension.label]));
 
 function formatAverage(value: number | null | undefined, digits = 1): string {
   if (value == null || Number.isNaN(value)) return "—";

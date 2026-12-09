@@ -108,7 +108,8 @@
 
   const buildBOptions = $derived.by(() => {
     if (!buildA || buildBSlug) return data.builds;
-    return data.builds.filter((build) => build.class === buildA.summary.class);
+    const buildClass = buildA.summary.class;
+    return data.builds.filter((build) => build.class === buildClass);
   });
 
   function parseBuildsParam(value: string | null): [string, string] {
@@ -544,8 +545,10 @@
 
   {#if activeTab === "synergy"}
     {#if buildA && buildB && synergyDiff}
-      {@const antiA = buildA.synergy.anti_synergies.filter((entry) => !buildB.synergy.anti_synergies.some((other) => antiSynergyKey(other) === antiSynergyKey(entry)))}
-      {@const antiB = buildB.synergy.anti_synergies.filter((entry) => !buildA.synergy.anti_synergies.some((other) => antiSynergyKey(other) === antiSynergyKey(entry)))}
+      {@const antiSynergiesA = buildA.synergy.anti_synergies}
+      {@const antiSynergiesB = buildB.synergy.anti_synergies}
+      {@const antiA = antiSynergiesA.filter((entry) => !antiSynergiesB.some((other) => antiSynergyKey(other) === antiSynergyKey(entry)))}
+      {@const antiB = antiSynergiesB.filter((entry) => !antiSynergiesA.some((other) => antiSynergyKey(other) === antiSynergyKey(entry)))}
       <section class="panel-strong" style="padding: 20px; display: flex; flex-direction: column; gap: 16px;">
         <div style="display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr);">
           <article class="panel-muted" style="padding: 14px 16px;">

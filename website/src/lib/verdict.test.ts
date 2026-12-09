@@ -125,7 +125,7 @@ function makeDetail(overrides: {
   coverageGaps?: string[];
   antiSynergies?: number;
   orphans?: number;
-  calcCoveragePct?: number | null;
+  calcCoveragePct?: number;
 } = {}): BuildDetailData {
   return {
     slug: "test",
@@ -196,7 +196,7 @@ function makeDetail(overrides: {
         linked_coverage_pct: 0.9,
         // Default is well above the 0.6 low-coverage threshold so tests that
         // assert "clean verdict" don't accidentally trip the low-coverage risk.
-        calc_coverage_pct: overrides.calcCoveragePct === undefined ? 0.85 : overrides.calcCoveragePct,
+        calc_coverage_pct: overrides.calcCoveragePct ?? 0.85,
       },
     },
     breakpoints: { weapons: [], metadata: { quality: 380, scenarios: [], timestamp: "" } },
@@ -210,6 +210,12 @@ function makeDetail(overrides: {
       talents: [],
       weapons: [],
       curio_perks: [],
+    },
+    provenance: {
+      source_kind: "gameslantern",
+      source_url: "https://darktide.gameslantern.com/builds/example",
+      author: "Example",
+      scraped_at: "2026-04-01T00:00:00.000Z",
     },
   };
 }
@@ -347,11 +353,7 @@ describe("buildRiskBullets", () => {
     assert.ok(bullets.some((b) => b.kind === "low_calc_coverage"));
   });
 
-  it("emits calc_coverage_missing (and no clean) when coverage is null or NaN", () => {
-    const missing = buildRiskBullets(makeDetail({ calcCoveragePct: null }));
-    assert.ok(missing.some((b) => b.kind === "calc_coverage_missing"));
-    assert.ok(!missing.some((b) => b.kind === "clean"));
-
+  it("emits calc_coverage_missing (and no clean) when coverage is NaN", () => {
     const nan = buildRiskBullets(makeDetail({ calcCoveragePct: NaN }));
     assert.ok(nan.some((b) => b.kind === "calc_coverage_missing"));
     assert.ok(!nan.some((b) => b.kind === "clean"));
