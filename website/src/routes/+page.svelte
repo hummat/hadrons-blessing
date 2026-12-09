@@ -1,9 +1,9 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { base } from "$app/paths";
-  import { buildSlugFromFile } from "$lib/builds";
-  import { DIMENSIONS } from "$lib/dimensions";
-  import { filterAndSort } from "$lib/filter-sort";
+  import { resolve } from "$app/paths";
+  import { buildSlugFromFile } from "#lib/builds.ts";
+  import { DIMENSIONS } from "#lib/dimensions.ts";
+  import { filterAndSort } from "#lib/filter-sort.ts";
 
   let { data } = $props();
 
@@ -115,7 +115,7 @@
     if (selectedBuilds.length !== 2) return;
     const [a, b] = selectedBuilds;
     selectedBuilds = [];
-    await goto(`${base}/compare?builds=${a},${b}`);
+    await goto(`${resolve("/compare")}?builds=${a},${b}`);
   }
 </script>
 
@@ -247,7 +247,7 @@
                 </span>
               </td>
               <td>
-                <a class="hb-ledger-title" href={`${base}/builds/${slug}`}>{build.title}</a>
+                <a class="hb-ledger-title" href={resolve("/builds/[slug]", { slug })}>{build.title}</a>
                 {#if build.keystone || build.ability}
                   <div class="hb-ledger-sub">
                     {#if build.keystone}{build.keystone}{/if}

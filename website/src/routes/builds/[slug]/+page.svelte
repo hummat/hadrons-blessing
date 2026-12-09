@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { base } from "$app/paths";
-  import { htkCellClass } from "$lib/builds";
+  import { asset, resolve } from "$app/paths";
+  import { staticAsset } from "#lib/static-asset.ts";
+  import { htkCellClass } from "#lib/builds.ts";
   import {
     buildBreakpointPanels,
     buildBreakpointActionLabels,
@@ -12,19 +13,19 @@
     formatSelectionList,
     formatSelectionText,
     summarizeNameCounts,
-  } from "$lib/detail-format";
-  import HoverCard from "$lib/HoverCard.svelte";
-  import { buildPhaseAScoreHoverCards } from "$lib/hover/scorecard-cards";
-  import { scoreAxisMeta } from "$lib/score-meta";
-  import TalentTree from "$lib/TalentTree.svelte";
-  import { buildTalentTreeSpecs } from "$lib/talent-tree";
+  } from "#lib/detail-format.ts";
+  import HoverCard from "#lib/HoverCard.svelte";
+  import { buildPhaseAScoreHoverCards } from "#lib/hover/scorecard-cards.ts";
+  import { scoreAxisMeta } from "#lib/score-meta.ts";
+  import TalentTree from "#lib/TalentTree.svelte";
+  import { buildTalentTreeSpecs } from "#lib/talent-tree.ts";
   import type {
     BreakpointActionDetail,
     BreakpointBreedEntry,
     BreakpointWeaponDetail,
     BuildDetailData,
-  } from "$lib/types";
-  import VerdictStrip from "$lib/VerdictStrip.svelte";
+  } from "#lib/types.ts";
+  import VerdictStrip from "#lib/VerdictStrip.svelte";
   import { onMount } from "svelte";
 
   type Props = { data: { detail: BuildDetailData } };
@@ -149,7 +150,7 @@
   let weaponAssets = $state<Record<string, { image_path: string }>>({});
   onMount(async () => {
     try {
-      const res = await fetch(`${base}/data/weapon-assets.json`);
+      const res = await fetch(asset("data/weapon-assets.json"));
       if (res.ok) weaponAssets = await res.json();
     } catch { /* non-fatal */ }
   });
@@ -217,9 +218,9 @@
 
 <div class="dataslate-root">
   <nav class="hb-reveal hb-crumbs" aria-label="Breadcrumbs">
-    <a href={`${base}/`}>Manifest</a>
+    <a href={resolve("/")}>Manifest</a>
     <span class="sep">/</span>
-    <a href={`${base}/compare?builds=${data.detail.slug},`}>Compare</a>
+    <a href={`${resolve("/compare")}?builds=${data.detail.slug},`}>Compare</a>
     <span class="sep">/</span>
     <span style="color: var(--hb-ink)">{data.detail.summary.title}</span>
   </nav>
@@ -456,7 +457,7 @@
             <span class="hb-corner br"></span>
             {#if weaponImage}
               <div class="hb-weapon-art" aria-hidden="true">
-                <img src={`${base}${weaponImage}`} alt="" loading="lazy" decoding="async" />
+                <img src={staticAsset(weaponImage)} alt="" loading="lazy" decoding="async" />
               </div>
             {/if}
             <div class="hb-weapon-head">

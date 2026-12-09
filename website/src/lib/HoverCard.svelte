@@ -4,7 +4,7 @@
 
 <script lang="ts">
   import { onDestroy, tick } from "svelte";
-  import type { PhaseAScoreHoverCard } from "$lib/hover/scorecard-cards";
+  import type { PhaseAScoreHoverCard } from "#lib/hover/scorecard-cards.ts";
 
   // Portal action — moves the element to document.body so position: fixed
   // escapes any transformed/animated ancestor (e.g. .hb-reveal).
