@@ -171,7 +171,7 @@ function desktopUserAgent(browserVersion: string) {
 // tsx/esbuild may wrap nested functions in `__name(...)`, which does not exist in
 // the page, so serialize the scraper and provide a no-op shim.
 /** Base classes as the canonicalizer resolves them. */
-const BASE_CLASSES = ["veteran", "zealot", "psyker", "ogryn", "arbites", "hive scum", "skitarii"];
+const BASE_CLASSES = ["veteran", "zealot", "psyker", "ogryn", "arbites", "hive scum", "skitarii", "sister novitiate"];
 
 // GL model images now name the archetype too ("zealot-preacher-male_model.webp",
 // "ogryn-skullbreaker_model.webp"); keep the base class only.
@@ -366,10 +366,10 @@ function scrapeBuildPage(): AnyRecord {
     const breadcrumbs = document.querySelectorAll("nav a");
     for (const a of breadcrumbs) {
       const m = a.textContent.match(
-        /(Psyker|Veteran|Zealot|Ogryn|Adamant|Arbites|Broker|Hive Scum)\s+Builds/i
+        /(Psyker|Veteran|Zealot|Ogryn|Adamant|Arbites|Broker|Hive Scum|Skitarii|Sisters? Novitiate)\s+Builds/i
       );
       if (m) {
-        result.class = m[1].toLowerCase();
+        result.class = m[1].toLowerCase().replace(/^sisters /, "sister ");
         break;
       }
     }
@@ -421,10 +421,13 @@ function scrapeBuildPage(): AnyRecord {
       if (!match) continue;
       const frameHref = el.getAttribute("href") || "";
       const icon = extractTalentIcon(anchor, frameHref);
+      // Sister Novitiate faith acts carry a badge naming the slot they fill ("Ability" or "Blitz").
+      const slotBadge = anchor.querySelector(".darktide-slot-badge text")?.textContent?.trim().toLowerCase();
       nodes.push({
         slug: match[1],
         frame: frameHref,
         ...(icon == null ? {} : { icon }),
+        ...(slotBadge ? { slot_badge: slotBadge } : {}),
       });
     }
     return nodes;
@@ -526,7 +529,11 @@ function scrapeBuildPage(): AnyRecord {
       if (lines.length < 2) continue;
 
       const item = parseItemCardLinesInPage(lines);
-      if (item) items.push(item);
+      if (!item) continue;
+      // Weapon art is named after the weapon template: /storage/sites/darktide/weapons/<template>.webp
+      const art = card.querySelector('img[src*="/darktide/weapons/"]')?.getAttribute("src") ?? "";
+      const templateId = art.match(/\/weapons\/([a-z0-9_]+)\.webp/)?.[1];
+      items.push(templateId ? { ...item, template_id: templateId } : item);
     }
     return items;
   }

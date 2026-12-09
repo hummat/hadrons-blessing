@@ -144,7 +144,7 @@
   function nodeRadius(node: TreeNode): number {
     if (node.type === "keystone") return 48;
     if (node.type.endsWith("_modifier")) return 30;
-    if (node.type === "ability" || node.type === "aura" || node.type === "tactical") return 44;
+    if (node.type === "ability" || node.type === "ability_choice" || node.type === "aura" || node.type === "tactical") return 44;
     if (node.type === "start") return 32;
     return 38;
   }
@@ -208,10 +208,10 @@
 
   function typeChip(type: string): string {
     if (type === "keystone") return "KEYSTONE";
-    if (type === "ability") return "ABILITY";
+    if (type === "ability" || type === "ability_choice") return "ABILITY";
     if (type === "aura") return "AURA";
     if (type === "tactical") return "BLITZ";
-    if (type === "ability_modifier") return "ABILITY ·";
+    if (type === "ability_modifier" || type === "ability_choice_modifier") return "ABILITY ·";
     if (type === "keystone_modifier") return "KEYSTONE ·";
     if (type === "tactical_modifier") return "BLITZ ·";
     if (type === "start") return "START";

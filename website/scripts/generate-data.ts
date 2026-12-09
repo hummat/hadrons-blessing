@@ -26,7 +26,7 @@ const BUILD_DETAILS_DIR = join(OUTPUT_DIR, "builds");
 const TREES_OUTPUT_DIR = join(OUTPUT_DIR, "trees");
 const BUILDS_DIR = join(__dirname, "..", "..", "data", "builds");
 const TREES_INPUT_DIR = join(__dirname, "..", "..", "data", "ground-truth", "generated", "trees");
-const GL_LABELS_PATH = join(__dirname, "..", "..", "data", "ground-truth", "generated", "gl-class-tree-labels.json");
+const GROUND_TRUTH_DIR = join(__dirname, "..", "..", "data", "ground-truth");
 type AnyRecord = Record<string, unknown>;
 
 export function buildDetailRecord(
@@ -127,20 +127,25 @@ function extractStructure(build: AnyRecord): BuildStructure {
 
 /**
  * Emit a compact talent-label map keyed by entity_id for client-side lookups
- * (used by the TalentTree tooltip). Input source is the full GL tree label
- * snapshot; output strips scraping metadata.
+ * (used by the TalentTree tooltip). A class entity's label is its game ui_name
+ * (loc:apply), else the Games Lantern tree label its `gl-class-tree` alias
+ * carries: loc:apply leaves names two entities share unset.
  */
 function copyTalentLabels(): number {
-  if (!existsSync(GL_LABELS_PATH)) return 0;
-  const labels = JSON.parse(readFileSync(GL_LABELS_PATH, "utf8")) as Array<{
-    entity_id: string;
-    display_name: string | null;
-    normalized_text?: string | null;
-  }>;
+  const readRecords = (dir: string) =>
+    readdirSync(join(GROUND_TRUTH_DIR, dir))
+      .filter((file) => file.endsWith(".json") && !file.startsWith("shared"))
+      .flatMap((file) => JSON.parse(readFileSync(join(GROUND_TRUTH_DIR, dir, file), "utf8")) as AnyRecord[]);
+  const glLabels = new Map<string, string>();
+  for (const alias of readRecords("aliases")) {
+    if (alias.provenance !== "gl-class-tree" || typeof alias.candidate_entity_id !== "string") continue;
+    if (!glLabels.has(alias.candidate_entity_id)) glLabels.set(alias.candidate_entity_id, String(alias.text));
+  }
   const byId: Record<string, { display_name: string }> = {};
-  for (const label of labels) {
-    if (!label.entity_id || !label.display_name) continue;
-    byId[label.entity_id] = { display_name: label.display_name };
+  for (const entity of readRecords("entities")) {
+    const id = String(entity.id);
+    const name = typeof entity.ui_name === "string" ? entity.ui_name : glLabels.get(id);
+    if (name) byId[id] = { display_name: name };
   }
   writeFileSync(
     join(OUTPUT_DIR, "talent-labels.json"),

@@ -242,7 +242,11 @@ function classifySelectedNodes(selectedNodes: TalentNode[] | null | undefined, o
   for (const node of selectedNodes ?? []) {
     const role = classifySlugRole(node.slug ?? "", node);
     const rawSlot = role?.slot ?? (role as { role?: string } | null)?.role;
-    const slot: ClassifiedSlot | undefined = rawSlot === "talent" ? "talents" : rawSlot as ClassifiedSlot | undefined;
+    // Sister Novitiate faith acts fill either the ability or the blitz slot; GL badges the chosen one.
+    const badgeSlot = (rawSlot === "ability" || rawSlot === "blitz") && (node.slot_badge === "ability" || node.slot_badge === "blitz")
+      ? node.slot_badge
+      : rawSlot;
+    const slot: ClassifiedSlot | undefined = badgeSlot === "talent" ? "talents" : badgeSlot as ClassifiedSlot | undefined;
 
     if (!slot || !SLOT_PRIORITY.includes(slot)) {
       if (preserveUnclassifiedAsTalents) {

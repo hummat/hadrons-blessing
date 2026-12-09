@@ -58,5 +58,25 @@
     },
     "rank_weight": 100,
     "notes": "Guide/build name for the cryptic archetype (Games Lantern class label; in-game name Skitarius)."
+  },
+  {
+    "text": "sister novitiate",
+    "normalized_text": "sister novitiate",
+    "candidate_entity_id": "shared.class.dauntless",
+    "alias_kind": "community_name",
+    "match_mode": "exact_only",
+    "provenance": "build-fixture",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "kind",
+          "value": "class"
+        }
+      ],
+      "prefer": []
+    },
+    "rank_weight": 100,
+    "notes": "Guide/build name for the dauntless archetype (Games Lantern class label)."
   }
 ]

@@ -9,6 +9,8 @@ import { classifySelectedNodes, extractDescriptionSelections } from "./build-cla
 import { BUILD_CLASSIFICATION_REGISTRY, registryForClass } from "./build-classification-registry.js";
 import type { SlotClassification } from "./build-classification-registry.js";
 import { parsePerkString } from "./score-build.js";
+import { resolveClassDomain } from "./class-domain.js";
+import { entityKindFromAssetUrl, internalNameFromScrapedNode } from "./gl-class-tree-labels.js";
 import type { KnownUnresolvedSchemaJson } from "../generated/schema-types.js";
 
 // ---------------------------------------------------------------------------
@@ -85,12 +87,13 @@ interface RawBuild {
   source_kind?: string;
   dumped_at?: string;
   class_selections?: Record<string, string | null>;
-  talents?: { active?: Array<{ slug?: string; name?: string; [key: string]: unknown }> };
+  talents?: { active?: Array<{ slug?: string; name?: string; icon?: string; frame?: string; [key: string]: unknown }> };
   weapons?: Array<{
     name?: string;
     perks?: string[];
     blessings?: Array<string | { name?: string; description?: string }>;
     [key: string]: unknown;
+    template_id?: string;
   }>;
   curios?: Array<{
     name?: string;
@@ -106,14 +109,68 @@ interface RawBuild {
 
 const PRESENTATION_MARKUP_RE = /\{#.*?\}/g;
 
-let _traitEntities: Array<Record<string, unknown>> | null = null;
+let _entityRecords: Array<Record<string, unknown>> | null = null;
+
+function entityRecords(): Array<Record<string, unknown>> {
+  _entityRecords ??= listJsonFiles(ENTITIES_ROOT).flatMap((path) => loadJsonFile(path) as Array<Record<string, unknown>>);
+  return _entityRecords;
+}
 
 /** Weapon perk and curio trait entities, the pool a labelled value picks its trait from. */
 function traitEntities(): Array<Record<string, unknown>> {
-  _traitEntities ??= listJsonFiles(ENTITIES_ROOT)
-    .flatMap((path) => loadJsonFile(path) as Array<Record<string, unknown>>)
-    .filter((entity) => entity.kind === "weapon_perk" || entity.kind === "gadget_trait");
-  return _traitEntities;
+  return entityRecords().filter((entity) => entity.kind === "weapon_perk" || entity.kind === "gadget_trait");
+}
+
+/**
+ * The base talent an archetype puts in a slot the tree leaves empty. Sister Novitiate has no aura
+ * node (the archetype grants `dauntless_aura_base_02`), and a faith-act slot without a chosen act
+ * holds the archetype's dummy ability pool.
+ */
+function baseSlotSelection(classEntityId: string | null, slot: "ability" | "blitz" | "aura"): Selection | null {
+  const domain = resolveClassDomain(classEntityId);
+  const base = domain == null
+    ? undefined
+    : entityRecords().find((entity) => {
+      const attributes = entity.attributes as Record<string, unknown> | undefined;
+      return entity.domain === domain && attributes?.base_talent === true && attributes.coverage_slot === slot;
+    });
+  if (base == null) {
+    return null;
+  }
+
+  return {
+    raw_label: String(base.ui_name ?? base.internal_name),
+    canonical_entity_id: String(base.id),
+    resolution_status: "resolved",
+  };
+}
+
+type ScrapedNode = { name: string; icon?: string; frame?: string };
+
+/**
+ * A GL tree node as a selection. GL draws each node with the game's icon, named after the talent and
+ * filed under its tree type (`.../talents/<archetype>/<type>/<talent>.webp`), so the icon names the
+ * entity outright; the display name is resolved only when the icon names no known entity.
+ */
+async function nodeSelection(
+  node: ScrapedNode,
+  queryContext: Record<string, unknown>,
+  classEntityId: string | null,
+  deps: CanonicalizeDeps,
+): Promise<Selection> {
+  const internalName = internalNameFromScrapedNode(node);
+  const kind = entityKindFromAssetUrl(node.icon);
+  const domain = resolveClassDomain(classEntityId);
+  const iconEntityId = internalName && kind && domain ? `${domain}.${kind}.${internalName}` : null;
+  if (iconEntityId != null && entityRecords().some((entity) => entity.id === iconEntityId)) {
+    return {
+      raw_label: sanitizeRawLabel(node.name) || internalName!,
+      canonical_entity_id: iconEntityId,
+      resolution_status: "resolved",
+    };
+  }
+
+  return toSelection(node.name, queryContext, deps);
 }
 
 function inferredWeaponFamily(entityId: string | null | undefined): string | null {
@@ -283,24 +340,28 @@ async function canonicalizePerks(
 }
 
 async function canonicalizeWeapon(
-  rawWeapon: { name?: string; display_name?: string; perks?: string[]; blessings?: Array<string | { name?: string; description?: string }> },
+  rawWeapon: { name?: string; display_name?: string; template_id?: string; perks?: string[]; blessings?: Array<string | { name?: string; description?: string }> },
   slot: string,
   deps: CanonicalizeDeps = {},
 ): Promise<CanonicalWeapon> {
   const displayName = sanitizeRawLabel(rawWeapon.display_name);
   const internalName = sanitizeRawLabel(rawWeapon.name);
   const rawLabel = displayName || internalName;
+  // GL names its weapon art after the weapon template, which names the entity outright.
+  const templateEntityId = rawWeapon.template_id ? `shared.weapon.${rawWeapon.template_id}` : null;
   const nameSelection = rawLabel.length === 0
     ? placeholderSelection("Unknown")
-    : await resolveSelectionFromQueries(
-      rawLabel,
-      [
-        ...fallbackResolveQueries(rawLabel, { kind: "weapon", slot }),
-        ...(internalName.length > 0 && internalName !== rawLabel ? [internalName] : []),
-      ],
-      { kind: "weapon", slot },
-      deps,
-    );
+    : templateEntityId != null && entityRecords().some((entity) => entity.id === templateEntityId)
+      ? { raw_label: rawLabel, canonical_entity_id: templateEntityId, resolution_status: "resolved" }
+      : await resolveSelectionFromQueries(
+        rawLabel,
+        [
+          ...fallbackResolveQueries(rawLabel, { kind: "weapon", slot }),
+          ...(internalName.length > 0 && internalName !== rawLabel ? [internalName] : []),
+        ],
+        { kind: "weapon", slot },
+        deps,
+      );
   const weaponFamily = inferredWeaponFamily(nameSelection.canonical_entity_id);
 
   return {
@@ -356,11 +417,11 @@ function classifyBuildNodes(rawBuild: RawBuild, deps: CanonicalizeDeps = {}): Re
 
 async function canonicalizeScrapedBuild(rawBuild: RawBuild, deps: CanonicalizeDeps = {}): Promise<CanonicalBuild> {
   const classified = classifyBuildNodes(rawBuild, deps) as {
-    ability: { name: string } | null;
-    blitz: { name: string } | null;
-    aura: { name: string } | null;
-    keystone: { name: string } | null;
-    talents: Array<{ name: string }>;
+    ability: ScrapedNode | null;
+    blitz: ScrapedNode | null;
+    aura: ScrapedNode | null;
+    keystone: ScrapedNode | null;
+    talents: ScrapedNode[];
   };
   const className = String(rawBuild.class ?? "").trim().toLowerCase();
   const rawSourceKind = String(rawBuild.source_kind ?? "").trim();
@@ -374,22 +435,24 @@ async function canonicalizeScrapedBuild(rawBuild: RawBuild, deps: CanonicalizeDe
     scraped_at: scrapedAt,
   };
 
+  const classSelection = await toSelection(className, { kind: "class", class: className }, deps);
+  const classEntityId = classSelection.canonical_entity_id;
   const build: CanonicalBuild = {
     schema_version: 1,
     title: String(rawBuild.title ?? "").trim() || "Untitled Build",
-    class: await toSelection(className, { kind: "class", class: className }, deps),
+    class: classSelection,
     provenance,
     ability: classified.ability
-      ? await toSelection(classified.ability.name, { kind: "ability", class: className }, deps)
-      : placeholderSelection("Unknown ability"),
+      ? await nodeSelection(classified.ability, { kind: "ability", class: className }, classEntityId, deps)
+      : baseSlotSelection(classEntityId, "ability") ?? placeholderSelection("Unknown ability"),
     blitz: classified.blitz
-      ? await toSelection(classified.blitz.name, { kind: "blitz", class: className }, deps)
-      : placeholderSelection("Unknown blitz"),
+      ? await nodeSelection(classified.blitz, { kind: "blitz", class: className }, classEntityId, deps)
+      : baseSlotSelection(classEntityId, "blitz") ?? placeholderSelection("Unknown blitz"),
     aura: classified.aura
-      ? await toSelection(classified.aura.name, { kind: "aura", class: className }, deps)
-      : placeholderSelection("Unknown aura"),
+      ? await nodeSelection(classified.aura, { kind: "aura", class: className }, classEntityId, deps)
+      : baseSlotSelection(classEntityId, "aura") ?? placeholderSelection("Unknown aura"),
     keystone: classified.keystone
-      ? await toSelection(classified.keystone.name, { kind: "keystone", class: className }, deps)
+      ? await nodeSelection(classified.keystone, { kind: "keystone", class: className }, classEntityId, deps)
       : null,
     talents: [],
     weapons: [],
@@ -397,7 +460,7 @@ async function canonicalizeScrapedBuild(rawBuild: RawBuild, deps: CanonicalizeDe
   };
 
   for (const node of classified.talents) {
-    build.talents.push(await toSelection(node.name, { kind: "talent", class: className }, deps));
+    build.talents.push(await nodeSelection(node, { kind: "talent", class: className }, classEntityId, deps));
   }
 
   const rawWeapons = rawBuild.weapons ?? [];

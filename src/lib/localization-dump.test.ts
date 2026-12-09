@@ -35,6 +35,14 @@ const dump: LocDump = {
       weapon_pattern: "Branx",
       weapon_mark: "Mk III",
     },
+    // An unfinished mark: the game ships its template code as pattern and mark.
+    "content/items/weapons/player/melee/combatsword_p4_m2": {
+      display_name_key: "loc_combatsword_p4_m2",
+      display_name: "Combat Sword Pattern 4 Mark 2",
+      weapon_family: "Combat Sword",
+      weapon_pattern: "P4",
+      weapon_mark: "M2",
+    },
     // No `trait` field: the blessing must be found through the item-trait map.
     [BLESSING_ITEM]: {
       display_name_key: "loc_trait_bespoke_ammo_refill_from_reserve_on_crit",
@@ -75,17 +83,19 @@ describe("applyLocalizationDump", () => {
     assert.deepEqual(result.unresolved, []);
   });
 
-  it("reports a loc key the game could not localize and an entity the dump lacks", () => {
+  it("reports a loc key the game could not localize, an unfinished weapon mark and an entity the dump lacks", () => {
     const entities = [
       entity("skitarii.ability.cryptic_chordclaw", "ability", "cryptic_chordclaw"),
+      entity("shared.weapon.combatsword_p4_m2", "weapon", "combatsword_p4_m2"),
       entity("shared.weapon.galvanic_rifle_p1_m1", "weapon", "galvanic_rifle_p1_m1"),
     ];
 
     const result = run(entities);
 
-    assert.deepEqual(entities.map((e) => e.ui_name), [null, null]);
+    assert.deepEqual(entities.map((e) => e.ui_name), [null, null, null]);
     assert.deepEqual(result.unresolved, [
       { id: "skitarii.ability.cryptic_chordclaw", reason: "missing_localization" },
+      { id: "shared.weapon.combatsword_p4_m2", reason: "placeholder_text" },
       { id: "shared.weapon.galvanic_rifle_p1_m1", reason: "no_catalog_item" },
     ]);
     assert.equal(result.stats["skitarii/ability"].unresolved, 1);

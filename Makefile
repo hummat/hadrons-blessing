@@ -2,7 +2,7 @@
 # Create .source-root once: echo /path/to/Darktide-Source-Code > .source-root
 GROUND_TRUTH_SOURCE_ROOT ?= $(shell cat .source-root 2>/dev/null)
 
-.PHONY: require-source-root build test resolve audit class-side-build index-build index-check edges-build trees-build effects-build breeds-build profiles-build stagger-build dots-build perks-build check
+.PHONY: require-source-root source-check build test resolve audit class-side-build index-build index-check edges-build trees-build effects-build breeds-build profiles-build stagger-build dots-build perks-build check
 
 require-source-root:
 	@if [ -z "$(GROUND_TRUTH_SOURCE_ROOT)" ]; then \
@@ -10,6 +10,20 @@ require-source-root:
 		echo "Set it via env var or: echo /path/to/Darktide-Source-Code > .source-root"; \
 		exit 1; \
 	fi
+
+# Fails when the decompiled source in DARKTIDE_SOURCE (default: the newest checkout, not the pinned
+# worktree .source-root names) is at another revision than the manifest pins, so the data needs
+# regenerating. The hourly engine-drift workflow runs it against the newest upstream revision.
+DARKTIDE_SOURCE ?= ../Darktide-Source-Code
+
+source-check:
+	@pinned=$$(node -p "require('./data/ground-truth/source-snapshots/manifest.json').git_revision"); \
+	head=$$(git -C "$(DARKTIDE_SOURCE)" rev-parse HEAD) || exit 1; \
+	if [ "$$pinned" != "$$head" ]; then \
+		echo "ERROR: the data is generated from source $$pinned, but $(DARKTIDE_SOURCE) is at $$head ($$(git -C "$(DARKTIDE_SOURCE)" log -1 --format=%s)); regenerate it against that revision"; \
+		exit 1; \
+	fi; \
+	echo "source check: the manifest pins $$head, the revision of $(DARKTIDE_SOURCE)"
 
 build:
 	npm run build

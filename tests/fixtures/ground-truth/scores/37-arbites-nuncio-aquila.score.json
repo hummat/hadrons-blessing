@@ -3,16 +3,16 @@
   "class": "arbites",
   "perk_optimality": 5,
   "curio_efficiency": 4,
-  "composite_score": 26,
+  "composite_score": 25,
   "letter_grade": "B",
   "grade_scale": {
     "cutoffs": {
       "S": 33,
       "A": 29,
       "B": 25,
-      "C": 22
+      "C": 21
     },
-    "corpus_size": 58
+    "corpus_size": 66
   },
   "weapons": [
     {
@@ -54,7 +54,7 @@
       },
       "throughput": {
         "horde_s_per_kill": 0.5623416019366301,
-        "elite_s_per_kill": 1.9066072481688912
+        "elite_s_per_kill": 1.8224861801490146
       }
     },
     {
@@ -95,8 +95,8 @@
         ]
       },
       "throughput": {
-        "horde_s_per_kill": 0.45824285197249376,
-        "elite_s_per_kill": 1.0115228804700096
+        "horde_s_per_kill": 0.37641377126311976,
+        "elite_s_per_kill": 0.8118447914743029
       }
     }
   ],
@@ -169,25 +169,25 @@
     "blessing_synergy": {
       "score": 1,
       "breakdown": {
-        "blessing_edges": 27,
+        "blessing_edges": 29,
         "blessing_count": 4,
-        "edges_per_blessing": 6.75,
+        "edges_per_blessing": 7.25,
         "blessing_blessing_edges": 3,
         "orphaned_blessings": 1
       },
       "explanations": [
-        "Blessings with synergy edges: High Voltage, Full Bore, Fire Frenzy",
+        "Blessings with synergy edges: Fire Frenzy, High Voltage, Full Bore",
         "3 blessing-blessing edge(s)",
         "1 blessing(s) participate in no synergy edges (-1 each)"
       ]
     },
     "talent_coherence": {
-      "score": 3,
+      "score": 2,
       "breakdown": {
-        "talent_edges": 24,
+        "talent_edges": 18,
         "talent_count": 27,
         "measurable_talent_count": 12,
-        "edges_per_talent": 2,
+        "edges_per_talent": 1.5,
         "graph_isolated_count": 0,
         "concentration": 0.14,
         "penalties": 0
