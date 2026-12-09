@@ -599,6 +599,16 @@ describe("resolveQuery", () => {
     }
   });
 
+  it("keeps a class-scoped query on that class when the game reuses a talent name", async () => {
+    for (const [className, expected] of [
+      ["sister_novitiate", "sister_novitiate.talent.dauntless_passive_stamina_on_melee_kill"],
+      ["arbites", "arbites.talent_modifier.adamant_stance_dog_bloodlust"],
+    ]) {
+      const result = await resolveQuery("Bloodlust", { kind: "talent", class: className });
+      assert.equal(result.resolved_entity_id, expected, `"Bloodlust" in ${className} context`);
+    }
+  });
+
   it("resolves all structured build class names", async () => {
     const cases = JSON.parse(
       readFileSync("tests/fixtures/ground-truth/expected-class-resolution.json", "utf8"),

@@ -294,6 +294,17 @@ function collectRefsForEntity(entity: EntityBaseSchemaJson, evidence: EvidenceSc
   return refs;
 }
 
+// The game reuses talent names across classes ("Bloodlust" is an Arbites and a
+// Sister Novitiate talent), and the synthetic ui_name aliases carry no context,
+// so a query that names a class must not land on another class's entity.
+function belongsToOtherClass(entity: EntityBaseSchemaJson, queryContext: QueryContext): boolean {
+  return (
+    queryContext.class != null &&
+    entity.domain !== "shared" &&
+    !contextValueMatches("class", queryContext.class, entity.domain)
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Public API
 // ---------------------------------------------------------------------------
@@ -350,6 +361,11 @@ async function resolveQueryWithIndex(
     const normalizedCandidateQuery = normalizeText(candidateQuery);
 
     for (const alias of index.aliases) {
+      const entity = entitiesById.get(alias.candidate_entity_id);
+      if (entity == null || belongsToOtherClass(entity, safeQueryContext)) {
+        continue;
+      }
+
       const candidate = scoreAlias(alias, candidateQuery, normalizedCandidateQuery, safeQueryContext);
       if (!candidate) {
         continue;
@@ -370,7 +386,6 @@ async function resolveQueryWithIndex(
         context_match_explanation: candidate.contextExplanation,
         alias: candidate.alias,
       }))
-      .filter((candidate) => candidate.entity != null)
       .sort((left, right) => right.score - left.score || left.entity_id.localeCompare(right.entity_id));
   }
 
