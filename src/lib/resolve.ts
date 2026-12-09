@@ -386,7 +386,13 @@ async function resolveQueryWithIndex(
         context_match_explanation: candidate.contextExplanation,
         alias: candidate.alias,
       }))
-      .sort((left, right) => right.score - left.score || left.entity_id.localeCompare(right.entity_id));
+      // A tie (a talent and its buff share an internal name) goes to the queried kind.
+      .sort(
+        (left, right) =>
+          right.score - left.score ||
+          Number(right.entity?.kind === safeQueryContext.kind) - Number(left.entity?.kind === safeQueryContext.kind) ||
+          left.entity_id.localeCompare(right.entity_id),
+      );
   }
 
   let ranked = rankAliasCandidates(query);

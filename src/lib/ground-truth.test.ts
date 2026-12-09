@@ -599,13 +599,15 @@ describe("resolveQuery", () => {
     }
   });
 
-  it("keeps a class-scoped query on that class when the game reuses a talent name", async () => {
-    for (const [className, expected] of [
-      ["sister_novitiate", "sister_novitiate.talent.dauntless_passive_stamina_on_melee_kill"],
-      ["arbites", "arbites.talent_modifier.adamant_stance_dog_bloodlust"],
-    ]) {
-      const result = await resolveQuery("Bloodlust", { kind: "talent", class: className });
-      assert.equal(result.resolved_entity_id, expected, `"Bloodlust" in ${className} context`);
+  it("keeps a talent query on the queried class and kind when names repeat (#30)", async () => {
+    for (const [label, context, expected] of [
+      ["Bloodlust", { kind: "talent", class: "sister_novitiate" }, "sister_novitiate.talent.dauntless_passive_stamina_on_melee_kill"],
+      ["Bloodlust", { kind: "talent", class: "arbites" }, "arbites.talent_modifier.adamant_stance_dog_bloodlust"],
+      // Bot fixtures label stat nodes by internal name; the buff of the same name must not win.
+      ["base_toxin_power_boost_1", { kind: "talent", class: "broker" }, "hive_scum.talent.base_toxin_power_boost_1"],
+    ] as const) {
+      const result = await resolveQuery(label, context);
+      assert.equal(result.resolved_entity_id, expected, `${label} in ${JSON.stringify(context)}`);
     }
   });
 
