@@ -1,7 +1,7 @@
 import { describe, it } from "node:test";
 import { strict as assert } from "node:assert";
 import { spawnSync } from "node:child_process";
-import { closeSync, mkdtempSync, openSync, readFileSync, readdirSync } from "node:fs";
+import { closeSync, mkdtempSync, openSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { REPO_ROOT } from "../lib/load.js";
@@ -29,11 +29,10 @@ function runCli(scriptPath, args = []) {
   closeSync(stdoutFd);
   closeSync(stderrFd);
 
-  return {
-    ...result,
-    stdout: readFileSync(stdoutPath, "utf8"),
-    stderr: readFileSync(stderrPath, "utf8"),
-  };
+  const stdout = readFileSync(stdoutPath, "utf8");
+  const stderr = readFileSync(stderrPath, "utf8");
+  rmSync(captureDir, { recursive: true, force: true });
+  return { ...result, stdout, stderr };
 }
 
 function importCliModule(modulePath: string) {
@@ -59,11 +58,10 @@ function importCliModule(modulePath: string) {
   closeSync(stdoutFd);
   closeSync(stderrFd);
 
-  return {
-    ...result,
-    stdout: readFileSync(stdoutPath, "utf8"),
-    stderr: readFileSync(stderrPath, "utf8"),
-  };
+  const stdout = readFileSync(stdoutPath, "utf8");
+  const stderr = readFileSync(stderrPath, "utf8");
+  rmSync(captureDir, { recursive: true, force: true });
+  return { ...result, stdout, stderr };
 }
 
 describe("CLI setup errors", () => {

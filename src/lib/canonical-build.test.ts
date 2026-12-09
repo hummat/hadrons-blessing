@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import { strict as assert } from "node:assert";
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { assertValidCanonicalBuild, validateCanonicalBuild } from "./build-shape.js";
@@ -942,8 +942,9 @@ describe("curio values pick the trait whose source range holds them", () => {
 });
 
 describe("canonicalizeBuildFile", () => {
-  it("canonicalizes an already-scraped build JSON without Playwright", async () => {
+  it("canonicalizes an already-scraped build JSON without Playwright", async (t) => {
     const tempDir = mkdtempSync(join(tmpdir(), "hb-canonicalize-"));
+    t.after(() => rmSync(tempDir, { recursive: true, force: true }));
     const inputPath = join(tempDir, "raw-build.json");
     writeFileSync(inputPath, JSON.stringify(makeRawBuild(), null, 2));
 

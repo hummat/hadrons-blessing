@@ -1,10 +1,17 @@
-import { describe, it } from "node:test";
+import { describe, it, type TestContext } from "node:test";
 import { strict as assert } from "node:assert";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { spawnSync } from "node:child_process";
 import { reresolveBuildTargets } from "../cli/reresolve-builds.js";
+
+/** A fresh temp dir, removed when the test `t` finishes. */
+function makeTempDir(t: TestContext): string {
+  const dir = mkdtempSync(join(tmpdir(), "hb-reresolve-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
 
 function makeSelection(rawLabel, canonicalEntityId = null, resolutionStatus = "unresolved") {
   return {
@@ -79,8 +86,8 @@ function makeDeps(overrides = {}) {
 }
 
 describe("reresolveBuildTargets", () => {
-  it("walks canonical build files in a directory", async () => {
-    const tempDir = mkdtempSync(join(tmpdir(), "hb-reresolve-"));
+  it("walks canonical build files in a directory", async (t) => {
+    const tempDir = makeTempDir(t);
     writeFileSync(join(tempDir, "a.json"), JSON.stringify(makeCanonicalBuild(), null, 2));
     writeFileSync(join(tempDir, "b.json"), JSON.stringify(makeCanonicalBuild(), null, 2));
 
@@ -88,8 +95,8 @@ describe("reresolveBuildTargets", () => {
     assert.equal(result.files.length, 2);
   });
 
-  it("re-resolves unresolved selections when possible", async () => {
-    const tempDir = mkdtempSync(join(tmpdir(), "hb-reresolve-"));
+  it("re-resolves unresolved selections when possible", async (t) => {
+    const tempDir = makeTempDir(t);
     const filePath = join(tempDir, "build.json");
     writeFileSync(filePath, JSON.stringify(makeCanonicalBuild(), null, 2));
 
@@ -101,8 +108,8 @@ describe("reresolveBuildTargets", () => {
     );
   });
 
-  it("preserves already resolved selections by default", async () => {
-    const tempDir = mkdtempSync(join(tmpdir(), "hb-reresolve-"));
+  it("preserves already resolved selections by default", async (t) => {
+    const tempDir = makeTempDir(t);
     const filePath = join(tempDir, "build.json");
     const build = makeCanonicalBuild({
       talents: [makeSelection("Warp Rider", "psyker.talent.original", "resolved")],
@@ -113,8 +120,8 @@ describe("reresolveBuildTargets", () => {
     assert.equal(result.files[0].build.talents[0].canonical_entity_id, "psyker.talent.original");
   });
 
-  it("can overwrite already resolved selections when requested", async () => {
-    const tempDir = mkdtempSync(join(tmpdir(), "hb-reresolve-"));
+  it("can overwrite already resolved selections when requested", async (t) => {
+    const tempDir = makeTempDir(t);
     const filePath = join(tempDir, "build.json");
     const build = makeCanonicalBuild({
       talents: [makeSelection("Warp Rider", "psyker.talent.original", "resolved")],
@@ -132,8 +139,8 @@ describe("reresolveBuildTargets", () => {
     );
   });
 
-  it("does not write non-blessing ids into blessing slots", async () => {
-    const tempDir = mkdtempSync(join(tmpdir(), "hb-reresolve-"));
+  it("does not write non-blessing ids into blessing slots", async (t) => {
+    const tempDir = makeTempDir(t);
     const filePath = join(tempDir, "build.json");
     const build = makeCanonicalBuild({
       weapons: [
@@ -171,8 +178,8 @@ describe("reresolveBuildTargets", () => {
     assert.equal(result.files[0].build.weapons[1].blessings[0].canonical_entity_id, null);
   });
 
-  it("rewrites build files when repairing an invalid resolved blessing id", async () => {
-    const tempDir = mkdtempSync(join(tmpdir(), "hb-reresolve-"));
+  it("rewrites build files when repairing an invalid resolved blessing id", async (t) => {
+    const tempDir = makeTempDir(t);
     const filePath = join(tempDir, "build.json");
     const build = makeCanonicalBuild({
       ability: makeSelection("Unknown ability"),
@@ -219,8 +226,8 @@ describe("reresolveBuildTargets", () => {
     assert.equal(updated.weapons[1].blessings[0].canonical_entity_id, null);
   });
 
-  it("can overwrite build files in place", async () => {
-    const tempDir = mkdtempSync(join(tmpdir(), "hb-reresolve-"));
+  it("can overwrite build files in place", async (t) => {
+    const tempDir = makeTempDir(t);
     const filePath = join(tempDir, "build.json");
     writeFileSync(filePath, JSON.stringify(makeCanonicalBuild(), null, 2));
 
@@ -233,8 +240,8 @@ describe("reresolveBuildTargets", () => {
     assert.equal(updated.talents[0].resolution_status, "resolved");
   });
 
-  it("exits non-zero on schema-invalid build files", () => {
-    const tempDir = mkdtempSync(join(tmpdir(), "hb-reresolve-"));
+  it("exits non-zero on schema-invalid build files", (t) => {
+    const tempDir = makeTempDir(t);
     const filePath = join(tempDir, "invalid.json");
     writeFileSync(filePath, JSON.stringify({ title: "bad" }, null, 2));
 

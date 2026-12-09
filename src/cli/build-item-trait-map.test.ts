@@ -1,13 +1,14 @@
 import { describe, it } from "node:test";
 import { strict as assert } from "node:assert";
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { main } from "./build-item-trait-map.js";
 
 describe("build-item-trait-map", () => {
-  it("builds the trait map from a darktide-devkit item catalog export", () => {
+  it("builds the trait map from a darktide-devkit item catalog export", (t) => {
     const dir = mkdtempSync(join(tmpdir(), "hb-item-trait-map-"));
+    t.after(() => rmSync(dir, { recursive: true, force: true }));
     const catalogPath = join(dir, "item-catalog.json");
     const outputPath = join(dir, "item-trait-map.json");
     writeFileSync(

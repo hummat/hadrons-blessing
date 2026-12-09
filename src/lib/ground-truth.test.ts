@@ -1,4 +1,4 @@
-import { describe, it } from "node:test";
+import { describe, it, type TestContext } from "node:test";
 import { strict as assert } from "node:assert";
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -32,8 +32,9 @@ function makeCanonicalSelection(rawLabel, canonicalEntityId, resolutionStatus = 
   };
 }
 
-function writeTempCanonicalBuild(build) {
+function writeTempCanonicalBuild(t: TestContext, build) {
   const tempDir = mkdtempSync(join(tmpdir(), "hb-audit-canonical-"));
+  t.after(() => rmSync(tempDir, { recursive: true, force: true }));
   const filePath = join(tempDir, "build.json");
   writeFileSync(filePath, JSON.stringify(build, null, 2));
   return filePath;
@@ -154,10 +155,11 @@ describe("source snapshot validation", () => {
     },
   );
 
-  it("fails when the pinned checkout has tracked git changes", async () => {
+  it("fails when the pinned checkout has tracked git changes", async (t) => {
     await loadSchemas();
 
     const repoRoot = mkdtempSync(join(tmpdir(), "hb-source-root-"));
+    t.after(() => rmSync(repoRoot, { recursive: true, force: true }));
     writeFileSync(join(repoRoot, "tracked.txt"), "clean\n");
 
     execFileSync("git", ["init"], { cwd: repoRoot, stdio: "ignore" });
@@ -1075,8 +1077,8 @@ describe("auditBuildFile", () => {
   it(
     "audits canonical build class-side selections and persisted ids",
     { skip: PINNED_SOURCE_ROOT == null },
-    async () => {
-      const canonicalBuildPath = writeTempCanonicalBuild({
+    async (t) => {
+      const canonicalBuildPath = writeTempCanonicalBuild(t, {
         schema_version: 1,
         title: "Canonical Psyker Fixture",
         class: makeCanonicalSelection("psyker", "shared.class.psyker"),
@@ -1158,8 +1160,8 @@ describe("auditBuildFile", () => {
   it(
     "reports stale canonical ids in canonical builds",
     { skip: PINNED_SOURCE_ROOT == null },
-    async () => {
-      const canonicalBuildPath = writeTempCanonicalBuild({
+    async (t) => {
+      const canonicalBuildPath = writeTempCanonicalBuild(t, {
         schema_version: 1,
         title: "Broken Canonical Psyker Fixture",
         class: makeCanonicalSelection("psyker", "shared.class.psyker"),
