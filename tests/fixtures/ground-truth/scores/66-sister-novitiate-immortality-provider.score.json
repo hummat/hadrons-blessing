@@ -1,0 +1,400 @@
+{
+  "title": "The Immortality Provider",
+  "class": "sister novitiate",
+  "perk_optimality": 5,
+  "curio_efficiency": 4,
+  "composite_score": 31,
+  "letter_grade": "A",
+  "grade_scale": {
+    "cutoffs": {
+      "S": 33,
+      "A": 29,
+      "B": 25,
+      "C": 21
+    },
+    "corpus_size": 66
+  },
+  "weapons": [
+    {
+      "name": "Sanctified MkII Mace of the Righteous",
+      "slot": "melee",
+      "canonical_entity_id": "shared.weapon.maul_2h_p1_m1",
+      "internal_name": "maul_2h_p1_m1",
+      "weapon_family": "maul_2h_p1",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Flak Armoured Enemies)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Carapace Armoured Enemies)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Unstoppable Force",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_maul_2h_p1_pass_past_armor_on_heavy_attack"
+          },
+          {
+            "name": "Hammerblow",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_maul_2h_p1_stacking_increase_impact_on_hit"
+          }
+        ]
+      },
+      "throughput": {
+        "horde_s_per_kill": 0.3760998741877614,
+        "elite_s_per_kill": 1.4728128262622575
+      }
+    },
+    {
+      "name": "Banisher MkVII Stakethrower",
+      "slot": "ranged",
+      "canonical_entity_id": "shared.weapon.crossbow_p1_m1",
+      "internal_name": "crossbow_p1_m1",
+      "weapon_family": "crossbow_p1",
+      "resolution_source": "ground_truth",
+      "perks": {
+        "score": 5,
+        "perks": [
+          {
+            "name": "Damage (Flak Armoured Enemies)",
+            "tier": 4,
+            "value": 0.25
+          },
+          {
+            "name": "Damage (Carapace Armoured Enemies)",
+            "tier": 4,
+            "value": 0.25
+          }
+        ]
+      },
+      "blessings": {
+        "valid": true,
+        "blessings": [
+          {
+            "name": "Puncture",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_crossbow_p1_bleed_on_ranged"
+          },
+          {
+            "name": "Surgical",
+            "known": true,
+            "internal": "shared.weapon_trait.weapon_trait_bespoke_crossbow_p1_crit_chance_based_on_aim_time"
+          }
+        ]
+      },
+      "throughput": {
+        "horde_s_per_kill": 0.22160814576781493,
+        "elite_s_per_kill": 0.8405765415774687
+      }
+    }
+  ],
+  "curios": {
+    "score": 4,
+    "perks": [
+      {
+        "name": "Toughness",
+        "tier": null,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Stamina Regeneration",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Damage Resistance (Gunners)",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": null,
+        "rating": "optimal"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Stamina Regeneration",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Damage Resistance (Gunners)",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Max Health",
+        "tier": null,
+        "rating": "good"
+      },
+      {
+        "name": "Toughness",
+        "tier": 4,
+        "rating": "optimal"
+      },
+      {
+        "name": "Stamina Regeneration",
+        "tier": 4,
+        "rating": "good"
+      },
+      {
+        "name": "Revive Speed (Ally)",
+        "tier": 3,
+        "rating": "optimal"
+      }
+    ]
+  },
+  "qualitative": {
+    "blessing_synergy": {
+      "score": 1,
+      "breakdown": {
+        "blessing_edges": 12,
+        "blessing_count": 4,
+        "edges_per_blessing": 3,
+        "blessing_blessing_edges": 1,
+        "orphaned_blessings": 1
+      },
+      "explanations": [
+        "Blessings with synergy edges: Unstoppable Force, Hammerblow, Surgical",
+        "1 blessing-blessing edge(s)",
+        "1 blessing(s) participate in no synergy edges (-1 each)"
+      ]
+    },
+    "talent_coherence": {
+      "score": 2,
+      "breakdown": {
+        "talent_edges": 21,
+        "talent_count": 29,
+        "measurable_talent_count": 13,
+        "edges_per_talent": 1.615,
+        "graph_isolated_count": 0,
+        "concentration": 0.05,
+        "penalties": 0
+      },
+      "explanations": [
+        "16 talent(s) without calc data excluded from isolation penalty"
+      ]
+    },
+    "breakpoint_relevance": {
+      "score": 5,
+      "breakdown": [
+        {
+          "label": "Two-hit Scab Rager head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Scab Gunner head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Mutant head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 2,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Trapper body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "One-shot Flamer head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "high"
+        },
+        {
+          "label": "Two-hit Dreg Rager head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 2,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Scab Shotgunner head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Three-hit Crusher head",
+          "met": true,
+          "best_htk": 2,
+          "max_hits": 3,
+          "weight": "medium"
+        },
+        {
+          "label": "Three-hit Mauler head",
+          "met": true,
+          "best_htk": 2,
+          "max_hits": 3,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Pox Hound body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "One-shot Poxwalker body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "medium"
+        },
+        {
+          "label": "Two-hit Reaper head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 2,
+          "weight": "low"
+        },
+        {
+          "label": "Four-hit Bulwark head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 4,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Scab Bomber head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Sniper head",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "low"
+        },
+        {
+          "label": "One-shot Poxburster body",
+          "met": true,
+          "best_htk": 1,
+          "max_hits": 1,
+          "weight": "low"
+        }
+      ],
+      "explanations": [
+        "16/16 breakpoints met (weighted 32/32)"
+      ]
+    },
+    "role_coverage": {
+      "score": 5,
+      "breakdown": {
+        "active_families": 10,
+        "total_families": 11,
+        "coverage_gaps": [],
+        "slot_balance_ratio": 0.7
+      },
+      "explanations": []
+    },
+    "difficulty_scaling": {
+      "score": 5,
+      "breakdown": {
+        "havoc_rank": 40,
+        "havoc_met": 5,
+        "damnation_met": 5,
+        "total": 5,
+        "per_entry": [
+          {
+            "label": "Two-hit Scab Rager head",
+            "damnation_htk": 1,
+            "havoc_htk": 1,
+            "damnation_met": true,
+            "havoc_met": true
+          },
+          {
+            "label": "One-shot Scab Gunner head",
+            "damnation_htk": 1,
+            "havoc_htk": 1,
+            "damnation_met": true,
+            "havoc_met": true
+          },
+          {
+            "label": "Two-hit Mutant head",
+            "damnation_htk": 1,
+            "havoc_htk": 2,
+            "damnation_met": true,
+            "havoc_met": true
+          },
+          {
+            "label": "One-shot Trapper body",
+            "damnation_htk": 1,
+            "havoc_htk": 1,
+            "damnation_met": true,
+            "havoc_met": true
+          },
+          {
+            "label": "One-shot Flamer head",
+            "damnation_htk": 1,
+            "havoc_htk": 1,
+            "damnation_met": true,
+            "havoc_met": true
+          }
+        ]
+      },
+      "explanations": [
+        "High-priority: 5/5 at damnation, 5/5 at havoc 40"
+      ]
+    },
+    "survivability": {
+      "score": 4,
+      "breakdown": {
+        "score_index": 2.052,
+        "effective_hp_ratio": 1.777,
+        "state_toughness_ratio": 1.656,
+        "recovery_ratio": 5.96,
+        "effective_hp": 932.94,
+        "baseline_effective_hp": 525,
+        "coherency_one_ally_ratio": 1,
+        "melee_kill_recovery_ratio": 5.96
+      },
+      "explanations": [
+        "Effective HP x1.78 vs class baseline",
+        "Movement toughness x1.66 from dodge/slide states",
+        "Recovery x5.96 from coherency or melee-kill sustain"
+      ]
+    }
+  },
+  "bot_flags": [
+    "BOT:ABILITY_OK"
+  ]
+}

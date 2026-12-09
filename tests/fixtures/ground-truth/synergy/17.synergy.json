@@ -162,31 +162,11 @@
       "type": "trigger_target",
       "selections": [
         "arbites.talent.adamant_damage_reduction_after_elite_kill",
-        "arbites.talent.adamant_staggers_reduce_damage_taken"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_damage_reduction_after_elite_kill",
-        "arbites.talent.adamant_stacking_weakspot_strength"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_damage_reduction_after_elite_kill",
         "arbites.talent.adamant_elite_special_kills_offensive_boost"
       ],
       "families": [],
       "strength": 2,
-      "explanation": "Both activate on on_hit"
+      "explanation": "Both activate on on_kill"
     },
     {
       "type": "trigger_target",
@@ -196,27 +176,17 @@
       ],
       "families": [],
       "strength": 2,
-      "explanation": "Both activate on on_hit"
+      "explanation": "Both activate on on_kill"
     },
     {
       "type": "trigger_target",
       "selections": [
         "arbites.talent.adamant_damage_reduction_after_elite_kill",
-        "arbites.talent.adamant_stacking_damage"
+        "shared.name_family.blessing.deathspitter"
       ],
       "families": [],
       "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_damage_reduction_after_elite_kill",
-        "shared.name_family.blessing.execution"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
+      "explanation": "Both activate on on_kill"
     },
     {
       "type": "stat_alignment",
@@ -235,26 +205,6 @@
       "selections": [
         "arbites.talent.adamant_staggers_reduce_damage_taken",
         "arbites.talent.adamant_stacking_weakspot_strength"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_staggers_reduce_damage_taken",
-        "arbites.talent.adamant_elite_special_kills_offensive_boost"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_staggers_reduce_damage_taken",
-        "arbites.talent.adamant_crit_chance_on_kill"
       ],
       "families": [],
       "strength": 2,
@@ -677,16 +627,6 @@
       "explanation": "Selections contribute different-category effects to the general_offense family"
     },
     {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_stacking_weakspot_strength",
-        "arbites.talent.adamant_elite_special_kills_offensive_boost"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
       "type": "stat_alignment",
       "selections": [
         "arbites.talent.adamant_stacking_weakspot_strength",
@@ -709,16 +649,6 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_stacking_weakspot_strength",
-        "arbites.talent.adamant_crit_chance_on_kill"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
     },
     {
       "type": "stat_alignment",
@@ -892,7 +822,7 @@
       ],
       "families": [],
       "strength": 2,
-      "explanation": "Both activate on on_hit"
+      "explanation": "Both activate on on_kill"
     },
     {
       "type": "stat_alignment",
@@ -943,16 +873,6 @@
       "explanation": "Selections contribute different-category effects to the general_offense family"
     },
     {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_elite_special_kills_offensive_boost",
-        "arbites.talent.adamant_stacking_damage"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
       "type": "stat_alignment",
       "selections": [
         "arbites.talent.adamant_elite_special_kills_offensive_boost",
@@ -963,16 +883,6 @@
       ],
       "strength": 2,
       "explanation": "Selections contribute different-category effects to the general_offense family"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_elite_special_kills_offensive_boost",
-        "shared.name_family.blessing.execution"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
     },
     {
       "type": "stat_alignment",
@@ -1021,6 +931,16 @@
       ],
       "strength": 2,
       "explanation": "Selections contribute different-category effects to the general_offense family"
+    },
+    {
+      "type": "trigger_target",
+      "selections": [
+        "arbites.talent.adamant_elite_special_kills_offensive_boost",
+        "shared.name_family.blessing.deathspitter"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_kill"
     },
     {
       "type": "stat_alignment",
@@ -1215,16 +1135,6 @@
       "explanation": "Both selections contribute persistent effects to the general_offense family"
     },
     {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_crit_chance_on_kill",
-        "arbites.talent.adamant_stacking_damage"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
-    },
-    {
       "type": "stat_alignment",
       "selections": [
         "arbites.talent.adamant_crit_chance_on_kill",
@@ -1235,16 +1145,6 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the general_offense family"
-    },
-    {
-      "type": "trigger_target",
-      "selections": [
-        "arbites.talent.adamant_crit_chance_on_kill",
-        "shared.name_family.blessing.execution"
-      ],
-      "families": [],
-      "strength": 2,
-      "explanation": "Both activate on on_hit"
     },
     {
       "type": "stat_alignment",
@@ -1293,6 +1193,16 @@
       ],
       "strength": 3,
       "explanation": "Both selections contribute persistent effects to the general_offense family"
+    },
+    {
+      "type": "trigger_target",
+      "selections": [
+        "arbites.talent.adamant_crit_chance_on_kill",
+        "shared.name_family.blessing.deathspitter"
+      ],
+      "families": [],
+      "strength": 2,
+      "explanation": "Both activate on on_kill"
     },
     {
       "type": "stat_alignment",
@@ -1977,7 +1887,7 @@
       },
       "utility": {
         "count": 3,
-        "total_magnitude": 0.65,
+        "total_magnitude": 0.75,
         "selections": [
           "arbites.keystone.adamant_companion_focus_ranged",
           "shared.gadget_trait.gadget_cooldown_reduction",

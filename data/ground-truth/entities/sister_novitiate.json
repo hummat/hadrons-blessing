@@ -1,0 +1,4112 @@
+[
+  {
+    "id": "sister_novitiate.ability.dauntless_ability_banner",
+    "kind": "ability",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_banner",
+    "loc_key": "loc_dauntless_ability_banner_name",
+    "ui_name": "Icon of Purity",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 159
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice",
+      "tree_widget_name": "node_68e55dd1-4cb9-4617-98e2-f5a1bbba598b",
+      "coverage_slot": "ability"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.ability.dauntless_ability_buff_drone",
+    "kind": "ability",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_buff_drone",
+    "loc_key": "loc_dauntless_ability_buff_drone_name",
+    "ui_name": "Auto-Broadcaster",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 86
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice",
+      "tree_widget_name": "node_055d1d5b-5600-49a6-b6e8-e3ef433b1a94",
+      "coverage_slot": "ability"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.ability.dauntless_ability_holy_grenade",
+    "kind": "ability",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_holy_grenade",
+    "loc_key": "loc_dauntless_ability_holy_grenade_name",
+    "ui_name": "Sanctification Grenade",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 197
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice",
+      "tree_widget_name": "node_85a916dc-1ec3-49a6-85e5-acd0b0164c3c",
+      "coverage_slot": "ability"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.ability.dauntless_ability_prayer",
+    "kind": "ability",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_prayer",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 122
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice",
+      "tree_widget_name": "node_454be450-0d4d-4723-abd7-434d99ffca48",
+      "coverage_slot": "ability"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.ability.dauntless_ability_syringe",
+    "kind": "ability",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_syringe",
+    "loc_key": "loc_dauntless_ability_syringe_name",
+    "ui_name": "Chirurgeon's Tools",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 235
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice",
+      "tree_widget_name": "node_ccba207e-f733-4cfb-bbdf-b20dcec0fd9d",
+      "coverage_slot": "ability"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.ability.dauntless_ability_whip",
+    "kind": "ability",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_whip",
+    "loc_key": "loc_dauntless_ability_whip_name",
+    "ui_name": "Neural Whip",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 49
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice",
+      "tree_widget_name": "node_3b44b807-529c-467a-8f23-4928aa4e297e",
+      "coverage_slot": "ability"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.keystone.dauntless_keystone_auto_chastise",
+    "kind": "keystone",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_auto_chastise",
+    "loc_key": "loc_dauntless_keystone_auto_chastise_name",
+    "ui_name": "Auto-Chastise",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1364
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone",
+      "tree_widget_name": "node_6ed402df-a4c4-4132-8e34-be584ad1010d",
+      "coverage_slot": "keystone"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_percentage_absorbed_by_combat_ability_resource",
+          "magnitude": null,
+          "magnitude_expr": "keystone_auto_chastise_talent_settings.damage_absorbtion_percent",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "combat_ability_resource_regen_multiplier",
+          "magnitude": 0,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "slot_secondary",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        },
+        {
+          "stat": "melee_power_level_modifier",
+          "magnitude": null,
+          "magnitude_expr": "keystone_auto_chastise_talent_settings.power_level_modifier_per_stack",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "movement_speed",
+          "magnitude": null,
+          "magnitude_expr": "keystone_auto_chastise_talent_settings.movement_speed_per_stack",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "combat_ability_resource_cost_per_use_modifier",
+          "magnitude": null,
+          "magnitude_expr": "keystone_auto_chastise_talent_settings.abilities.resource_cost_reduction",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "grenade_ability_resource_cost_per_use_modifier",
+          "magnitude": null,
+          "magnitude_expr": "keystone_auto_chastise_talent_settings.abilities.resource_cost_reduction",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": null,
+          "magnitude_expr": "keystone_auto_chastise_talent_settings.faith_gen.resource_regen_per_stack",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage_taken_percentage_absorbed_by_combat_ability_resource",
+          "magnitude": 0.01,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_keystone_auto_chastise"
+      ],
+      "class_name": "stepped_stat_buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_keystone_auto_chastise",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.keystone.dauntless_keystone_radiance",
+    "kind": "keystone",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_radiance",
+    "loc_key": "loc_dauntless_keystone_radiance_name",
+    "ui_name": "God Emperor's Beacon",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1334
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone",
+      "tree_widget_name": "node_cb0b5ed7-bc3d-4135-b3c2-5a84403c88e2",
+      "coverage_slot": "keystone"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_keystone_radiance"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_push_hit",
+            "on_ranged_hit",
+            "on_staggering_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_combat_ability_resource_consumed",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.keystone.dauntless_keystone_spell_slinger",
+    "kind": "keystone",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_spell_slinger",
+    "loc_key": "loc_dauntless_keystone_spell_slinger_name",
+    "ui_name": "Sainted Reliquae",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1002
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone",
+      "tree_widget_name": "node_045c5230-b148-40fc-9f3c-d97fbfc5e1a6",
+      "coverage_slot": "keystone"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_keystone_spell_slinger"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_keystone_spell_slinger",
+          "trigger": "on_ability_used",
+          "checks": [],
+          "params": [
+            "ability_type"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_banner_faith_return",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_banner_faith_return",
+    "loc_key": "loc_dauntless_ability_banner_faith_return_name",
+    "ui_name": "Inspiring Sacrifice.",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2314
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_d94f748b-6580-4ebf-86e6-f9e7f5581d94",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_banner_shout",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_banner_shout",
+    "loc_key": "loc_dauntless_ability_banner_shout_name",
+    "ui_name": "Pious Rebuke",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2290
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_b0ad8fbd-1517-47e5-bbf1-457fa18508c7",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_banner_vs_monsters",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_banner_vs_monsters",
+    "loc_key": "loc_dauntless_ability_banner_vs_monsters_name",
+    "ui_name": "Fear The God-Emperor",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2266
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_b9b392ed-129c-4f08-9b47-cc3effc0fddb",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_ability_banner_vs_monsters"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "keywords": [
+        "buff_keywords.dauntless_ability_banner_vs_monsters"
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_buff_drone_brittleness",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_buff_drone_brittleness",
+    "loc_key": "loc_dauntless_ability_buff_drone_brittleness_name",
+    "ui_name": "Enfeebling Sermon",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2241
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_2ad379de-f240-4c49-ae37-657446db7135",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_buff_drone_holy",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_buff_drone_holy",
+    "loc_key": "loc_dauntless_ability_buff_drone_holy_name",
+    "ui_name": "Pious Sermon",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2217
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_19b91f85-e668-41c3-a9de-a3d6a26cec11",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_buff_drone_suppression",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_buff_drone_suppression",
+    "loc_key": "loc_dauntless_ability_buff_drone_suppression_name",
+    "ui_name": "Admonishing Sermon",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2192
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_c590fe9a-5164-42aa-b4b5-3fcf3d13d5b9",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_empowering_prayer",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_empowering_prayer",
+    "loc_key": "loc_dauntless_ability_empowering_prayer_name",
+    "ui_name": "Shield of Resolve",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2338
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_54a1cbd0-2e75-4aa7-9ad6-9de96a978221",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_holy_grenade_cleanse",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_holy_grenade_cleanse",
+    "loc_key": "loc_dauntless_ability_holy_grenade_cleanse_name",
+    "ui_name": "Purifying Fumes",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2072
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_8a1d27ae-9108-4424-b91a-92bd59ffac08",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_holy_grenade_condemning",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_holy_grenade_condemning",
+    "loc_key": "loc_dauntless_ability_holy_grenade_condemning_name",
+    "ui_name": "Sanctification Blast",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2096
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_fc78c4f3-aea5-4898-90f5-2b54f04672ae",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "holy_grenade_condemning_impact",
+          "magnitude": 0.75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "holy_grenade_condemning_damage",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_ability_holy_grenade_condemning"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_holy_grenade_smoke",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_holy_grenade_smoke",
+    "loc_key": "loc_dauntless_ability_holy_grenade_smoke_name",
+    "ui_name": "Obscuring Incense",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2120
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_a000b0c8-8de5-49cf-956d-3d032760f449",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_prayer_bubble",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_prayer_bubble",
+    "loc_key": "loc_dauntless_ability_prayer_bubble_name",
+    "ui_name": "Unshakeable Faith",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2362
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_1b7adfad-4f43-49ab-8b6a-a5ad5969c2d4",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_ability_prayer_bubble"
+      ],
+      "class_name": "proc_buff",
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "dauntless_ability_prayer_bubble",
+          "trigger": "on_player_hit_received",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_prayer_holy",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_prayer_holy",
+    "loc_key": "loc_dauntless_ability_prayer_holy_name",
+    "ui_name": "Shield of Sanctification",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2479
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_41860f58-35e1-4439-90d4-54df1f209903",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_ability_prayer_automatic",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "would_die"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_syringe_cleanse",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_syringe_cleanse",
+    "loc_key": "loc_dauntless_ability_syringe_cleanse_name",
+    "ui_name": "Blessed Salve",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2048
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_882f4b6b-be41-4e46-aad2-9983b6f9aa16",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_syringe_dash",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_syringe_dash",
+    "loc_key": "loc_dauntless_ability_syringe_dash_name",
+    "ui_name": "Swift Response",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2000
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_be92b5b7-8ab1-411c-b190-6c200ce595a7",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_syringe_group_heal",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_syringe_group_heal",
+    "loc_key": "loc_dauntless_ability_syringe_group_heal_name",
+    "ui_name": "Miraculous Recovery",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2024
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_4654d273-b9fd-47e9-8eab-38a0130df452",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_whip_allies",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_whip_allies",
+    "loc_key": "loc_dauntless_ability_whip_allies_name",
+    "ui_name": "Whip Into Frenzy",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2168
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_299eaa1f-2a57-4286-8cb1-42629feb50c5",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_whip_focused_attacks",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_whip_focused_attacks",
+    "loc_key": "loc_dauntless_ability_whip_focused_attacks_name",
+    "ui_name": "Pin-Point Lash",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2563
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_b74a1cd7-d741-4048-911e-ad1b943cd49d",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_whip_holy_debuff",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_whip_holy_debuff",
+    "loc_key": "loc_dauntless_ability_whip_holy_debuff_name",
+    "ui_name": "Chastising Neural Whip",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2588
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_86f3dd15-6386-487f-aef9-8eeb2743252d",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_ability_whip_replenish_toughness",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_ability_whip_replenish_toughness",
+    "loc_key": "loc_dauntless_ability_whip_replenish_toughness_name",
+    "ui_name": "Invigorating Lashes",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2144
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "ability_choice_modifier",
+      "tree_widget_name": "node_2b13bf11-3009-44fe-8916-71e160c0f8c8",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_auto_chastise_abilities",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_auto_chastise_abilities",
+    "loc_key": "loc_dauntless_keystone_auto_chastise_abilities_name",
+    "ui_name": "Pious Mantra",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1595
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_7677b61a-f976-49ba-a33c-9e0f3842871b",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_auto_chastise_damage_taken_faith",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_auto_chastise_damage_taken_faith",
+    "loc_key": "loc_dauntless_keystone_auto_chastise_damage_taken_faith_name",
+    "ui_name": "Catechism of Aversion",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1569
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_beed2418-0312-4e75-ae15-32b282eece1a",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_auto_chastise_faith_gen",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_auto_chastise_faith_gen",
+    "loc_key": "loc_dauntless_keystone_auto_chastise_faith_gen_name",
+    "ui_name": "Catechism of Devotion",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1540
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_c920250f-29a8-439f-8a89-513472a95ae0",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_auto_chastise_no_abilities",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_auto_chastise_no_abilities",
+    "loc_key": "loc_dauntless_keystone_auto_chastise_no_abilities_name",
+    "ui_name": "Catechism of Austerity",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2734
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_10e47078-a809-4ab0-8a97-ead11b33d7ea",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_auto_chastise_rending",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_auto_chastise_rending",
+    "loc_key": "loc_dauntless_keystone_auto_chastise_rending_name",
+    "ui_name": "Catechism of Rivening",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1512
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_bead9a0d-60b9-4649-a6bb-51297f490d9a",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_auto_chastise",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_auto_chastise_toughness",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_auto_chastise_toughness",
+    "loc_key": "loc_dauntless_keystone_auto_chastise_toughness_name",
+    "ui_name": "Catechism of Repulsion",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2704
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_6ed2a136-86f7-4603-9b21-2db553a8c80e",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_auto_chastise",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill",
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_radiance_attack_speed",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_radiance_attack_speed",
+    "loc_key": "loc_dauntless_keystone_radiance_impact_cleave_name",
+    "ui_name": "God Emperor Guide Me",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1484
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_cc9f1858-4073-429e-9deb-b055cd92370e",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_push_hit",
+            "on_ranged_hit",
+            "on_staggering_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_combat_ability_resource_consumed",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_radiance_burn",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_radiance_burn",
+    "loc_key": "loc_dauntless_keystone_radiance_burn_name",
+    "ui_name": "Burning Light",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2533
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_fad8ef1d-8ef7-44d8-8239-124886e091fc",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_push_hit",
+            "on_ranged_hit",
+            "on_staggering_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_combat_ability_resource_consumed",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_radiance_damage_vs_burn_holy",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_radiance_damage_vs_burn_holy",
+    "loc_key": "loc_dauntless_keystone_radiance_melee_buff_name",
+    "ui_name": "Divine Weapon",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1395
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_e94c5b91-0bf0-4c3b-985d-aeddf3bcd3ec",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_vs_burning",
+          "magnitude": null,
+          "magnitude_expr": "keystone_radiance_talent_settings.damage_vs_burn_holy.damage_vs_burning_base",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_keystone_radiance_damage_vs_burn_holy"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_radiance_holy",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_radiance_holy",
+    "loc_key": "loc_dauntless_keystone_radiance_holy_name",
+    "ui_name": "Pious Scorn",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2503
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_284415e7-a943-4c46-ac52-db34a7a1f94d",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_push_hit",
+            "on_ranged_hit",
+            "on_staggering_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_combat_ability_resource_consumed",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_radiance_linger",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_radiance_linger",
+    "loc_key": "loc_dauntless_keystone_radiance_linger_name",
+    "ui_name": "Reverberations of Faith",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1424
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_b04d69fa-d948-443d-a07a-779f85d6cbe8",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_push_hit",
+            "on_ranged_hit",
+            "on_staggering_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_keystone_radiance",
+          "trigger": "on_combat_ability_resource_consumed",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_radiance_stamina_toughness_on_kill",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_radiance_stamina_toughness_on_kill",
+    "loc_key": "loc_dauntless_keystone_radiance_toughness_stamina_name",
+    "ui_name": "Revitalising Aura",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1456
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_c2240626-c1a8-42bb-a690-1d94d335cf06",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_keystone_radiance_stamina_toughness_on_kill"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "dauntless_keystone_radiance_stamina_toughness_on_kill",
+          "trigger": "on_kill",
+          "checks": [],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_spell_slinger_empowered_modes",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_spell_slinger_empowered_modes",
+    "loc_key": "loc_dauntless_keystone_spell_slinger_empowered_modes_name",
+    "ui_name": "Empowerment Through Repetition",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1119
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_a6f14fff-a61a-4d0a-9c39-702bf6ae613c",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_spell_slinger",
+          "trigger": "on_ability_used",
+          "checks": [],
+          "params": [
+            "ability_type"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_spell_slinger_extra_ability_resource",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_spell_slinger_extra_ability_resource",
+    "loc_key": "loc_dauntless_keystone_spell_slinger_extra_ability_resource_name",
+    "ui_name": "Revered Reliquae",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1032
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_7499cc64-9024-43a5-9c7a-184479658ca3",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_max_resource",
+          "magnitude": null,
+          "magnitude_expr": "keystone_spell_slinger_talent_settings.extra_ability_resource.combat_ability_max_resource",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_keystone_spell_slinger_extra_ability_resource"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_spell_slinger_improved_attack_mode",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_spell_slinger_improved_attack_mode",
+    "loc_key": "loc_dauntless_keystone_spell_slinger_improved_attack_mode_name",
+    "ui_name": "Sainted Fury",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1063
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_ddf84c91-4f25-4647-b20d-0a774fa32ec5",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_spell_slinger",
+          "trigger": "on_ability_used",
+          "checks": [],
+          "params": [
+            "ability_type"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_spell_slinger_lingering_modes",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_spell_slinger_lingering_modes",
+    "loc_key": "loc_dauntless_keystone_spell_slinger_lingering_modes_name",
+    "ui_name": "Echoes of Faith",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1091
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_abef976a-40ba-446a-8d93-c9f7f55da31b",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_spell_slinger",
+          "trigger": "on_ability_used",
+          "checks": [],
+          "params": [
+            "ability_type"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_spell_slinger_shout_on_trigger",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_spell_slinger_shout_on_trigger",
+    "loc_key": "loc_dauntless_keystone_spell_slinger_shout_on_trigger_name",
+    "ui_name": "Deafening Oratory",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2386
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_31736906-840f-495f-8b53-15b438591e4c",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_spell_slinger",
+          "trigger": "on_ability_used",
+          "checks": [],
+          "params": [
+            "ability_type"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent_modifier.dauntless_keystone_spell_slinger_tranquility_mode",
+    "kind": "talent_modifier",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_spell_slinger_tranquility_mode",
+    "loc_key": "loc_dauntless_keystone_spell_slinger_tranquility_mode_name",
+    "ui_name": "Battlefield Meditation",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1149
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "keystone_modifier",
+      "tree_widget_name": "node_4572e9d8-0d31-4308-94d5-04f99be288af",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "procs": [
+        {
+          "template": "dauntless_keystone_spell_slinger",
+          "trigger": "on_ability_used",
+          "checks": [],
+          "params": [
+            "ability_type"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_keystone_increased_ability_resource",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_increased_ability_resource",
+    "loc_key": "loc_dauntless_keystone_increased_ability_resource_name",
+    "ui_name": "Path of the Reliquarius",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 356
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_93a24ee0-014d-4ac7-9ae7-043dc6aa553d",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_max_resource",
+          "magnitude": 50,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_keystone_increased_ability_resource"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_keystone_increased_ability_resource_regen_health_scaling",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_keystone_increased_ability_resource_regen_health_scaling",
+    "loc_key": "loc_dauntless_keystone_increased_ability_resource_regen_name",
+    "ui_name": "Path of the Penitent",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 765
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_d4b610fb-44be-4457-aef1-54371e553861",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_keystone_increased_ability_resource_regen_health_scaling"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance",
+    "loc_key": "loc_dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance_name",
+    "ui_name": "Inspiring Aura",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 384
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_ccf5a36a-125f-41e7-8b96-25126af6e215",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_allies_get_toughness_replenishment_and_corruption_resistance_coherency"
+      ],
+      "class_name": "stepped_stat_buff",
+      "max_stacks": 4
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_ally_ranged_on_ability",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_ally_ranged_on_ability",
+    "loc_key": "loc_dauntless_passive_ally_ranged_on_ability_name",
+    "ui_name": "Inspiring Piety",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1179
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_84e1e1bd-7aca-45f3-be92-83cc0abf9d06",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "movement_speed",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_ability_used",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_ability_used",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_ally_ranged_on_ability"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_ally_ranged_on_ability",
+          "trigger": "on_ability_used",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption",
+    "loc_key": "loc_dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption_name",
+    "ui_name": "Conduit of His Will",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 643
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_81b8753a-bc5a-4f49-a51b-ba5a306a833a",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "attack_speed",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability_resource_consumed",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "movement_speed",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_combat_ability_resource_consumed",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_aoe_push_and_attack_speed_on_resource_consumption",
+          "trigger": "on_combat_ability_resource_consumed",
+          "checks": [],
+          "params": [
+            "actual_resource_consumed"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_attack_speed_based_on_faith",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_attack_speed_based_on_faith",
+    "loc_key": "loc_dauntless_passive_increased_melee_attack_speed_name",
+    "ui_name": "Blessed Swiftness",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 793
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_7ea640ab-a32f-4c33-93b1-1456a68fa330",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "attack_speed",
+          "magnitude": 0.025,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_attack_speed_based_on_faith"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_block_unblockables_with_ability_resource",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_block_unblockables_with_ability_resource",
+    "loc_key": "loc_dauntless_passive_block_unblockables_with_ability_resource_name",
+    "ui_name": "My Faith is Unbreakable",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2416
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_6d851071-5e64-4fe1-ab37-05beaf3adb28",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "block_melee_unblockable_combat_ability_resource_cost",
+          "magnitude": 10,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "block_unblockable_cost_multiplier",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "max_health_damage_taken_per_hit",
+          "magnitude": 75,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_block_unblockables_with_ability_resource"
+      ],
+      "class_name": "buff",
+      "keywords": [
+        "buff_keywords.limit_health_damage_taken"
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_burn_on_melee_hit",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_burn_on_melee_hit",
+    "loc_key": "loc_dauntless_passive_burn_on_melee_hit_name",
+    "ui_name": "Purifying Flame",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 881
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_e6bb0365-9d19-4570-bbe0-2817ec564870",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_burn_on_melee_hit"
+      ],
+      "class_name": "interval_buff",
+      "max_stacks": 31,
+      "duration": 4,
+      "keywords": [
+        "buff_keywords.burning"
+      ],
+      "procs": [
+        {
+          "template": "dauntless_passive_burn_on_melee_hit",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_melee_hit",
+            "on_non_kill"
+          ],
+          "params": [
+            "attacked_unit"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_cleave_ranged_reload",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_cleave_ranged_reload",
+    "loc_key": "loc_dauntless_passive_cleave_ranged_reload_name",
+    "ui_name": "Relentless Barrage",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2763
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_b78ed29f-200b-4496-a42d-1722e116fd08",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_max_hit_mass_attack_modifier",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "reload_speed",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_shoot_start",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_cleave_ranged_reload"
+      ],
+      "class_name": "server_only_proc_buff",
+      "max_stacks": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_cleave_ranged_reload",
+          "trigger": "on_shoot_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_passive_cleave_ranged_reload",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "dauntless_passive_cleave_ranged_reload",
+          "trigger": "on_shoot_finish",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_passive_cleave_ranged_reload_stack",
+          "trigger": "on_reload",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_coherency_radius_increase",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_coherency_radius_increase",
+    "loc_key": "loc_dauntless_passive_coherency_radius_increase_name",
+    "ui_name": "Beacon of Virtue",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 529
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_ad8b8e1c-823c-4220-92c3-88d487e5ca17",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "coherency_radius_modifier",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "revive_speed_modifier",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_coherency_radius_increase"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_corruption_heal_on_interval",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_corruption_heal_on_interval",
+    "loc_key": "loc_dauntless_passive_corruption_heal_on_interval_name",
+    "ui_name": "Uncorruptable",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1799
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_868815ce-8f75-4c86-91fc-4b2937450d88",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_corruption_heal_on_interval"
+      ],
+      "class_name": "synched_interval_buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_damage_on_melee_multi_hit",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_damage_on_melee_multi_hit",
+    "loc_key": "loc_dauntless_passive_damage_on_melee_multi_hit_name",
+    "ui_name": "Righteous Fury",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 733
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_ac97d2b9-ac93-4186-99e2-063ce7481327",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_damage_on_melee_multi_hit"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_damage_on_melee_multi_hit",
+          "trigger": "on_hit",
+          "checks": [
+            "on_multiple_melee_hit"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_damage_vs_close_targets",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_damage_vs_close_targets",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1302
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_9e335a08-c82b-40b7-8c70-a375123c1ba3",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "close_range_melee_damage_modifier",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "close_range_ranged_damage_modifier",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_damage_vs_close_targets"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_dodge_toughness",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_dodge_toughness",
+    "loc_key": "loc_dauntless_passive_dodge_toughness_name",
+    "ui_name": "Unburdened",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 941
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_7af408e4-e7f0-47f0-b620-477df14b9723",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "extra_consecutive_dodges",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_dodge_toughness"
+      ],
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_dodge_toughness",
+          "trigger": "on_successful_dodge",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_double_tag_taunt",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_double_tag_taunt",
+    "loc_key": "loc_dauntless_passive_double_tag_taunt_name",
+    "ui_name": "Accusing Oratory",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1737
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_62ea4dc6-9e15-42be-9771-9637cc0741b0",
+      "coverage_slot": "talents"
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored",
+    "loc_key": "loc_dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored_name",
+    "ui_name": "Apostate Execution",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 614
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_935f6742-8629-42b4-ac11-70b300a38444",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": 0.5,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_elite_and_special_ranged_kills_increase_ability_resource_restored",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_heavy_attacks_increases_heavy_attacks_damage",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_heavy_attacks_increases_heavy_attacks_damage",
+    "loc_key": "loc_dauntless_passive_heavy_attacks_increases_heavy_attacks_damage_name",
+    "ui_name": "Hammer Blows",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 825
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_8082eddf-c7d9-4a0d-bb3b-6e32447cb338",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "melee_heavy_power_level_modifier",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_heavy_attacks_increases_heavy_attacks_damage"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_heavy_attacks_increases_heavy_attacks_damage",
+          "trigger": "on_hit",
+          "checks": [
+            "on_heavy_hit"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_increased_ammo_reserve",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_increased_ammo_reserve",
+    "loc_key": "loc_dauntless_passive_increased_ammo_reserve_name",
+    "ui_name": "Sanctified Ammunition",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2907
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_c6f2b501-332e-4768-88d5-c9370660d94f",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "ammo_reserve_capacity",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_increased_ammo_reserve"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_increased_melee_damage_on_first_target",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_increased_melee_damage_on_first_target",
+    "loc_key": "loc_dauntless_passive_increased_melee_damage_on_first_target_name",
+    "ui_name": "Punishing Strike",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1273
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_0ee6fdc1-34c9-4910-a30f-dd2c157cee9d",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "first_target_melee_damage_modifier",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "first_target_heavy_melee_damage_modifier",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_increased_melee_damage_on_first_target"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_increased_weakspot_damage",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_increased_weakspot_damage",
+    "loc_key": "loc_dauntless_passive_increased_weakspot_damage_name",
+    "ui_name": "Zealous Focus",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 327
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_8892c2a0-d875-458b-b93c-63d362a16b28",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "weakspot_damage",
+          "magnitude": 0.25,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_increased_weakspot_damage"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_melee_faith_scaling",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_melee_faith_scaling",
+    "loc_key": "loc_dauntless_passive_melee_faith_scaling_name",
+    "ui_name": "Resolute",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 971
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_b92643f1-efc7-4045-9111-fa4b4ca7997d",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_melee_faith_scaling"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_melee_hits_dmg",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_melee_hits_dmg",
+    "loc_key": "loc_dauntless_passive_melee_hits_dmg_name",
+    "ui_name": "Driven by Faith",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1973
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_47e1e044-3e30-485d-98d8-4844f3e42902",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "melee_damage",
+          "magnitude": 0.03,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_melee_hits_dmg"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_melee_hits_dmg",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_melee_hits_give_impact",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_melee_hits_give_impact",
+    "loc_key": "loc_dauntless_passive_melee_hits_give_impact_name",
+    "ui_name": "Might of the Ecclesiarchy",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 701
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_41741d28-4483-419f-bc4b-33e77bae1bb0",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "melee_impact_modifier",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        },
+        {
+          "stat": "max_melee_hit_mass_attack_modifier",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_melee_hits_give_impact"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_melee_hits_give_impact",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_melee_kills_increase_ability_resource_restored",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_melee_kills_increase_ability_resource_restored",
+    "loc_key": "loc_dauntless_passive_melee_kills_increase_ability_resource_restored_name",
+    "ui_name": "Ardent Vengeance",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 672
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_d6ba0fed-9342-461b-9282-3ce4289627c5",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_melee_kills_increase_ability_resource_restored"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_melee_kills_increase_ability_resource_restored",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_melee_kills_reload_ammo",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_melee_kills_reload_ammo",
+    "loc_key": "loc_dauntless_passive_melee_kills_reload_ammo_name",
+    "ui_name": "Miraculous Replenishment",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2850
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_963644be-c4ca-4154-acba-2df0d3abe3e4",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_melee_kills_reload_ammo"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "dauntless_passive_melee_kills_reload_ammo",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_monster_faith",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_monster_faith",
+    "loc_key": "loc_dauntless_passive_monster_faith_name",
+    "ui_name": "Blessed are His Warriors",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1651
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_12751f99-58c7-4eec-ada3-a419cac8c795",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_resource_regen_modifier",
+          "magnitude": 0.35,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_monster_faith"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_monster_faith",
+          "trigger": "on_hit",
+          "checks": [
+            "on_elite_or_monster_or_captain_hit"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_power_level_and_damage_reduction_on_corruption_heal",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal",
+    "loc_key": "loc_dauntless_passive_power_level_and_damage_reduction_on_corruption_heal_name",
+    "ui_name": "Protective Mantra",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2792
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_6ca98ed9-ba32-4954-9aaf-29fa3a276ac2",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal",
+          "trigger": "on_healing_taken",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_passive_power_level_and_damage_reduction_on_corruption_heal",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_ranged_damage_for_current_health",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_ranged_damage_for_current_health",
+    "loc_key": "loc_dauntless_passive_ranged_damage_for_current_health_name",
+    "ui_name": "Vital Ruin",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2879
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_9a689727-1c81-4f7a-b12c-2a49ebe25a8a",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_damage",
+          "magnitude": null,
+          "magnitude_expr": "talent_settings.dauntless_passive_ranged_damage_for_current_health.ranged_damage_per_stack * talent_settings.dauntless_passive_ranged_damage_for_current_health.max_stacks",
+          "magnitude_min": 0,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "lerped_stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_ranged_damage_for_current_health"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_ranged_damage_on_elites_monsters_captains",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_ranged_damage_on_elites_monsters_captains",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1709
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_af13ed0d-3af5-496c-b056-471c36ec78e9",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_damage_vs_captains",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "ranged_damage_vs_elites",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "ranged_damage_vs_monsters",
+          "magnitude": 0.2,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_ranged_damage_on_elites_monsters_captains"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_ranged_defense_while_sprinting",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_ranged_defense_while_sprinting",
+    "loc_key": "loc_dauntless_passive_ranged_defense_while_sprinting_name",
+    "ui_name": "Fleet of Foot",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2821
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_8fcfd77e-b977-4367-b274-44d6d9d5410b",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "sprint_movement_speed",
+          "magnitude": 0.05,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "ranged_damage_taken_multiplier",
+          "magnitude": 0.8,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": "sprinting",
+          "trigger": null,
+          "type": "conditional_stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_ranged_defense_while_sprinting"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_ranged_dmg_on_elite_kill",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_ranged_dmg_on_elite_kill",
+    "loc_key": "loc_dauntless_passive_ranged_dmg_on_elite_kill_name",
+    "ui_name": "Sanctioned Slaughter",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1212
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_e5d11d17-72c4-4890-8dcc-4668d8951aa2",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "ranged_damage",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_ranged_dmg_on_elite_kill"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_ranged_dmg_on_elite_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_ranged_holy_debuff",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_ranged_holy_debuff",
+    "loc_key": "loc_dauntless_passive_ranged_holy_debuff_name",
+    "ui_name": "Beatific Ballistics",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1856
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_8f88827b-e115-4ef9-a46c-29c0197ba4e9",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_ranged_holy_debuff"
+      ],
+      "class_name": "server_only_proc_buff",
+      "max_stacks": 1,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_ranged_holy_debuff",
+          "trigger": "on_combat_ability_resource_consumed",
+          "checks": [],
+          "params": [
+            "actual_resource_consumed"
+          ]
+        },
+        {
+          "template": "dauntless_passive_ranged_holy_debuff_effect",
+          "trigger": "on_ammo_consumed",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_passive_ranged_holy_debuff_effect",
+          "trigger": "on_hit",
+          "checks": [
+            "on_ranged_hit"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_ranged_kills_restore_toughness_over_time",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_ranged_kills_restore_toughness_over_time",
+    "loc_key": "loc_dauntless_passive_ranged_kills_restore_toughness_over_time_name",
+    "ui_name": "Emboldened by Persecution",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 559
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_eb6e3d84-2869-47e3-813f-c64abe7aec8c",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_ranged_kills_restore_toughness_over_time"
+      ],
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_ranged_kills_restore_toughness_over_time",
+          "trigger": "on_kill",
+          "checks": [
+            "on_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_ranged_specials_and_elite_kills_give_tdr",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_ranged_specials_and_elite_kills_give_tdr",
+    "loc_key": "loc_dauntless_passive_ranged_specials_and_elite_kills_give_tdr_name",
+    "ui_name": "Protection Through Persecution",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1621
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_fd234ac7-6e80-4e29-abf8-a59a8abfbe9d",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_ranged_specials_and_elite_kills_give_tdr"
+      ],
+      "class_name": "stepped_stat_buff",
+      "max_stacks": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_ranged_specials_and_elite_kills_give_tdr",
+          "trigger": "on_kill",
+          "checks": [
+            "on_elite_or_special_ranged_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_reduced_damage_taken_based_on_current_ability_resource",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_reduced_damage_taken_based_on_current_ability_resource",
+    "loc_key": "loc_dauntless_passive_reduced_damage_taken_based_on_current_ability_resource_name",
+    "ui_name": "Shield of Faith",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1828
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_0aab7449-d76c-4938-9b06-043b6291496b",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_reduced_damage_taken_based_on_current_ability_resource"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_rending_on_weakspot_hit",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_rending_on_weakspot_hit",
+    "loc_key": "loc_dauntless_passive_rending_on_weakspot_hit_name",
+    "ui_name": "Press the Advantage",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1917
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_ff493b5a-c810-4cc5-ac6c-54961c85b960",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "melee_rending_multiplier",
+          "magnitude": 0.04,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_hit",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_rending_on_weakspot_hit"
+      ],
+      "class_name": "buff",
+      "max_stacks": null,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_rending_on_weakspot_hit",
+          "trigger": "on_hit",
+          "checks": [
+            "on_weakspot_hit_melee"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_resist_death",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_resist_death",
+    "loc_key": "loc_dauntless_passive_resist_death_name",
+    "ui_name": "Miraculous Resilience",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1945
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_9ed979a9-8d4b-4c14-a314-2a5687bcbe72",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "combat_ability_resource_consumed_multiplier",
+          "magnitude": 0.85,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "combat_ability_resource_cost_per_use_multiplier",
+          "magnitude": 0.85,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "grenade_ability_resource_cost_per_use_multiplier",
+          "magnitude": 0.85,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "combat_ability_resource_flat_cost_per_second",
+          "magnitude": 10,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_damage_taken",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_resist_death"
+      ],
+      "class_name": "buff",
+      "keywords": [
+        "unkillable"
+      ],
+      "procs": [
+        {
+          "template": "dauntless_passive_resist_death",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "would_die"
+          ],
+          "params": []
+        }
+      ],
+      "conditional_keywords": [
+        {
+          "condition": "unknown_condition",
+          "keywords": [
+            "resist_death"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_sanctification_defense",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_sanctification_defense",
+    "loc_key": "loc_dauntless_passive_sanctification_defense_name",
+    "ui_name": "Sanctified Protection",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2613
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_d62ad9c0-1a65-4221-8434-1d5766e96419",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness_damage_taken_multiplier",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_sanctification_defense"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_sanctification_melee_hits",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_sanctification_melee_hits",
+    "loc_key": "loc_dauntless_passive_sanctification_melee_hits_name",
+    "ui_name": "Sanctified Punishment",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 411
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_c6ea46ec-8fed-4733-b8ec-47374ccbeb11",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_sanctification_melee_hits"
+      ],
+      "class_name": "interval_buff",
+      "max_stacks": null,
+      "duration": null,
+      "keywords": [
+        "buff_keywords.burning"
+      ],
+      "procs": [
+        {
+          "template": "dauntless_passive_sanctification_melee_hits",
+          "trigger": "on_hit",
+          "checks": [
+            "on_damaging_hit",
+            "on_melee_hit"
+          ],
+          "params": [
+            "attacked_unit",
+            "breed_name",
+            "target_number"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_sanctification_toughness",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_sanctification_toughness",
+    "loc_key": "loc_dauntless_passive_sanctification_toughness_name",
+    "ui_name": "Sanctified Restoration",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2643
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_29e59d31-13e0-4083-b049-b1d2fcdce12b",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_sanctification_toughness"
+      ],
+      "class_name": "interval_buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_sanctification_toughness_damage_taken",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_sanctification_toughness_damage_taken",
+    "loc_key": "loc_dauntless_passive_sanctification_toughness_damage_taken_name",
+    "ui_name": "Sanctified Retribution",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2675
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_ea032ea0-0089-4f44-92dc-94cac2963cf7",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_sanctification_toughness_damage_taken"
+      ],
+      "class_name": "interval_buff",
+      "max_stacks": null,
+      "duration": null,
+      "active_duration": null,
+      "keywords": [
+        "buff_keywords.burning"
+      ],
+      "procs": [
+        {
+          "template": "dauntless_passive_sanctification_toughness_damage_taken",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "attacking_unit",
+            "damage_amount",
+            "toughness_damage_amount"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_spent_stamina_replenish_toughness",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_spent_stamina_replenish_toughness",
+    "loc_key": "loc_dauntless_passive_spent_stamina_replenish_toughness_name",
+    "ui_name": "Effort Brings Reward",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 471
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_a5777819-844c-42b9-9a65-5c338ca64ed1",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_spent_stamina_replenish_toughness"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_stacking_block_cost_reduction",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_stacking_block_cost_reduction",
+    "loc_key": "loc_talent_dauntless_passive_stacking_block_cost_reduction",
+    "ui_name": "Expert Duellist",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1244
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_61a78e32-ea22-41ff-8bf4-21c21afba2ca",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_stacking_block_cost_reduction"
+      ],
+      "class_name": "proc_buff",
+      "procs": [
+        {
+          "template": "dauntless_passive_stacking_block_cost_reduction",
+          "trigger": "on_block",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_stamina_on_melee_kill",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_stamina_on_melee_kill",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1886
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_4b1eae50-9478-41ae-aa78-861504f21c2e",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_stamina_on_melee_kill"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "dauntless_passive_stamina_on_melee_kill",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_passive_stamina_on_melee_kill",
+          "trigger": "on_kill",
+          "checks": [
+            "on_melee_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_strength_on_ability_used",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_strength_on_ability_used",
+    "loc_key": "loc_dauntless_passive_strength_on_ability_used_name",
+    "ui_name": "Empowered by the Divine",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 910
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_34632e07-e544-4951-b4bc-d65f97535c2a",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "power_level_modifier",
+          "magnitude": 0.1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_ability_used",
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_strength_on_ability_used"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_strength_on_ability_used",
+          "trigger": "on_ability_used",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_stun_immunity",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_stun_immunity",
+    "loc_key": "loc_talent_dauntless_passive_stun_immunity",
+    "ui_name": "Unshakeable Belief",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1765
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_b988c209-289c-4853-bf74-755f65bf825a",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness_damage_taken_multiplier",
+          "magnitude": 0.9,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_stun_immunity"
+      ],
+      "class_name": "buff",
+      "keywords": [
+        "stun_immune"
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_suppression_immune",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_suppression_immune",
+    "loc_key": "loc_dauntless_passive_suppression_immune_name",
+    "ui_name": "Unstoppable Crusader",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 1680
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_5e5d65a6-321e-4c2d-8284-1330cd62d3c2",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness_damage_taken_multiplier",
+          "magnitude": 0.85,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_damage_taken",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_suppression_immune"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "keywords": [
+        "suppression_immune"
+      ],
+      "procs": [
+        {
+          "template": "dauntless_passive_suppression_immune",
+          "trigger": "on_damage_taken",
+          "checks": [
+            "on_ranged_hit"
+          ],
+          "params": [
+            "attacked_unit",
+            "damage_amount",
+            "toughness_damage_amount"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_toughness_boost",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_toughness_boost",
+    "loc_key": "loc_talent_dauntless_passive_toughness_boost",
+    "ui_name": "Hardened Warrior",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 498
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_c5981bca-3ad9-45a3-89bf-ff1f7815aab7",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness_damage_taken_multiplier",
+          "magnitude": null,
+          "magnitude_expr": "talent_settings.dauntless_passive_toughness_and_tdr.min_toughness_damage_taken_multiplier",
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "lerped_stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_toughness_and_tdr"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_toughness_and_tdr",
+          "trigger": "on_combat_ability_resource_consumed",
+          "checks": [],
+          "params": [
+            "actual_resource_consumed"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_toughness_on_hit",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_toughness_on_hit",
+    "loc_key": "loc_dauntless_passive_toughness_on_hit_name",
+    "ui_name": "Restored by Violence",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 271
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_60b45043-91b8-4eaa-a884-ae57dd8185a4",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_toughness_on_hit"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "dauntless_passive_toughness_on_hit",
+          "trigger": "on_hit",
+          "checks": [
+            "on_melee_hit",
+            "on_ranged_hit"
+          ],
+          "params": []
+        },
+        {
+          "template": "dauntless_passive_toughness_on_hit",
+          "trigger": "on_shoot_start",
+          "checks": [],
+          "params": []
+        },
+        {
+          "template": "dauntless_passive_toughness_on_hit",
+          "trigger": "on_sweep_start",
+          "checks": [],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_toughness_share",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_toughness_share",
+    "loc_key": "loc_dauntless_passive_toughness_share_name",
+    "ui_name": "Strength in Congregation",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 299
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_0755c92d-7f8d-4e10-ba6d-4bd71596bff1",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_toughness_share"
+      ],
+      "class_name": "interval_buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_toughness_sharing",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_toughness_sharing",
+    "loc_key": "loc_dauntless_passive_toughness_sharing_name",
+    "ui_name": "Shared Boon",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2936
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_246fcd9d-13c3-4a5c-98bb-e0e6d94d714c",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness_replenish_modifier",
+          "magnitude": 0.15,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_toughness_sharing"
+      ],
+      "class_name": "server_only_proc_buff",
+      "procs": [
+        {
+          "template": "dauntless_passive_toughness_sharing",
+          "trigger": "on_toughness_replenished",
+          "checks": [],
+          "params": [
+            "amount",
+            "reason"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_unkillable_revive",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_unkillable_revive",
+    "loc_key": "loc_talent_dauntless_passive_unkillable",
+    "ui_name": "Unkillable",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 443
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_46a35395-5067-4da5-876c-add67abbe3fe",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "buff_template_names": [
+        "dauntless_passive_unkillable_revive"
+      ],
+      "class_name": "buff",
+      "max_stacks": 1,
+      "duration": null,
+      "keywords": [
+        "unkillable"
+      ],
+      "procs": [
+        {
+          "template": "dauntless_passive_unkillable_revive",
+          "trigger": "on_ally_assist_done",
+          "checks": [],
+          "params": [
+            "assisted_unit"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_weakspot_toughness",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_weakspot_toughness",
+    "loc_key": "loc_talent_dauntless_passive_weakspot_toughness",
+    "ui_name": "Punishing Shot",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 586
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_2c2cfe41-2c4a-4225-a0bc-7985c58b6828",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "toughness_damage_taken_multiplier",
+          "magnitude": 0.85,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": "on_kill",
+          "type": "proc_stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_weakspot_toughness"
+      ],
+      "class_name": "proc_buff",
+      "active_duration": null,
+      "procs": [
+        {
+          "template": "dauntless_passive_weakspot_toughness",
+          "trigger": "on_kill",
+          "checks": [
+            "on_weakspot_kill"
+          ],
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_windup_is_uninterruptible",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_windup_is_uninterruptible",
+    "loc_key": "loc_dauntless_passive_windup_is_uninterruptible_name",
+    "ui_name": "Inviolable Onslaught",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 852
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_84ca8261-a827-494c-a8dd-84f2551f2972",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "windup_action_movespeed_reduction_multiplier",
+          "magnitude": 0,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_windup_is_uninterruptible"
+      ],
+      "class_name": "buff",
+      "conditional_keywords": [
+        {
+          "condition": null,
+          "keywords": [
+            "uninterruptible",
+            "stun_immune"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.talent.dauntless_passive_wound_bonus",
+    "kind": "talent",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_passive_wound_bonus",
+    "loc_key": "loc_dauntless_passive_wound_bonus_name",
+    "ui_name": "Blessed Constitution",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/ui/views/talent_builder_view/layouts/dauntless_tree.lua",
+        "line": 2446
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "tree_type": "default",
+      "tree_widget_name": "node_05fb866c-1b8c-4f3b-bebf-1c5200ede538",
+      "coverage_slot": "talents"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "extra_max_amount_of_wounds",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        },
+        {
+          "stat": "damage_taken_multiplier",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_passive_wound_bonus"
+      ],
+      "class_name": "buff"
+    }
+  },
+  {
+    "id": "sister_novitiate.aura.dauntless_aura_base_02",
+    "kind": "aura",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_aura_base_02",
+    "loc_key": "loc_dauntless_aura_base_name",
+    "ui_name": "Stirring Rhetoric",
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/settings/archetype/archetypes/dauntless_archetype.lua",
+        "line": 66
+      },
+      {
+        "path": "scripts/settings/ability/archetype_talents/talents/dauntless_talents.lua",
+        "line": 1025
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "base_talent": true,
+      "coverage_slot": "aura"
+    },
+    "calc": {
+      "effects": [
+        {
+          "stat": "extra_max_amount_of_wounds",
+          "magnitude": 1,
+          "magnitude_expr": null,
+          "magnitude_min": null,
+          "magnitude_max": null,
+          "condition": null,
+          "trigger": null,
+          "type": "stat_buff"
+        }
+      ],
+      "buff_template_names": [
+        "dauntless_aura_global_handler",
+        "dauntless_aura_heal_recent_damage"
+      ],
+      "class_name": "proc_buff",
+      "max_stacks": 1,
+      "procs": [
+        {
+          "template": "dauntless_aura_heal_recent_damage",
+          "trigger": "on_damage_taken",
+          "checks": [],
+          "params": [
+            "attacked_unit",
+            "damage_amount"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "sister_novitiate.ability.dauntless_dummy_combat_ability_pool",
+    "kind": "ability",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_dummy_combat_ability_pool",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/settings/archetype/archetypes/dauntless_archetype.lua",
+        "line": 75
+      },
+      {
+        "path": "scripts/settings/ability/archetype_talents/talents/dauntless_talents.lua",
+        "line": 28
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "base_talent": true,
+      "coverage_slot": "ability",
+      "is_dummy_ability": true
+    },
+    "calc": {}
+  },
+  {
+    "id": "sister_novitiate.ability.dauntless_dummy_grenade_ability_pool",
+    "kind": "ability",
+    "domain": "sister_novitiate",
+    "internal_name": "dauntless_dummy_grenade_ability_pool",
+    "loc_key": null,
+    "ui_name": null,
+    "status": "source_backed",
+    "refs": [
+      {
+        "path": "scripts/settings/archetype/archetypes/dauntless_archetype.lua",
+        "line": 79
+      },
+      {
+        "path": "scripts/settings/ability/archetype_talents/talents/dauntless_talents.lua",
+        "line": 39
+      }
+    ],
+    "source_snapshot_id": "darktide-source.53cc427",
+    "attributes": {
+      "base_talent": true,
+      "coverage_slot": "blitz",
+      "is_dummy_ability": true
+    },
+    "calc": {}
+  }
+]

@@ -314,6 +314,59 @@ const BUILD_CLASSIFICATION_REGISTRY: Record<string, ClassRegistry> = {
     "static-capacitor-drain": { slot: "talents", kind: "talent_modifier" },
     "surge-extension": { slot: "talents", kind: "talent_modifier" },
   },
+  "sister novitiate": {
+    // Faith acts (source type: ability_choice). Each fills the combat ability or the blitz slot:
+    // the default is the node's target_slot, and GL's slot badge overrides it (classifySelectedNodes).
+    "auto-broadcaster": { slot: "ability", kind: "ability" },
+    "chirurgeons-tools": { slot: "ability", kind: "ability" },
+    "icon-of-purity": { slot: "ability", kind: "ability" },
+    "neural-whip": { slot: "ability", kind: "ability" },
+    "sanctification-grenade": { slot: "ability", kind: "ability" },
+    "shield-of-aversion": { slot: "ability", kind: "ability" },
+    // Faith act modifiers (source type: ability_choice_modifier) -> talents
+    "admonishing-sermon": { slot: "talents", kind: "talent_modifier" },
+    "blessed-salve": { slot: "talents", kind: "talent_modifier" },
+    "chastising-neural-whip": { slot: "talents", kind: "talent_modifier" },
+    "enfeebling-sermon": { slot: "talents", kind: "talent_modifier" },
+    "fear-the-god-emperor": { slot: "talents", kind: "talent_modifier" },
+    "inspiring-sacrifice": { slot: "talents", kind: "talent_modifier" },
+    "invigorating-lashes": { slot: "talents", kind: "talent_modifier" },
+    "miraculous-recovery": { slot: "talents", kind: "talent_modifier" },
+    "obscuring-incense": { slot: "talents", kind: "talent_modifier" },
+    "pin-point-lash": { slot: "talents", kind: "talent_modifier" },
+    "pious-rebuke": { slot: "talents", kind: "talent_modifier" },
+    "pious-sermon": { slot: "talents", kind: "talent_modifier" },
+    "purifying-fumes": { slot: "talents", kind: "talent_modifier" },
+    "sanctification-blast": { slot: "talents", kind: "talent_modifier" },
+    "shield-of-resolve": { slot: "talents", kind: "talent_modifier" },
+    "shield-of-sanctification": { slot: "talents", kind: "talent_modifier" },
+    "swift-response": { slot: "talents", kind: "talent_modifier" },
+    "unshakeable-faith": { slot: "talents", kind: "talent_modifier" },
+    "whip-into-frenzy": { slot: "talents", kind: "talent_modifier" },
+    // Keystones (source type: keystone)
+    "auto-chastise": { slot: "keystone", kind: "keystone" },
+    "god-emperors-beacon": { slot: "keystone", kind: "keystone" },
+    "sainted-reliquae": { slot: "keystone", kind: "keystone" },
+    // Keystone modifiers (source type: keystone_modifier) -> talents
+    "battlefield-meditation": { slot: "talents", kind: "talent_modifier" },
+    "burning-light": { slot: "talents", kind: "talent_modifier" },
+    "catechism-of-austerity": { slot: "talents", kind: "talent_modifier" },
+    "catechism-of-aversion": { slot: "talents", kind: "talent_modifier" },
+    "catechism-of-devotion": { slot: "talents", kind: "talent_modifier" },
+    "catechism-of-repulsion": { slot: "talents", kind: "talent_modifier" },
+    "catechism-of-rivening": { slot: "talents", kind: "talent_modifier" },
+    "deafening-oratory": { slot: "talents", kind: "talent_modifier" },
+    "divine-weapon": { slot: "talents", kind: "talent_modifier" },
+    "echoes-of-faith": { slot: "talents", kind: "talent_modifier" },
+    "empowerment-through-repetition": { slot: "talents", kind: "talent_modifier" },
+    "god-emperor-guide-me": { slot: "talents", kind: "talent_modifier" },
+    "pious-mantra": { slot: "talents", kind: "talent_modifier" },
+    "pious-scorn": { slot: "talents", kind: "talent_modifier" },
+    "reverberations-of-faith": { slot: "talents", kind: "talent_modifier" },
+    "revered-reliquae": { slot: "talents", kind: "talent_modifier" },
+    "revitalising-aura": { slot: "talents", kind: "talent_modifier" },
+    "sainted-fury": { slot: "talents", kind: "talent_modifier" },
+  },
 };
 
 function normalizeClassName(className: string | null | undefined): string {
@@ -338,6 +391,10 @@ function registryForClass(
 
   if (normalized === "cryptic") {
     return classificationRegistry.skitarii ?? {};
+  }
+
+  if (normalized === "dauntless" || normalized === "sister_novitiate") {
+    return classificationRegistry["sister novitiate"] ?? {};
   }
 
   return classificationRegistry[normalized] ?? {};

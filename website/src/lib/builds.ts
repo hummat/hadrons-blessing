@@ -6,6 +6,7 @@ export const CLASS_COLORS: Record<string, string> = {
   arbites: "text-class-arbites",
   "hive scum": "text-class-scum",
   skitarii: "text-class-skitarii",
+  "sister novitiate": "text-class-sister",
 };
 
 export const GRADE_STYLES: Record<string, string> = {

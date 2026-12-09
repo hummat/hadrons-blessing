@@ -379,6 +379,10 @@ export function parseWeaponTemplateFile(lua: string): WeaponTemplateFacts | null
   const localAliases = new Map<string, string>();
   const aliasRe = /^local (\w+)\s*=\s*([A-Za-z_][\w.]*)\s*$/gm;
   while ((m = aliasRe.exec(lua)) !== null) localAliases.set(m[1], m[2]);
+  // `local AMMO_USAGE_FOR_FULL_LENGTH_SHOT = 5` and the like, referenced by name in actions.
+  const localNumbers = new Map<string, number>();
+  const numberRe = /^local (\w+)\s*=\s*(-?\d+(?:\.\d+)?)\s*$/gm;
+  while ((m = numberRe.exec(lua)) !== null) localNumbers.set(m[1], Number(m[2]));
 
   const canonicalRef = (name: string): string => {
     let current = name;
@@ -395,6 +399,8 @@ export function parseWeaponTemplateFile(lua: string): WeaponTemplateFacts | null
     if (depth > 24) return v;
     const ref = refName(v);
     if (ref) {
+      const constant = localNumbers.get(ref);
+      if (constant !== undefined) return constant;
       const [root, ...path] = ref.split(".");
       if (!localTables.has(root)) return v;
       let cur: LuaValue | undefined = localTables.get(root);
@@ -467,6 +473,12 @@ export interface ChainEdge {
   action: string;
   chain_time: number | null;
   chain_until: number | null;
+  /**
+   * The handler takes this chain itself once the action's time runs out
+   * (`conditional_state_to_action_input.action_end`, action_handler.lua:815-835,
+   * weapon_action_handler_data.lua:671-675).
+   */
+  on_action_end?: true;
 }
 
 function chainTime(v: LuaValue | undefined): number | null {
@@ -479,12 +491,20 @@ function chainTime(v: LuaValue | undefined): number | null {
 export function chainEdges(action: LuaObj): ChainEdge[] {
   const chains = action.allowed_chain_actions;
   if (!isObj(chains)) return [];
+  const conditional = action.conditional_state_to_action_input;
+  const actionEnd = isObj(conditional) && isObj(conditional.action_end) ? conditional.action_end.input_name : null;
   const edges: ChainEdge[] = [];
   for (const [input, value] of Object.entries(chains)) {
     const entries = Array.isArray(value) ? value : [value];
     for (const entry of entries) {
       if (!isObj(entry) || typeof entry.action_name !== "string") continue;
-      edges.push({ input, action: entry.action_name, chain_time: chainTime(entry.chain_time), chain_until: chainTime(entry.chain_until) });
+      edges.push({
+        input,
+        action: entry.action_name,
+        chain_time: chainTime(entry.chain_time),
+        chain_until: chainTime(entry.chain_until),
+        ...(input === actionEnd ? { on_action_end: true as const } : {}),
+      });
     }
   }
   return edges;
@@ -709,6 +729,8 @@ export function classifyAction(actionName: string, kind = "") {
     return "shoot_hip";
   }
   if (kind === "flamer_gas" || kind === "flamer_gas_burst") return "shoot_hip";
+  // Melta beams fire after a charge action (meltagun_p1_m1.lua action_charge_short/_long).
+  if (kind === "shoot_beam") return "shoot_charged";
 
   // Push followup (must check before "light" — action_pushfollow_light would match "light" first)
   if (actionName.includes("pushfollow")) return "push_followup";

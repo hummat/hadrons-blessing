@@ -611,6 +611,13 @@ export function resolveTemplateChain(
 // -- Talent-to-buff linking ---------------------------------------------------
 
 /**
+ * Start of the talents table: `talents = {` inside the archetype table or
+ * `archetype_talents.talents = {`. An empty placeholder (`talents = {},`,
+ * dauntless_talents.lua:16 before the real table at :27) is not the start.
+ */
+const TALENTS_BLOCK_START = /^(?:\s+talents|\s*\w+\.talents)\s*=\s*\{\s*$/;
+
+/**
  * Extract talent -> buff template links from a talent definition Lua file.
  */
 export function extractTalentBuffLinks(talentLuaSource: string): Map<string, string[]> {
@@ -633,20 +640,7 @@ export function extractTalentBuffLinks(talentLuaSource: string): Map<string, str
   };
 
   // Phase 1: Find the talents block start.
-  let talentsLineIdx = -1;
-  for (let i = 0; i < lines.length; i++) {
-    const trimmed = lines[i].trim();
-    // Direct key: `talents = {` (at some indentation)
-    if (/^\s+talents\s*=\s*\{/.test(lines[i])) {
-      talentsLineIdx = i;
-      break;
-    }
-    // Dot-access: `archetype_talents.talents = {`
-    if (/\w+\.talents\s*=\s*\{/.test(trimmed)) {
-      talentsLineIdx = i;
-      break;
-    }
-  }
+  const talentsLineIdx = lines.findIndex((line) => TALENTS_BLOCK_START.test(line));
   if (talentsLineIdx === -1) return links;
 
   // Phase 2: Determine the talent-level indent by finding the first key after `talents = {`
@@ -757,7 +751,7 @@ export function extractTalentBuffLinks(talentLuaSource: string): Map<string, str
 export function extractTalentSpecialRules(talentLuaSource: string): Map<string, string[]> {
   const rules = new Map<string, string[]>();
   const lines = talentLuaSource.split("\n");
-  const talentsLineIdx = lines.findIndex((line) => /^\s+talents\s*=\s*\{/.test(line) || /\w+\.talents\s*=\s*\{/.test(line.trim()));
+  const talentsLineIdx = lines.findIndex((line) => TALENTS_BLOCK_START.test(line));
   if (talentsLineIdx === -1) return rules;
   const talentIndent = lines.slice(talentsLineIdx + 1)
     .map((line) => line.match(/^(\t+)\w+\s*=\s*\{/)?.[1].length)

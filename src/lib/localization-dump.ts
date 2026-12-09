@@ -119,6 +119,8 @@ const WEAPON_ITEM_PREFIX = "content/items/weapons/player/";
 const PLACEHOLDER = /[{$]/;
 // Dev text the game ships for unfinished strings: "*Transonic Knife", "++ PERDITUM SANCTUS ++".
 const DEV_TEXT = /\*|\+\+/;
+// Unfinished weapon marks ship their template code as pattern and mark: "P4" "M2" for combatsword_p4_m2.
+const DEV_WEAPON_PATTERN = /^P\d+$/;
 // {name} or {name:%s}, the interpolation syntax LocalizationManager._process_string substitutes.
 const PARAM = /\{([A-Za-z0-9_]*):?([A-Za-z0-9.%]*)\}/g;
 // weapon_trait_bespoke_<weapon family>_<blessing>: "combatknife_p1" in
@@ -209,6 +211,7 @@ export class LocDumpIndex {
     const item = this.dump.items[ids[0]];
     const parts = [item.weapon_pattern, item.weapon_mark, item.weapon_family].map((part) => part?.trim());
     if (!parts.every(Boolean)) return { reason: "missing_localization" };
+    if (DEV_WEAPON_PATTERN.test(parts[0]!)) return { reason: "placeholder_text" };
     return textMatch(item.display_name_key, parts.join(" "));
   }
 

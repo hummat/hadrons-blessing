@@ -4337,6 +4337,56 @@
     "notes": "Generated from https://darktide.gameslantern.com/weapon-blessing-traits"
   },
   {
+    "text": "Burning Persecution",
+    "normalized_text": "burning persecution",
+    "candidate_entity_id": "shared.name_family.blessing.burned_melee_targets_receive_rending_debuff",
+    "alias_kind": "guide_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "build-fixture",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "maul_2h_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "GL Mace of the Righteous blessing: burning melee targets get 5 stacks of brittleness at T4, weapon_trait_bespoke_maul_2h_p1_burned_melee_targets_receive_rending_debuff (num_stacks_on_proc 2-5, rending_burn_debuff)."
+  },
+  {
+    "text": "Faith's Rebuke",
+    "normalized_text": "faith s rebuke",
+    "candidate_entity_id": "shared.name_family.blessing.block_has_chance_to_stun",
+    "alias_kind": "guide_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "build-fixture",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatsword_shield_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "GL Novitiate Blade and Shield blessing: +25% melee strength on block (T4) and a perfect-block stun, weapon_trait_bespoke_combatsword_shield_p1_block_has_chance_to_stun (melee_power_level_modifier 0.1-0.25). The family is Lightning Reflexes on other weapons."
+  },
+  {
     "text": "Brutal Momentum",
     "normalized_text": "brutal momentum",
     "candidate_entity_id": "shared.name_family.blessing.brutal_momentum",
@@ -5937,6 +5987,31 @@
     "notes": "loc_trait_bespoke_ammo_refill_from_reserve_on_crit on arc_rifle_p1 blessings; the family's blessings carry several in-game names."
   },
   {
+    "text": "Everlasting Flame",
+    "normalized_text": "everlasting flame",
+    "candidate_entity_id": "shared.name_family.blessing.ammo_from_reserve_on_crit",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "flamer_pistol_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_ammo_spent_from_reserve_on_crit on flamer_pistol_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
     "text": "Tenderiser",
     "normalized_text": "tenderiser",
     "candidate_entity_id": "shared.name_family.blessing.increased_power_on_weapon_special_follow_up_hits",
@@ -6060,6 +6135,131 @@
     },
     "rank_weight": 100,
     "notes": "loc_trait_bespoke_infinite_armor_cleave_on_activated_attacks on powersword_p3 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Lightning Reflexes",
+    "normalized_text": "lightning reflexes",
+    "candidate_entity_id": "shared.name_family.blessing.block_has_chance_to_stun",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powermaul_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_block_has_chance_to_stun on powermaul_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Lightning Reflexes",
+    "normalized_text": "lightning reflexes",
+    "candidate_entity_id": "shared.name_family.blessing.block_has_chance_to_stun",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powermaul_p2"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_block_has_chance_to_stun on powermaul_p2 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Lightning Reflexes",
+    "normalized_text": "lightning reflexes",
+    "candidate_entity_id": "shared.name_family.blessing.block_has_chance_to_stun",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powermaul_shield_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_block_has_chance_to_stun on powermaul_shield_p1 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Lightning Reflexes",
+    "normalized_text": "lightning reflexes",
+    "candidate_entity_id": "shared.name_family.blessing.block_has_chance_to_stun",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "powermaul_p3"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_block_has_chance_to_stun on powermaul_p3 blessings; the family's blessings carry several in-game names."
+  },
+  {
+    "text": "Faith's Rebuke",
+    "normalized_text": "faith s rebuke",
+    "candidate_entity_id": "shared.name_family.blessing.block_has_chance_to_stun",
+    "alias_kind": "ui_name",
+    "match_mode": "exact_only",
+    "provenance": "loc-dump",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatsword_shield_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "loc_trait_bespoke_block_has_chance_to_stun_alternative on combatsword_shield_p1 blessings; the family's blessings carry several in-game names."
   },
   {
     "text": "Block Efficiency",
