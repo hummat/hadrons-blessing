@@ -161,7 +161,7 @@ Current entity coverage at `darktide-source.53cc427` (3261 total: 2475 non-tree 
 | Arbites   | 267 | 109 | 161 | 335 | tree DAG |
 | Hive Scum | 253 | 83 | 173 | 309 | tree DAG + stimm lattice |
 | Skitarii  | 281 | 101 | — | 369 | tree DAG; display names from the loc dump, no GL aliases |
-| Sister Novitiate | 272 | 103 | — | 396 | tree DAG; GL nodes resolve by icon path; no display names until a 1.14 loc dump |
+| Sister Novitiate | 272 | 103 | — | 396 | tree DAG; display names from the loc dump; GL nodes resolve by icon path |
 | Zealot    | 248 | 91 | 96 | 291 | tree DAG |
 | Veteran   | 237 | 96 | 81 | 307 | tree DAG |
 
