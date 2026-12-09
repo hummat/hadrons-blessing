@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "generate-data": "tsx scripts/generate-data.ts",
-    "test": "tsx --test src/**/*.test.ts"
+    "test": "tsx --test src/**/*.test.ts",
+    "check": "svelte-kit sync && svelte-check --threshold error"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^4.0.1",
@@ -17,6 +18,7 @@
     "@sveltejs/vite-plugin-svelte": "^7.0.0",
     "@tailwindcss/vite": "^4.2.2",
     "svelte": "^5.57.1",
+    "svelte-check": "^4.7.9",
     "tailwindcss": "^4.2.2",
     "tsx": "^4.21.0",
     "typescript": "^6.0.2",

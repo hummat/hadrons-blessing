@@ -102,6 +102,7 @@ node dist/cli/extract-build.js <gl-url> --raw-json # live GL scrape → pre-cano
 cd website && npm run dev                                                         # local dev server
 cd website && npm run build                                                       # production build → website/build/
 cd website && npm run test                                                        # website tests (filter-sort)
+make website-check                                                                # svelte-check (compiles the library first: generate-data.ts imports dist/); CI runs it
 cd website && npx tsx scripts/generate-data.ts                                    # regenerate build summaries/details + copied tree DAGs + talent labels
 make website-build                                                                # full pipeline: compile library → generate data → build site
 make website-dev                                                                  # convenience: start dev server

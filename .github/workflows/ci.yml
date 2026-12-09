@@ -43,3 +43,8 @@ jobs:
       - name: Run website tests
         working-directory: website
         run: npm test
+
+      # Type-checks the Svelte components and scripts; needs dist/, which make check built.
+      - name: Type-check website
+        working-directory: website
+        run: npm run check

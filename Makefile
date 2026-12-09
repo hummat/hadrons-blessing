@@ -74,13 +74,17 @@ check: require-source-root build class-side-build edges-build trees-build effect
 	GROUND_TRUTH_SOURCE_ROOT="$(GROUND_TRUTH_SOURCE_ROOT)" npm run check
 
 # Website
-.PHONY: website-data website-build website-dev website-preview website-smoke
+.PHONY: website-data website-build website-check website-dev website-preview website-smoke
 
 website-data: build
 	cd website && npx tsx scripts/generate-data.ts
 
 website-build: website-data
 	cd website && npm run build
+
+# svelte-check also type-checks scripts/generate-data.ts, which imports dist/.
+website-check: build
+	cd website && npm run check
 
 website-dev:
 	cd website && npm run dev
