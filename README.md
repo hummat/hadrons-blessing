@@ -155,15 +155,15 @@ Current entity coverage at `darktide-source.53cc427` (3261 total: 2475 non-tree 
 
 | Domain    | Entities | Tree Nodes | Aliases | Edges | Notes |
 |-----------|----------|------------|---------|-------|-------|
-| Shared    | 1180 | — | 312 | 2222 | weapons, weapon traits, weapon perks, curio perks, blessing families, stat nodes, classes, buffs |
-| Psyker    | 260 | 106 | 152 | 302 | full tree DAG with exclusive_with edges |
-| Ogryn     | 263 | 97 | 171 | 294 | tree DAG |
-| Arbites   | 267 | 109 | 161 | 335 | tree DAG |
-| Hive Scum | 253 | 83 | 173 | 309 | tree DAG + stimm lattice |
-| Skitarii  | 281 | 101 | — | 369 | tree DAG; display names from the loc dump, no GL aliases |
-| Sister Novitiate | 272 | 103 | — | 396 | tree DAG; display names from the loc dump; GL nodes resolve by icon path |
-| Zealot    | 248 | 91 | 96 | 291 | tree DAG |
-| Veteran   | 237 | 96 | 81 | 307 | tree DAG |
+| Shared    | 1180 | — | 318 | 2222 | weapons, weapon traits, weapon perks, curio perks, blessing families, stat nodes, classes, buffs |
+| Psyker    | 260 | 106 | 157 | 302 | full tree DAG with exclusive_with edges |
+| Ogryn     | 263 | 97 | 200 | 294 | tree DAG |
+| Arbites   | 267 | 109 | 164 | 335 | tree DAG |
+| Hive Scum | 253 | 83 | 203 | 309 | tree DAG + stimm lattice |
+| Skitarii  | 281 | 101 | 97 | 369 | tree DAG; display names from the loc dump |
+| Sister Novitiate | 272 | 103 | 101 | 396 | tree DAG; display names from the loc dump |
+| Zealot    | 248 | 91 | 106 | 291 | tree DAG |
+| Veteran   | 237 | 96 | 82 | 307 | tree DAG |
 
 Entity counts include each domain's buff entities. Tree edges are generated from Lua
 source via `npm run edges:build`; `belongs_to_tree_node` edges for talents without a
