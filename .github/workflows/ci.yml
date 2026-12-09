@@ -25,14 +25,11 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps --only-shell chromium
 
+      # The revision the manifest pins; engine-drift.yml checks the newest one.
       - name: Provision pinned Darktide source snapshot
-        run: |
-          PINNED_SHA=$(node -e "console.log(JSON.parse(require('fs').readFileSync('data/ground-truth/source-snapshots/manifest.json','utf8')).git_revision)")
-          git init ../Darktide-Source-Code
-          cd ../Darktide-Source-Code
-          git remote add origin https://github.com/Aussiemon/Darktide-Source-Code.git
-          git fetch --depth 1 origin "$PINNED_SHA"
-          git checkout FETCH_HEAD
+        uses: hummat/darktide-devkit/.github/actions/darktide-source@main
+        with:
+          pin-file: data/ground-truth/source-snapshots/manifest.json
 
       - name: Run checks
         env:

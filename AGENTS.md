@@ -28,6 +28,8 @@ make test                                            # or set env: GROUND_TRUTH_
 
 Current pin: `darktide-source.53cc427` (game version 1.14.1, recorded in `data/ground-truth/source-snapshots/manifest.json`). Local clean checkout: `~/git/Darktide-Source-Code/.worktrees/hb-pin-1.14.1` (a detached worktree of `../Darktide-Source-Code` at `53cc427`).
 
+CI checks out the revision the manifest pins (darktide-devkit's shared `darktide-source` action). An hourly `engine-drift` workflow runs `make source-check` against the newest upstream revision and keeps an `engine-drift` issue open while it differs from the pin, which means the data needs regenerating; the issue closes once the manifest pins that revision. The cross-repo patch procedure is in darktide-devkit `docs/game-updates.md`.
+
 Classes: eight class domains. Engine archetype names map to HB domains as `adamant` → `arbites`, `broker` → `hive_scum`, `cryptic` → `skitarii`, `dauntless` → `sister_novitiate`; the other four share their archetype name.
 
 Never hardcode the source root. The Makefile reads `.source-root` as a fallback; the env var always takes precedence. Tests that require it are skipped when neither is set. Source-backed commands now also require the pinned checkout to have a clean tracked git worktree; local edits in `Darktide-Source-Code` invalidate the snapshot contract.
