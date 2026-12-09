@@ -69,7 +69,7 @@ await runCliMain("icons:build", async () => {
   const labels = JSON.parse(readFileSync(path, "utf8")) as GlTreeLabel[];
   const targets = labels.filter((l): l is GlTreeLabel & { asset_url: string } => l.asset_url !== null);
 
-  console.log(`Preparing to mirror ${targets.length} talent icons across 6 classes.`);
+  console.log(`Preparing to mirror ${targets.length} talent icons across ${new Set(targets.map((l) => l.class)).size} classes.`);
 
   const existing: Record<string, IconRecord> = existsSync(ASSET_MAP_PATH)
     ? JSON.parse(readFileSync(ASSET_MAP_PATH, "utf8"))
