@@ -1,0 +1,57 @@
+{
+  "class": "dauntless",
+  "difficulty": "damnation",
+  "base": {
+    "health": 200,
+    "wounds": 3,
+    "toughness": 125,
+    "stamina": 2
+  },
+  "dr_sources": [
+    {
+      "source_entity": "sister_novitiate.talent.dauntless_passive_melee_faith_scaling",
+      "stat": "damage_taken_multiplier",
+      "value": 1,
+      "type": "stat_buff",
+      "condition": null
+    }
+  ],
+  "total_dr": 0,
+  "max_toughness": 167.5,
+  "effective_toughness": 167.5,
+  "health_pool": 600,
+  "effective_hp": 767.5,
+  "max_health_modifier": 0,
+  "max_stamina": 5,
+  "enemy_damage_taken_multipliers": {},
+  "state_modifiers": {
+    "dodging": {
+      "tdr": 0.5,
+      "damage_multiplier": 0.5,
+      "effective_toughness": 335
+    },
+    "sliding": {
+      "tdr": 0.5,
+      "damage_multiplier": 0.5,
+      "effective_toughness": 335
+    },
+    "sprinting": {
+      "tdr": 0,
+      "damage_multiplier": 1,
+      "effective_toughness": 167.5
+    }
+  },
+  "toughness_regen": {
+    "base_rate": 5,
+    "modified_rate": 5,
+    "delay_seconds": 3,
+    "coherency": {
+      "solo": 0,
+      "one_ally": 2.5,
+      "two_allies": 3.75,
+      "three_allies": 5
+    },
+    "melee_kill_recovery_percent": 0.05,
+    "melee_kill_recovery": 8.38
+  }
+}

@@ -30,7 +30,7 @@ export function entityKindFromAssetUrl(url: string | undefined): "ability" | "au
     return null;
   }
 
-  if (url.includes("/ability/") || url.includes("/tactical/")) {
+  if (url.includes("/ability/") || url.includes("/tactical/") || url.includes("/ability_choice/")) {
     return "ability";
   }
 
@@ -42,7 +42,7 @@ export function entityKindFromAssetUrl(url: string | undefined): "ability" | "au
     return "keystone";
   }
 
-  if (url.includes("/ability_modifier/") || url.includes("/tactical_modifier/") || url.includes("/keystone_modifier/")) {
+  if (url.includes("/ability_modifier/") || url.includes("/tactical_modifier/") || url.includes("/keystone_modifier/") || url.includes("/ability_choice_modifier/")) {
     return "talent_modifier";
   }
 
@@ -58,7 +58,8 @@ function resolverKindFromAssetUrl(url: string | undefined): "ability" | "blitz" 
     return null;
   }
 
-  if (url.includes("/ability/")) {
+  // Sister Novitiate faith acts (ability_choice) fill either slot; the registry defaults them to ability.
+  if (url.includes("/ability/") || url.includes("/ability_choice/")) {
     return "ability";
   }
 
@@ -74,7 +75,7 @@ function resolverKindFromAssetUrl(url: string | undefined): "ability" | "blitz" 
     return "keystone";
   }
 
-  if (url.includes("/ability_modifier/") || url.includes("/tactical_modifier/") || url.includes("/keystone_modifier/") || url.includes("/default/")) {
+  if (url.includes("/ability_modifier/") || url.includes("/tactical_modifier/") || url.includes("/keystone_modifier/") || url.includes("/ability_choice_modifier/") || url.includes("/default/")) {
     return "talent";
   }
 

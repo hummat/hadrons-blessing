@@ -41,6 +41,9 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "melee_weakspot_damage_vs_toxin_status", "melee_rending_multiplier",
     "chain_lightning_powermaul_max_jumps", "chain_lightning_powermaul_max_radius",
     "chain_lightning_powermaul_max_angle",
+    "close_range_melee_damage_modifier", "first_target_heavy_melee_damage_modifier",
+    "melee_heavy_power_level_modifier", "melee_stagger_burning_reduction_modifier",
+    "windup_action_movespeed_reduction_multiplier",
   ],
   ranged_offense: [
     "ranged_damage", "ranged_attack_speed", "ranged_damage_far",
@@ -65,6 +68,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "chain_lightning_arc_rifle_max_angle",
     "ranged_finesse_modifier_bonus", "ranged_damage_vs_captains",
     "ranged_damage_vs_monsters", "ranged_damage_vs_ogryn",
+    "close_range_ranged_damage_modifier", "ranged_damage_vs_elites",
   ],
   general_offense: [
     "damage", "power_level_modifier", "rending_multiplier",
@@ -89,6 +93,8 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "stagger_burning_reduction_modifier", "rending_vs_staggered_multiplier",
     "weakspot_power_level_modifier", "damage_taken_modifier",
     "damage_vs_burning", "stagger_duration_multiplier",
+    // Target debuff: lower hit mass lets attacks cleave further (hit_mass.lua:24-35).
+    "hit_mass_multiplier",
   ],
   crit: [
     "critical_strike_chance", "critical_strike_damage",
@@ -105,6 +111,7 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "toughness_melee_replenish", "toughness_extra_regen_rate",
     "toughness_regen_delay_multiplier", "toughness_regen_percent",
     "toughness_bonus_flat", "min_toughness_coherency_regen_rate_modifier",
+    "in_combat_toughness_coherency_regen_rate_multiplier",
   ],
   damage_reduction: [
     "damage_taken_multiplier", "corruption_taken_multiplier",
@@ -131,6 +138,9 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "ogryn_damage_taken_multiplier", "ranged_damage_taken_multiplier",
     "damage_taken_from_toxic_gas_multiplier", "syringe_duration",
     "melee_damage_taken_multiplier",
+    "block_unblockable_cost_multiplier",
+    "block_melee_unblockable_combat_ability_resource_cost",
+    "damage_taken_percentage_absorbed_by_combat_ability_resource",
   ],
   mobility: [
     "movement_speed", "sprint_movement_speed", "sprinting_cost_multiplier",
@@ -161,10 +171,14 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "smoke_fog_duration_modifier", "explosion_radius_modifier_shock",
     "ogryn_grenade_box_cluster_amount", "grenade_charge_restored",
     "arc_grenade_extra_arcs",
+    "grenade_ability_resource_cost_per_use_modifier",
+    "grenade_ability_resource_cost_per_use_multiplier",
+    "holy_grenade_condemning_damage", "holy_grenade_condemning_impact",
   ],
   stamina: [
     "stamina_modifier", "stamina_regeneration_modifier",
     "stamina_regeneration_delay", "block_cost_multiplier", "stamina_cost_multiplier",
+    "block_unblockable_cost_multiplier",
     "push_impact_modifier",
   ],
   utility: [
@@ -180,6 +194,10 @@ const FAMILY_STATS: Record<StatFamily, string[]> = {
     "companion_damage_vs_special", "companion_damage_vs_ranged",
     "ammo_replenishment_percent",
     "threat_weight_multiplier", "weapon_special_max_activations",
+    "combat_ability_max_resource", "combat_ability_resource_consumed_multiplier",
+    "combat_ability_resource_cost_per_use_multiplier",
+    "combat_ability_resource_flat_cost_per_second",
+    "combat_ability_resource_regen_multiplier",
   ],
 };
 

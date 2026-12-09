@@ -53,4 +53,19 @@ describe("weaponThroughput", () => {
     approx(t.heat!.perAttack, 0.18, "heat per shot");
     assert.equal(t.heat?.attacksToCap, 5);
   });
+
+  it("timed beam: meltagun fires ticks for the beam's total_time on one ammo cost", () => {
+    const t = weaponThroughput(data, "meltagun_p1_m1");
+    assert.ok(t);
+    // meltagun_p1_m1.lua:425,469-470: the long charge ends after 0.2 s (11 ticks) and chains to the
+    // long beam on action_end; :510 the beam runs 2.5 s (130 ticks); :620 the winddown 0.35 s
+    // (19 ticks) and then the weapon is idle, so the charge can start again.
+    assert.deepEqual([...t.cycle.actions].sort(), ["action_charge_long", "action_shoot_braced_winddown", "action_shoot_long_beam"]);
+    // weapon_handling_templates.lua:1016-1020: auto_fire_time 0.025 rounds to one tick, so 130 hits per beam.
+    assert.equal(t.cycle.attacks, 130);
+    approx(t.timePerAttack, (160 * TICK) / 130, "time per beam tick");
+    // meltagun_p1_m1.lua:29,508: 5 ammo on the first shot only; weapon_ammo_templates.lua:715-720 clip 20.
+    assert.equal(t.magazine?.clip, 20);
+    assert.equal(t.magazine?.attacksPerMagazine, 4 * 130);
+  });
 });

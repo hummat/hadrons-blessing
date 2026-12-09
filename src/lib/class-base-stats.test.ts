@@ -20,8 +20,8 @@ describe("class-base-stats.json structure", () => {
     assert.match(data.source_snapshot_id, /^darktide-source\./);
   });
 
-  it("has all seven classes", () => {
-    const expected = ["veteran", "zealot", "psyker", "ogryn", "adamant", "broker", "cryptic"];
+  it("has all eight classes", () => {
+    const expected = ["veteran", "zealot", "psyker", "ogryn", "adamant", "broker", "cryptic", "dauntless"];
     for (const cls of expected) {
       assert.ok(data.classes[cls], `missing class: ${cls}`);
     }
@@ -137,8 +137,8 @@ describe("toughness_regen structure", () => {
 });
 
 describe("state_damage_modifiers structure", () => {
-  it("has entries for all seven classes", () => {
-    const expected = ["veteran", "zealot", "psyker", "ogryn", "adamant", "broker", "cryptic"];
+  it("has entries for all eight classes", () => {
+    const expected = ["veteran", "zealot", "psyker", "ogryn", "adamant", "broker", "cryptic", "dauntless"];
     for (const cls of expected) {
       assert.ok(data.state_damage_modifiers[cls], `missing state_damage_modifiers for ${cls}`);
     }

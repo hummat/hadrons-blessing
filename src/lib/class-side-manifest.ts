@@ -26,6 +26,7 @@ const SUPPORTED_LAYOUTS = [
   { className: "hive_scum", layoutsDir: LAYOUTS_DIR, layoutFile: "broker_tree.lua" },
   { className: "hive_scum", layoutsDir: BROKER_STIMM_LAYOUTS_DIR, layoutFile: "broker_stimm_tree.lua" },
   { className: "skitarii", layoutsDir: LAYOUTS_DIR, layoutFile: "cryptic_tree.lua" },
+  { className: "sister_novitiate", layoutsDir: LAYOUTS_DIR, layoutFile: "dauntless_tree.lua" },
   { className: "ogryn", layoutsDir: LAYOUTS_DIR, layoutFile: "ogryn_tree.lua" },
   { className: "psyker", layoutsDir: LAYOUTS_DIR, layoutFile: "psyker_tree.lua" },
   { className: "veteran", layoutsDir: LAYOUTS_DIR, layoutFile: "veteran_tree.lua" },
@@ -41,7 +42,9 @@ function baseClassificationForType(type: string): ClassifiedClassSideNode {
     return { slot: "blitz", kind: "ability" };
   }
 
-  if (type === "ability") {
+  // Sister Novitiate abilities are ability_choice nodes that a build slots as combat ability or
+  // blitz (dauntless_tree.lua choices target slot_combat_ability or slot_grenade_ability).
+  if (type === "ability" || type === "ability_choice") {
     return { slot: "ability", kind: "ability" };
   }
 
@@ -53,7 +56,12 @@ function baseClassificationForType(type: string): ClassifiedClassSideNode {
     return { slot: "keystone", kind: "keystone" };
   }
 
-  if (type === "ability_modifier" || type === "tactical_modifier" || type === "keystone_modifier") {
+  if (
+    type === "ability_modifier"
+    || type === "tactical_modifier"
+    || type === "keystone_modifier"
+    || type === "ability_choice_modifier"
+  ) {
     return { slot: "talents", kind: "talent_modifier" };
   }
 

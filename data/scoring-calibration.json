@@ -3,9 +3,9 @@
   "generated_by": "npm run scoring:calibrate (src/cli/calibrate-scoring.ts)",
   "corpus": {
     "directory": "data/builds",
-    "size": 58,
-    "source_snapshot_id": "darktide-source.e46b892",
-    "fingerprint": "sha256:60fed588b3819a744e3e7c6773ece1975657cd06c1d2e79d3e32f533164cb307",
+    "size": 66,
+    "source_snapshot_id": "darktide-source.53cc427",
+    "fingerprint": "sha256:7aa833998865878b1b1b2ef0af14e5002ffcbce45074311f4d0dd0f0c2199c62",
     "builds": [
       "01-veteran-havoc40-2026",
       "02-veteran-meta-plasma",
@@ -64,7 +64,15 @@
       "55-skitarii-armour-slayer",
       "56-skitarii-anti-tank-ranger",
       "57-skitarii-minmax-transonics",
-      "58-skitarii-sunfire-fusilier"
+      "58-skitarii-sunfire-fusilier",
+      "59-sister-novitiate-sister-flamebearer",
+      "60-sister-novitiate-sister-penitent",
+      "61-sister-novitiate-sword-and-board-whip",
+      "62-sister-novitiate-novitiate-preceptor-melta",
+      "63-sister-novitiate-pray-on-the-weak",
+      "64-sister-novitiate-sister-exactor",
+      "65-sister-novitiate-sister-hospitaller",
+      "66-sister-novitiate-immortality-provider"
     ]
   },
   "dimensions": {
@@ -80,23 +88,23 @@
       ],
       "cutoffs": [
         1.5,
-        1.85,
-        2.1,
-        2.52
+        1.7,
+        2.057,
+        2.38
       ],
       "realised_metric_shares": [
-        0.1897,
-        0.1897,
-        0.2069,
-        0.2069,
-        0.2069
+        0.197,
+        0.197,
+        0.197,
+        0.197,
+        0.2121
       ],
       "realised_score_shares": [
-        0.2069,
-        0.1724,
-        0.2069,
-        0.2069,
-        0.2069
+        0.2121,
+        0.1818,
+        0.197,
+        0.197,
+        0.2121
       ]
     },
     "blessing_synergy": {
@@ -110,24 +118,24 @@
         0.2
       ],
       "cutoffs": [
-        6.4,
-        7.5,
+        6,
+        7.4,
         9.4,
-        12
+        11.4
       ],
       "realised_metric_shares": [
-        0.1897,
-        0.1724,
-        0.2241,
-        0.2069,
-        0.2069
+        0.197,
+        0.2121,
+        0.2121,
+        0.1818,
+        0.197
       ],
       "realised_score_shares": [
-        0.2931,
-        0.1897,
-        0.1379,
-        0.2241,
-        0.1552
+        0.3182,
+        0.2121,
+        0.1212,
+        0.197,
+        0.1515
       ]
     },
     "role_coverage": {
@@ -147,18 +155,18 @@
         10
       ],
       "realised_metric_shares": [
-        0.0517,
-        0.2241,
-        0.2586,
-        0.2586,
-        0.2069
+        0.0606,
+        0.197,
+        0.2727,
+        0.2424,
+        0.2273
       ],
       "realised_score_shares": [
-        0.069,
-        0.2241,
-        0.2586,
-        0.2586,
-        0.1897
+        0.0758,
+        0.197,
+        0.2727,
+        0.2424,
+        0.2121
       ]
     },
     "breakpoint_relevance": {
@@ -174,22 +182,22 @@
       "cutoffs": [
         0.23,
         0.5,
-        0.6,
-        0.9
+        0.67,
+        0.92
       ],
       "realised_metric_shares": [
-        0.1897,
-        0.1897,
-        0.1897,
-        0.2069,
-        0.2241
+        0.1667,
+        0.197,
+        0.2273,
+        0.2273,
+        0.1818
       ],
       "realised_score_shares": [
-        0.1897,
-        0.1897,
-        0.1897,
-        0.2069,
-        0.2241
+        0.1667,
+        0.197,
+        0.2273,
+        0.2273,
+        0.1818
       ]
     },
     "difficulty_scaling": {
@@ -206,21 +214,21 @@
         0.1,
         0.2,
         0.4,
-        0.6
+        0.8
       ],
       "realised_metric_shares": [
-        0.2069,
-        0.2069,
-        0.1897,
-        0.2069,
-        0.1897
+        0.1818,
+        0.2121,
+        0.197,
+        0.2121,
+        0.197
       ],
       "realised_score_shares": [
-        0.2069,
-        0.2069,
-        0.1897,
-        0.2069,
-        0.1897
+        0.1818,
+        0.2121,
+        0.197,
+        0.2121,
+        0.197
       ]
     },
     "survivability": {
@@ -234,24 +242,24 @@
         0.2
       ],
       "cutoffs": [
-        1.445,
+        1.46,
         1.62,
-        1.97,
-        2.13
+        1.95,
+        2.115
       ],
       "realised_metric_shares": [
-        0.1897,
-        0.1897,
-        0.2069,
-        0.2069,
-        0.2069
+        0.197,
+        0.197,
+        0.197,
+        0.197,
+        0.2121
       ],
       "realised_score_shares": [
-        0.1897,
-        0.1897,
-        0.2069,
-        0.2069,
-        0.2069
+        0.197,
+        0.197,
+        0.197,
+        0.197,
+        0.2121
       ]
     }
   },
@@ -268,14 +276,14 @@
         "S": 33,
         "A": 29,
         "B": 25,
-        "C": 22
+        "C": 21
       },
       "realised_shares": {
-        "D": 0.069,
-        "C": 0.1897,
-        "B": 0.3103,
-        "A": 0.3276,
-        "S": 0.1034
+        "D": 0.0303,
+        "C": 0.197,
+        "B": 0.3788,
+        "A": 0.3182,
+        "S": 0.0758
       }
     },
     "seven_dimensions": {
@@ -293,11 +301,11 @@
         "C": 19
       },
       "realised_shares": {
-        "D": 0.0517,
-        "C": 0.2241,
-        "B": 0.3103,
-        "A": 0.3103,
-        "S": 0.1034
+        "D": 0.0455,
+        "C": 0.2121,
+        "B": 0.3333,
+        "A": 0.3182,
+        "S": 0.0909
       }
     }
   },
@@ -305,16 +313,16 @@
     "max_count": 1,
     "max_meta_share": 0.2,
     "meta_share_at_max_count": {
-      "crit": 0.24,
-      "damage_reduction": 0.1509,
+      "crit": 0.2963,
+      "damage_reduction": 0.1311,
       "general_offense": 0,
-      "grenade": 0.7241,
-      "melee_offense": 0.1176,
-      "mobility": 0.3243,
-      "ranged_offense": 0.439,
-      "stamina": 0.5476,
+      "grenade": 0.697,
+      "melee_offense": 0.1017,
+      "mobility": 0.3182,
+      "ranged_offense": 0.4255,
+      "stamina": 0.54,
       "toughness": 0,
-      "utility": 0.2143,
+      "utility": 0.1875,
       "warp_resource": 0.1
     }
   },
@@ -328,20 +336,20 @@
   },
   "rule_firing_rates": {
     "anti_synergy.slot_imbalance": 0,
-    "blessing_synergy.blessing_blessing_bonus (retired)": 0.9828,
-    "blessing_synergy.orphan_penalty": 0.4483,
-    "coverage_gap.crit_chance_source": 0.069,
+    "blessing_synergy.blessing_blessing_bonus (retired)": 0.9848,
+    "blessing_synergy.orphan_penalty": 0.4848,
+    "coverage_gap.crit_chance_source": 0.0606,
     "coverage_gap.survivability": 0,
     "coverage_gap.warp_charge_producer": 0,
-    "orphans.any": 0.2241,
-    "orphans.resource_consumer_without_producer": 0.0345,
-    "orphans.unresolvable_condition": 0.1897,
-    "role_coverage.gap_penalty": 0.069,
+    "orphans.any": 0.2273,
+    "orphans.resource_consumer_without_producer": 0.0303,
+    "orphans.unresolvable_condition": 0.2121,
+    "role_coverage.gap_penalty": 0.0606,
     "slot_ratio_below_0.3 (role_coverage penalty, analyze-gaps slot_imbalance)": 0,
-    "talent_coherence.concentration_bonus (retired)": 0.8276,
-    "talent_coherence.isolation_penalty": 0.3793,
-    "underinvested_families.calibrated": 0.2069,
-    "underinvested_families.count_le_1 (retired)": 0.8621
+    "talent_coherence.concentration_bonus (retired)": 0.7424,
+    "talent_coherence.isolation_penalty": 0.3485,
+    "underinvested_families.calibrated": 0.3182,
+    "underinvested_families.count_le_1 (retired)": 0.8636
   },
   "corpus_values": {
     "01-veteran-havoc40-2026": {
@@ -365,7 +373,7 @@
         "difficulty_scaling": 1,
         "survivability": 1.449092261904762
       },
-      "composite_8": 29,
+      "composite_8": 28,
       "composite_7": 27
     },
     "03-veteran-sharpshooter-2026": {
@@ -389,8 +397,8 @@
         "difficulty_scaling": 0.6,
         "survivability": 2.21875
       },
-      "composite_8": 34,
-      "composite_7": 29
+      "composite_8": 32,
+      "composite_7": 27
     },
     "05-zealot-meta-havoc40": {
       "metrics": {
@@ -401,8 +409,8 @@
         "difficulty_scaling": 0.5,
         "survivability": 2.029333333333333
       },
-      "composite_8": 33,
-      "composite_7": 29
+      "composite_8": 32,
+      "composite_7": 28
     },
     "06-zealot-death-cultist": {
       "metrics": {
@@ -425,8 +433,8 @@
         "difficulty_scaling": 0.6,
         "survivability": 2.13468
       },
-      "composite_8": 32,
-      "composite_7": 27
+      "composite_8": 31,
+      "composite_7": 26
     },
     "08-zealot-chorus-swiss-knife": {
       "metrics": {
@@ -521,7 +529,7 @@
         "difficulty_scaling": 0.3,
         "survivability": 1.9504931707317072
       },
-      "composite_8": 24,
+      "composite_8": 25,
       "composite_7": 21
     },
     "16-ogryn-heavy-gunlugger": {
@@ -538,7 +546,7 @@
     },
     "17-arbites-busted": {
       "metrics": {
-        "talent_coherence": 3.6875,
+        "talent_coherence": 3.125,
         "blessing_synergy": 16,
         "role_coverage": 8,
         "breakpoint_relevance": 0.59375,
@@ -550,7 +558,7 @@
     },
     "18-arbites-hyper-carry-dog": {
       "metrics": {
-        "talent_coherence": 3.2941176470588234,
+        "talent_coherence": 3,
         "blessing_synergy": 9.25,
         "role_coverage": 9,
         "breakpoint_relevance": 0.5,
@@ -562,8 +570,8 @@
     },
     "19-arbites-arbitrator-meta": {
       "metrics": {
-        "talent_coherence": 3.1875,
-        "blessing_synergy": 9,
+        "talent_coherence": 2.5625,
+        "blessing_synergy": 8.5,
         "role_coverage": 9,
         "breakpoint_relevance": 0.75,
         "difficulty_scaling": 0.4,
@@ -574,8 +582,8 @@
     },
     "20-arbites-immortal-provost": {
       "metrics": {
-        "talent_coherence": 3.6,
-        "blessing_synergy": 14,
+        "talent_coherence": 2.933333333333333,
+        "blessing_synergy": 13.5,
         "role_coverage": 8,
         "breakpoint_relevance": 0.21875,
         "difficulty_scaling": 0,
@@ -653,8 +661,8 @@
         "difficulty_scaling": 0.5,
         "survivability": 2.33746
       },
-      "composite_8": 32,
-      "composite_7": 27
+      "composite_8": 31,
+      "composite_7": 26
     },
     "27-zealot-ultimate-support": {
       "metrics": {
@@ -725,7 +733,7 @@
         "difficulty_scaling": 0.1,
         "survivability": 2.117253333333333
       },
-      "composite_8": 24,
+      "composite_8": 25,
       "composite_7": 20
     },
     "33-psyker-ep-brain-burst-gun": {
@@ -778,19 +786,19 @@
     },
     "37-arbites-nuncio-aquila": {
       "metrics": {
-        "talent_coherence": 2,
-        "blessing_synergy": 6.75,
+        "talent_coherence": 1.5,
+        "blessing_synergy": 7.25,
         "role_coverage": 7,
         "breakpoint_relevance": 0.5,
         "difficulty_scaling": 0.3,
         "survivability": 2.1540625
       },
-      "composite_8": 26,
-      "composite_7": 21
+      "composite_8": 25,
+      "composite_7": 20
     },
     "38-arbites-allrounder-cc": {
       "metrics": {
-        "talent_coherence": 3,
+        "talent_coherence": 2.6,
         "blessing_synergy": 7,
         "role_coverage": 8,
         "breakpoint_relevance": 0.3125,
@@ -802,7 +810,7 @@
     },
     "39-arbites-crusher-forceful": {
       "metrics": {
-        "talent_coherence": 3.2,
+        "talent_coherence": 2.8666666666666667,
         "blessing_synergy": 12.25,
         "role_coverage": 7,
         "breakpoint_relevance": 0.59375,
@@ -833,8 +841,8 @@
         "difficulty_scaling": 1,
         "survivability": 1.3062500000000001
       },
-      "composite_8": 27,
-      "composite_7": 26
+      "composite_8": 28,
+      "composite_7": 27
     },
     "42-hivescum-reginald-melee": {
       "metrics": {
@@ -881,13 +889,13 @@
         "difficulty_scaling": 0.1,
         "survivability": 1.80945
       },
-      "composite_8": 25,
-      "composite_7": 22
+      "composite_8": 26,
+      "composite_7": 23
     },
     "46-hivescum-chemist": {
       "metrics": {
         "talent_coherence": 1.3571428571428572,
-        "blessing_synergy": 4.5,
+        "blessing_synergy": 4.75,
         "role_coverage": 10,
         "breakpoint_relevance": 0.40625,
         "difficulty_scaling": 0.1,
@@ -905,8 +913,8 @@
         "difficulty_scaling": 0.4,
         "survivability": 2.13444
       },
-      "composite_8": 30,
-      "composite_7": 25
+      "composite_8": 29,
+      "composite_7": 24
     },
     "48-psyker-unlimited-power": {
       "metrics": {
@@ -917,8 +925,8 @@
         "difficulty_scaling": 0.5,
         "survivability": 2.24784
       },
-      "composite_8": 32,
-      "composite_7": 27
+      "composite_8": 33,
+      "composite_7": 28
     },
     "49-psyker-novice-all-rounder": {
       "metrics": {
@@ -929,8 +937,8 @@
         "difficulty_scaling": 0,
         "survivability": 1.7917766666666666
       },
-      "composite_8": 22,
-      "composite_7": 19
+      "composite_8": 23,
+      "composite_7": 20
     },
     "50-psyker-electro-shriek": {
       "metrics": {
@@ -958,7 +966,7 @@
     },
     "52-arbites-op-melee": {
       "metrics": {
-        "talent_coherence": 3,
+        "talent_coherence": 2.6666666666666665,
         "blessing_synergy": 9.25,
         "role_coverage": 9,
         "breakpoint_relevance": 0.75,
@@ -977,8 +985,8 @@
         "difficulty_scaling": 0.9,
         "survivability": 1.392261904761905
       },
-      "composite_8": 32,
-      "composite_7": 31
+      "composite_8": 31,
+      "composite_7": 30
     },
     "54-skitarii-ranger": {
       "metrics": {
@@ -1039,6 +1047,102 @@
       },
       "composite_8": 32,
       "composite_7": 30
+    },
+    "59-sister-novitiate-sister-flamebearer": {
+      "metrics": {
+        "talent_coherence": 1.7647058823529411,
+        "blessing_synergy": 7.5,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.46875,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.8577957142857142
+      },
+      "composite_8": 25,
+      "composite_7": 22
+    },
+    "60-sister-novitiate-sister-penitent": {
+      "metrics": {
+        "talent_coherence": 2.1875,
+        "blessing_synergy": 9.75,
+        "role_coverage": 9,
+        "breakpoint_relevance": 0.34375,
+        "difficulty_scaling": 0.1,
+        "survivability": 1.5835904761904762
+      },
+      "composite_8": 27,
+      "composite_7": 25
+    },
+    "61-sister-novitiate-sword-and-board-whip": {
+      "metrics": {
+        "talent_coherence": 1.588235294117647,
+        "blessing_synergy": 4,
+        "role_coverage": 8,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.6465723809523811
+      },
+      "composite_8": 27,
+      "composite_7": 24
+    },
+    "62-sister-novitiate-novitiate-preceptor-melta": {
+      "metrics": {
+        "talent_coherence": 2.0555555555555554,
+        "blessing_synergy": 4.75,
+        "role_coverage": 8,
+        "breakpoint_relevance": 0.5,
+        "difficulty_scaling": 0.2,
+        "survivability": 1.5356142857142856
+      },
+      "composite_8": 24,
+      "composite_7": 22
+    },
+    "63-sister-novitiate-pray-on-the-weak": {
+      "metrics": {
+        "talent_coherence": 1.4375,
+        "blessing_synergy": 4.75,
+        "role_coverage": 10,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.5548042857142859
+      },
+      "composite_8": 28,
+      "composite_7": 26
+    },
+    "64-sister-novitiate-sister-exactor": {
+      "metrics": {
+        "talent_coherence": 2.0588235294117645,
+        "blessing_synergy": 6.75,
+        "role_coverage": 10,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 1.401152380952381
+      },
+      "composite_8": 30,
+      "composite_7": 29
+    },
+    "65-sister-novitiate-sister-hospitaller": {
+      "metrics": {
+        "talent_coherence": 1.2307692307692308,
+        "blessing_synergy": 6.25,
+        "role_coverage": 6,
+        "breakpoint_relevance": 0.5625,
+        "difficulty_scaling": 0.2,
+        "survivability": 2.3341666666666665
+      },
+      "composite_8": 24,
+      "composite_7": 19
+    },
+    "66-sister-novitiate-immortality-provider": {
+      "metrics": {
+        "talent_coherence": 1.6153846153846154,
+        "blessing_synergy": 3,
+        "role_coverage": 10,
+        "breakpoint_relevance": 1,
+        "difficulty_scaling": 1,
+        "survivability": 2.0524042857142857
+      },
+      "composite_8": 31,
+      "composite_7": 27
     }
   }
 }

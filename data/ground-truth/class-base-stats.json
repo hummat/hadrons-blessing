@@ -1,6 +1,6 @@
 {
   "_comment": "Per-class base stats extracted from Darktide decompiled source. See _sources for file paths.",
-  "source_snapshot_id": "darktide-source.e46b892",
+  "source_snapshot_id": "darktide-source.53cc427",
   "_sources": {
     "health": "scripts/settings/archetype/archetypes/{class}_archetype.lua → archetype_data.health",
     "base_toughness": "scripts/settings/toughness/archetype_toughness_templates.lua → max",
@@ -14,7 +14,8 @@
   "_archetype_name_mapping": {
     "adamant": "Adeptus Arbites (arbites)",
     "broker": "Grim Hive Scum (hive_scum)",
-    "cryptic": "Skitarii (skitarii)"
+    "cryptic": "Skitarii (skitarii)",
+    "dauntless": "Sister Novitiate (sister_novitiate)"
   },
   "classes": {
     "veteran": {
@@ -72,6 +73,14 @@
       "base_stamina": 3,
       "base_critical_strike_chance": 0.075,
       "knocked_down_health": 1000
+    },
+    "dauntless": {
+      "base_health": 200,
+      "base_toughness": 125,
+      "wounds_by_difficulty": [4, 3, 3, 2, 2],
+      "base_stamina": 2,
+      "base_critical_strike_chance": 0.05,
+      "knocked_down_health": 1000
     }
   },
   "toughness_regen": {
@@ -99,6 +108,7 @@
     "ogryn": { "dodging": 1.0, "sliding": 1.0, "sprinting": 1.0 },
     "adamant": { "dodging": 0.5, "sliding": 0.5, "sprinting": 1.0 },
     "broker": { "dodging": 1.0, "sliding": 0.5, "sprinting": 1.0 },
-    "cryptic": { "dodging": 0.5, "sliding": 0.5, "sprinting": 1.0 }
+    "cryptic": { "dodging": 0.5, "sliding": 0.5, "sprinting": 1.0 },
+    "dauntless": { "dodging": 0.5, "sliding": 0.5, "sprinting": 1.0 }
   }
 }

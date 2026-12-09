@@ -14,10 +14,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 535
+        "line": 531
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability",
       "group_name": null,
@@ -44,7 +44,7 @@
         "line": 92
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability",
       "group_name": null,
@@ -99,10 +99,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 396
+        "line": 394
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "tactical",
       "group_name": null,
@@ -142,10 +142,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 462
+        "line": 459
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "tactical",
       "group_name": null,
@@ -172,7 +172,7 @@
         "line": 198
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability",
       "group_name": null,
@@ -199,7 +199,7 @@
         "line": 336
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "tactical",
       "group_name": null,
@@ -241,10 +241,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 736
+        "line": 735
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "aura",
       "group_name": null,
@@ -299,10 +299,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 690
+        "line": 688
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "aura",
       "group_name": null,
@@ -345,10 +345,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 665
+        "line": 662
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "aura",
       "group_name": null,
@@ -391,10 +391,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2377
+        "line": 2378
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone",
       "group_name": null,
@@ -445,10 +445,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2357
+        "line": 2358
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone",
       "group_name": null,
@@ -492,7 +492,7 @@
         "line": 766
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone",
       "group_name": null,
@@ -574,10 +574,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2035
+        "line": 2036
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone",
       "group_name": null,
@@ -588,11 +588,20 @@
       "buff_template_names": [
         "adamant_execution_order"
       ],
-      "class_name": "proc_buff",
+      "class_name": "server_only_proc_buff",
       "procs": [
         {
           "template": "adamant_execution_order",
           "trigger": "on_hit",
+          "checks": [
+            "attacker_is_my_companion",
+            "on_non_kill"
+          ],
+          "params": []
+        },
+        {
+          "template": "adamant_execution_order",
+          "trigger": "on_kill",
           "checks": [],
           "params": []
         },
@@ -620,10 +629,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1488
+        "line": 1489
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone",
       "group_name": null,
@@ -678,10 +687,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1819
+        "line": 1820
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone",
       "group_name": null,
@@ -742,7 +751,7 @@
         "line": 129
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -789,7 +798,7 @@
         "line": 179
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -834,7 +843,7 @@
         "line": 152
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -878,10 +887,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1380
+        "line": 1381
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -931,10 +940,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 589
+        "line": 585
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -958,10 +967,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 615
+        "line": 611
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -985,10 +994,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2160
+        "line": 2161
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1012,10 +1021,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2069
+        "line": 2070
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1039,10 +1048,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2114
+        "line": 2115
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1066,10 +1075,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2094
+        "line": 2095
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1093,10 +1102,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1576
+        "line": 1577
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1120,10 +1129,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1619
+        "line": 1620
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1147,10 +1156,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1596
+        "line": 1597
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1179,10 +1188,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1540
+        "line": 1541
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1206,10 +1215,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1524
+        "line": 1525
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1233,10 +1242,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2755
+        "line": 2756
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "group_name": null,
@@ -1276,7 +1285,7 @@
         "line": 250
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1330,7 +1339,7 @@
         "line": 285
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1341,7 +1350,7 @@
       "procs": [
         {
           "template": "adamant_hunt_stance",
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "checks": [
             "on_elite_or_special_kill",
             "on_kill",
@@ -1370,7 +1379,7 @@
         "line": 313
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "ability_modifier",
       "group_name": null,
@@ -1381,7 +1390,7 @@
       "procs": [
         {
           "template": "adamant_hunt_stance",
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "checks": [
             "on_elite_or_special_kill",
             "on_kill",
@@ -1406,7 +1415,7 @@
         "line": 1683
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "tree_widget_name": "node_b6adf64e-bc34-455a-a059-552c4fb0f8a0",
@@ -1455,7 +1464,7 @@
         "line": 2153
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "tree_widget_name": "node_9964320a-cf72-40d7-ad57-d4e5bc4a7345",
@@ -1504,7 +1513,7 @@
         "line": 1708
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "keystone_modifier",
       "tree_widget_name": "node_446b745a-e92e-4e31-8cc0-0ee5327f5674",
@@ -1554,10 +1563,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1189
+        "line": 1190
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -1598,10 +1607,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1126
+        "line": 1127
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -1642,10 +1651,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1301
+        "line": 1302
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -1697,10 +1706,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2423
+        "line": 2424
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -1741,10 +1750,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1050
+        "line": 1051
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -1784,10 +1793,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2298
+        "line": 2299
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -1803,7 +1812,7 @@
           "magnitude_min": null,
           "magnitude_max": null,
           "condition": null,
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "type": "stat_buff"
         }
       ],
@@ -1816,10 +1825,8 @@
       "procs": [
         {
           "template": "adamant_crit_chance_on_kill",
-          "trigger": "on_hit",
-          "checks": [
-            "on_kill"
-          ],
+          "trigger": "on_kill",
+          "checks": [],
           "params": []
         }
       ]
@@ -1840,10 +1847,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2321
+        "line": 2322
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -1884,10 +1891,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 964
+        "line": 965
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -1937,10 +1944,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 855
+        "line": 856
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -1956,7 +1963,7 @@
           "magnitude_min": null,
           "magnitude_max": null,
           "condition": null,
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "type": "proc_stat_buff"
         }
       ],
@@ -1968,7 +1975,7 @@
       "procs": [
         {
           "template": "adamant_damage_reduction_after_elite_kill",
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "checks": [
             "on_elite_or_special_kill"
           ],
@@ -1992,10 +1999,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2407
+        "line": 2408
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2036,10 +2043,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2603
+        "line": 2604
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2089,10 +2096,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2664
+        "line": 2665
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2143,10 +2150,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1457
+        "line": 1458
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2202,10 +2209,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1080
+        "line": 1081
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2252,10 +2259,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1442
+        "line": 1443
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2302,10 +2309,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 830
+        "line": 831
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2321,7 +2328,7 @@
           "magnitude_min": null,
           "magnitude_max": null,
           "condition": null,
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "type": "proc_stat_buff"
         },
         {
@@ -2331,7 +2338,7 @@
           "magnitude_min": null,
           "magnitude_max": null,
           "condition": null,
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "type": "proc_stat_buff"
         }
       ],
@@ -2343,7 +2350,7 @@
       "procs": [
         {
           "template": "adamant_elite_special_kills_offensive_boost",
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "checks": [
             "on_elite_or_special_kill"
           ],
@@ -2367,10 +2374,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2588
+        "line": 2589
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2386,7 +2393,7 @@
           "magnitude_min": null,
           "magnitude_max": null,
           "condition": null,
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "type": "stat_buff"
         }
       ],
@@ -2398,7 +2405,7 @@
       "procs": [
         {
           "template": "adamant_elite_special_kills_reload_speed",
-          "trigger": "on_hit",
+          "trigger": "on_kill",
           "checks": [
             "on_elite_or_special_kill"
           ],
@@ -2428,10 +2435,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1027
+        "line": 1028
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2472,10 +2479,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2734
+        "line": 2735
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2546,10 +2553,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1360
+        "line": 1361
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2581,7 +2588,6 @@
           "checks": [],
           "params": [
             "is_heavy",
-            "melee_attack_strength",
             "num_hit_units"
           ]
         }
@@ -2603,10 +2609,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1400
+        "line": 1401
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2658,10 +2664,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2549
+        "line": 2550
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2703,10 +2709,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1111
+        "line": 1112
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2751,10 +2757,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1320
+        "line": 1321
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2795,10 +2801,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2502
+        "line": 2503
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2810,6 +2816,7 @@
         "adamant_melee_weakspot_hits_count_as_stagger"
       ],
       "class_name": "buff",
+      "max_stacks": 1,
       "duration": null,
       "keywords": [
         "count_as_staggered"
@@ -2844,10 +2851,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2708
+        "line": 2709
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2888,10 +2895,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2568
+        "line": 2569
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2943,10 +2950,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 984
+        "line": 985
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -2999,10 +3006,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 897
+        "line": 898
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3073,10 +3080,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2796
+        "line": 2797
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3125,10 +3132,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2836
+        "line": 2837
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3177,10 +3184,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1158
+        "line": 1159
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3221,10 +3228,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2645
+        "line": 2646
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3288,10 +3295,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1205
+        "line": 1206
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3342,10 +3349,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1274
+        "line": 1275
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3389,10 +3396,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2884
+        "line": 2885
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3449,10 +3456,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2439
+        "line": 2440
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3505,10 +3512,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2622
+        "line": 2623
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3561,10 +3568,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2483
+        "line": 2484
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3607,10 +3614,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2463
+        "line": 2464
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3653,10 +3660,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 929
+        "line": 930
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3719,10 +3726,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 1065
+        "line": 1066
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3765,10 +3772,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 2685
+        "line": 2686
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3799,10 +3806,10 @@
       },
       {
         "path": "scripts/settings/ability/archetype_talents/talents/adamant_talents.lua",
-        "line": 878
+        "line": 879
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "default",
       "group_name": null,
@@ -3834,7 +3841,7 @@
         "line": 1014
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "stat",
       "group_name": null,
@@ -3888,7 +3895,7 @@
         "line": 990
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "stat",
       "group_name": null,
@@ -3932,7 +3939,7 @@
         "line": 1038
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "stat",
       "group_name": null,
@@ -3976,7 +3983,7 @@
         "line": 1638
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "stat",
       "group_name": null,
@@ -4020,7 +4027,7 @@
         "line": 438
       }
     ],
-    "source_snapshot_id": "darktide-source.e46b892",
+    "source_snapshot_id": "darktide-source.53cc427",
     "attributes": {
       "tree_type": "stat",
       "group_name": null,

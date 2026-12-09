@@ -76,11 +76,14 @@ const WEAPON_FAMILIES = [
   "combat_axes",
   "combat_blades",
   "combat_knives",
+  "combat_sword_shields",
   "combat_swords",
+  "crossbows",
   "crowbars",
   "dual_autopistols",
   "dual_shivs",
   "dual_stub_pistols",
+  "flamer_pistols",
   "flamers",
   "force_staffs",
   "force_swords",
@@ -90,6 +93,8 @@ const WEAPON_FAMILIES = [
   "lasguns",
   "laspistols",
   "luggables",
+  "mauls_2h",
+  "melta_guns",
   "needlepistols",
   "ogryn_clubs",
   "ogryn_hammers_2h",
@@ -145,11 +150,13 @@ if (isCliEntryPoint(import.meta.url)) {
     // -- Phase 4: Parse projectile templates for ranged profile resolution ------
     const hitscanMap = parseAllHitscanTemplates(sourceRoot);
     const shotshellMap = parseAllShotshellTemplates(sourceRoot);
-    const flamerGasMap = parseAllFlamerGasTemplates(sourceRoot);
+    const flamerGasMap = parseProjectileSettingsTemplates(sourceRoot, "flamer_gas_templates");
+    const beamMap = parseProjectileSettingsTemplates(sourceRoot, "beam_templates");
     const projectileMap = parseAllProjectileTemplates(sourceRoot);
     console.log(`Parsed ${hitscanMap.size} hitscan templates`);
     console.log(`Parsed ${shotshellMap.size} shotshell templates`);
     console.log(`Parsed ${flamerGasMap.size} flamer gas templates`);
+    console.log(`Parsed ${beamMap.size} beam templates`);
     console.log(`Parsed ${projectileMap.size} projectile templates`);
 
     // -- Phase 5: Parse weapon templates for action -> profile mapping -----------
@@ -162,6 +169,7 @@ if (isCliEntryPoint(import.meta.url)) {
       shotshellMap,
       flamerGasMap,
       projectileMap,
+      beamMap,
       profileIds,
       registries,
     );
@@ -1726,20 +1734,22 @@ function parseShotshellFile(lua: string, map: AnyRecord) {
 }
 
 /**
- * Parse flamer gas template files to build a map of template name -> damage profile name.
+ * Parse `scripts/settings/projectile/<table>.lua` (flamer gas, beam) to map each
+ * template name to the first damage profile in its block. Beam templates list
+ * the main beam's `damage.impact.damage_profile` first; the proximity beam only
+ * adds buffs (beam_templates.lua).
  *
- * @param {string} sourceRoot
- * @returns {Map<string, string>} flamerGasName -> damageProfileName
+ * @returns {Map<string, string>} templateName -> damageProfileName
  */
-function parseAllFlamerGasTemplates(sourceRoot: string) {
+function parseProjectileSettingsTemplates(sourceRoot: string, table: string) {
   const map = new Map();
-  const path = join(sourceRoot, "scripts", "settings", "projectile", "flamer_gas_templates.lua");
+  const path = join(sourceRoot, "scripts", "settings", "projectile", `${table}.lua`);
   if (!existsSync(path)) {
     return map;
   }
 
   const lua = readFileSync(path, "utf8");
-  const directRe = /flamer_gas_templates\.(\w+)\s*=\s*\{/g;
+  const directRe = new RegExp(`${table}\\.(\\w+)\\s*=\\s*\\{`, "g");
   let m;
   while ((m = directRe.exec(lua)) !== null) {
     const name = m[1];
@@ -1858,6 +1868,7 @@ function parseAllWeaponTemplates(
   shotshellMap: AnyRecord,
   flamerGasMap: AnyRecord,
   projectileMap: AnyRecord,
+  beamMap: AnyRecord,
   profileIds: Set<string>,
   registries: Registries,
 ) {
@@ -1894,6 +1905,7 @@ function parseAllWeaponTemplates(
         shotshellMap,
         flamerGasMap,
         projectileMap,
+        beamMap,
         profileIds,
         registries,
       );
@@ -1946,6 +1958,7 @@ function actionTimings(facts: WeaponTemplateFacts): Record<string, Record<string
       chains: chainEdges(action),
     };
     if (reloadSettings) entry.refill_amount = evalNumber(reloadSettings.refill_amount);
+    if (action.only_consume_ammo_on_first_shot === true) entry.only_consume_ammo_on_first_shot = true;
     const windowStart = evalNumber(action.damage_window_start);
     const windowEnd = evalNumber(action.damage_window_end);
     if (windowStart !== null && windowEnd !== null) entry.damage_window = [windowStart, windowEnd];
@@ -2005,6 +2018,7 @@ function parseWeaponActions(
   shotshellMap: AnyRecord,
   flamerGasMap: AnyRecord,
   projectileMap: AnyRecord,
+  beamMap: AnyRecord,
   profileIds: Set<string>,
   registries: Registries,
 ): { actions: Record<string, string[]>; variants: ActionVariant[] } {
@@ -2052,7 +2066,7 @@ function parseWeaponActions(
     const plainStructured = new Set(entries.filter((e) => e.sub === "").map((e) => e.profile));
     const modeOnly = new Set(entries.filter((e) => e.sub !== "" && !plainStructured.has(e.profile)).map((e) => e.profile));
     const plain = [
-      ...extractProfilesFromAction(raw, hitscanMap, shotshellMap, flamerGasMap, projectileMap, profileIds)
+      ...extractProfilesFromAction(raw, hitscanMap, shotshellMap, flamerGasMap, projectileMap, profileIds, beamMap)
         .filter((p) => !modeOnly.has(p)),
       ...plainStructured,
     ];
@@ -2091,6 +2105,7 @@ function parseWeaponActions(
  * @param {Map<string, string>} hitscanMap
  * @param {Map<string, string>} shotshellMap
  * @param {Set<string>} profileIds
+ * @param {Map<string, string>} beamMap
  * @returns {string[]}
  */
 export function extractProfilesFromAction(
@@ -2100,6 +2115,7 @@ export function extractProfilesFromAction(
   flamerGasMap: AnyRecord,
   projectileMap: AnyRecord,
   profileIds: Set<string>,
+  beamMap: AnyRecord = new Map(),
 ) {
   const profiles: string[] = [];
 
@@ -2165,6 +2181,15 @@ export function extractProfilesFromAction(
   const projectileTemplateRe = /projectile(?:_template)?\s*=\s*ProjectileTemplates\.(\w+)/g;
   while ((m = projectileTemplateRe.exec(actionBlock)) !== null) {
     const profileName = projectileMap.get(m[1]);
+    if (profileName && profileIds.has(profileName) && !profiles.includes(profileName)) {
+      profiles.push(profileName);
+    }
+  }
+
+  // Beam template reference (melta gun): the main beam's impact profile
+  const beamRe = /beam_template\s*=\s*BeamTemplates\.(\w+)/g;
+  while ((m = beamRe.exec(actionBlock)) !== null) {
+    const profileName = beamMap.get(m[1]);
     if (profileName && profileIds.has(profileName) && !profiles.includes(profileName)) {
       profiles.push(profileName);
     }

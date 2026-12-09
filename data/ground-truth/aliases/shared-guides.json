@@ -6460,5 +6460,55 @@
     },
     "rank_weight": 100,
     "notes": "loc_trait_ranged_common_wield_increase_power_modifier_desc; perks or curio traits of other slots carry the same in-game name."
+  },
+  {
+    "text": "Burning Persecution",
+    "normalized_text": "burning persecution",
+    "candidate_entity_id": "shared.name_family.blessing.burned_melee_targets_receive_rending_debuff",
+    "alias_kind": "guide_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "build-fixture",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "maul_2h_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "GL Mace of the Righteous blessing: burning melee targets get 5 stacks of brittleness at T4, weapon_trait_bespoke_maul_2h_p1_burned_melee_targets_receive_rending_debuff (num_stacks_on_proc 2-5, rending_burn_debuff)."
+  },
+  {
+    "text": "Faith's Rebuke",
+    "normalized_text": "faith s rebuke",
+    "candidate_entity_id": "shared.name_family.blessing.block_has_chance_to_stun",
+    "alias_kind": "guide_name",
+    "match_mode": "fuzzy_allowed",
+    "provenance": "build-fixture",
+    "confidence": "high",
+    "context_constraints": {
+      "require_all": [
+        {
+          "key": "weapon_family",
+          "value": "combatsword_shield_p1"
+        }
+      ],
+      "prefer": [
+        {
+          "key": "kind",
+          "value": "weapon_trait"
+        }
+      ]
+    },
+    "rank_weight": 100,
+    "notes": "GL Novitiate Blade and Shield blessing: +25% melee strength on block (T4) and a perfect-block stun, weapon_trait_bespoke_combatsword_shield_p1_block_has_chance_to_stun (melee_power_level_modifier 0.1-0.25). The family is Lightning Reflexes on other weapons."
   }
 ]

@@ -13,7 +13,15 @@
  *   (action_handler.lua:877-894, weapon_action_handler_data.lua:780-786).
  *   The handler runs per fixed frame, so chain times round up to a tick.
  * - Auto fire repeats every auto_fire_time rounded to the fixed step
- *   (action_shoot.lua:115-122, 283-286; fixed_frame.lua:13-17).
+ *   (action_shoot.lua:115-122, 283-286; fixed_frame.lua:13-17). An auto-fire
+ *   action with a finite total_time (the melta beam) fires for that time and
+ *   ends; with only_consume_ammo_on_first_shot it spends its ammunition_usage
+ *   once per entry (action_shoot.lua:263, 494-496).
+ * - A chain the handler takes on `action_end` fires once the action's
+ *   total_time / time_scale has run out (action_handler.lua:815-835,
+ *   weapon_action_handler_data.lua:671-675). An action with no chains ends
+ *   after its total_time and leaves the weapon idle, where any action with a
+ *   start input can begin.
  * - A charge reaches level L after charge_duration * (L - min_charge) /
  *   (1 - min_charge) (charge_action_module.lua:36-45); the charge-to-shot
  *   chain fires at fully_charged_charge_level or 1
@@ -34,6 +42,7 @@ interface TimingChain {
   action: string;
   chain_time: number | null;
   chain_until: number | null;
+  on_action_end?: boolean;
 }
 
 interface TimingAction {
@@ -44,6 +53,7 @@ interface TimingAction {
   weapon_handling_template: string | null;
   charge_template: string | null;
   ammunition_usage: number | null;
+  only_consume_ammo_on_first_shot?: boolean;
   refill_amount?: number | null;
   /** Sweep damage window [start, end] in unscaled seconds. */
   damage_window?: [number, number];
@@ -133,7 +143,7 @@ export function loadWeaponTiming(path: string = DEFAULT_PATH): WeaponTimingData 
 
 export const RANGED_ATTACK_KINDS = new Set([
   "shoot_hit_scan", "shoot_pellets", "shoot_projectile", "spawn_projectile",
-  "flamer_gas", "flamer_gas_burst", "chain_lightning",
+  "flamer_gas", "flamer_gas_burst", "chain_lightning", "shoot_beam",
 ]);
 const OVERLOAD_KINDS = new Set([
   "overload_charge", "overload_charge_position_finder", "overload_charge_target_finder",
@@ -169,8 +179,15 @@ export function weaponThroughput(data: WeaponTimingData, template: string, lerp 
     if (auto == null) return null;
     return Math.round(auto / tick) * tick;
   };
-  const isAutoFire = (a: TimingAction) => autoInterval(a) != null && (handling(a)?.max_shots == null);
-  const shotsPerEntry = (a: TimingAction) => (isAttack(a) ? (isAutoFire(a) ? 1 : handling(a)?.max_shots ?? 1) : 0);
+  const isAutoFire = (a: TimingAction) => autoInterval(a) != null && handling(a)?.max_shots == null && a.total_time == null;
+  /** Shots per entry: one per auto-fire step, the steps of a timed auto fire, else the burst size. */
+  const shotsPerEntry = (a: TimingAction) => {
+    if (!isAttack(a)) return 0;
+    if (isAutoFire(a)) return 1;
+    const interval = autoInterval(a);
+    if (interval != null && handling(a)?.max_shots == null) return Math.ceil(a.total_time! / timeScale(a) / interval - 1e-9);
+    return handling(a)?.max_shots ?? 1;
+  };
 
   /** Time an action must run before it can leave through `chain`, before fixed-frame rounding. */
   const rawLeaveTime = (a: TimingAction, chain: TimingChain): number => {
@@ -179,6 +196,7 @@ export function weaponThroughput(data: WeaponTimingData, template: string, lerp 
     if (chain.chain_time != null) {
       t = OVERLOAD_KINDS.has(a.kind) && ts < 1 ? chain.chain_time * ts : chain.chain_time / ts;
     }
+    if (chain.on_action_end && a.total_time != null) t = Math.max(t, a.total_time / ts);
     const target = actions[chain.action];
     const ct = charge(a);
     const duration = at(ct?.charge_duration, lerp);
@@ -210,6 +228,12 @@ export function weaponThroughput(data: WeaponTimingData, template: string, lerp 
       edges.push({ from, to: chain.action, cost: toTicks(raw), gated: raw > 0 });
     }
   }
+  const starts = nodes.filter((name) => actions[name].start_input != null);
+  for (const from of nodes) {
+    const a = actions[from];
+    if (a.chains.length > 0 || a.total_time == null) continue;
+    for (const to of starts) edges.push({ from, to, cost: toTicks(a.total_time / timeScale(a)), gated: true });
+  }
 
   let best = minRatioCycle(nodes, edges, (n) => shotsPerEntry(actions[n]));
   let pattern: WeaponThroughput["pattern"] = "chain";
@@ -225,7 +249,10 @@ export function weaponThroughput(data: WeaponTimingData, template: string, lerp 
   if (!best) return null;
 
   const attacks = best.actions.map((n) => actions[n]).filter(isAttack);
-  const ammoPerAttack = attacks.reduce((s, a) => s + (a.ammunition_usage ?? 1) * shotsPerEntry(a), 0) / best.attacks;
+  const ammoPerAttack = attacks.reduce(
+    (s, a) => s + (a.ammunition_usage ?? 1) * (a.only_consume_ammo_on_first_shot ? 1 : shotsPerEntry(a)),
+    0,
+  ) / best.attacks;
   const magazine = ranged ? magazineFacts(data, weapon, lerp, ammoPerAttack, toTicks, leaveTime) : null;
   const sustainedPerSecond = magazine
     ? magazine.attacksPerMagazine / (magazine.attacksPerMagazine * best.timePerAttack + magazine.reloadTime)

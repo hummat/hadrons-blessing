@@ -13,6 +13,7 @@ const DOMAIN_MAP = {
   adamant: "arbites",
   broker: "hive_scum",
   cryptic: "skitarii",
+  dauntless: "sister_novitiate",
   ogryn: "ogryn",
   psyker: "psyker",
   veteran: "veteran",

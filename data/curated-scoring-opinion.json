@@ -13,21 +13,21 @@
         { "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3318538305", "date": "1.13.x", "says": "kuli's mechanics guide: Combat Ability Regeneration lowers max cooldown additively; Toughness Regeneration Speed raises coherency regen and cuts its delay; Block Efficiency multiplies block stamina cost." }
       ],
       "mechanics": {
-        "source": "scripts/settings/equipment/gadget_traits/gadget_traits_common.lua and scripts/settings/buff/buff_settings.lua at darktide-source e46b892 (1.13.4)",
-        "gadget_toughness_increase": "toughness_bonus +2/3/4/5%, additive with the innate +Toughness stat (gadget_traits_common.lua:10; buff_settings.lua:997)",
+        "source": "scripts/settings/equipment/gadget_traits/gadget_traits_common.lua and scripts/settings/buff/buff_settings.lua at darktide-source 53cc427 (1.14.1)",
+        "gadget_toughness_increase": "toughness_bonus +2/3/4/5%, additive with the innate +Toughness stat (gadget_traits_common.lua:10; buff_settings.lua:1047)",
         "gadget_health_increase": "max_health_modifier +2/3/4/5% (gadget_traits_common.lua:50)",
-        "gadget_damage_reduction_vs_gunners": "damage taken from cultist and renegade gunners and Reapers (chaos_ogryn_gunner) x0.95/0.9/0.85/0.8 (gadget_traits_common.lua:369); damage_taken_by_* multipliers stack multiplicatively, so 2x and 3x T4 give x0.64 and x0.512 (buff_settings.lua:1042)",
+        "gadget_damage_reduction_vs_gunners": "damage taken from cultist and renegade gunners and Reapers (chaos_ogryn_gunner) x0.95/0.9/0.85/0.8 (gadget_traits_common.lua:369); damage_taken_by_* multipliers stack multiplicatively, so 2x and 3x T4 give x0.64 and x0.512 (buff_settings.lua:1092)",
         "gadget_damage_reduction_vs_snipers": "renegade sniper only, x0.95 to x0.8 (gadget_traits_common.lua:181)",
         "gadget_damage_reduction_vs_grenadiers": "renegade and cultist grenadiers, GL label 'Bombers', x0.95 to x0.8 (gadget_traits_common.lua:224)",
         "gadget_damage_reduction_vs_bombers": "poxwalker bomber, GL label 'Poxbursters', x0.95 to x0.8 (gadget_traits_common.lua:420)",
-        "gadget_cooldown_reduction": "combat_ability_resource_cost_per_use_modifier -1/2/3/4%, additive (gadget_traits_common.lua:709; buff_settings.lua:734)",
-        "gadget_revive_speed_increase": "revive_speed_modifier +6/8/10/12%, additive (gadget_traits_common.lua:669; buff_settings.lua:966)",
+        "gadget_cooldown_reduction": "combat_ability_resource_cost_per_use_modifier -1/2/3/4%, additive (gadget_traits_common.lua:709; buff_settings.lua:756)",
+        "gadget_revive_speed_increase": "revive_speed_modifier +6/8/10/12%, additive (gadget_traits_common.lua:669; buff_settings.lua:1015)",
         "gadget_stamina_regeneration": "stamina_regeneration_modifier +6/8/10/12% (gadget_traits_common.lua:838)",
         "gadget_toughness_regen_delay": "coherency toughness regen rate +7.5/15/22.5/30% and delay x0.95 to x0.8 (gadget_traits_common.lua:878)",
         "gadget_block_cost_reduction": "block_cost_multiplier x0.94/0.92/0.9/0.88 (gadget_traits_common.lua:795)",
-        "gadget_corruption_resistance": "corruption_taken_multiplier x0.94 to x0.85, multiplicative (gadget_traits_common.lua:463; buff_settings.lua:756)",
+        "gadget_corruption_resistance": "corruption_taken_multiplier x0.94 to x0.85, multiplicative (gadget_traits_common.lua:463; buff_settings.lua:781)",
         "meta_traits": "gadget_mission_xp_increase, gadget_mission_credits_increase and gadget_mission_reward_gear_instead_of_weapon_increase change only meta_stat_buffs mission rewards (gadget_traits_common.lua:506, 546, 586)",
-        "class_base_health": "150 for veteran, psyker, hive scum (broker), skitarii (cryptic); 200 for zealot and arbites (adamant); 300 for ogryn (scripts/settings/archetype/archetypes/<archetype>_archetype.lua health field, line 30-34)"
+        "class_base_health": "150 for veteran, psyker, hive scum (broker), skitarii (cryptic); 200 for zealot, arbites (adamant) and sister novitiate (dauntless); 300 for ogryn (scripts/settings/archetype/archetypes/<archetype>_archetype.lua health field, line 31-36)"
       },
       "classes": {
         "veteran": { "builds": 16, "hb_corpus": 8, "gl_scrape": 12, "listing": "https://darktide.gameslantern.com/builds/veteran", "innate_base_stat": { "toughness": 38, "stamina": 6, "health": 4 }, "perk_traits": { "gadget_toughness_increase": [34, 12], "gadget_cooldown_reduction": [33, 11], "gadget_revive_speed_increase": [26, 9], "gadget_damage_reduction_vs_gunners": [23, 10], "gadget_stamina_regeneration": [16, 6], "gadget_sprint_cost_reduction": [3, 1], "gadget_health_increase": [3, 1], "gadget_damage_reduction_vs_grenadiers": [3, 3] } },

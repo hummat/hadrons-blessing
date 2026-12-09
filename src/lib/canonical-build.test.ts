@@ -431,6 +431,60 @@ describe("canonicalizeScrapedBuild", () => {
     );
   });
 
+  it("slots Sister Novitiate faith acts by their GL badge and fills empty slots from archetype base talents", async () => {
+    const stub = makeStubCanonicalizerDeps({
+      classificationRegistry: {
+        "sister novitiate": { "neural-whip": { slot: "ability", kind: "ability" } },
+      },
+    });
+    const build = await canonicalizeScrapedBuild(
+      makeRawBuild({
+        class: "sister novitiate",
+        weapons: [
+          makeRawBuild().weapons[0],
+          // An unresolvable label: only the art file name (the weapon template) identifies it.
+          { name: "Kantrael MkIb Meltagun", template_id: "meltagun_p1_m1", perks: [], blessings: [] },
+        ],
+        talents: {
+          active: [
+            {
+              slug: "neural-whip",
+              icon: "https://gameslantern.com/storage/sites/darktide/exporter/talents/dauntless/ability_choice/dauntless_ability_whip.webp",
+              slot_badge: "blitz",
+              name: "Neural Whip",
+              tier: "unknown",
+            },
+            {
+              slug: "restored-by-violence",
+              icon: "https://gameslantern.com/storage/sites/darktide/exporter/talents/dauntless/default/dauntless_passive_toughness_on_hit.webp",
+              name: "Restored by Violence",
+              tier: "talent",
+            },
+          ],
+          inactive: [],
+        },
+      }),
+      {
+        ...stub,
+        resolveQuery: async (query) => (
+          query === "sister novitiate"
+            ? { resolution_state: "resolved", resolved_entity_id: "shared.class.dauntless" }
+            : stub.resolveQuery(query)
+        ),
+      },
+    );
+
+    assert.equal(build.blitz.canonical_entity_id, "sister_novitiate.ability.dauntless_ability_whip", "badge decides the slot");
+    assert.equal(build.ability.canonical_entity_id, "sister_novitiate.ability.dauntless_dummy_combat_ability_pool");
+    assert.equal(build.aura.canonical_entity_id, "sister_novitiate.aura.dauntless_aura_base_02");
+    assert.deepEqual(
+      build.talents.map((selection) => selection.canonical_entity_id),
+      ["sister_novitiate.talent.dauntless_passive_toughness_on_hit"],
+      "talents resolve by icon path when no alias matches",
+    );
+    assert.equal(build.weapons[1].name.canonical_entity_id, "shared.weapon.meltagun_p1_m1");
+  });
+
   it("fills missing class-side slots from summary prose when the talent scrape is empty", async () => {
     const build = await canonicalizeScrapedBuild(
       makeRawBuild({

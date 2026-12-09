@@ -11,12 +11,11 @@ as-is:
 
 - **Engine:** entity resolution, synergy model, 8-dimension scoring,
   damage / stagger / cleave / toughness calculators, build audit / browse /
-  compare. Full test suite green (~1115 tests, 0 failures).
-- **Data:** 42 canonical build fixtures (six classes; no Skitarii fixtures
-  yet), 2253 resolved /
-  0 unresolved / 128 non_canonical selections. Entity corpus and generated
-  artifacts are pinned to the `Aussiemon/Darktide-Source-Code` snapshot
-  `e46b892` (game version 1.13.4), recorded in
+  compare. Full test suite green (~1430 tests, 0 failures).
+- **Data:** 66 canonical build fixtures (eight classes, at least 8 each),
+  3545 resolved / 0 unresolved / 200 non_canonical selections. Entity corpus
+  and generated artifacts are pinned to the `Aussiemon/Darktide-Source-Code`
+  snapshot `53cc427` (game version 1.14.1), recorded in
   `data/ground-truth/source-snapshots/manifest.json`. `.source-root` must point
   at a clean checkout of that revision.
 - **CLI:** `hb analyze` installed from the release tarball runs the full
@@ -152,16 +151,17 @@ Notes:
 
 ## Coverage snapshot
 
-Current entity coverage at `darktide-source.e46b892` (2964 total: 2281 non-tree + 683 tree_node):
+Current entity coverage at `darktide-source.53cc427` (3261 total: 2475 non-tree + 786 tree_node):
 
 | Domain    | Entities | Tree Nodes | Aliases | Edges | Notes |
 |-----------|----------|------------|---------|-------|-------|
-| Shared    | 1102 | — | 292 | 2082 | weapons, weapon traits, weapon perks, curio perks, blessing families, stat nodes, classes, buffs |
+| Shared    | 1180 | — | 312 | 2222 | weapons, weapon traits, weapon perks, curio perks, blessing families, stat nodes, classes, buffs |
 | Psyker    | 260 | 106 | 152 | 302 | full tree DAG with exclusive_with edges |
 | Ogryn     | 263 | 97 | 171 | 294 | tree DAG |
 | Arbites   | 267 | 109 | 161 | 335 | tree DAG |
 | Hive Scum | 253 | 83 | 173 | 309 | tree DAG + stimm lattice |
-| Skitarii  | 281 | 101 | — | 369 | tree DAG; no GL aliases or display names yet |
+| Skitarii  | 281 | 101 | — | 369 | tree DAG; display names from the loc dump, no GL aliases |
+| Sister Novitiate | 272 | 103 | — | 396 | tree DAG; GL nodes resolve by icon path; no display names until a 1.14 loc dump |
 | Zealot    | 248 | 91 | 96 | 291 | tree DAG |
 | Veteran   | 237 | 96 | 81 | 307 | tree DAG |
 
@@ -169,13 +169,12 @@ Entity counts include each domain's buff entities. Tree edges are generated from
 source via `npm run edges:build`; `belongs_to_tree_node` edges for talents without a
 ground-truth entity are skipped (none are skipped at this snapshot).
 
-All 42 build fixtures are stored in canonical build shape, including the
-original cross-class corpus plus three extra Zealot additions, three extra
-Veteran additions, three extra Psyker additions, three extra Ogryn additions,
-three extra Arbites additions, and three extra Hive Scum additions
-re-extracted from live Games Lantern pages with full talent trees.
+All 66 build fixtures are stored in canonical build shape: the original
+cross-class corpus plus later additions per class (every class has at least
+8, Psyker 10), all re-extracted from live Games Lantern pages with full talent
+trees. Builds 59–66 are Sister Novitiate.
 
-Audit totals across all 42 fixtures: **2253 resolved / 0 unresolved / 128
+Audit totals across all 66 fixtures: **3545 resolved / 0 unresolved / 200
 non_canonical / 0 ambiguous**. The checked-in fixture set no longer has any
 `unresolved` selections. Two `non_canonical` selections are build 06's
 `Blood Redemption` and `Punishment`, talents the 1.13 zealot tree removed. The

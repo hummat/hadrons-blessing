@@ -26,9 +26,9 @@ make check                                           # reads from .source-root
 make test                                            # or set env: GROUND_TRUTH_SOURCE_ROOT=... npm test
 ```
 
-Current pin: `darktide-source.e46b892` (game version 1.13.4, recorded in `data/ground-truth/source-snapshots/manifest.json`). Local clean checkout: `~/git/Darktide-Source-Code/.worktrees/hb-pin-1.13.4` (a detached worktree of `../Darktide-Source-Code` at `e46b892`).
+Current pin: `darktide-source.53cc427` (game version 1.14.1, recorded in `data/ground-truth/source-snapshots/manifest.json`). Local clean checkout: `~/git/Darktide-Source-Code/.worktrees/hb-pin-1.14.1` (a detached worktree of `../Darktide-Source-Code` at `53cc427`).
 
-Classes: seven class domains. Engine archetype names map to HB domains as `adamant` → `arbites`, `broker` → `hive_scum`, `cryptic` → `skitarii`; the other four share their archetype name.
+Classes: eight class domains. Engine archetype names map to HB domains as `adamant` → `arbites`, `broker` → `hive_scum`, `cryptic` → `skitarii`, `dauntless` → `sister_novitiate`; the other four share their archetype name.
 
 Never hardcode the source root. The Makefile reads `.source-root` as a fallback; the env var always takes precedence. Tests that require it are skipped when neither is set. Source-backed commands now also require the pinned checkout to have a clean tracked git worktree; local edits in `Darktide-Source-Code` invalidate the snapshot contract.
 
@@ -124,7 +124,7 @@ data/ground-truth/
 data/curated-scoring-opinion.json  # curated opinion, not game facts: curio trait ratings per class, with cited evidence
 data/curated-breakpoint-checklist.json  # curated opinion, not game facts: breakpoint/stagger/cleave targets and weights, each with rationale and sources
 data/exports/        # checked-in JSON artifacts for downstream consumers (BetterBots)
-data/builds/         # 58 canonical build fixtures (at least 8 per class)
+data/builds/         # 66 canonical build fixtures (at least 8 per class)
 src/
   lib/               # typed library modules (.ts)
                      # resolve.ts, validate.ts, load.ts, normalize.ts,
@@ -165,13 +165,15 @@ Shared cross-class entities use `shared` as domain: `shared.weapon.autogun_p1_m1
 
 ## Known Coverage Gaps
 
-**Curio cosmetic base labels** (174 `non_canonical` selections across the 58 build fixtures; 6 unique labels in the fixtures, 21 unique base labels confirmed by the runtime dump): the live runtime item catalog shows these as concrete variants like `Blessed Bullet (Caged|Casket|Reliquary)`. Games Lantern drops that suffix, so the scraped base label is structurally ambiguous rather than unresolved. Curio *perks* still resolve (`shared.gadget_trait.*`). The DMF mod for a one-shot live dump is `curio_dump` in [darktide-devkit](../darktide-devkit) (`mods/curio_dump/`).
+**Curio cosmetic base labels** (198 `non_canonical` selections across the 66 build fixtures; 6 unique labels in the fixtures, 21 unique base labels confirmed by the runtime dump): the live runtime item catalog shows these as concrete variants like `Blessed Bullet (Caged|Casket|Reliquary)`. Games Lantern drops that suffix, so the scraped base label is structurally ambiguous rather than unresolved. Curio *perks* still resolve (`shared.gadget_trait.*`). The DMF mod for a one-shot live dump is `curio_dump` in [darktide-devkit](../darktide-devkit) (`mods/curio_dump/`).
 
-**Residual fixture unresolveds:** none in the canonical 58-build fixture set. The last three unresolved entries were scrape-parser mistakes where the GL weapon perk string `Increase Ranged Critical Strike Chance by 2-5%` was misfiled into blessing slots; that extractor bug is fixed.
+**Residual fixture unresolveds:** none in the canonical 66-build fixture set. The last three unresolved entries were scrape-parser mistakes where the GL weapon perk string `Increase Ranged Critical Strike Chance by 2-5%` was misfiled into blessing slots; that extractor bug is fixed.
 
 **Weapons with a single scraped perk (5 fixtures):** builds 03, 08, 11, 16 (ranged) and 21 (melee) each carry only one weapon perk, even though the live GL pages list two. The surviving perks are well-formed and resolve cleanly; the second row was dropped during scraping. The scoring pipeline handles missing perks correctly — it just understates perk coverage for these builds. Requires a re-scrape to confirm whether the extractor mis-classified the second row or GL itself omitted it.
 
 **Skitarii (`skitarii` / archetype `cryptic`):** entities, tree DAG, tree edges, buff calc, and class base stats are source-generated, and English `ui_name`s come from the in-game localization dump. The classification registry maps the Skitarii GL slugs for abilities, blitzes, auras, keystones and their modifiers, and the class label `skitarii` has an alias. Build fixtures 43–45 and 54–58 are Skitarii. The breakpoint calculator skips the Arc Rifle, the Transonic Blades and the Phosphor Blast Pistol, so the calc snapshots for builds 44 and 45 have no weapons and build 43 only has the Arc Maul.
+
+**Sister Novitiate (`sister_novitiate` / archetype `dauntless`, new in 1.14):** entities, tree DAG, tree edges, buff calc and class base stats are source-generated. No English `ui_name`s yet: the loc dump in darktide-devkit predates 1.14, so run `loc_dump` on 1.14 and `npm run loc:apply` (see English names below). The tree has no ability or blitz node. A build picks up to two faith acts (`ability_choice` nodes, HB kind `ability`; their modifiers `ability_choice_modifier` are `talent_modifier`), and Games Lantern badges each chosen act "Ability" or "Blitz" (`.darktide-slot-badge`); `classifySelectedNodes` takes the slot from that badge. A slot without an act gets the archetype's dummy pool (`dauntless_dummy_combat_ability_pool` / `dauntless_dummy_grenade_ability_pool`, `is_dummy_ability = true`), and the aura is always the archetype's base aura `dauntless_aura_base_02`, since the tree has no aura node. Those three entities are hand-written in `entities/sister_novitiate.json` with refs into `dauntless_archetype.lua` and `dauntless_talents.lua`; canonicalize finds them by `attributes.base_talent` and `coverage_slot`. GL talent nodes resolve by their icon path (`/<type dir>/<internal_name>.webp`) and GL weapons by their art file name, which is the weapon template, so the class needs no GL aliases. Build fixtures 59–66 are Sister Novitiate.
 
 **Talent nodes removed by the 1.13.x trees:** class-side entities whose tree node no longer exists at `e46b892` were removed together with their edges and aliases. Fixture selections moved to the new ids for the 7 nodes that changed kind (for example `veteran.talent.veteran_extra_grenade` → `veteran.talent_modifier.veteran_extra_grenade`) and for 3 zealot renames that kept their `display_name` key. Build 06's `Blood Redemption` and `Punishment` have no 1.13.4 node; they are `non_canonical` and registered in `non-canonical/known-unresolved.json`.
 
@@ -179,7 +181,9 @@ Shared cross-class entities use `shared` as domain: `shared.weapon.autogun_p1_m1
 
 ## Known Scoring/Calculator Limitations
 
-**Weapon blessing validation:** Blessing pools come only from the ground-truth edge graph (`weapon_has_trait_pool` → `instance_of`). A weapon with no source-backed pool gets `blessings.valid = null`. As of source 1.13.4 that is the bot-only weapons and the transonic knife/sword, whose bespoke trait files are empty.
+**Weapon blessing validation:** Blessing pools come only from the ground-truth edge graph (`weapon_has_trait_pool` → `instance_of`). A weapon with no source-backed pool gets `blessings.valid = null`. As of source 1.14.1 that is the bot-only weapons and the transonic knife/sword, whose bespoke trait files are empty.
+
+**Melta beam:** the meltagun's beam deals one hit of its beam template's impact profile per auto-fire step (`action_shoot_beam.lua`), so its breakpoints count beam ticks. The beam's proximity burn and the Sister Novitiate holy damage over time are not modelled.
 
 **Untiered curio traits:** The innate curio stats (`gadget_innate_health_increase`, `gadget_innate_max_wounds_increase`, `gadget_innate_toughness_increase`) and `gadget_stamina_increase` have empty rank buffs in `gadget_traits_common.lua`, so they carry no T1-T4. `scoreCurios` reports them with `tier: 0` and leaves them out of the average tier; their curated rating still counts. `perks:build` records their roll range from `gadget_buff_templates.lua` as `main_stat` (toughness 0.05-0.2, health 0.05-0.25, wounds 1, stamina 1-3).
 
@@ -232,9 +236,9 @@ All records are validated against JSON schemas in `data/ground-truth/schemas/`. 
 
 ## Build Fixtures
 
-`data/builds/` contains 58 representative build JSON files (builds 01–58: the original 24-build cross-class set plus 4 additional Zealot fixtures, 4 additional Veteran fixtures, 6 additional Psyker fixtures, 4 additional Ogryn fixtures, 4 additional Arbites fixtures, 4 additional Hive Scum fixtures and 8 Skitarii fixtures; every class has at least 8) in canonical build shape. Each build stores `schema_version`, `title`, `class`, `provenance`, `ability`, `blitz`, `aura`, `keystone`, `talents[]`, `weapons[]`, and `curios[]`. Every selection carries `raw_label`, `canonical_entity_id`, and `resolution_status` (`resolved` / `unresolved` / `non_canonical`).
+`data/builds/` contains 66 representative build JSON files (builds 01–66: the original 24-build cross-class set plus 4 additional Zealot fixtures, 4 additional Veteran fixtures, 6 additional Psyker fixtures, 4 additional Ogryn fixtures, 4 additional Arbites fixtures, 4 additional Hive Scum fixtures, 8 Skitarii fixtures and 8 Sister Novitiate fixtures; every class has at least 8) in canonical build shape. Each build stores `schema_version`, `title`, `class`, `provenance`, `ability`, `blitz`, `aura`, `keystone`, `talents[]`, `weapons[]`, and `curios[]`. Every selection carries `raw_label`, `canonical_entity_id`, and `resolution_status` (`resolved` / `unresolved` / `non_canonical`).
 
-All 58 builds have been extracted from live GL pages with full talent trees, targeting Havoc 40 meta builds with diversity across keystones, weapons, and playstyles. Builds 53–58 were picked from each class's GL listing sorted by "Most viewed" (`/builds/<class>?sort=views`), current-patch (Depths of the Damned) builds only, in listing order, skipping builds already in the corpus, builds with no combat ability selected, and builds that repeat an existing fixture's ability, keystone and weapon pair. Current fixture totals: 3111 resolved, 0 unresolved, 176 non_canonical. The checked-in fixture set no longer has any `unresolved` selections. The `non_canonical` bucket in the fixtures is build 06's two removed talents (see Known Coverage Gaps) and six curio cosmetic base labels whose concrete runtime variants are collapsed by the scrape: `Blessed Bullet`, `Gilded Inquisitorial Rosette`, `Gilded Mandible`, `Guardian Nocturnus`, `Laurel of the Righteous`, and `Scrap of Scripture`. The runtime dump confirms 21 such ambiguous base labels in the full curio catalog.
+All 66 builds have been extracted from live GL pages with full talent trees, targeting Havoc 40 meta builds with diversity across keystones, weapons, and playstyles. Builds 53–58 were picked from each class's GL listing sorted by "Most viewed" (`/builds/<class>?sort=views`), current-patch (Depths of the Damned) builds only, in listing order, skipping builds already in the corpus, builds with no combat ability selected, and builds that repeat an existing fixture's ability, keystone and weapon pair. Builds 59–66 are the first eight Sister Novitiate builds of that listing at 1.14.1; no two share ability, keystone and weapons. Current fixture totals: 3545 resolved, 0 unresolved, 200 non_canonical. The checked-in fixture set no longer has any `unresolved` selections. The `non_canonical` bucket in the fixtures is build 06's two removed talents (see Known Coverage Gaps) and six curio cosmetic base labels whose concrete runtime variants are collapsed by the scrape: `Blessed Bullet`, `Gilded Inquisitorial Rosette`, `Gilded Mandible`, `Guardian Nocturnus`, `Laurel of the Righteous`, and `Scrap of Scripture`. The runtime dump confirms 21 such ambiguous base labels in the full curio catalog.
 
 Frozen audit snapshots live in `tests/fixtures/ground-truth/audits/`. When the index or audit logic changes, re-freeze all snapshots with `npm run audit:freeze`. Do NOT use `npm run audit -- <file> > snapshot.json` — npm's stderr banner contaminates the JSON output.
 
@@ -256,7 +260,7 @@ The canonical build format is the single shared shape consumed by `audit`, `scor
 `npm run synergy -- <build.json> [--json]` analyzes talent-weapon synergies. Produces structured output with synergy edges, anti-synergies, orphaned selections, and build coverage metrics.
 
 **Architecture:** 3 modules in `src/lib/`:
-- `synergy-stat-families.ts` — 144 stats mapped to 11 families (melee_offense, ranged_offense, general_offense, crit, toughness, damage_reduction, mobility, warp_resource, grenade, stamina, utility). Multi-membership supported.
+- `synergy-stat-families.ts` — 241 stats mapped to 11 families (melee_offense, ranged_offense, general_offense, crit, toughness, damage_reduction, mobility, warp_resource, grenade, stamina, utility). Multi-membership supported.
 - `synergy-rules.ts` — 5 pure-function rules: stat-family alignment, slot coverage, trigger-target chains, resource flow, orphan detection
 - `synergy-model.ts` — orchestrator: selection resolution (direct calc, stat_node prefix match, blessing tier-4 traversal), stat aggregation (NHHI concentration, build identity, coverage gaps), output assembly. The stat_node prefix-match resolution path is mirrored in `damage-calculator.ts:assembleBuildBuffStack` for breakpoint accuracy.
 
@@ -313,6 +317,8 @@ Module: `src/lib/build-recommendations.ts`. Formatter: `src/lib/recommend-format
 ## Weapon Throughput (display only)
 
 `src/lib/weapon-throughput.ts` gives every player weapon mark two build-independent numbers: seconds per kill against `mixed_melee_horde` (best sustained profile at its sustained rate, reloads included, cleave or area reach, native DoT) and seconds to kill an elite or special from a full magazine (geometric mean over those breeds, best of torso and weakspot). Damnation, quality 0.8, no buffs, perfect aim; attack rates come from `weapon-timing.json` per action-map key, and activated modes count by their `weapon_special` class from the source (module header has the rule). Heat and peril venting are not in the timing data, so heat never limits the rate. The scorecard carries them as `weapons[].throughput`, the text output prints `Throughput: <h> s/horde kill, <e> s/elite kill (not scored)`, the website shows them on the weapon card, and no score reads them.
+
+The melta beam fires one damage tick per auto-fire step for its action's total_time and spends its ammunition once per beam (`only_consume_ammo_on_first_shot`), so its attack rate is ticks per second and its magazine holds four long beams. `weapon-timing.ts` has the rule in its header.
 
 A role label (horde-clear, elite-killer, hybrid, control) derived from these calculators was tried and dropped: against 61 marks with a published community role the best rule (per hit) agreed on 27, the same rule on seconds on 17, and seconds for horde with hits for elites on 23.
 

@@ -1,0 +1,78 @@
+{
+  "class": "dauntless",
+  "difficulty": "damnation",
+  "base": {
+    "health": 200,
+    "wounds": 4,
+    "toughness": 125,
+    "stamina": 2
+  },
+  "dr_sources": [
+    {
+      "source_entity": "sister_novitiate.talent.dauntless_passive_melee_faith_scaling",
+      "stat": "damage_taken_multiplier",
+      "value": 1,
+      "type": "stat_buff",
+      "condition": null
+    },
+    {
+      "source_entity": "sister_novitiate.talent.dauntless_passive_stun_immunity",
+      "stat": "toughness_damage_taken_multiplier",
+      "value": 0.9,
+      "type": "stat_buff",
+      "condition": null
+    },
+    {
+      "source_entity": "sister_novitiate.talent.dauntless_passive_wound_bonus",
+      "stat": "damage_taken_multiplier",
+      "value": 1,
+      "type": "stat_buff",
+      "condition": null
+    },
+    {
+      "source_entity": "sister_novitiate.talent.dauntless_passive_sanctification_defense",
+      "stat": "toughness_damage_taken_multiplier",
+      "value": 1,
+      "type": "stat_buff",
+      "condition": null
+    }
+  ],
+  "total_dr": 0.1,
+  "max_toughness": 207.5,
+  "effective_toughness": 230.56,
+  "health_pool": 800,
+  "effective_hp": 1030.56,
+  "max_health_modifier": 0,
+  "max_stamina": 2,
+  "enemy_damage_taken_multipliers": {},
+  "state_modifiers": {
+    "dodging": {
+      "tdr": 0.5,
+      "damage_multiplier": 0.45,
+      "effective_toughness": 461.11
+    },
+    "sliding": {
+      "tdr": 0.5,
+      "damage_multiplier": 0.45,
+      "effective_toughness": 461.11
+    },
+    "sprinting": {
+      "tdr": 0,
+      "damage_multiplier": 0.9,
+      "effective_toughness": 230.56
+    }
+  },
+  "toughness_regen": {
+    "base_rate": 5,
+    "modified_rate": 5,
+    "delay_seconds": 3,
+    "coherency": {
+      "solo": 0,
+      "one_ally": 2.5,
+      "two_allies": 3.75,
+      "three_allies": 5
+    },
+    "melee_kill_recovery_percent": 0.05,
+    "melee_kill_recovery": 10.38
+  }
+}

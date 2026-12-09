@@ -36,6 +36,10 @@ function normalizeClassContextValue(input: string): string {
     return "skitarii";
   }
 
+  if (normalized === "dauntless" || normalized === "sister novitiate" || normalized === "sisters novitiate") {
+    return "sister novitiate";
+  }
+
   return normalized;
 }
 

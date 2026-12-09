@@ -94,6 +94,11 @@ const DOMAIN_EXPECTATIONS: DomainExpectation[] = [
     expected_kinds: ["ability", "aura", "keystone", "talent", "talent_modifier", "tree_node"],
     notes: "Class-side slot coverage complete; tree edges extracted.",
   },
+  {
+    domain: "sister_novitiate",
+    expected_kinds: ["ability", "keystone", "talent", "talent_modifier", "tree_node"],
+    notes: "Class-side slot coverage complete; tree edges extracted. The aura is a base talent outside the tree.",
+  },
 ];
 
 // ---------------------------------------------------------------------------
