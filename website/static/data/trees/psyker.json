@@ -10,6 +10,135 @@
     "width": 1855,
     "height": 2800
   },
+  "view": {
+    "title": {
+      "loc_key": "loc_talent_view_display_name",
+      "text": "Talents"
+    },
+    "line_chosen": {
+      "fill_color": "rgba(224, 250, 255, 1)",
+      "blur_color": "rgba(99, 167, 176, 1)"
+    },
+    "node_types": {
+      "ability": {
+        "size": [
+          132,
+          132
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_class_ability",
+          "text": "Ability"
+        }
+      },
+      "ability_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_ability_modifier",
+          "text": "Ability Modifier"
+        }
+      },
+      "aura": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_aura",
+          "text": "Aura"
+        }
+      },
+      "default": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_default",
+          "text": "Passive"
+        }
+      },
+      "keystone": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone",
+          "text": "Keystone"
+        }
+      },
+      "keystone_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone_modifier",
+          "text": "Keystone Modifier"
+        }
+      },
+      "start": {
+        "size": [
+          120,
+          120
+        ],
+        "frame": null,
+        "selected_frame": null,
+        "display_name": null
+      },
+      "stat": {
+        "size": [
+          82,
+          82
+        ],
+        "frame": "circular_small_frame",
+        "selected_frame": "circular_small_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_stat",
+          "text": "Operative Modifier"
+        }
+      },
+      "tactical": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      },
+      "tactical_modifier": {
+        "size": [
+          75,
+          75
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      }
+    }
+  },
   "nodes": [
     {
       "widget_name": "node_012fb3aa-bcfb-429b-8bd9-376cd7ad7915",
@@ -22,6 +151,10 @@
       "group_name": null,
       "x": 1595,
       "y": 1775,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_overcharge_infinite_casting",
@@ -43,6 +176,10 @@
       "group_name": "psyker_1",
       "x": 995,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_1_name_3",
@@ -66,6 +203,10 @@
       "group_name": null,
       "x": 965.000005508799,
       "y": 2465.000008562248,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_3_tier_5_name_2",
@@ -89,6 +230,10 @@
       "group_name": null,
       "x": 1054,
       "y": 664,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -115,6 +260,10 @@
       "group_name": null,
       "x": 1535,
       "y": 2045,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_mark_increased_range",
@@ -137,6 +286,10 @@
       "group_name": null,
       "x": 575,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_5_name_1",
@@ -161,6 +314,10 @@
       "group_name": null,
       "x": 1475,
       "y": 1685,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_overcharge_weakspot_kill_bonuses",
@@ -183,6 +340,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1655,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_4_name_2",
@@ -211,6 +372,10 @@
       "group_name": null,
       "x": 935,
       "y": 2015,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_focused_warp",
@@ -234,6 +399,10 @@
       "group_name": null,
       "x": 1235.000005692501,
       "y": 1264.9999990180527,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_1_tier_4_name_3",
@@ -258,6 +427,10 @@
       "group_name": null,
       "x": 1475,
       "y": 1775,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_overcharge_increased_movement_speed",
@@ -278,6 +451,10 @@
       "group_name": null,
       "x": 1175.000005508799,
       "y": 2255.000008562248,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_ranged_shots_soulblaze",
@@ -303,6 +480,10 @@
       "group_name": null,
       "x": 680,
       "y": 2120,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_keystone_warp_syphon",
@@ -330,6 +511,10 @@
       "group_name": null,
       "x": 1055.0000209406148,
       "y": 1145.000002894828,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_3_name_2",
@@ -356,6 +541,10 @@
       "group_name": null,
       "x": 815,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_alternative_peril_explosion",
@@ -378,6 +567,10 @@
       "group_name": null,
       "x": 1329,
       "y": 1749,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_ability_overcharge_stance",
@@ -406,6 +599,10 @@
       "group_name": null,
       "x": 1535,
       "y": 2225,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_mark_increased_max_stacks",
@@ -428,6 +625,10 @@
       "group_name": null,
       "x": 1310,
       "y": 770,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_blitz_warp_infused_shards",
@@ -455,6 +656,10 @@
       "group_name": null,
       "x": 605,
       "y": 2045,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_2_name_2",
@@ -475,6 +680,10 @@
       "group_name": null,
       "x": 1325,
       "y": 1535,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_blocking_soulblaze",
@@ -500,6 +709,10 @@
       "group_name": null,
       "x": 545,
       "y": 1835,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_warpfire_on_shout",
@@ -520,6 +733,10 @@
       "group_name": null,
       "x": 935,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_damage_vs_ogryns_and_monsters",
@@ -542,6 +759,10 @@
       "group_name": null,
       "x": 815,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_warp_glass_cannon",
@@ -566,6 +787,10 @@
       "group_name": null,
       "x": 965,
       "y": 1355,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_nearby_soulblaze_reduced_damage",
@@ -590,6 +815,10 @@
       "group_name": null,
       "x": 1400,
       "y": 2120,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_keystone_unnatural_talent",
@@ -616,6 +845,10 @@
       "group_name": null,
       "x": 1535,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_mark_kills_can_vent",
@@ -636,6 +869,10 @@
       "group_name": null,
       "x": 1055,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_damage_based_on_warp_charge",
@@ -660,6 +897,10 @@
       "group_name": null,
       "x": 1055.000005508799,
       "y": 2615.000008562248,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_3_tier_2_name_2",
@@ -681,6 +922,10 @@
       "group_name": null,
       "x": 935,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_3_tier_1_name_3",
@@ -707,6 +952,10 @@
       "group_name": null,
       "x": 770,
       "y": 770,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_brain_burst_improved",
@@ -733,6 +982,10 @@
       "group_name": null,
       "x": 1250,
       "y": 1010,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_aura_gunslinger_aura",
@@ -757,6 +1010,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_4_name_1",
@@ -781,6 +1038,10 @@
       "group_name": "psyker_1",
       "x": 875,
       "y": 425,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_1_name_2",
@@ -803,6 +1064,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_stat_mix",
@@ -827,6 +1092,10 @@
       "group_name": null,
       "x": 729,
       "y": 1749,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_shout_vent_warp_charge",
@@ -852,6 +1121,10 @@
       "group_name": null,
       "x": 545,
       "y": 1715,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_shout_damage_per_warp_charge",
@@ -872,6 +1145,10 @@
       "group_name": null,
       "x": 1265,
       "y": 545,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_1_tier_2_name_3",
@@ -898,6 +1175,10 @@
       "group_name": null,
       "x": 1475,
       "y": 1865,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_overcharge_reduced_warp_charge",
@@ -921,6 +1202,10 @@
       "group_name": null,
       "x": 1054,
       "y": 2014,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -949,6 +1234,10 @@
       "group_name": null,
       "x": 1040,
       "y": 770,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_blitz_chain_lightning",
@@ -977,6 +1266,10 @@
       "group_name": null,
       "x": 1040,
       "y": 2360,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_keystone_empowered_psyche",
@@ -1003,6 +1296,10 @@
       "group_name": null,
       "x": 1177.5,
       "y": 787.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_chain_lightning_improved_target_buff",
@@ -1023,6 +1320,10 @@
       "group_name": null,
       "x": 1325,
       "y": 1355,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_1_tier_2_name_2",
@@ -1046,6 +1347,10 @@
       "group_name": null,
       "x": 1055,
       "y": 2495,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_3_tier_5_name_1",
@@ -1067,6 +1372,10 @@
       "group_name": null,
       "x": 1054.000035929741,
       "y": 903.9999988098098,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1094,6 +1403,10 @@
       "group_name": null,
       "x": 965,
       "y": 1865,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_3_tier_2_name_3",
@@ -1114,6 +1427,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2015,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_1_tier_2_name_1",
@@ -1138,6 +1455,10 @@
       "group_name": null,
       "x": 485,
       "y": 2075,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_warpfire_generate_souls",
@@ -1157,6 +1478,10 @@
       "group_name": null,
       "x": 1035,
       "y": 285,
+      "connector_offset": [
+        0,
+        42
+      ],
       "cost": 0,
       "max_points": 1,
       "icon_key": "starting_points/starting_point_psyker",
@@ -1180,6 +1505,10 @@
       "group_name": null,
       "x": 1655,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_mark_weakspot_kills",
@@ -1201,6 +1530,10 @@
       "group_name": null,
       "x": 1417.5,
       "y": 877.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_throwing_knives_reduced_cooldown",
@@ -1221,6 +1554,10 @@
       "group_name": null,
       "x": 905,
       "y": 1775,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_shield_extra_charge",
@@ -1243,6 +1580,10 @@
       "group_name": null,
       "x": 1145.000005508799,
       "y": 2465.000008562248,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_empowered_ability_on_elite_kills",
@@ -1265,6 +1606,10 @@
       "group_name": null,
       "x": 1055,
       "y": 545,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_base_2",
@@ -1294,6 +1639,10 @@
       "group_name": "psyker_1",
       "x": 1235,
       "y": 425,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_1_tier_4_name_2",
@@ -1316,6 +1665,10 @@
       "group_name": "psyker_1",
       "x": 1115,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_warp_charge_generation_generates_toughness",
@@ -1339,6 +1692,10 @@
       "group_name": null,
       "x": 1295.000005508799,
       "y": 2255.000008562248,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_1_tier_3_name_1",
@@ -1364,6 +1721,10 @@
       "group_name": null,
       "x": 485,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_3_name_1",
@@ -1385,6 +1746,10 @@
       "group_name": null,
       "x": 1235,
       "y": 1445,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_1_tier_4_name_1",
@@ -1410,6 +1775,10 @@
       "group_name": null,
       "x": 635,
       "y": 1775,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_shout_reduces_warp_charge_generation",
@@ -1434,6 +1803,10 @@
       "group_name": null,
       "x": 1205,
       "y": 1775,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_sphere_shield",
@@ -1456,6 +1829,10 @@
       "group_name": null,
       "x": 1029,
       "y": 1749,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_ability_warp_barrier",
@@ -1481,6 +1858,10 @@
       "group_name": null,
       "x": 1040,
       "y": 1010,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_aura_seers_presence",
@@ -1504,6 +1885,10 @@
       "group_name": null,
       "x": 1055,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_psykinetic_grip",
@@ -1526,6 +1911,10 @@
       "group_name": null,
       "x": 1145,
       "y": 1355,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_cleave_from_peril",
@@ -1550,6 +1939,10 @@
       "group_name": null,
       "x": 605,
       "y": 2225,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_1_name_1",
@@ -1570,6 +1963,10 @@
       "group_name": null,
       "x": 667.5,
       "y": 787.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_ability_increase_brain_burst_speed",
@@ -1590,6 +1987,10 @@
       "group_name": null,
       "x": 830,
       "y": 1010,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_aura_kinetic_presence",
@@ -1615,6 +2016,10 @@
       "group_name": null,
       "x": 1145,
       "y": 1865,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_3_tier_4_name_1",
@@ -1635,6 +2040,10 @@
       "group_name": null,
       "x": 937.5,
       "y": 787.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_chain_lightning_heavy_attacks",
@@ -1655,6 +2064,10 @@
       "group_name": null,
       "x": 875,
       "y": 1445,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_4_name_3",
@@ -1680,6 +2093,10 @@
       "group_name": null,
       "x": 845,
       "y": 545,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_2_name_3",
@@ -1705,6 +2122,10 @@
       "group_name": null,
       "x": 785,
       "y": 1535,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_force_staff_quick_attack_bonus",
@@ -1730,6 +2151,10 @@
       "group_name": null,
       "x": 1447.5,
       "y": 787.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_throwing_knives_piercing",
@@ -1750,6 +2175,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2015,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_soulblaze_reduces_damage_taken",
@@ -1773,6 +2202,10 @@
       "group_name": null,
       "x": 875,
       "y": 1265,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_damage_to_peril_conversion",
@@ -1797,6 +2230,10 @@
       "group_name": null,
       "x": 965,
       "y": 1535,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_5_name_2",
@@ -1822,6 +2259,10 @@
       "group_name": null,
       "x": 785,
       "y": 1355,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_force_staff_bonus",
@@ -1849,6 +2290,10 @@
       "group_name": null,
       "x": 1145,
       "y": 1535,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_melee_attack_speed",
@@ -1874,6 +2319,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1265,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_damage_resistance_stun_immunity",
@@ -1898,6 +2347,10 @@
       "group_name": null,
       "x": 697.5,
       "y": 877.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_2_tier_5_name_3",
@@ -1918,6 +2371,10 @@
       "group_name": null,
       "x": 815,
       "y": 2015,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "psyker/psyker_warp_attacks_rending",

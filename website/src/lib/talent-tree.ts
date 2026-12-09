@@ -3,11 +3,6 @@ export type TalentTreeNodeSelection = {
   selection_ids?: string[];
 };
 
-export type TalentTreeSpec = {
-  treeId: string;
-  title: string;
-};
-
 export function isTalentTreeNodeSelected(
   node: TalentTreeNodeSelection,
   selectedEntityIds: ReadonlySet<string>,
@@ -16,17 +11,11 @@ export function isTalentTreeNodeSelected(
   return selectionIds.some((id) => selectedEntityIds.has(id));
 }
 
-export function buildTalentTreeSpecs(
-  classDomain: string,
-  selectedEntityIds: Iterable<string>,
-): TalentTreeSpec[] {
-  const specs: TalentTreeSpec[] = [{ treeId: classDomain, title: "Talent lattice" }];
-
-  if (classDomain === "hive_scum" && hasBrokerStimmSelections(selectedEntityIds)) {
-    specs.push({ treeId: "hive_scum-stimm", title: "Stimm lattice" });
-  }
-
-  return specs;
+/** Tree DAG ids a build shows: its class tree, plus the stimm tree when a hive scum build picks stimms. */
+export function talentTreeIds(classDomain: string, selectedEntityIds: Iterable<string>): string[] {
+  const ids = [classDomain];
+  if (classDomain === "hive_scum" && hasBrokerStimmSelections(selectedEntityIds)) ids.push("hive_scum-stimm");
+  return ids;
 }
 
 function hasBrokerStimmSelections(selectedEntityIds: Iterable<string>): boolean {

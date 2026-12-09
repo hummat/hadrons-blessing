@@ -10,6 +10,123 @@
     "width": 1886,
     "height": 2800
   },
+  "view": {
+    "title": {
+      "loc_key": "loc_talent_view_display_name",
+      "text": "Talents"
+    },
+    "line_chosen": {
+      "fill_color": "rgba(224, 250, 255, 1)",
+      "blur_color": "rgba(99, 167, 176, 0.588)"
+    },
+    "node_types": {
+      "ability": {
+        "size": [
+          132,
+          132
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_class_ability",
+          "text": "Ability"
+        }
+      },
+      "ability_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_ability_modifier",
+          "text": "Ability Modifier"
+        }
+      },
+      "aura": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_aura",
+          "text": "Aura"
+        }
+      },
+      "default": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_default",
+          "text": "Passive"
+        }
+      },
+      "keystone": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone",
+          "text": "Keystone"
+        }
+      },
+      "keystone_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone_modifier",
+          "text": "Keystone Modifier"
+        }
+      },
+      "start": {
+        "size": [
+          120,
+          120
+        ],
+        "frame": null,
+        "selected_frame": null,
+        "display_name": null
+      },
+      "stat": {
+        "size": [
+          82,
+          82
+        ],
+        "frame": "circular_small_frame",
+        "selected_frame": "circular_small_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_stat",
+          "text": "Operative Modifier"
+        }
+      },
+      "tactical": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      }
+    }
+  },
   "nodes": [
     {
       "widget_name": "node_00de95af-259d-4c82-ae16-91fa3b533ed9",
@@ -22,6 +139,10 @@
       "group_name": null,
       "x": 1040.0000093000137,
       "y": 2240.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_keystone_martyrdom",
@@ -54,6 +175,10 @@
       "group_name": null,
       "x": 965,
       "y": 575,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_toughness_in_melee",
@@ -83,6 +208,10 @@
       "group_name": null,
       "x": 1040.0000093000137,
       "y": 1040.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_resist_death",
@@ -113,6 +242,10 @@
       "group_name": null,
       "x": 1295.0000093000137,
       "y": 2255.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_heavy_multihits_increase_melee_damage",
@@ -136,6 +269,10 @@
       "group_name": null,
       "x": 815.0000093000137,
       "y": 2105.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_crits_reduce_toughness_damage",
@@ -159,6 +296,10 @@
       "group_name": null,
       "x": 575.0000093000137,
       "y": 2105.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_crits_apply_bleed",
@@ -182,6 +323,10 @@
       "group_name": null,
       "x": 1055.0000093000137,
       "y": 1204.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_ally_damage_taken_reduced",
@@ -207,6 +352,10 @@
       "group_name": null,
       "x": 1054.0000093000137,
       "y": 1983.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -237,6 +386,10 @@
       "group_name": null,
       "x": 1325.0000093000137,
       "y": 2375.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_quickness_toughness_per_stack",
@@ -257,6 +410,10 @@
       "group_name": null,
       "x": 1055.0000093000137,
       "y": 814.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_damage_vs_elites",
@@ -283,6 +440,10 @@
       "group_name": null,
       "x": 1205.0000093000137,
       "y": 1055.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_resist_death_healing",
@@ -305,6 +466,10 @@
       "group_name": null,
       "x": 785.0000093000137,
       "y": 1204.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_hits_grant_stacking_damage",
@@ -329,6 +494,10 @@
       "group_name": null,
       "x": 545.0000093000137,
       "y": 1864.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_dash_increased_duration",
@@ -349,6 +518,10 @@
       "group_name": null,
       "x": 1295.0000093000137,
       "y": 2104.999997362799,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_crits_rend",
@@ -372,6 +545,10 @@
       "group_name": null,
       "x": 785.0000093000137,
       "y": 2375.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_fanatic_rage_improved",
@@ -392,6 +569,10 @@
       "group_name": null,
       "x": 965.0000093000137,
       "y": 1295.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_defensive_knockback",
@@ -412,6 +593,10 @@
       "group_name": null,
       "x": 605.0000093000137,
       "y": 2375.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_shared_fanatic_rage",
@@ -432,6 +617,10 @@
       "group_name": null,
       "x": 1415.0000093000137,
       "y": 1475.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_multihits_restore_stamina",
@@ -452,6 +641,10 @@
       "group_name": null,
       "x": 965.0000093000137,
       "y": 2375.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_martyrdom_grants_toughness",
@@ -472,6 +665,10 @@
       "group_name": null,
       "x": 1035,
       "y": 285,
+      "connector_offset": [
+        0,
+        42
+      ],
       "cost": 0,
       "max_points": 1,
       "icon_key": "starting_points/starting_point_zealot",
@@ -494,6 +691,10 @@
       "group_name": null,
       "x": 965.0000093000137,
       "y": 1174.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_death_comes_frequently",
@@ -514,6 +715,10 @@
       "group_name": null,
       "x": 1535.0000093000137,
       "y": 2104.999997362799,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_stacking_melee_damage_after_dodge",
@@ -537,6 +742,10 @@
       "group_name": null,
       "x": 905.0000093000137,
       "y": 1055.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_zealous_pilgrim",
@@ -557,6 +766,10 @@
       "group_name": null,
       "x": 1295,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_backstab_damage",
@@ -580,6 +793,10 @@
       "group_name": null,
       "x": 1595.0000093000137,
       "y": 1864.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_increased_duration",
@@ -602,6 +819,10 @@
       "group_name": null,
       "x": 575.0000093000137,
       "y": 2255.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_bled_enemies_take_more_damage",
@@ -625,6 +846,10 @@
       "group_name": null,
       "x": 770.0000093000137,
       "y": 1579.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_aura_the_emperor_demand",
@@ -648,6 +873,10 @@
       "group_name": null,
       "x": 875.0000093000137,
       "y": 1295.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_tools_of_the_trade",
@@ -668,6 +897,10 @@
       "group_name": null,
       "x": 875.0000093000137,
       "y": 1475.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_uninterruptible_no_slow_heavies",
@@ -688,6 +921,10 @@
       "group_name": null,
       "x": 1055.0000093000137,
       "y": 2495.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_bleed_kills_stacking_damage",
@@ -710,6 +947,10 @@
       "group_name": null,
       "x": 1505.0000093000137,
       "y": 2375.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_quickness_passive_dodge_stacks",
@@ -730,6 +971,10 @@
       "group_name": null,
       "x": 1205.0000093000137,
       "y": 1865.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_channel_grants_damage",
@@ -750,6 +995,10 @@
       "group_name": null,
       "x": 1415.0000093000137,
       "y": 2104.999997362799,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_backstab_kills_restore_cd",
@@ -772,6 +1021,10 @@
       "group_name": null,
       "x": 935,
       "y": 2105,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_heal_part_of_damage_taken",
@@ -795,6 +1048,10 @@
       "group_name": null,
       "x": 815.0000093000137,
       "y": 2255.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_melee_crits_restore_stamina",
@@ -818,6 +1075,10 @@
       "group_name": null,
       "x": 1055.0000093000137,
       "y": 2105.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_restore_stealth_cd_on_damage",
@@ -841,6 +1102,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2105,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_additional_wounds",
@@ -864,6 +1129,10 @@
       "group_name": null,
       "x": 669.0000093000137,
       "y": 1838.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_attack_speed_post_ability",
@@ -890,6 +1159,10 @@
       "group_name": null,
       "x": 695.0000093000137,
       "y": 2105.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_crits_grant_cd",
@@ -912,6 +1185,10 @@
       "group_name": null,
       "x": 965.0000093000137,
       "y": 1475.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_damage_after_heavy_attack",
@@ -932,6 +1209,10 @@
       "group_name": null,
       "x": 785.0000093000137,
       "y": 1385.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_elite_kills_empowers",
@@ -958,6 +1239,10 @@
       "group_name": null,
       "x": 1205,
       "y": 695,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_increased_crit_and_weakspot_damage_after_dodge",
@@ -983,6 +1268,10 @@
       "group_name": null,
       "x": 1040.0000093000137,
       "y": 1579.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_aura_cleansing_prayer",
@@ -1005,6 +1294,10 @@
       "group_name": null,
       "x": 905.0000093000137,
       "y": 1865.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_channel_grants_toughness_damage_reduction",
@@ -1025,6 +1318,10 @@
       "group_name": null,
       "x": 1535.0000093000137,
       "y": 2255.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_improved_sprint",
@@ -1048,6 +1345,10 @@
       "group_name": null,
       "x": 1145,
       "y": 575,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_toughness_on_dodge",
@@ -1077,6 +1378,10 @@
       "group_name": null,
       "x": 1325.0000093000137,
       "y": 1385.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_reduced_damage_after_dodge",
@@ -1103,6 +1408,10 @@
       "group_name": null,
       "x": 815,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_increase_ranged_close_damage",
@@ -1126,6 +1435,10 @@
       "group_name": null,
       "x": 1055.0000093000137,
       "y": 1715.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_attack_speed",
@@ -1152,6 +1465,10 @@
       "group_name": null,
       "x": 695.0000093000137,
       "y": 1475.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_cleansing_flame",
@@ -1172,6 +1489,10 @@
       "group_name": null,
       "x": 1400.0000093000137,
       "y": 2240.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_keystone_quickness",
@@ -1202,6 +1523,10 @@
       "group_name": null,
       "x": 1055.0000315897328,
       "y": 454.9999976030638,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_multi_hits_increase_damage",
@@ -1225,6 +1550,10 @@
       "group_name": null,
       "x": 1415.0000093000137,
       "y": 2435.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_always_in_coherency",
@@ -1246,6 +1575,10 @@
       "group_name": null,
       "x": 1414.0000093000137,
       "y": 1983.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1272,6 +1605,10 @@
       "group_name": null,
       "x": 1040.0000093000137,
       "y": 919.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_blitz_fire_grenade",
@@ -1294,6 +1631,10 @@
       "group_name": null,
       "x": 1145.0000093000137,
       "y": 1174.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_fire_and_fury",
@@ -1314,6 +1655,10 @@
       "group_name": null,
       "x": 1325.0000093000137,
       "y": 1204.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_damage_boosts_movement",
@@ -1338,6 +1683,10 @@
       "group_name": null,
       "x": 1145.0000093000137,
       "y": 2375.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_martyrdom_grants_attack_speed",
@@ -1360,6 +1709,10 @@
       "group_name": null,
       "x": 680.0000093000137,
       "y": 2240.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_keystone_fanatic_rage",
@@ -1390,6 +1743,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_reduced_damage_on_wound",
@@ -1413,6 +1770,10 @@
       "group_name": null,
       "x": 1054.9999853285963,
       "y": 694.9999951866293,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_increased_damage_vs_resilient",
@@ -1440,6 +1801,10 @@
       "group_name": null,
       "x": 1310.0000093000137,
       "y": 1579.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_default_general_talent",
@@ -1464,6 +1829,10 @@
       "group_name": null,
       "x": 694.0000093000137,
       "y": 1983.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1490,6 +1859,10 @@
       "group_name": null,
       "x": 1055.0000093000137,
       "y": 1385.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_revive_speed",
@@ -1518,6 +1891,10 @@
       "group_name": null,
       "x": 815,
       "y": 575,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_toughness_on_ranged_kill",
@@ -1542,6 +1919,10 @@
       "group_name": null,
       "x": 1295,
       "y": 575,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_toughness_on_heavy_kills",
@@ -1566,6 +1947,10 @@
       "group_name": null,
       "x": 1145.0000093000137,
       "y": 1295.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_to_your_aid",
@@ -1586,6 +1971,10 @@
       "group_name": null,
       "x": 1029.0000093000137,
       "y": 1839.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_ability_bolstering_prayer",
@@ -1610,6 +1999,10 @@
       "group_name": null,
       "x": 695.0000093000137,
       "y": 1295.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_cleave_impact_post_push",
@@ -1630,6 +2023,10 @@
       "group_name": null,
       "x": 1055.0000093000137,
       "y": 2375.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_reduced_corruption_damage_taken",
@@ -1652,6 +2049,10 @@
       "group_name": null,
       "x": 1415.0000093000137,
       "y": 1295.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_increased_reload_speed_on_melee_kills",
@@ -1672,6 +2073,10 @@
       "group_name": null,
       "x": 1535.0000093000137,
       "y": 1984.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_leaving_stealth_restores_toughness",
@@ -1694,6 +2099,10 @@
       "group_name": null,
       "x": 1685.0000093000137,
       "y": 1984.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_stealth_more_cd_more_damage",
@@ -1716,6 +2125,10 @@
       "group_name": null,
       "x": 1235.0000093000137,
       "y": 1475.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_weakspot_damage_reduction",
@@ -1736,6 +2149,10 @@
       "group_name": null,
       "x": 905,
       "y": 695,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_dodge_improvements",
@@ -1761,6 +2178,10 @@
       "group_name": null,
       "x": 695.0000093000137,
       "y": 2435.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_fanatic_rage_toughness_on_max",
@@ -1781,6 +2202,10 @@
       "group_name": null,
       "x": 1145.0000093000137,
       "y": 1475.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_improved_weapon_handling_after_dodge",
@@ -1801,6 +2226,10 @@
       "group_name": null,
       "x": 1235.0000093000137,
       "y": 1295.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_damage_vs_nonthreat",
@@ -1821,6 +2250,10 @@
       "group_name": null,
       "x": 935,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_more_damage_when_low_on_stamina",
@@ -1844,6 +2277,10 @@
       "group_name": null,
       "x": 800.0000093000137,
       "y": 919.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_improved_stun_grenade",
@@ -1866,6 +2303,10 @@
       "group_name": null,
       "x": 1389.0000093000137,
       "y": 1839.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_ability_stealth",
@@ -1894,6 +2335,10 @@
       "group_name": null,
       "x": 575.0000093000137,
       "y": 1955.0000278803773,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_additional_charge_of_ability",
@@ -1916,6 +2361,10 @@
       "group_name": null,
       "x": 1280.0000093000137,
       "y": 919.9999973627991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_blitz_throwing_knife",

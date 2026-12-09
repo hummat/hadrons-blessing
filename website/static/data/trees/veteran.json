@@ -10,6 +10,135 @@
     "width": 1765,
     "height": 2700
   },
+  "view": {
+    "title": {
+      "loc_key": "loc_talent_view_display_name",
+      "text": "Talents"
+    },
+    "line_chosen": {
+      "fill_color": "rgba(224, 250, 255, 1)",
+      "blur_color": "rgba(99, 167, 176, 1)"
+    },
+    "node_types": {
+      "ability": {
+        "size": [
+          132,
+          132
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_class_ability",
+          "text": "Ability"
+        }
+      },
+      "ability_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_ability_modifier",
+          "text": "Ability Modifier"
+        }
+      },
+      "aura": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_aura",
+          "text": "Aura"
+        }
+      },
+      "default": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_default",
+          "text": "Passive"
+        }
+      },
+      "keystone": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone",
+          "text": "Keystone"
+        }
+      },
+      "keystone_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone_modifier",
+          "text": "Keystone Modifier"
+        }
+      },
+      "start": {
+        "size": [
+          120,
+          120
+        ],
+        "frame": null,
+        "selected_frame": null,
+        "display_name": null
+      },
+      "stat": {
+        "size": [
+          82,
+          82
+        ],
+        "frame": "circular_small_frame",
+        "selected_frame": "circular_small_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_stat",
+          "text": "Operative Modifier"
+        }
+      },
+      "tactical": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      },
+      "tactical_modifier": {
+        "size": [
+          75,
+          75
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      }
+    }
+  },
   "nodes": [
     {
       "widget_name": "node_04923c84-a6e7-428b-9074-19b157f088bb",
@@ -22,6 +151,10 @@
       "group_name": null,
       "x": 1299,
       "y": 1749,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_ability_undercover",
@@ -50,6 +183,10 @@
       "group_name": null,
       "x": 815,
       "y": 1085,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_increased_damage_vs_elites",
@@ -76,6 +213,10 @@
       "group_name": null,
       "x": 1280,
       "y": 1520,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_aura_assault_unit",
@@ -99,6 +240,10 @@
       "group_name": null,
       "x": 1295,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_all_kills_replenish_toughness",
@@ -123,6 +268,10 @@
       "group_name": null,
       "x": 800,
       "y": 830.0000010697572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_blitz_frag_grenade_bleed",
@@ -146,6 +295,10 @@
       "group_name": null,
       "x": 1400,
       "y": 2270,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_weapon_switch_passive",
@@ -172,6 +325,10 @@
       "group_name": null,
       "x": 934,
       "y": 1654,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -196,6 +353,10 @@
       "group_name": null,
       "x": 575,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_snipers_focus_rending_bonus",
@@ -216,6 +377,10 @@
       "group_name": null,
       "x": 1055,
       "y": 2045,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_big_game_hunter",
@@ -240,6 +405,10 @@
       "group_name": null,
       "x": 1565,
       "y": 2285,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_weapon_switch_faster_2",
@@ -260,6 +429,10 @@
       "group_name": null,
       "x": 1040,
       "y": 2270,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_improved_tag",
@@ -290,6 +463,10 @@
       "group_name": null,
       "x": 1535,
       "y": 2375,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_weapon_switch_crit_bonus",
@@ -312,6 +489,10 @@
       "group_name": null,
       "x": 1040,
       "y": 830.0000010697572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_blitz_krak_grenade",
@@ -335,6 +516,10 @@
       "group_name": null,
       "x": 1054,
       "y": 1654,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -366,6 +551,10 @@
       "group_name": null,
       "x": 1295,
       "y": 1085,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_attack_speed",
@@ -393,6 +582,10 @@
       "group_name": null,
       "x": 695,
       "y": 1865,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_combat_ability_ranged_enemies_outlines_ranged_weakspot_damage_bonus",
@@ -415,6 +608,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2405,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_kill_grants_damage_to_other_slot",
@@ -438,6 +635,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2285,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_increase_damage_after_sprinting",
@@ -465,6 +666,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1415,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_replenish_toughness_outside_melee",
@@ -493,6 +698,10 @@
       "group_name": null,
       "x": 965,
       "y": 1295,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_bonus_crit_chance_on_ammo",
@@ -517,6 +726,10 @@
       "group_name": null,
       "x": 1175,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_default_utility_talent",
@@ -542,6 +755,10 @@
       "group_name": null,
       "x": 1280,
       "y": 830.0000010697572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_blitz_smoke_grenade",
@@ -566,6 +783,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1205,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_better_deployables",
@@ -594,6 +815,10 @@
       "group_name": null,
       "x": 680,
       "y": 2270,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_snipers_focus",
@@ -621,6 +846,10 @@
       "group_name": null,
       "x": 1237.5000284223256,
       "y": 967.5000045093147,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_improved_grenades",
@@ -644,6 +873,10 @@
       "group_name": null,
       "x": 800,
       "y": 1520,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_aura_scavengers",
@@ -667,6 +900,10 @@
       "group_name": null,
       "x": 1175,
       "y": 1775,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_combat_ability_revive_nearby_allies",
@@ -687,6 +924,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1085,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_block_break_gives_tdr",
@@ -713,6 +954,10 @@
       "group_name": null,
       "x": 935,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_increased_damage_based_on_range",
@@ -738,6 +983,10 @@
       "group_name": null,
       "x": 1445,
       "y": 1775,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_combat_ability_extra_charge",
@@ -758,6 +1007,10 @@
       "group_name": null,
       "x": 935,
       "y": 1775,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_combat_ability_increase_and_restore_toughness_to_coherency",
@@ -778,6 +1031,10 @@
       "group_name": null,
       "x": 935,
       "y": 1925,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_ability_marksman",
@@ -803,6 +1060,10 @@
       "group_name": null,
       "x": 935,
       "y": 2165,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_allies_in_coherency_share_toughness_gain",
@@ -830,6 +1091,10 @@
       "group_name": null,
       "x": 1029,
       "y": 1749,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_ability_voice_of_command",
@@ -856,6 +1121,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2045,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_aura_elite_kills_restore_grenade",
@@ -883,6 +1152,10 @@
       "group_name": null,
       "x": 1535,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_weapon_switch_cleave_bonus",
@@ -905,6 +1178,10 @@
       "group_name": null,
       "x": 815,
       "y": 2045,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_ads_drain_stamina",
@@ -929,6 +1206,10 @@
       "group_name": null,
       "x": 1175,
       "y": 1925,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_increased_close_damage_after_combat_ability",
@@ -954,6 +1235,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2165,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_increased_melee_crit_chance_and_melee_finesse",
@@ -982,6 +1267,10 @@
       "group_name": null,
       "x": 935,
       "y": 2285,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_ally_kills_increase_damage",
@@ -1007,6 +1296,10 @@
       "group_name": null,
       "x": 1035,
       "y": 285,
+      "connector_offset": [
+        0,
+        42
+      ],
       "cost": 0,
       "max_points": 1,
       "icon_key": "starting_points/starting_point_veteran",
@@ -1030,6 +1323,10 @@
       "group_name": null,
       "x": 1174,
       "y": 1654,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1054,6 +1351,10 @@
       "group_name": null,
       "x": 695,
       "y": 2165,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_increased_ammo_reserve",
@@ -1075,6 +1376,10 @@
       "group_name": null,
       "x": 1057.5,
       "y": 967.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_replenish_grenades",
@@ -1103,6 +1408,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2045,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_dodging_grants_crit",
@@ -1127,6 +1436,10 @@
       "group_name": null,
       "x": 877.5000284223256,
       "y": 967.5000045093147,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_extra_grenade",
@@ -1150,6 +1463,10 @@
       "group_name": null,
       "x": 1055,
       "y": 725,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_reduced_toughness_damage_in_coherency",
@@ -1178,6 +1495,10 @@
       "group_name": null,
       "x": 665,
       "y": 1775,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_combat_ability_coherency_outlines",
@@ -1198,6 +1519,10 @@
       "group_name": null,
       "x": 815,
       "y": 1295,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_combat_ability_increased_ranged_and_weakspot_damage",
@@ -1223,6 +1548,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2285,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_continous_hits_apply_rending",
@@ -1250,6 +1579,10 @@
       "group_name": null,
       "x": 1055,
       "y": 2465,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_improved_tag_more_damage",
@@ -1270,6 +1603,10 @@
       "group_name": null,
       "x": 1295,
       "y": 1295,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_hits_cause_bleed",
@@ -1295,6 +1632,10 @@
       "group_name": null,
       "x": 695,
       "y": 2405,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_increase_suppression",
@@ -1316,6 +1657,10 @@
       "group_name": null,
       "x": 935,
       "y": 2045,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_increased_weakspot_damage",
@@ -1342,6 +1687,10 @@
       "group_name": null,
       "x": 965,
       "y": 2405,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_improved_tag_dead_coherency_bonus",
@@ -1362,6 +1711,10 @@
       "group_name": null,
       "x": 1415,
       "y": 2165,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_crits_apply_rending",
@@ -1383,6 +1736,10 @@
       "group_name": null,
       "x": 1415,
       "y": 1865,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_reduced_threat_when_still",
@@ -1403,6 +1760,10 @@
       "group_name": null,
       "x": 1145,
       "y": 2405,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_improved_tag_dead_bonus",
@@ -1423,6 +1784,10 @@
       "group_name": null,
       "x": 1325,
       "y": 1895,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_toughness_damage_reduction_during_ability",
@@ -1444,6 +1809,10 @@
       "group_name": null,
       "x": 815,
       "y": 2285,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_ranged_power_out_of_melee",
@@ -1471,6 +1840,10 @@
       "group_name": null,
       "x": 1055,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_elite_kills_replenish_toughness",
@@ -1496,6 +1869,10 @@
       "group_name": null,
       "x": 759,
       "y": 1749,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_ability_volley_fire",
@@ -1525,6 +1902,10 @@
       "group_name": null,
       "x": 1040,
       "y": 1520,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_aura_commanding_presence",
@@ -1547,6 +1928,10 @@
       "group_name": null,
       "x": 1325,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_faster_reload_on_non_empty_clips",
@@ -1573,6 +1958,10 @@
       "group_name": null,
       "x": 1055,
       "y": 2165,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_rending_bonus",
@@ -1595,6 +1984,10 @@
       "group_name": null,
       "x": 575,
       "y": 2375,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_snipers_focus_increased_stacks",
@@ -1616,6 +2009,10 @@
       "group_name": null,
       "x": 815,
       "y": 2165,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_ammo_increase",
@@ -1644,6 +2041,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2165,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_movement_speed_towards_downed",
@@ -1671,6 +2072,10 @@
       "group_name": null,
       "x": 785,
       "y": 1895,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_big_game_hunter",
@@ -1691,6 +2096,10 @@
       "group_name": null,
       "x": 815,
       "y": 2405,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_no_ammo_consumption_on_lasweapon_crit",
@@ -1714,6 +2123,10 @@
       "group_name": null,
       "x": 785,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_reload_speed_on_elite_kill",
@@ -1740,6 +2153,10 @@
       "group_name": null,
       "x": 1415,
       "y": 2405,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_dodging_grants_stamina",
@@ -1761,6 +2178,10 @@
       "group_name": null,
       "x": 1145,
       "y": 1295,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "zealot/zealot_increased_damage_when_flanking",
@@ -1785,6 +2206,10 @@
       "group_name": null,
       "x": 545,
       "y": 2285,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_snipers_focus_toughness_bonus",
@@ -1805,6 +2230,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1925,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_elite_kills_reduce_cooldown",
@@ -1835,6 +2264,10 @@
       "group_name": null,
       "x": 815,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_replenish_toughness_on_weakspot_kill",
@@ -1860,6 +2293,10 @@
       "group_name": null,
       "x": 1055,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "veteran/veteran_replenish_toughness_and_boost_allies",

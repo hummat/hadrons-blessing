@@ -3,6 +3,13 @@
   import { staticAsset } from "#lib/static-asset.ts";
   import { isTalentTreeNodeSelected } from "#lib/talent-tree.ts";
 
+  // Draws a talent tree the way the game's talent view does (scripts/ui/views/talent_builder_view):
+  // each node is a box of its type's size with its top-left corner at the layout's x, y; the icon,
+  // the type's frame and, once chosen, the type's selected frame are stacked in that box; lines run
+  // between node centres plus `connector_offset`. Sizes, frames, colours and the type titles come
+  // from the tree DAG's `view` (`npm run trees:build`), the frame images from Games Lantern
+  // (`npm run icons:build`).
+
   // Portal action — moves the node to document.body so position: fixed escapes
   // any transformed/animated ancestor (e.g. `.hb-reveal`).
   function portal(node: HTMLElement) {
@@ -17,44 +24,49 @@
     selection_ids: string[];
     talent_internal_name: string | null;
     type: string;
-    group_name: string | null;
     x: number;
     y: number;
-    cost: number;
-    max_points: number;
+    connector_offset: [number, number];
     icon_key: string | null;
-    gradient_color: string | null;
     children: string[];
-    parents: string[];
   };
 
-  type TreeDag = {
-    domain: string;
-    archetype_name: string | null;
-    canvas: { width: number; height: number };
-    nodes: TreeNode[];
+  type LocText = { loc_key: string; text: string | null };
+
+  type TreeView = {
+    title: LocText;
+    line_chosen: { fill_color: string; blur_color: string };
+    node_types: Record<string, {
+      size: [number, number];
+      frame: string | null;
+      selected_frame: string | null;
+      display_name: LocText | null;
+    }>;
   };
+
+  type TreeDag = { view: TreeView; nodes: TreeNode[] };
 
   type IconAsset = { entity_id: string; image_path: string };
   type LabelMap = Record<string, { display_name: string }>;
+  type FrameAssets = { frames: Record<string, string>; start: Record<string, string> };
 
   type Props = {
     classDomain: string; // "veteran" | "zealot" | ...
     selectedEntityIds: ReadonlySet<string>;
     treeId?: string;
-    title?: string;
+    /** Show the game's view title above the tree; off where a page heading already names it. */
+    showTitle?: boolean;
   };
-  let {
-    classDomain,
-    selectedEntityIds,
-    treeId = undefined,
-    title = "Talent lattice",
-  }: Props = $props();
+  let { classDomain, selectedEntityIds, treeId = undefined, showTitle = true }: Props = $props();
   let resolvedTreeId = $derived(treeId ?? classDomain);
+
+  // Room around the outermost node boxes for the chosen-frame glow.
+  const PADDING = 40;
 
   let dag = $state<TreeDag | null>(null);
   let iconByEntityId = $state<Record<string, string>>({});
   let labels = $state<LabelMap>({});
+  let frameAssets = $state<FrameAssets>({ frames: {}, start: {} });
   let loadError = $state<string | null>(null);
   let loadToken = 0;
 
@@ -70,29 +82,27 @@
     loadError = null;
 
     try {
-      const [treeRes, labelsRes, iconsRes] = await Promise.all([
+      const [treeRes, labelsRes, iconsRes, framesRes] = await Promise.all([
         fetch(staticAsset(`data/trees/${requestedTreeId}.json`)),
         fetch(asset("data/talent-labels.json")),
         fetch(asset("data/icon-assets.json")),
+        fetch(asset("data/talent-frame-assets.json")),
       ]);
       if (!treeRes.ok) throw new Error(`tree fetch: HTTP ${treeRes.status}`);
       const nextDag = await treeRes.json() as TreeDag;
-      const nextLabels = labelsRes.ok ? await labelsRes.json() as LabelMap : labels;
+      const nextLabels = labelsRes.ok ? await labelsRes.json() as LabelMap : {};
+      const nextIcons: Record<string, string> = {};
       if (iconsRes.ok) {
-        const records = await iconsRes.json() as Record<string, IconAsset>;
-        const map: Record<string, string> = {};
-        for (const key of Object.keys(records)) {
-          map[key] = records[key].image_path;
+        for (const [entityId, record] of Object.entries(await iconsRes.json() as Record<string, IconAsset>)) {
+          nextIcons[entityId] = record.image_path;
         }
-        if (token !== loadToken) return;
-        dag = nextDag;
-        labels = nextLabels;
-        iconByEntityId = map;
-        return;
       }
+      const nextFrames = framesRes.ok ? await framesRes.json() as FrameAssets : { frames: {}, start: {} };
       if (token !== loadToken) return;
       dag = nextDag;
       labels = nextLabels;
+      iconByEntityId = nextIcons;
+      frameAssets = nextFrames;
     } catch (error) {
       if (token !== loadToken) return;
       loadError = error instanceof Error ? error.message : String(error);
@@ -105,31 +115,22 @@
 
   // ------------------------------------------------------------------ derived
 
-  // Start nodes aren't part of the player-visible lattice — they're implicit
-  // roots the GL client also hides. Dropping them also silently drops any
-  // edge whose endpoint is a start node (via the edge-derivation below).
-  let visibleNodes = $derived.by(() => {
-    if (!dag) return [] as TreeNode[];
-    return dag.nodes.filter((n) => n.type !== "start");
-  });
-
   let nodeByWidget = $derived.by(() => {
     const map = new Map<string, TreeNode>();
-    for (const node of visibleNodes) map.set(node.widget_name, node);
+    for (const node of dag?.nodes ?? []) map.set(node.widget_name, node);
     return map;
   });
 
-  // Deduplicated parent→child edge list (only edges between visible nodes).
+  // Deduplicated edge list; two-way links draw once.
   let edges = $derived.by(() => {
     const out: Array<{ from: TreeNode; to: TreeNode; key: string }> = [];
     const seen = new Set<string>();
-    for (const node of visibleNodes) {
+    for (const node of dag?.nodes ?? []) {
       for (const childWidget of node.children) {
         const child = nodeByWidget.get(childWidget);
         if (!child) continue;
         const key = `${node.widget_name}→${childWidget}`;
-        const reverseKey = `${childWidget}→${node.widget_name}`;
-        if (seen.has(key) || seen.has(reverseKey)) continue;
+        if (seen.has(key) || seen.has(`${childWidget}→${node.widget_name}`)) continue;
         seen.add(key);
         out.push({ from: node, to: child, key });
       }
@@ -137,23 +138,55 @@
     return out;
   });
 
+  // Visible area: the node boxes plus padding, the way Games Lantern crops the tree.
+  let bounds = $derived.by(() => {
+    if (!dag) return null;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const node of dag.nodes) {
+      const [width, height] = sizeOf(node);
+      minX = Math.min(minX, node.x);
+      minY = Math.min(minY, node.y);
+      maxX = Math.max(maxX, node.x + width);
+      maxY = Math.max(maxY, node.y + height);
+    }
+    return { x: minX - PADDING, y: minY - PADDING, width: maxX - minX + 2 * PADDING, height: maxY - minY + 2 * PADDING };
+  });
+
+  let filterId = $derived(`hb-tree-chosen-${resolvedTreeId}`);
+
+  function sizeOf(node: TreeNode): [number, number] {
+    return dag!.view.node_types[node.type].size;
+  }
+
+  function connectorPoint(node: TreeNode): { x: number; y: number } {
+    const [width, height] = sizeOf(node);
+    return { x: node.x + width / 2 + node.connector_offset[0], y: node.y + height / 2 + node.connector_offset[1] };
+  }
+
   function isSelected(node: TreeNode): boolean {
     return isTalentTreeNodeSelected(node, selectedEntityIds);
   }
 
-  function nodeRadius(node: TreeNode): number {
-    if (node.type === "keystone") return 48;
-    if (node.type.endsWith("_modifier")) return 30;
-    if (node.type === "ability" || node.type === "ability_choice" || node.type === "aura" || node.type === "tactical") return 44;
-    if (node.type === "start") return 32;
-    return 38;
+  // The game lights a line once its child is chosen and its parent is chosen or is the start node
+  // (talent_builder_view.lua `_draw_connection_between_widgets`).
+  function isTaken(node: TreeNode): boolean {
+    return node.type === "start" || isSelected(node);
+  }
+
+  function frameImage(name: string | null): string | null {
+    return name && frameAssets.frames[name] ? staticAsset(frameAssets.frames[name]) : null;
   }
 
   function iconFor(node: TreeNode): string | null {
-    if (node.entity_id && iconByEntityId[node.entity_id]) {
-      return staticAsset(iconByEntityId[node.entity_id]);
-    }
-    return null;
+    return node.entity_id && iconByEntityId[node.entity_id] ? staticAsset(iconByEntityId[node.entity_id]) : null;
+  }
+
+  // Class start nodes show the class emblem. The stimm tree's start node is a frame around a
+  // stimm globe (broker_stimm_builder_view.lua `_create_node_widget`) that Games Lantern does not
+  // host, so it gets a plain round frame around a dark disc.
+  function startEmblem(node: TreeNode): string | null {
+    const emblem = node.icon_key ? frameAssets.start[node.icon_key] : undefined;
+    return emblem ? staticAsset(emblem) : null;
   }
 
   function labelFor(node: TreeNode): string {
@@ -206,18 +239,6 @@
     return display;
   }
 
-  function typeChip(type: string): string {
-    if (type === "keystone") return "KEYSTONE";
-    if (type === "ability" || type === "ability_choice") return "ABILITY";
-    if (type === "aura") return "AURA";
-    if (type === "tactical") return "BLITZ";
-    if (type === "ability_modifier" || type === "ability_choice_modifier") return "ABILITY ·";
-    if (type === "keystone_modifier") return "KEYSTONE ·";
-    if (type === "tactical_modifier") return "BLITZ ·";
-    if (type === "start") return "START";
-    return "TALENT";
-  }
-
   // ------------------------------------------------------------------ hover
 
   function onNodeEnter(e: MouseEvent, widget: string) {
@@ -238,77 +259,84 @@
 </script>
 
 <section class="hb-tree-shell" aria-label="Talent tree">
-  <header class="hb-tree-head">
-    <div>
-      <span class="hb-tree-title">{title}</span>
-      <span class="hb-tree-sub">{dag?.archetype_name ?? classDomain} · {dag ? dag.nodes.length : "…"} nodes</span>
-    </div>
-    <div class="hb-tree-legend">
-      <span class="hb-tree-legend-dot hb-tree-legend-dot--sel"></span> selected
-      <span class="hb-tree-legend-dot hb-tree-legend-dot--avail"></span> available
-    </div>
-  </header>
+  {#if showTitle && dag?.view.title.text}
+    <header class="hb-tree-head">
+      <span class="hb-tree-title">{dag.view.title.text}</span>
+    </header>
+  {/if}
 
   <div
     class="hb-tree-viewport"
-    style={dag ? `aspect-ratio: ${dag.canvas.width} / ${dag.canvas.height};` : undefined}
+    style={bounds ? `aspect-ratio: ${bounds.width} / ${bounds.height};` : undefined}
     aria-label="Talent tree viewport"
   >
     {#if loadError}
-      <p class="hb-tree-error">Could not load talent lattice: {loadError}</p>
-    {:else if !dag}
-      <p class="hb-tree-loading">Loading lattice…</p>
+      <p class="hb-tree-error">Could not load talent tree: {loadError}</p>
+    {:else if !dag || !bounds}
+      <p class="hb-tree-loading">Loading…</p>
     {:else}
       <svg
         class="hb-tree-svg"
-        viewBox={`0 0 ${dag.canvas.width} ${dag.canvas.height}`}
+        viewBox={`${bounds.x} ${bounds.y} ${bounds.width} ${bounds.height}`}
         preserveAspectRatio="xMidYMid meet"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          <filter id="hb-node-glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="4" result="b" />
+          <!-- Paints a white shape in the class's chosen-line colour with a glow, as the game tints
+               chosen lines and selected frames (archetype_glow_colors.line_chosen). -->
+          <filter id={filterId} x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+            <feFlood flood-color={dag.view.line_chosen.blur_color} />
+            <feComposite in2="SourceAlpha" operator="in" />
+            <feGaussianBlur stdDeviation="5" result="glow" />
+            <feFlood flood-color={dag.view.line_chosen.fill_color} />
+            <feComposite in2="SourceAlpha" operator="in" result="fill" />
             <feMerge>
-              <feMergeNode in="b" />
-              <feMergeNode in="SourceGraphic" />
+              <feMergeNode in="glow" />
+              <feMergeNode in="fill" />
             </feMerge>
           </filter>
-          <clipPath id="hb-node-clip-sm"><circle cx="0" cy="0" r="26" /></clipPath>
-          <clipPath id="hb-node-clip-md"><circle cx="0" cy="0" r="32" /></clipPath>
-          <clipPath id="hb-node-clip-lg"><circle cx="0" cy="0" r="40" /></clipPath>
         </defs>
 
-        <g>
-          <!-- Edges -->
-          <g class="hb-tree-edges">
-            {#each edges as edge (edge.key)}
-              {@const selA = isSelected(edge.from)}
-              {@const selB = isSelected(edge.to)}
-              {@const bothSelected = selA && selB}
-              <line
-                x1={edge.from.x}
-                y1={edge.from.y}
-                x2={edge.to.x}
-                y2={edge.to.y}
-                class="hb-tree-edge"
-                class:hb-tree-edge--sel={bothSelected}
-              />
+        <g class="hb-tree-edges">
+          {#each edges as edge (edge.key)}
+            {@const a = connectorPoint(edge.from)}
+            {@const b = connectorPoint(edge.to)}
+            <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class="hb-tree-edge-base" />
+            {#if !(isTaken(edge.from) && isTaken(edge.to))}
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class="hb-tree-edge-core" />
+            {/if}
+          {/each}
+          <g filter={`url(#${filterId})`}>
+            {#each edges.filter((edge) => isTaken(edge.from) && isTaken(edge.to)) as edge (edge.key)}
+              {@const a = connectorPoint(edge.from)}
+              {@const b = connectorPoint(edge.to)}
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} class="hb-tree-edge-chosen" />
             {/each}
           </g>
+        </g>
 
-          <!-- Nodes -->
-          <g class="hb-tree-nodes">
-            {#each visibleNodes as node (node.widget_name)}
-              {@const r = nodeRadius(node)}
+        <g class="hb-tree-nodes">
+          {#each dag.nodes as node (node.widget_name)}
+            {@const [width, height] = sizeOf(node)}
+            {@const typeView = dag.view.node_types[node.type]}
+            {#if node.type === "start"}
+              {@const emblem = startEmblem(node)}
+              {@const fallbackFrame = emblem ? null : frameImage("circular_frame")}
+              {#if emblem}
+                <image href={emblem} x={node.x} y={node.y} {width} {height} />
+              {:else if fallbackFrame}
+                <circle cx={node.x + width / 2} cy={node.y + height / 2} r={width * 0.3} class="hb-tree-start-globe" />
+                <image href={fallbackFrame} x={node.x} y={node.y} {width} {height} />
+              {/if}
+            {:else}
               {@const selected = isSelected(node)}
               {@const icon = iconFor(node)}
-              {@const clipId = r <= 30 ? "hb-node-clip-sm" : r <= 38 ? "hb-node-clip-md" : "hb-node-clip-lg"}
+              {@const frame = frameImage(typeView.frame)}
+              {@const selectedFrame = selected ? frameImage(typeView.selected_frame) : null}
               <g
                 transform={`translate(${node.x}, ${node.y})`}
                 class="hb-tree-node"
-                class:hb-tree-node--sel={selected}
                 class:hb-tree-node--dim={!selected}
-                class:hb-tree-node--keystone={node.type === "keystone"}
                 role="button"
                 tabindex="0"
                 aria-label={labelFor(node)}
@@ -324,47 +352,34 @@
                 }}
                 onblur={onNodeLeave}
               >
-                <circle class="hb-tree-node-ring" r={r} />
                 {#if icon}
-                  <image
-                    href={icon}
-                    x={-r + 4}
-                    y={-r + 4}
-                    width={(r - 4) * 2}
-                    height={(r - 4) * 2}
-                    clip-path={`url(#${clipId})`}
-                    preserveAspectRatio="xMidYMid slice"
-                  />
-                {:else}
-                  <circle r={r - 4} class="hb-tree-node-fill" />
-                  <text class="hb-tree-node-glyph" text-anchor="middle" dy="0.35em">
-                    {typeChip(node.type).charAt(0)}
-                  </text>
+                  <image class="hb-tree-node-icon" href={icon} {width} {height} />
                 {/if}
-                {#if selected}
-                  <circle r={r + 4} class="hb-tree-node-halo" filter="url(#hb-node-glow)" />
+                {#if frame}
+                  <image class="hb-tree-node-frame" href={frame} {width} {height} />
+                {/if}
+                {#if selectedFrame}
+                  <image href={selectedFrame} {width} {height} filter={`url(#${filterId})`} />
                 {/if}
               </g>
-            {/each}
-          </g>
+            {/if}
+          {/each}
         </g>
       </svg>
     {/if}
 
     {#if hoveredNode && hoverScreen}
+      {@const typeName = dag?.view.node_types[hoveredNode.type]?.display_name?.text}
       <div
         use:portal
         class="hb-tree-tip"
         style={`left: ${hoverScreen.x + 16}px; top: ${hoverScreen.y + 16}px;`}
         role="status"
       >
-        <div class="hb-tree-tip-sub">{typeChip(hoveredNode.type)}</div>
-        <div class="hb-tree-tip-title">{labelFor(hoveredNode)}</div>
-        {#if hoveredNode.cost > 0}
-          <div class="hb-tree-tip-foot">Cost · {hoveredNode.cost} · {isSelected(hoveredNode) ? "selected" : "not taken"}</div>
-        {:else}
-          <div class="hb-tree-tip-foot">{isSelected(hoveredNode) ? "selected" : "not taken"}</div>
+        {#if typeName}
+          <div class="hb-tree-tip-sub">{typeName}</div>
         {/if}
+        <div class="hb-tree-tip-title">{labelFor(hoveredNode)}</div>
       </div>
     {/if}
   </div>
@@ -380,11 +395,9 @@
   }
 
   .hb-tree-head {
-    display: flex; align-items: center; justify-content: space-between;
     padding: 10px 14px;
     background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
     border-bottom: 1px solid var(--hb-line);
-    gap: 12px;
   }
   .hb-tree-title {
     font-family: "Cormorant Garamond", serif;
@@ -392,33 +405,11 @@
     font-size: 16px;
     color: var(--hb-ink);
   }
-  .hb-tree-sub {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    color: var(--hb-ink-faint);
-    margin-left: 10px;
-  }
-  .hb-tree-legend {
-    display: flex; align-items: center; gap: 8px;
-    font-family: "Oswald", sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--hb-ink-faint);
-  }
-  .hb-tree-legend-dot {
-    display: inline-block; width: 8px; height: 8px;
-    border-radius: 50%;
-    margin-right: 4px;
-    vertical-align: middle;
-  }
-  .hb-tree-legend-dot--sel { background: var(--hb-amber); box-shadow: 0 0 6px var(--hb-amber-glow); }
-  .hb-tree-legend-dot--avail { background: var(--hb-ink-ghost); }
 
   .hb-tree-viewport {
     position: relative;
     width: 100%;
-    /* aspect-ratio is set inline from dag.canvas dims; fallback keeps the box alive
+    /* aspect-ratio is set inline from the node bounds; fallback keeps the box alive
        while loading */
     aspect-ratio: 16 / 9;
     background:
@@ -443,48 +434,18 @@
   }
   .hb-tree-error { color: var(--hb-blood); text-transform: none; letter-spacing: 0; }
 
-  /* Edges */
-  .hb-tree-edge {
-    stroke: color-mix(in oklch, var(--hb-amber) 18%, transparent);
-    stroke-width: 1.5;
-    fill: none;
-  }
-  .hb-tree-edge--sel {
-    stroke: var(--hb-amber);
-    stroke-width: 2;
-  }
+  /* Lines: the game's path textures are not mirrored, so these approximate them the way Games
+     Lantern does, a dark rail with a dark core that turns into the class colour once chosen. */
+  .hb-tree-edge-base { stroke: #31302e; stroke-width: 8; }
+  .hb-tree-edge-core { stroke: #0f0e0c; stroke-width: 4; }
+  .hb-tree-edge-chosen { stroke: #fff; stroke-width: 4; }
+  .hb-tree-start-globe { fill: #0b0c0e; }
 
-  /* Nodes */
-  .hb-tree-node-ring {
-    fill: #0a0c10;
-    stroke: var(--hb-line-strong);
-    stroke-width: 2;
-  }
-  .hb-tree-node--sel .hb-tree-node-ring {
-    stroke: var(--hb-amber);
-    stroke-width: 2.5;
-  }
-  .hb-tree-node--keystone .hb-tree-node-ring {
-    stroke-width: 3;
-  }
-  .hb-tree-node--dim image { opacity: 0.55; filter: grayscale(0.5) brightness(0.8); }
-  .hb-tree-node--sel image { opacity: 1; filter: none; }
-  .hb-tree-node-fill { fill: #12161c; }
-  .hb-tree-node-glyph {
-    fill: var(--hb-ink-faint);
-    font-family: "Oswald", sans-serif;
-    font-size: 14px;
-    letter-spacing: 0.18em;
-    pointer-events: none;
-  }
-  .hb-tree-node-halo {
-    fill: none;
-    stroke: color-mix(in oklch, var(--hb-amber) 60%, transparent);
-    stroke-width: 2;
-  }
+  /* Nodes: an untaken node's icon is dark, as in the game. */
+  .hb-tree-node--dim .hb-tree-node-icon { filter: brightness(0.35); }
   .hb-tree-node { cursor: pointer; }
   .hb-tree-node:focus { outline: none; }
-  .hb-tree-node:focus .hb-tree-node-ring { stroke: var(--hb-amber-glow); }
+  .hb-tree-node:focus-visible .hb-tree-node-frame { filter: brightness(1.6); }
 
   /* Tooltip */
   .hb-tree-tip {
@@ -514,11 +475,5 @@
     font-size: 15px;
     line-height: 1.25;
     color: var(--hb-ink);
-  }
-  .hb-tree-tip-foot {
-    font-family: "JetBrains Mono", monospace;
-    font-size: 10.5px;
-    color: var(--hb-ink-faint);
-    margin-top: 6px;
   }
 </style>

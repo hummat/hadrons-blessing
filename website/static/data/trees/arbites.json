@@ -10,6 +10,123 @@
     "width": 1916,
     "height": 2850
   },
+  "view": {
+    "title": {
+      "loc_key": "loc_talent_view_display_name",
+      "text": "Talents"
+    },
+    "line_chosen": {
+      "fill_color": "rgba(224, 250, 255, 1)",
+      "blur_color": "rgba(99, 167, 176, 1)"
+    },
+    "node_types": {
+      "ability": {
+        "size": [
+          132,
+          132
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_class_ability",
+          "text": "Ability"
+        }
+      },
+      "ability_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_ability_modifier",
+          "text": "Ability Modifier"
+        }
+      },
+      "aura": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_aura",
+          "text": "Aura"
+        }
+      },
+      "default": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_default",
+          "text": "Passive"
+        }
+      },
+      "keystone": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone",
+          "text": "Keystone"
+        }
+      },
+      "keystone_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone_modifier",
+          "text": "Keystone Modifier"
+        }
+      },
+      "start": {
+        "size": [
+          120,
+          120
+        ],
+        "frame": null,
+        "selected_frame": null,
+        "display_name": null
+      },
+      "stat": {
+        "size": [
+          82,
+          82
+        ],
+        "frame": "circular_small_frame",
+        "selected_frame": "circular_small_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_stat",
+          "text": "Operative Modifier"
+        }
+      },
+      "tactical": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      }
+    }
+  },
   "nodes": [
     {
       "widget_name": "node_011c39aa-3025-4c37-b8de-608a36813a25",
@@ -22,6 +139,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2495,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_forceful_melee",
@@ -44,6 +165,10 @@
       "group_name": null,
       "x": 575,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_pinning_dog_elite_damage",
@@ -68,6 +193,10 @@
       "group_name": null,
       "x": 1234,
       "y": 844,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -92,6 +221,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_damage_vs_suppressed",
@@ -114,6 +247,10 @@
       "group_name": null,
       "x": 935.0000167015907,
       "y": 1924.9999788524103,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_restore_toughness_to_allies_on_combat_ability",
@@ -134,6 +271,10 @@
       "group_name": null,
       "x": 1055,
       "y": 485,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_damage_after_reloading",
@@ -156,6 +297,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1085,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_armor",
@@ -182,6 +327,10 @@
       "group_name": null,
       "x": 1655.0000940134628,
       "y": 2015.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_ability_shout_improved",
@@ -202,6 +351,10 @@
       "group_name": null,
       "x": 1400,
       "y": 2360,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_forceful",
@@ -230,6 +383,10 @@
       "group_name": null,
       "x": 1415,
       "y": 2495,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_forceful_toughness_regen",
@@ -253,6 +410,10 @@
       "group_name": null,
       "x": 1355,
       "y": 2615,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_forceful_refresh_on_ability",
@@ -274,6 +435,10 @@
       "group_name": null,
       "x": 1235,
       "y": 725,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_shield_plates",
@@ -299,6 +464,10 @@
       "group_name": null,
       "x": 860,
       "y": 950,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_whistle_improved",
@@ -332,6 +501,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_increased_damage_vs_horde",
@@ -355,6 +528,10 @@
       "group_name": null,
       "x": 875,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_elite_special_kills_replenish_toughness",
@@ -381,6 +558,10 @@
       "group_name": null,
       "x": 875,
       "y": 725,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_toughness_regen_near_companion",
@@ -406,6 +587,10 @@
       "group_name": null,
       "x": 1415,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_perfect_block_damage_boost",
@@ -430,6 +615,10 @@
       "group_name": null,
       "x": 935,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_rebreather",
@@ -453,6 +642,10 @@
       "group_name": null,
       "x": 695,
       "y": 1295,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_pinning_dog_kills_buff_allies",
@@ -475,6 +668,10 @@
       "group_name": null,
       "x": 1535,
       "y": 2375,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_limit_dmg_taken_from_hits",
@@ -497,6 +694,10 @@
       "group_name": null,
       "x": 1035,
       "y": 303,
+      "connector_offset": [
+        0,
+        42
+      ],
       "cost": 0,
       "max_points": 1,
       "icon_key": "starting_points/starting_point_adamant",
@@ -519,6 +720,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2495,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_terminus_warrant_tdr",
@@ -541,6 +746,10 @@
       "group_name": null,
       "x": 1535,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_heavy_attacks_increase_damage",
@@ -564,6 +773,10 @@
       "group_name": null,
       "x": 1220,
       "y": 950,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_grenade",
@@ -599,6 +812,10 @@
       "group_name": null,
       "x": 860,
       "y": 1610,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_dog_focus_elites",
@@ -621,6 +838,10 @@
       "group_name": null,
       "x": 1295,
       "y": 1205,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_melee_weakspot_hits_count_as_stagger",
@@ -644,6 +865,10 @@
       "group_name": null,
       "x": 1175,
       "y": 2375,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/execution_order_perma_buff",
@@ -668,6 +893,10 @@
       "group_name": null,
       "x": 1055.0000167015905,
       "y": 1505.0000093699884,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_plasteel_plates",
@@ -696,6 +925,10 @@
       "group_name": null,
       "x": 1415,
       "y": 2075,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_staggers_reduce_damage_taken",
@@ -723,6 +956,10 @@
       "group_name": null,
       "x": 815,
       "y": 1205,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_dog_attacks_electrocute",
@@ -747,6 +984,10 @@
       "group_name": null,
       "x": 904.0000167015907,
       "y": 1743.9999788524103,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -774,6 +1015,10 @@
       "group_name": null,
       "x": 815,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_sprinting_sliding",
@@ -796,6 +1041,10 @@
       "group_name": null,
       "x": 1055,
       "y": 2075,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_pinning_dog_permanent_stacks",
@@ -826,6 +1075,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_pinning_dog_cleave_bonus",
@@ -848,6 +1101,10 @@
       "group_name": null,
       "x": 1220,
       "y": 1610,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_dog_focus_ranged",
@@ -870,6 +1127,10 @@
       "group_name": null,
       "x": 680,
       "y": 2360,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_exterminator",
@@ -898,6 +1159,10 @@
       "group_name": null,
       "x": 1235,
       "y": 485,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_multiple_hits_attack_speed",
@@ -923,6 +1188,10 @@
       "group_name": null,
       "x": 1175,
       "y": 1295,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_staggered_enemies_deal_less_damage",
@@ -947,6 +1216,10 @@
       "group_name": null,
       "x": 935,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_clip_size",
@@ -970,6 +1243,10 @@
       "group_name": null,
       "x": 695,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_crit_chance_on_kill",
@@ -996,6 +1273,10 @@
       "group_name": null,
       "x": 1040,
       "y": 2360,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_terminus_warrant",
@@ -1025,6 +1306,10 @@
       "group_name": null,
       "x": 1280,
       "y": 1370,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_damage_vs_staggered_aura",
@@ -1049,6 +1334,10 @@
       "group_name": null,
       "x": 1054,
       "y": 844,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1079,6 +1368,10 @@
       "group_name": null,
       "x": 1504.9999719431503,
       "y": 2015.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_dog_damage_after_ability",
@@ -1099,6 +1392,10 @@
       "group_name": null,
       "x": 1040.0000167015905,
       "y": 1640.0000093699884,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_disable_companion",
@@ -1122,6 +1419,10 @@
       "group_name": null,
       "x": 545.0000329783065,
       "y": 1925.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_verispex",
@@ -1145,6 +1446,10 @@
       "group_name": null,
       "x": 1055,
       "y": 725,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_stamina_regens_toughness",
@@ -1167,6 +1472,10 @@
       "group_name": null,
       "x": 815,
       "y": 2495,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_exterminator_stack_during_activation",
@@ -1189,6 +1498,10 @@
       "group_name": null,
       "x": 755,
       "y": 2615,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_pinning_dog_bonus_moving_towards",
@@ -1210,6 +1523,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1205,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_ammo_belt",
@@ -1234,6 +1551,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_mag_strips",
@@ -1257,6 +1578,10 @@
       "group_name": null,
       "x": 815,
       "y": 2375,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_crits_rend",
@@ -1281,6 +1606,10 @@
       "group_name": null,
       "x": 1055,
       "y": 2555,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_terminus_warrant_fire_rate",
@@ -1301,6 +1630,10 @@
       "group_name": null,
       "x": 1175.0000940134628,
       "y": 1925.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_companion_coherency_improved",
@@ -1321,6 +1654,10 @@
       "group_name": null,
       "x": 575,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_elite_special_kills_reload_speed",
@@ -1344,6 +1681,10 @@
       "group_name": null,
       "x": 874,
       "y": 844,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1368,6 +1709,10 @@
       "group_name": null,
       "x": 875,
       "y": 485,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_elite_special_kills_offensive_boost",
@@ -1392,6 +1737,10 @@
       "group_name": null,
       "x": 1535,
       "y": 2495,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_forceful_ranged",
@@ -1414,6 +1763,10 @@
       "group_name": null,
       "x": 1565.0000940134628,
       "y": 1925.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_terminus_warrant_toughness",
@@ -1437,6 +1790,10 @@
       "group_name": null,
       "x": 1415,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_cleave_after_push",
@@ -1464,6 +1821,10 @@
       "group_name": null,
       "x": 935,
       "y": 1295,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_damage_reduction_after_elite_kill",
@@ -1489,6 +1850,10 @@
       "group_name": null,
       "x": 935,
       "y": 2495,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_terminus_warrant_ranged",
@@ -1511,6 +1876,10 @@
       "group_name": null,
       "x": 935,
       "y": 2375,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_movement_speed_on_block",
@@ -1535,6 +1904,10 @@
       "group_name": null,
       "x": 695.0000304482837,
       "y": 2075.000007851389,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_dodge_grants_damage",
@@ -1561,6 +1934,10 @@
       "group_name": null,
       "x": 1535,
       "y": 2135,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_wield_speed_on_melee_kill",
@@ -1583,6 +1960,10 @@
       "group_name": null,
       "x": 425.0000024607284,
       "y": 1925.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_weapon_handling",
@@ -1603,6 +1984,10 @@
       "group_name": null,
       "x": 485.00003297830654,
       "y": 2015.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_shout_dog",
@@ -1623,6 +2008,10 @@
       "group_name": null,
       "x": 1029.0000167015905,
       "y": 1838.9999788524103,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_ability_area_buff_drone",
@@ -1648,6 +2037,10 @@
       "group_name": null,
       "x": 800,
       "y": 1370,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_companion_coherency",
@@ -1672,6 +2065,10 @@
       "group_name": null,
       "x": 635,
       "y": 2615,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_exterminator_boss_damage",
@@ -1693,6 +2090,10 @@
       "group_name": null,
       "x": 1040,
       "y": 1370,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_wield_speed_aura",
@@ -1717,6 +2118,10 @@
       "group_name": null,
       "x": 1204.0000167015905,
       "y": 1743.9999788524103,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1744,6 +2149,10 @@
       "group_name": null,
       "x": 1388.9999719431503,
       "y": 1899.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_ability_charge",
@@ -1769,6 +2178,10 @@
       "group_name": null,
       "x": 695,
       "y": 2495,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_exterminator_ability_cooldown",
@@ -1792,6 +2205,10 @@
       "group_name": null,
       "x": 1475,
       "y": 2615,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_forceful_companion",
@@ -1813,6 +2230,10 @@
       "group_name": null,
       "x": 575,
       "y": 2495,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_exterminator_stamina_ammo",
@@ -1835,6 +2256,10 @@
       "group_name": null,
       "x": 815,
       "y": 2255,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_stacking_weakspot_strength",
@@ -1858,6 +2283,10 @@
       "group_name": null,
       "x": 575,
       "y": 2375,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_whistle",
@@ -1882,6 +2311,10 @@
       "group_name": null,
       "x": 1715.0000940134628,
       "y": 1925.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_pinning_dog_kills_cdr",
@@ -1902,6 +2335,10 @@
       "group_name": null,
       "x": 1415,
       "y": 1295,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_hitting_multiple_gives_tdr",
@@ -1925,6 +2362,10 @@
       "group_name": null,
       "x": 1055,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_suppression_immunity",
@@ -1951,6 +2392,10 @@
       "group_name": null,
       "x": 1055,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_close_kills_restore_toughness",
@@ -1983,6 +2428,10 @@
       "group_name": null,
       "x": 668.9999719431503,
       "y": 1899.0000027192182,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_ability_stance",
@@ -2007,6 +2456,10 @@
       "group_name": null,
       "x": 695,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_dog_pounces_bleed_nearby",
@@ -2032,6 +2485,10 @@
       "group_name": null,
       "x": 1295,
       "y": 2375,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_melee_attacks_on_staggered_rend",
@@ -2057,6 +2514,10 @@
       "group_name": null,
       "x": 1040,
       "y": 950,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_shock_mine",
@@ -2081,6 +2542,10 @@
       "group_name": null,
       "x": 1235,
       "y": 605,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "adamant/adamant_staggers_replenish_toughness",

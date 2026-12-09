@@ -10,6 +10,123 @@
     "width": 1886,
     "height": 2800
   },
+  "view": {
+    "title": {
+      "loc_key": "loc_talent_view_display_name",
+      "text": "Talents"
+    },
+    "line_chosen": {
+      "fill_color": "rgba(224, 250, 255, 1)",
+      "blur_color": "rgba(99, 167, 176, 0.588)"
+    },
+    "node_types": {
+      "ability": {
+        "size": [
+          132,
+          132
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_class_ability",
+          "text": "Ability"
+        }
+      },
+      "ability_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_ability_modifier",
+          "text": "Ability Modifier"
+        }
+      },
+      "aura": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_aura",
+          "text": "Aura"
+        }
+      },
+      "default": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_default",
+          "text": "Passive"
+        }
+      },
+      "keystone": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone",
+          "text": "Keystone"
+        }
+      },
+      "keystone_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone_modifier",
+          "text": "Keystone Modifier"
+        }
+      },
+      "start": {
+        "size": [
+          120,
+          120
+        ],
+        "frame": null,
+        "selected_frame": null,
+        "display_name": null
+      },
+      "stat": {
+        "size": [
+          82,
+          82
+        ],
+        "frame": "circular_small_frame",
+        "selected_frame": "circular_small_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_stat",
+          "text": "Operative Modifier"
+        }
+      },
+      "tactical": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      }
+    }
+  },
   "nodes": [
     {
       "widget_name": "node_004740df-29af-45f1-af0d-12d2c815a541",
@@ -22,6 +139,10 @@
       "group_name": null,
       "x": 650.0000000000002,
       "y": 2090,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_vultures_mark_on_kill",
@@ -52,6 +173,10 @@
       "group_name": null,
       "x": 1205.0000000000002,
       "y": 1595,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ability_punk_rage_sub_2",
@@ -72,6 +197,10 @@
       "group_name": null,
       "x": 1054.9999834048058,
       "y": 2224.9999954385075,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_adrenaline_junkie_sub_5",
@@ -92,6 +221,10 @@
       "group_name": null,
       "x": 1535.0000000000002,
       "y": 2105,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_reduced_damage_by_toxined",
@@ -118,6 +251,10 @@
       "group_name": null,
       "x": 664.0000000000002,
       "y": 1744,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -144,6 +281,10 @@
       "group_name": null,
       "x": 934.9999834048057,
       "y": 784.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_reload_speed_on_close_kill",
@@ -170,6 +311,10 @@
       "group_name": null,
       "x": 814.9999834048057,
       "y": 1204.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ramping_backstabs",
@@ -195,6 +340,10 @@
       "group_name": null,
       "x": 1625.0000000000002,
       "y": 1655,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ability_stimm_field_sub_2",
@@ -215,6 +364,10 @@
       "group_name": null,
       "x": 1280.0000280247486,
       "y": 890.0000098453718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_talent_blitz_tox_grenade",
@@ -240,6 +393,10 @@
       "group_name": null,
       "x": 575.0000000000002,
       "y": 1985,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_low_ammo_regen",
@@ -267,6 +424,10 @@
       "group_name": null,
       "x": 1535.0000000000002,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_chemical_dependency_sub_3",
@@ -287,6 +448,10 @@
       "group_name": null,
       "x": 515.0000000000002,
       "y": 1595,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ability_focus_sub_2",
@@ -307,6 +472,10 @@
       "group_name": null,
       "x": 575.0000000000002,
       "y": 1655,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ability_focus_sub_3",
@@ -327,6 +496,10 @@
       "group_name": null,
       "x": 1445.0000000000002,
       "y": 2225,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_chemical_dependency_sub_2",
@@ -347,6 +520,10 @@
       "group_name": null,
       "x": 935,
       "y": 665,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_reduced_toughness_damage_during_reload",
@@ -374,6 +551,10 @@
       "group_name": null,
       "x": 1144.9999834048058,
       "y": 1984.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_cleave_on_cleave",
@@ -399,6 +580,10 @@
       "group_name": null,
       "x": 1145.0000000000002,
       "y": 1655,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ability_punk_rage_sub_3",
@@ -419,6 +604,10 @@
       "group_name": null,
       "x": 1264.9999834048058,
       "y": 1984.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_increased_blitz_ammo",
@@ -443,6 +632,10 @@
       "group_name": null,
       "x": 1430.0000000000002,
       "y": 2090,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_chemical_dependency",
@@ -473,6 +666,10 @@
       "group_name": null,
       "x": 1054.9999786269145,
       "y": 1025.0000188627316,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_replenish_toughness_on_ranged_toughness_damage",
@@ -503,6 +700,10 @@
       "group_name": null,
       "x": 575.0000000000002,
       "y": 2105,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_increased_ranged_dodges",
@@ -527,6 +728,10 @@
       "group_name": null,
       "x": 485.0000000000002,
       "y": 1985,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_extended_mag",
@@ -551,6 +756,10 @@
       "group_name": null,
       "x": 1145.0000000000002,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_adrenaline_junkie_sub_4",
@@ -571,6 +780,10 @@
       "group_name": null,
       "x": 1235.0000000000002,
       "y": 1865,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_melee_cleave_on_melee_kill",
@@ -593,6 +806,10 @@
       "group_name": null,
       "x": 1625.0000000000002,
       "y": 1985,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_damage_after_toxined_enemies",
@@ -617,6 +834,10 @@
       "group_name": null,
       "x": 1145.0000280247486,
       "y": 575.0000098453718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_backstabs_grant_crit_chance",
@@ -640,6 +861,10 @@
       "group_name": null,
       "x": 964.9999834048057,
       "y": 2194.9999954385075,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_adrenaline_junkie_sub_3",
@@ -660,6 +885,10 @@
       "group_name": null,
       "x": 905.0000000000002,
       "y": 1595,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ability_punk_rage_sub_1",
@@ -680,6 +909,10 @@
       "group_name": null,
       "x": 639.0000000000002,
       "y": 1569,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_talent_ability_focus_improved",
@@ -705,6 +938,10 @@
       "group_name": null,
       "x": 1444.9999834048058,
       "y": 1984.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_tox_spread",
@@ -731,6 +968,10 @@
       "group_name": null,
       "x": 755.0000000000002,
       "y": 1985,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_increased_weakspot_damage",
@@ -758,6 +999,10 @@
       "group_name": null,
       "x": 1295,
       "y": 665,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_repeated_melee_hits_increases_damage",
@@ -782,6 +1027,10 @@
       "group_name": null,
       "x": 1040.0000000000002,
       "y": 1310,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_talent_aura_ruffian",
@@ -805,6 +1054,10 @@
       "group_name": null,
       "x": 875.0000000000002,
       "y": 1865,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_damage_vs_elites_monsters",
@@ -827,6 +1080,10 @@
       "group_name": null,
       "x": 1174.9999834048058,
       "y": 1024.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_dodge_melee_on_slide",
@@ -852,6 +1109,10 @@
       "group_name": null,
       "x": 815,
       "y": 665,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_close_ranged_damage",
@@ -877,6 +1138,10 @@
       "group_name": null,
       "x": 1054.0000000000002,
       "y": 1744,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -908,6 +1173,10 @@
       "group_name": null,
       "x": 1040.0000280247486,
       "y": 890.0000098453718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_missile_launcher",
@@ -931,6 +1200,10 @@
       "group_name": null,
       "x": 1354.9999834048058,
       "y": 2104.9999954385075,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_tox_dmg_debuff",
@@ -955,6 +1228,10 @@
       "group_name": null,
       "x": 1175.0000000000002,
       "y": 1445,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_stimm_cleanse_on_kill",
@@ -981,6 +1258,10 @@
       "group_name": null,
       "x": 934.9999834048057,
       "y": 1024.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_stamina_on_successful_dodge",
@@ -1006,6 +1287,10 @@
       "group_name": null,
       "x": 665.0000000000002,
       "y": 2225,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_vultures_mark_dodge_on_ranged_crit",
@@ -1026,6 +1311,10 @@
       "group_name": null,
       "x": 1114.9999834048058,
       "y": 1114.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_improved_dodges",
@@ -1050,6 +1339,10 @@
       "group_name": null,
       "x": 1280.0000000000002,
       "y": 1310,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_talent_aura_anarchist",
@@ -1073,6 +1366,10 @@
       "group_name": null,
       "x": 1145.0000000000002,
       "y": 2105,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_adrenaline_junkie_sub_2",
@@ -1093,6 +1390,10 @@
       "group_name": null,
       "x": 1444.9999834048058,
       "y": 1864.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_melee_attacks_apply_toxin",
@@ -1117,6 +1418,10 @@
       "group_name": null,
       "x": 1040.0000000000002,
       "y": 2090,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_adrenaline_junkie",
@@ -1145,6 +1450,10 @@
       "group_name": null,
       "x": 800.0000000000002,
       "y": 1310,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_talent_aura_gunslinger",
@@ -1169,6 +1478,10 @@
       "group_name": null,
       "x": 1054.0000213295714,
       "y": 784.0000456210132,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1201,6 +1514,10 @@
       "group_name": null,
       "x": 965.0000280247488,
       "y": 575.0000098453718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_restore_toughness_on_close_ranged_kill",
@@ -1226,6 +1543,10 @@
       "group_name": null,
       "x": 1444.0000000000002,
       "y": 1744,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1252,6 +1573,10 @@
       "group_name": null,
       "x": 965.0000000000002,
       "y": 1655,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ability_punk_rage_sub_4",
@@ -1272,6 +1597,10 @@
       "group_name": null,
       "x": 800.0000280247488,
       "y": 890.0000098453718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_talent_blitz_flash_grenade",
@@ -1294,6 +1623,10 @@
       "group_name": null,
       "x": 1035,
       "y": 345,
+      "connector_offset": [
+        0,
+        42
+      ],
       "cost": 0,
       "max_points": 1,
       "icon_key": "starting_points/starting_point_broker",
@@ -1318,6 +1651,10 @@
       "group_name": null,
       "x": 1175,
       "y": 665,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_reduce_swap_time",
@@ -1345,6 +1682,10 @@
       "group_name": null,
       "x": 1685.0000000000002,
       "y": 1595,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ability_stimm_field_sub_1",
@@ -1365,6 +1706,10 @@
       "group_name": null,
       "x": 935.0000000000002,
       "y": 1445,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_stimm_increased_duration",
@@ -1391,6 +1736,10 @@
       "group_name": null,
       "x": 994.9999834048057,
       "y": 1864.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_dr_damage_tradeoff_on_stamina",
@@ -1414,6 +1763,10 @@
       "group_name": null,
       "x": 1029.0000000000002,
       "y": 1569,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_talent_ability_punk_rage",
@@ -1441,6 +1794,10 @@
       "group_name": null,
       "x": 1055.0000000000002,
       "y": 1205,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_stimm_cd_on_kill",
@@ -1471,6 +1828,10 @@
       "group_name": null,
       "x": 1055.0000280247486,
       "y": 545.0000098453718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_close_range_damage_on_dodge",
@@ -1493,6 +1854,10 @@
       "group_name": null,
       "x": 755.0000000000002,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_vultures_mark_increased_duration",
@@ -1513,6 +1878,10 @@
       "group_name": null,
       "x": 1174.9999834048058,
       "y": 784.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_parries_grant_crit_chance",
@@ -1538,6 +1907,10 @@
       "group_name": null,
       "x": 1535.0000000000002,
       "y": 1985,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_toughness_on_toxined_kill",
@@ -1566,6 +1939,10 @@
       "group_name": null,
       "x": 664.9999834048057,
       "y": 1864.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_stamina_grants_atk_speed",
@@ -1590,6 +1967,10 @@
       "group_name": null,
       "x": 844.9999834048057,
       "y": 1984.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_damage_on_reload",
@@ -1614,6 +1995,10 @@
       "group_name": null,
       "x": 1054.9999834048058,
       "y": 1984.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_knockback_push",
@@ -1641,6 +2026,10 @@
       "group_name": null,
       "x": 575.0000000000002,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_vultures_mark_aoe_stagger",
@@ -1661,6 +2050,10 @@
       "group_name": null,
       "x": 1355.0000000000002,
       "y": 2195,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_chemical_dependency_sub_1",
@@ -1681,6 +2074,10 @@
       "group_name": null,
       "x": 1535.0000000000002,
       "y": 1685,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_ability_stimm_field_sub_3",
@@ -1701,6 +2098,10 @@
       "group_name": null,
       "x": 1294.9999834048058,
       "y": 1204.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_improved_dodges_at_full_stamina",
@@ -1726,6 +2127,10 @@
       "group_name": null,
       "x": 965.0000000000002,
       "y": 1985,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_melee_damage_carry_over",
@@ -1751,6 +2156,10 @@
       "group_name": null,
       "x": 665.0000000000002,
       "y": 1985,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_melee_crit_instakill",
@@ -1777,6 +2186,10 @@
       "group_name": null,
       "x": 1354.9999834048058,
       "y": 1984.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_blitz_inflict_toxin",
@@ -1804,6 +2217,10 @@
       "group_name": null,
       "x": 1055.0000280247486,
       "y": 665.0000098453718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_stun_immunity_on_toughness_broken",
@@ -1832,6 +2249,10 @@
       "group_name": null,
       "x": 1419.0000000000002,
       "y": 1569,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_talent_ability_stimm_field",
@@ -1859,6 +2280,10 @@
       "group_name": null,
       "x": 965.0000000000002,
       "y": 2105,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_keystone_adrenaline_junkie_sub_1",
@@ -1879,6 +2304,10 @@
       "group_name": null,
       "x": 994.9999834048057,
       "y": 1114.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_longer_dodges",
@@ -1903,6 +2332,10 @@
       "group_name": null,
       "x": 1114.9999834048058,
       "y": 1864.9999954385078,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_passive_damage_vs_heavy_staggered",
@@ -1926,6 +2359,10 @@
       "group_name": null,
       "x": 754.9999834048057,
       "y": 2104.9999954385075,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/broker_crit_damage",

@@ -10,6 +10,135 @@
     "width": 1885,
     "height": 2800
   },
+  "view": {
+    "title": {
+      "loc_key": "loc_talent_view_display_name",
+      "text": "Talents"
+    },
+    "line_chosen": {
+      "fill_color": "rgba(224, 250, 255, 1)",
+      "blur_color": "rgba(99, 167, 176, 1)"
+    },
+    "node_types": {
+      "ability": {
+        "size": [
+          132,
+          132
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_class_ability",
+          "text": "Ability"
+        }
+      },
+      "ability_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_ability_modifier",
+          "text": "Ability Modifier"
+        }
+      },
+      "aura": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_aura",
+          "text": "Aura"
+        }
+      },
+      "default": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_default",
+          "text": "Passive"
+        }
+      },
+      "keystone": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone",
+          "text": "Keystone"
+        }
+      },
+      "keystone_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone_modifier",
+          "text": "Keystone Modifier"
+        }
+      },
+      "start": {
+        "size": [
+          120,
+          120
+        ],
+        "frame": null,
+        "selected_frame": null,
+        "display_name": null
+      },
+      "stat": {
+        "size": [
+          82,
+          82
+        ],
+        "frame": "circular_small_frame",
+        "selected_frame": "circular_small_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_stat",
+          "text": "Operative Modifier"
+        }
+      },
+      "tactical": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      },
+      "tactical_modifier": {
+        "size": [
+          75,
+          75
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      }
+    }
+  },
   "nodes": [
     {
       "widget_name": "node_08929afd-e60d-457d-8006-b87c917647ff",
@@ -22,6 +151,10 @@
       "group_name": null,
       "x": 575.0000161659112,
       "y": 2164.999957179197,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_windup_is_uninterruptible",
@@ -42,6 +175,10 @@
       "group_name": null,
       "x": 695.0000161659112,
       "y": 2255.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_max_stacks_improves_attack_speed",
@@ -65,6 +202,10 @@
       "group_name": null,
       "x": 934.999974565552,
       "y": 2045.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blocking_reduces_push_cost",
@@ -89,6 +230,10 @@
       "group_name": null,
       "x": 934.9999784002142,
       "y": 1715.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_pushing_applies_brittlenes",
@@ -109,6 +254,10 @@
       "group_name": "taunt",
       "x": 1029,
       "y": 1329,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ability_taunt",
@@ -132,6 +281,10 @@
       "group_name": null,
       "x": 934.999974565552,
       "y": 2165.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_staggering_increases_damage",
@@ -155,6 +308,10 @@
       "group_name": null,
       "x": 1355.000020552522,
       "y": 2345.00000891816,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blo_wield_speed",
@@ -175,6 +332,10 @@
       "group_name": null,
       "x": 1534.9999784002143,
       "y": 1925.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_increase_explosion_radius",
@@ -198,6 +359,10 @@
       "group_name": null,
       "x": 1174.9999784002143,
       "y": 1715.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_protect_allies",
@@ -218,6 +383,10 @@
       "group_name": null,
       "x": 635.0000161659112,
       "y": 2345.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_cleave",
@@ -238,6 +407,10 @@
       "group_name": null,
       "x": 965,
       "y": 575,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_multi_heavy_toughness",
@@ -262,6 +435,10 @@
       "group_name": null,
       "x": 1115,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_toughness_while_bracing",
@@ -284,6 +461,10 @@
       "group_name": null,
       "x": 575.0000161659112,
       "y": 2045.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_windup_reduces_damage_taken",
@@ -309,6 +490,10 @@
       "group_name": null,
       "x": 1357.5,
       "y": 937.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_big_box_of_hurt_more_bombs",
@@ -329,6 +514,10 @@
       "group_name": null,
       "x": 1415,
       "y": 1595,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_increased_ammo_reserve",
@@ -355,6 +544,10 @@
       "group_name": null,
       "x": 965.0000219141943,
       "y": 1505.0000314774027,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_taunt_damage_taken_increase",
@@ -375,6 +568,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1475,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_taunt_restore_toughness",
@@ -399,6 +596,10 @@
       "group_name": "speshul",
       "x": 1389,
       "y": 1389,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ability_speshul_ammo",
@@ -422,6 +623,10 @@
       "group_name": null,
       "x": 1174.999974565552,
       "y": 2165.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_knocked_allies_grant_damage_reduction",
@@ -444,6 +649,10 @@
       "group_name": "charge",
       "x": 669,
       "y": 1389,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_longer_charge",
@@ -469,6 +678,10 @@
       "group_name": null,
       "x": 1565,
       "y": 1415,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ranged_stance_toughness_regen",
@@ -493,6 +706,10 @@
       "group_name": null,
       "x": 1340,
       "y": 800,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_box_explodes",
@@ -516,6 +733,10 @@
       "group_name": null,
       "x": 1534.9999784002143,
       "y": 2045.0000045025718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_kills_grant_crit_chance",
@@ -541,6 +762,10 @@
       "group_name": null,
       "x": 679.9999784002142,
       "y": 1700.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_aura_intimidating_presence",
@@ -561,6 +786,10 @@
       "group_name": null,
       "x": 1034.9999679576256,
       "y": 284.9999882044979,
+      "connector_offset": [
+        0,
+        42
+      ],
       "cost": 0,
       "max_points": 1,
       "icon_key": "starting_points/starting_point_ogryn",
@@ -584,6 +813,10 @@
       "group_name": null,
       "x": 1174.999974565552,
       "y": 2045.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ally_movement_boost_on_ability",
@@ -608,6 +841,10 @@
       "group_name": null,
       "x": 575.0000161659112,
       "y": 1924.9999876967747,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_fully_charged_attacks_gain_damage_and_stagger",
@@ -630,6 +867,10 @@
       "group_name": null,
       "x": 1040,
       "y": 800,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blitz_big_nade",
@@ -652,6 +893,10 @@
       "group_name": null,
       "x": 1055,
       "y": 1595,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_melee_stagger",
@@ -680,6 +925,10 @@
       "group_name": null,
       "x": 815,
       "y": 575,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_single_heavy_toughness",
@@ -702,6 +951,10 @@
       "group_name": null,
       "x": 934.999974565552,
       "y": 1925.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blocking_ranged_taunts",
@@ -724,6 +977,10 @@
       "group_name": null,
       "x": 575.0000394353705,
       "y": 1715.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_melee_damage_after_heavy",
@@ -744,6 +1001,10 @@
       "group_name": null,
       "x": 1295.0001004705268,
       "y": 1925.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_multi_hits_grant_reload_speed",
@@ -766,6 +1027,10 @@
       "group_name": null,
       "x": 545,
       "y": 1415,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_charge_toughness",
@@ -786,6 +1051,10 @@
       "group_name": null,
       "x": 1534.9999784002143,
       "y": 2165.0000045025718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_special_ammo_movement",
@@ -806,6 +1075,10 @@
       "group_name": null,
       "x": 757.5,
       "y": 937.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_replenish_rock_on_miss",
@@ -826,6 +1099,10 @@
       "group_name": null,
       "x": 1145.0000161659113,
       "y": 2345.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_carapace_armor_add_stack_on_push",
@@ -846,6 +1123,10 @@
       "group_name": null,
       "x": 1145.0000219141943,
       "y": 1505.0000314774027,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_taunt_staggers_reduce_cooldown",
@@ -866,6 +1147,10 @@
       "group_name": null,
       "x": 1324.9999784002143,
       "y": 2255.0000045025718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blo_melee",
@@ -886,6 +1171,10 @@
       "group_name": null,
       "x": 695,
       "y": 1595,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_weakspot_damage",
@@ -912,6 +1201,10 @@
       "group_name": null,
       "x": 965,
       "y": 1205,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_damage_reduction_after_elite_kill",
@@ -938,6 +1231,10 @@
       "group_name": null,
       "x": 1415.0001004705268,
       "y": 1955.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_found_some_more",
@@ -963,6 +1260,10 @@
       "group_name": null,
       "x": 680.0000161659112,
       "y": 2119.999957179197,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_keystone_heavy_hitter",
@@ -990,6 +1291,10 @@
       "group_name": null,
       "x": 1039.9999784002143,
       "y": 1700.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_aura_stay_close",
@@ -1012,6 +1317,10 @@
       "group_name": null,
       "x": 1145,
       "y": 1205,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_movement_boost_on_ranged_damage",
@@ -1038,6 +1347,10 @@
       "group_name": null,
       "x": 1505.000020552522,
       "y": 2255.00000891816,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_leadbelcher_crits",
@@ -1058,6 +1371,10 @@
       "group_name": null,
       "x": 815.0000161659112,
       "y": 1924.9999876967747,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_toughness_on_low_health",
@@ -1080,6 +1397,10 @@
       "group_name": null,
       "x": 754.999955130755,
       "y": 2345.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_light_attacks_refresh",
@@ -1100,6 +1421,10 @@
       "group_name": null,
       "x": 1040.0000161659113,
       "y": 2240.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_keystone_carapace_armor",
@@ -1127,6 +1452,10 @@
       "group_name": null,
       "x": 875,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_targets_recieve_damage_taken_increase_debuff",
@@ -1150,6 +1479,10 @@
       "group_name": null,
       "x": 815.0000394353705,
       "y": 1715.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_bleeds",
@@ -1171,6 +1504,10 @@
       "group_name": null,
       "x": 1054,
       "y": 934,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "nodes/circular_small_frame",
@@ -1198,6 +1535,10 @@
       "group_name": null,
       "x": 1054.999974565552,
       "y": 2135.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_stamina_restores_toughness",
@@ -1222,6 +1563,10 @@
       "group_name": null,
       "x": 1415.0000966358646,
       "y": 1835.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_reloading_grants_damage",
@@ -1249,6 +1594,10 @@
       "group_name": null,
       "x": 1295.0001004705268,
       "y": 2045.0000045025718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_movement_speed_after_ranged_kills",
@@ -1273,6 +1622,10 @@
       "group_name": null,
       "x": 965.0000161659112,
       "y": 2345.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_carapace_armor_trigger_on_zero_stacks",
@@ -1293,6 +1646,10 @@
       "group_name": null,
       "x": 1534.9999784002143,
       "y": 1715.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_explosions_burn",
@@ -1313,6 +1670,10 @@
       "group_name": null,
       "x": 965,
       "y": 1085,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_damage_reduction_on_high_stamina",
@@ -1338,6 +1699,10 @@
       "group_name": null,
       "x": 1174.999974565552,
       "y": 1925.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_block_all_attacks",
@@ -1360,6 +1725,10 @@
       "group_name": null,
       "x": 1145,
       "y": 575,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_reload_speed_on_empty",
@@ -1383,6 +1752,10 @@
       "group_name": null,
       "x": 785,
       "y": 1505,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ability_charge_trample",
@@ -1403,6 +1776,10 @@
       "group_name": null,
       "x": 1054.999974565552,
       "y": 1835.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ally_elite_kills_grant_cooldown",
@@ -1431,6 +1808,10 @@
       "group_name": null,
       "x": 1295.0001004705268,
       "y": 2165.0000045025718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_melee_improves_ranged",
@@ -1451,6 +1832,10 @@
       "group_name": null,
       "x": 815,
       "y": 1085,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_melee_attacks_give_mtdr",
@@ -1475,6 +1860,10 @@
       "group_name": null,
       "x": 995,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_more_hits_more_damage",
@@ -1497,6 +1886,10 @@
       "group_name": null,
       "x": 605,
       "y": 1505,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_charge_applies_bleed",
@@ -1520,6 +1913,10 @@
       "group_name": null,
       "x": 1054.999974565552,
       "y": 1955.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_wield_speed_increase",
@@ -1544,6 +1941,10 @@
       "group_name": null,
       "x": 1685,
       "y": 1415,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_special_ammo_armor_pen",
@@ -1564,6 +1965,10 @@
       "group_name": null,
       "x": 784.999955130755,
       "y": 2255.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_max_stacks_improves_toughness",
@@ -1584,6 +1989,10 @@
       "group_name": null,
       "x": 1235,
       "y": 455,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_revenge_damage",
@@ -1607,6 +2016,10 @@
       "group_name": null,
       "x": 695.0000161659112,
       "y": 1955.0000182143528,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_nearby_bleeds_reduce_damage_taken",
@@ -1632,6 +2045,10 @@
       "group_name": null,
       "x": 1295.0001004705268,
       "y": 1715.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_drain_stamina_for_handling",
@@ -1652,6 +2069,10 @@
       "group_name": null,
       "x": 1475.000020552522,
       "y": 2345.00000891816,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blo_ally_ranged_buffs",
@@ -1672,6 +2093,10 @@
       "group_name": null,
       "x": 1655,
       "y": 1505,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_special_ammo_fire_shots",
@@ -1692,6 +2117,10 @@
       "group_name": null,
       "x": 1295,
       "y": 575,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_increased_coherency_toughness",
@@ -1714,6 +2143,10 @@
       "group_name": null,
       "x": 1400.0001004705268,
       "y": 2120.0000045025718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_keystone_leadbelcher",
@@ -1742,6 +2175,10 @@
       "group_name": null,
       "x": 694.999974565552,
       "y": 1835.000000115961,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_stacking_attack_speed",
@@ -1768,6 +2205,10 @@
       "group_name": null,
       "x": 740,
       "y": 800,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_blitz_big_friendly_rock",
@@ -1791,6 +2232,10 @@
       "group_name": null,
       "x": 1400.0001004705268,
       "y": 1700.000004502572,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_aura_bringing_big_guns",
@@ -1814,6 +2259,10 @@
       "group_name": null,
       "x": 1415.0001004705268,
       "y": 2255.0000045025718,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_leadbelcher_cooldown_reduction",
@@ -1837,6 +2286,10 @@
       "group_name": null,
       "x": 1295,
       "y": 1085,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_bracing_reduces_damage_taken",
@@ -1861,6 +2314,10 @@
       "group_name": null,
       "x": 1055.0000161659113,
       "y": 2405.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_carapace_armor_more_toughness",
@@ -1881,6 +2338,10 @@
       "group_name": null,
       "x": 1055,
       "y": 695,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ogryn_killer",
@@ -1908,6 +2369,10 @@
       "group_name": null,
       "x": 815.0000161659112,
       "y": 2164.999957179197,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_ranged_improves_melee",
@@ -1928,6 +2393,10 @@
       "group_name": null,
       "x": 1145,
       "y": 1085,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_corruption_resistance",
@@ -1952,6 +2421,10 @@
       "group_name": null,
       "x": 605.0000161659112,
       "y": 2255.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_heavy_hitter_tdr",
@@ -1972,6 +2445,10 @@
       "group_name": null,
       "x": 815.0000161659112,
       "y": 2045.000018214353,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "ogryn/ogryn_rending_on_elite_kills",

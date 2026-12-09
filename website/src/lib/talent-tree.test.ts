@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { buildTalentTreeSpecs, isTalentTreeNodeSelected } from "./talent-tree.ts";
+import { isTalentTreeNodeSelected, talentTreeIds } from "./talent-tree.ts";
 
 describe("isTalentTreeNodeSelected", () => {
   it("matches stat nodes through their shared family ids", () => {
@@ -34,24 +34,18 @@ describe("isTalentTreeNodeSelected", () => {
   });
 });
 
-describe("buildTalentTreeSpecs", () => {
-  it("returns a single class lattice for normal classes", () => {
-    assert.deepEqual(
-      buildTalentTreeSpecs("zealot", ["zealot.talent.zealot_alpha"]),
-      [{ treeId: "zealot", title: "Talent lattice" }],
-    );
+describe("talentTreeIds", () => {
+  it("returns the class tree for normal classes", () => {
+    assert.deepEqual(talentTreeIds("zealot", ["zealot.talent.zealot_alpha"]), ["zealot"]);
   });
 
-  it("adds the broker stimm lattice when a hive scum build includes stimm picks", () => {
+  it("adds the stimm tree when a hive scum build includes stimm picks", () => {
     assert.deepEqual(
-      buildTalentTreeSpecs("hive_scum", [
+      talentTreeIds("hive_scum", [
         "hive_scum.talent.broker_passive_first_target_damage",
         "hive_scum.talent.broker_stimm_combat_1",
       ]),
-      [
-        { treeId: "hive_scum", title: "Talent lattice" },
-        { treeId: "hive_scum-stimm", title: "Stimm lattice" },
-      ],
+      ["hive_scum", "hive_scum-stimm"],
     );
   });
 });

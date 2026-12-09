@@ -157,7 +157,7 @@ Current entity coverage at `darktide-source.53cc427` (3261 total: 2475 non-tree 
 | Psyker    | 260 | 106 | 157 | 302 | full tree DAG with exclusive_with edges |
 | Ogryn     | 263 | 97 | 200 | 294 | tree DAG |
 | Arbites   | 267 | 109 | 164 | 335 | tree DAG |
-| Hive Scum | 253 | 83 | 203 | 309 | tree DAG + stimm lattice |
+| Hive Scum | 253 | 83 | 203 | 309 | tree DAG + stimm tree |
 | Skitarii  | 281 | 101 | 97 | 369 | tree DAG; display names from the loc dump |
 | Sister Novitiate | 272 | 103 | 101 | 396 | tree DAG; display names from the loc dump |
 | Zealot    | 248 | 91 | 106 | 291 | tree DAG |

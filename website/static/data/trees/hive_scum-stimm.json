@@ -10,6 +10,39 @@
     "width": 1780,
     "height": 1080
   },
+  "view": {
+    "title": {
+      "loc_key": "loc_broker_stimm_builder_view_display_name",
+      "text": "Stimm Lab"
+    },
+    "line_chosen": {
+      "fill_color": "rgba(224, 250, 255, 1)",
+      "blur_color": "rgba(99, 167, 176, 0.588)"
+    },
+    "node_types": {
+      "broker_stimm": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "diamond_frame",
+        "selected_frame": "stimm_diamond_node",
+        "display_name": {
+          "loc_key": "loc_stimm_lab_recipe",
+          "text": "Stimm Component"
+        }
+      },
+      "start": {
+        "size": [
+          120,
+          120
+        ],
+        "frame": null,
+        "selected_frame": null,
+        "display_name": null
+      }
+    }
+  },
   "nodes": [
     {
       "widget_name": "node_0b600a94-b5b8-44e6-a8bc-1f07f88229bd",
@@ -22,6 +55,10 @@
       "group_name": null,
       "x": 500,
       "y": 320,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_durability_5a",
@@ -42,6 +79,10 @@
       "group_name": null,
       "x": 860,
       "y": 770,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 2,
       "max_points": 2,
       "icon_key": "broker/stimm_tree/broker_stimm_celerity_2",
@@ -64,6 +105,10 @@
       "group_name": null,
       "x": 1580,
       "y": 320,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_combat_5a",
@@ -84,6 +129,10 @@
       "group_name": null,
       "x": 740,
       "y": 320,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 3,
       "max_points": 3,
       "icon_key": "broker/stimm_tree/broker_stimm_durability_3",
@@ -106,6 +155,10 @@
       "group_name": null,
       "x": 1460,
       "y": 800,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 4,
       "max_points": 4,
       "icon_key": "broker/stimm_tree/broker_stimm_concentration_4",
@@ -130,6 +183,10 @@
       "group_name": null,
       "x": 1220,
       "y": 350,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 2,
       "max_points": 2,
       "icon_key": "broker/stimm_tree/broker_stimm_combat_2",
@@ -152,6 +209,10 @@
       "group_name": null,
       "x": 620,
       "y": 440,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_durability_5b",
@@ -172,6 +233,10 @@
       "group_name": null,
       "x": 620,
       "y": 800,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 4,
       "max_points": 4,
       "icon_key": "broker/stimm_tree/broker_stimm_celerity_4",
@@ -196,6 +261,10 @@
       "group_name": null,
       "x": 950,
       "y": 680,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/stimm_tree/broker_stimm_celerity_1",
@@ -218,6 +287,10 @@
       "group_name": null,
       "x": 860,
       "y": 350,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 2,
       "max_points": 2,
       "icon_key": "broker/stimm_tree/broker_stimm_durability_2",
@@ -238,6 +311,10 @@
       "group_name": null,
       "x": 1035,
       "y": 555,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 0,
       "max_points": 1,
       "icon_key": "talents/circle_center_stimm_frame",
@@ -261,6 +338,10 @@
       "group_name": null,
       "x": 1130,
       "y": 440,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/stimm_tree/broker_stimm_combat_1",
@@ -283,6 +364,10 @@
       "group_name": null,
       "x": 950,
       "y": 440,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/stimm_tree/broker_stimm_durability_1",
@@ -305,6 +390,10 @@
       "group_name": null,
       "x": 620,
       "y": 680,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_celerity_5c",
@@ -325,6 +414,10 @@
       "group_name": null,
       "x": 545,
       "y": 725,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_celerity_5b",
@@ -345,6 +438,10 @@
       "group_name": null,
       "x": 1460,
       "y": 200,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 4,
       "max_points": 4,
       "icon_key": "broker/stimm_tree/broker_stimm_combat_4b",
@@ -367,6 +464,10 @@
       "group_name": null,
       "x": 1580,
       "y": 800,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_concentration_5a",
@@ -387,6 +488,10 @@
       "group_name": null,
       "x": 1550,
       "y": 710,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_concentration_5c",
@@ -407,6 +512,10 @@
       "group_name": null,
       "x": 1340,
       "y": 800,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 3,
       "max_points": 3,
       "icon_key": "broker/stimm_tree/broker_stimm_concentration_3",
@@ -429,6 +538,10 @@
       "group_name": null,
       "x": 1340,
       "y": 320,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 3,
       "max_points": 3,
       "icon_key": "broker/stimm_tree/broker_stimm_combat_3",
@@ -453,6 +566,10 @@
       "group_name": null,
       "x": 1580,
       "y": 200,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_combat_5b",
@@ -473,6 +590,10 @@
       "group_name": null,
       "x": 740,
       "y": 800,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 3,
       "max_points": 3,
       "icon_key": "broker/stimm_tree/broker_stimm_celerity_3",
@@ -495,6 +616,10 @@
       "group_name": null,
       "x": 1130,
       "y": 680,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "broker/stimm_tree/broker_stimm_concentration_1",
@@ -517,6 +642,10 @@
       "group_name": null,
       "x": 1460,
       "y": 320,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 4,
       "max_points": 4,
       "icon_key": "broker/stimm_tree/broker_stimm_combat_4a",
@@ -539,6 +668,10 @@
       "group_name": null,
       "x": 500,
       "y": 800,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_celerity_5a",
@@ -559,6 +692,10 @@
       "group_name": null,
       "x": 1580,
       "y": 440,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_combat_5c",
@@ -579,6 +716,10 @@
       "group_name": null,
       "x": 1460,
       "y": 680,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 5,
       "max_points": 5,
       "icon_key": "broker/stimm_tree/broker_stimm_concentration_5b",
@@ -599,6 +740,10 @@
       "group_name": null,
       "x": 1220,
       "y": 770,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 2,
       "max_points": 2,
       "icon_key": "broker/stimm_tree/broker_stimm_concentration_2",
@@ -621,6 +766,10 @@
       "group_name": null,
       "x": 620,
       "y": 320,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 4,
       "max_points": 4,
       "icon_key": "broker/stimm_tree/broker_stimm_durability_4",
@@ -644,6 +793,10 @@
       "group_name": null,
       "x": 1460,
       "y": 440,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 4,
       "max_points": 4,
       "icon_key": "broker/stimm_tree/broker_stimm_combat_4c",

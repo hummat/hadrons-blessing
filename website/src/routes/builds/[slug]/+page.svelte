@@ -18,7 +18,7 @@
   import { buildPhaseAScoreHoverCards } from "#lib/hover/scorecard-cards.ts";
   import { scoreAxisMeta } from "#lib/score-meta.ts";
   import TalentTree from "#lib/TalentTree.svelte";
-  import { buildTalentTreeSpecs } from "#lib/talent-tree.ts";
+  import { talentTreeIds } from "#lib/talent-tree.ts";
   import type {
     BreakpointActionDetail,
     BreakpointBreedEntry,
@@ -145,7 +145,7 @@
     }
     return set;
   });
-  const talentTreeSpecs = $derived(buildTalentTreeSpecs(classDomain, selectedTalentIds));
+  const treeIds = $derived(talentTreeIds(classDomain, selectedTalentIds));
 
   let weaponAssets = $state<Record<string, { image_path: string }>>({});
   onMount(async () => {
@@ -442,7 +442,7 @@
           <div class="hairline" style="margin: 14px 0;"></div>
           <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px;">
             <span class="label">Talents</span>
-            <span class="label">{data.detail.structure.talents.length} picks · see lattice below</span>
+            <span class="label">{data.detail.structure.talents.length} picks · see tree below</span>
           </div>
           <div class="hb-chip-cloud">
             {#each data.detail.structure.talents as talent, i (`${talent.id ?? talent.name}:${i}`)}
@@ -524,17 +524,13 @@
 
   <section class="hb-reveal d3">
     <div class="section-heading">
-      <h2>Talent lattice</h2>
+      <h2>Talents</h2>
       <div class="section-rule"></div>
-      <div class="section-meta">{data.detail.structure.talents.length} picks · scroll to zoom · drag to pan</div>
+      <div class="section-meta">{data.detail.structure.talents.length} picks</div>
     </div>
-    {#each talentTreeSpecs as treeSpec (treeSpec.treeId)}
-      <TalentTree
-        classDomain={classDomain}
-        treeId={treeSpec.treeId}
-        title={treeSpec.title}
-        selectedEntityIds={selectedTalentIds}
-      />
+    {#each treeIds as treeId, index (treeId)}
+      <!-- The section heading names the class tree; later trees (Stimm Lab) keep their own title. -->
+      <TalentTree classDomain={classDomain} {treeId} selectedEntityIds={selectedTalentIds} showTitle={index > 0} />
     {/each}
   </section>
 

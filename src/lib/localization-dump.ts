@@ -41,6 +41,8 @@ export interface LocDump {
   archetypes?: Record<string, LocDumpArchetype>;
   items: Record<string, LocDumpItem>;
   talents: Record<string, LocDumpText>;
+  // Talent tree terms by loc key; dumps before this section existed lack it.
+  ui?: Record<string, { text: string | null }>;
 }
 
 export interface LocEntity {

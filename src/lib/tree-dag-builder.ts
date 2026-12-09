@@ -7,6 +7,7 @@
  */
 
 import type { TreeNode } from "./lua-tree-parser.js";
+import type { TalentTreeView } from "./talent-view-settings.js";
 import { TREE_TYPE_TO_KIND } from "./tree-edge-generator.js";
 
 export interface TreeDagNode {
@@ -16,8 +17,11 @@ export interface TreeDagNode {
   talent_internal_name: string | null;
   type: string;
   group_name: string | null;
+  /** Top-left corner of the node box; its size depends on the type (see `TreeDag.view`). */
   x: number;
   y: number;
+  /** Offset from the node centre where connection lines meet. */
+  connector_offset: [number, number];
   cost: number;
   max_points: number;
   icon_key: string | null;
@@ -43,6 +47,8 @@ export interface TreeDag {
   node_points: number | null;
   talent_points: number | null;
   canvas: { width: number; height: number };
+  /** How the game's talent view draws this tree; null when the builder was given none. */
+  view: TalentTreeView | null;
   nodes: TreeDagNode[];
 }
 
@@ -142,6 +148,7 @@ export interface BuildDagOptions {
   sourceFile: string;
   snapshotId: string;
   sharedStatNodeIdByInternalPrefix?: Record<string, string>;
+  view?: TalentTreeView;
 }
 
 /**
@@ -154,6 +161,7 @@ export function buildTreeDag({
   sourceFile,
   snapshotId,
   sharedStatNodeIdByInternalPrefix = {},
+  view,
 }: BuildDagOptions): TreeDag {
   const header = parseTreeHeader(luaSource);
   const canvas = computeCanvas(nodes, header);
@@ -167,6 +175,7 @@ export function buildTreeDag({
     group_name: node.group_name,
     x: node.x,
     y: node.y,
+    connector_offset: node.connector_offset,
     cost: node.cost,
     max_points: node.max_points,
     icon_key: iconPathToKey(node.icon),
@@ -186,6 +195,7 @@ export function buildTreeDag({
     node_points: header.node_points,
     talent_points: header.talent_points,
     canvas,
+    view: view ?? null,
     nodes: dagNodes,
   };
 }

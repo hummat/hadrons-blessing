@@ -25,6 +25,8 @@ export interface TreeNode {
   icon: string | null;
   /** Source path for the node ring gradient, or null when absent. */
   gradient_color: string | null;
+  /** Offset from the node centre where its connection lines meet, in source pixels. [0, 0] when absent. */
+  connector_offset: [number, number];
   /** 1-indexed line number of widget_name */
   line: number;
 }
@@ -68,6 +70,7 @@ function parseLuaTree(luaSource: string): TreeNode[] {
     const y = extractNumberField(blockText, "y") ?? 0;
     const cost = extractNumberField(blockText, "cost") ?? 0;
     const maxPoints = extractNumberField(blockText, "max_points") ?? 1;
+    const connectorOffset = extractNumberPair(blockText, "connector_offset") ?? [0, 0];
 
     nodes.push({
       widget_name: widgetName,
@@ -82,6 +85,7 @@ function parseLuaTree(luaSource: string): TreeNode[] {
       max_points: maxPoints,
       icon: icon ?? null,
       gradient_color: gradientColor ?? null,
+      connector_offset: connectorOffset,
       line: widgetLine,
     });
 
@@ -190,6 +194,16 @@ function extractNumberField(blockText: string, fieldName: string): number | null
   if (!match) return null;
   const value = Number(match[1]);
   return Number.isFinite(value) ? value : null;
+}
+
+/**
+ * Extract a two-number array field like `connector_offset = { 0, 42, }` from a Lua block.
+ * Returns null when the field is missing.
+ */
+function extractNumberPair(blockText: string, fieldName: string): [number, number] | null {
+  const num = "(-?[0-9]+(?:\\.[0-9]+)?)";
+  const match = blockText.match(new RegExp(`${fieldName}\\s*=\\s*\\{\\s*${num}\\s*,\\s*${num}\\s*,?\\s*\\}`));
+  return match ? [Number(match[1]), Number(match[2])] : null;
 }
 
 export { parseLuaTree };

@@ -3,11 +3,12 @@
 // replaced and listed as renamed. A name that holds only within a scope gets one alias that
 // requires it instead (provenance "loc-dump", regenerated on every run): per weapon family for a
 // blessing name_family whose blessings carry several in-game names, per slot for perks and curio
-// traits of different slots that share one name.
+// traits of different slots that share one name. The dump's talent tree terms replace
+// data/ground-truth/ui-strings.json, which `npm run trees:build` reads.
 //
 // Usage: npm run loc:apply -- <loc-dump.json> [--dry-run]
 
-import { writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { isCliEntryPoint, runCliMain } from "../lib/cli.js";
 import { loadItemTraitMap } from "../lib/item-trait-map.js";
@@ -22,6 +23,7 @@ import {
   type LocEntity,
 } from "../lib/localization-dump.js";
 import { normalizeText } from "../lib/normalize.js";
+import { UI_STRINGS_PATH } from "../lib/talent-view-settings.js";
 
 const LOC_ALIAS_FILE = join(ALIASES_ROOT, "shared-guides.json");
 
@@ -88,6 +90,23 @@ export function main(argv: string[] = process.argv.slice(2)): void {
     writeFileSync(LOC_ALIAS_FILE, JSON.stringify(nextAliases, null, 2) + "\n");
   }
 
+  let uiStringsChanged = false;
+  if (dump.ui) {
+    const uiStrings: Record<string, string> = {};
+    const unnamed: string[] = [];
+    for (const key of Object.keys(dump.ui).sort()) {
+      const text = dump.ui[key].text;
+      if (text == null) unnamed.push(key);
+      else uiStrings[key] = text;
+    }
+    const next = JSON.stringify(uiStrings, null, 2) + "\n";
+    uiStringsChanged = !existsSync(UI_STRINGS_PATH) || readFileSync(UI_STRINGS_PATH, "utf8") !== next;
+    if (!dryRun && uiStringsChanged) writeFileSync(UI_STRINGS_PATH, next);
+    console.log(`UI strings: ${Object.keys(uiStrings).length} named${unnamed.length > 0 ? `, no text for ${unnamed.join(", ")}` : ""}`);
+  } else {
+    console.log(`UI strings: the dump has no ui section, ${UI_STRINGS_PATH} left as is`);
+  }
+
   console.log(
     `Dump: game ${dump.game_version ?? "?"}, content ${dump.content_revision ?? "?"}, catalog ${dump.catalog_version ?? "?"}`,
   );
@@ -121,7 +140,7 @@ export function main(argv: string[] = process.argv.slice(2)): void {
 
   console.log(dryRun
     ? "Dry run: no files written"
-    : `Wrote ${filesWritten} entity files${aliasesChanged ? ` and ${LOC_ALIAS_FILE}` : ""}`);
+    : `Wrote ${filesWritten} entity files${aliasesChanged ? ` and ${LOC_ALIAS_FILE}` : ""}${uiStringsChanged ? ` and ${UI_STRINGS_PATH}` : ""}`);
 }
 
 if (isCliEntryPoint(import.meta.url)) {

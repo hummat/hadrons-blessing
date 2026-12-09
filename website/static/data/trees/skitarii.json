@@ -10,6 +10,123 @@
     "width": 2036,
     "height": 1900
   },
+  "view": {
+    "title": {
+      "loc_key": "loc_talent_view_display_name",
+      "text": "Talents"
+    },
+    "line_chosen": {
+      "fill_color": "rgba(224, 250, 255, 1)",
+      "blur_color": "rgba(99, 167, 176, 1)"
+    },
+    "node_types": {
+      "ability": {
+        "size": [
+          132,
+          132
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_class_ability",
+          "text": "Ability"
+        }
+      },
+      "ability_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "hex_frame",
+        "selected_frame": "hex_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_ability_modifier",
+          "text": "Ability Modifier"
+        }
+      },
+      "aura": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_aura",
+          "text": "Aura"
+        }
+      },
+      "default": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_default",
+          "text": "Passive"
+        }
+      },
+      "keystone": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone",
+          "text": "Keystone"
+        }
+      },
+      "keystone_modifier": {
+        "size": [
+          80,
+          80
+        ],
+        "frame": "circular_frame",
+        "selected_frame": "circular_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_talent_keystone_modifier",
+          "text": "Keystone Modifier"
+        }
+      },
+      "start": {
+        "size": [
+          120,
+          120
+        ],
+        "frame": null,
+        "selected_frame": null,
+        "display_name": null
+      },
+      "tactical": {
+        "size": [
+          110,
+          110
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      },
+      "tactical_modifier": {
+        "size": [
+          75,
+          75
+        ],
+        "frame": "square_frame",
+        "selected_frame": "square_filled",
+        "display_name": {
+          "loc_key": "loc_glossary_term_tactical",
+          "text": "Blitz"
+        }
+      }
+    }
+  },
   "nodes": [
     {
       "widget_name": "node_04679cd0-b399-4ced-a6e8-e655bf0c3b06",
@@ -22,6 +139,10 @@
       "group_name": null,
       "x": 1085.0000628847067,
       "y": 754.9999685576469,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_toughness_per_charge",
@@ -46,6 +167,10 @@
       "group_name": null,
       "x": 965.0000628847066,
       "y": 514.999999075225,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_electrocution_applies_brittleness",
@@ -73,6 +198,10 @@
       "group_name": null,
       "x": 1775,
       "y": 725,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_overload_keystone_abilities",
@@ -93,6 +222,10 @@
       "group_name": null,
       "x": 530.000001712048,
       "y": 919.9999971648467,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_servo_skull_improved",
@@ -123,6 +256,10 @@
       "group_name": null,
       "x": 875,
       "y": 725,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_multi_hits_grant_power",
@@ -147,6 +284,10 @@
       "group_name": null,
       "x": 1309.9998964251895,
       "y": 1399.9999574603457,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_grenade_ability_force_field",
@@ -172,6 +313,10 @@
       "group_name": null,
       "x": 1685,
       "y": 515,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_overload_keystone_bigger_explosion",
@@ -192,6 +337,10 @@
       "group_name": null,
       "x": 784.9999536237433,
       "y": 934.9999869923206,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_tdr_based_on_charge",
@@ -220,6 +369,10 @@
       "group_name": null,
       "x": 845.0000184955021,
       "y": 1294.9999574603457,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_mobile_defense",
@@ -242,6 +395,10 @@
       "group_name": null,
       "x": 1085,
       "y": 155,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_discharge_attack_speed_increase",
@@ -262,6 +419,10 @@
       "group_name": null,
       "x": 1805.000004605371,
       "y": 1205.0000018495502,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_precision_stance_toughness_suppression",
@@ -282,6 +443,10 @@
       "group_name": null,
       "x": 1059,
       "y": 249,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_discharge",
@@ -308,6 +473,10 @@
       "group_name": null,
       "x": 459.00000045090195,
       "y": 1239.000002802509,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_chordclaw",
@@ -333,6 +502,10 @@
       "group_name": null,
       "x": 1775,
       "y": 545,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_overload_keystone_toughness_stamina",
@@ -353,6 +526,10 @@
       "group_name": null,
       "x": 1085,
       "y": 1355,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_push_stagger_stamina",
@@ -379,6 +556,10 @@
       "group_name": null,
       "x": 365,
       "y": 635,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_redline_rending",
@@ -399,6 +580,10 @@
       "group_name": null,
       "x": 1504.999988902699,
       "y": 1054.999992601799,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_elite_kills_damage",
@@ -426,6 +611,10 @@
       "group_name": null,
       "x": 1670,
       "y": 620,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_overload_keystone",
@@ -451,6 +640,10 @@
       "group_name": null,
       "x": 665,
       "y": 815,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_strength_on_charge_gain",
@@ -478,6 +671,10 @@
       "group_name": null,
       "x": 1624.999988902699,
       "y": 1054.999992601799,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_stacking_ranged_damage",
@@ -501,6 +698,10 @@
       "group_name": null,
       "x": 1085,
       "y": 1475,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_dr_on_toughness_break",
@@ -529,6 +730,10 @@
       "group_name": null,
       "x": 485,
       "y": 515,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_redline_strength",
@@ -549,6 +754,10 @@
       "group_name": null,
       "x": 1444.999988902699,
       "y": 1174.999992601799,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_auto_reload",
@@ -571,6 +780,10 @@
       "group_name": null,
       "x": 965.0000628847066,
       "y": 635.0000295928031,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_pushing_grants_cleave",
@@ -598,6 +811,10 @@
       "group_name": null,
       "x": 665.0000425396546,
       "y": 935.0000138716262,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_multi_hits_restore_toughness",
@@ -624,6 +841,10 @@
       "group_name": null,
       "x": 1204.9999408143942,
       "y": 394.99999907522493,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_toughness_on_damage_taken",
@@ -648,6 +869,10 @@
       "group_name": null,
       "x": 1445,
       "y": 695,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_next_hit_all_damage_on_dodge",
@@ -668,6 +893,10 @@
       "group_name": null,
       "x": 1065,
       "y": 915,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 0,
       "max_points": 1,
       "icon_key": "starting_points/starting_point_cryptic",
@@ -691,6 +920,10 @@
       "group_name": null,
       "x": 1085.0000628847067,
       "y": 635.0000295928031,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_stun_dr_power",
@@ -719,6 +952,10 @@
       "group_name": null,
       "x": 1327.5,
       "y": 1537.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_force_field_health_damage_limit",
@@ -739,6 +976,10 @@
       "group_name": null,
       "x": 470,
       "y": 620,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_redline",
@@ -764,6 +1005,10 @@
       "group_name": null,
       "x": 784.9999536237433,
       "y": 1054.9999869923206,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_crit_chance_based_on_charge",
@@ -791,6 +1036,10 @@
       "group_name": null,
       "x": 1610.0000056969266,
       "y": 920.0000131980232,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_ammo_aura",
@@ -818,6 +1067,10 @@
       "group_name": null,
       "x": 1204.9999815044982,
       "y": 1234.999983354048,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_weakspot_damage",
@@ -845,6 +1098,10 @@
       "group_name": null,
       "x": 845.0000018495504,
       "y": 575.0000295928031,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_electrocution_push",
@@ -867,6 +1124,10 @@
       "group_name": null,
       "x": 1805,
       "y": 635,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_overload_keystone_permastack",
@@ -887,6 +1148,10 @@
       "group_name": null,
       "x": 545,
       "y": 1385,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_chordclaw_consecutive_bonus",
@@ -907,6 +1172,10 @@
       "group_name": null,
       "x": 397.50000171204795,
       "y": 937.4999971648467,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_flamethrower",
@@ -927,6 +1196,10 @@
       "group_name": null,
       "x": 875,
       "y": 1145,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_crits_grant_power",
@@ -951,6 +1224,10 @@
       "group_name": null,
       "x": 904.9999536237433,
       "y": 934.9999869923206,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_crits_grant_tdr",
@@ -975,6 +1252,10 @@
       "group_name": null,
       "x": 1447.4999408143942,
       "y": 427.49999907522493,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_arc_grenades_weapon_malfunction",
@@ -995,6 +1276,10 @@
       "group_name": null,
       "x": 784.9999536237433,
       "y": 814.9999869923206,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_specials_marking",
@@ -1022,6 +1307,10 @@
       "group_name": null,
       "x": 1205,
       "y": 215,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_discharge_generates_arcs",
@@ -1042,6 +1331,10 @@
       "group_name": null,
       "x": 1504.999988902699,
       "y": 934.9999926017991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_ranged_vs_bfg",
@@ -1069,6 +1362,10 @@
       "group_name": null,
       "x": 1085,
       "y": 1235,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_stacking_tdr",
@@ -1097,6 +1394,10 @@
       "group_name": null,
       "x": 605,
       "y": 1175,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_coherency_toughness_on_ability",
@@ -1120,6 +1421,10 @@
       "group_name": null,
       "x": 1384.999988902699,
       "y": 934.9999926017991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_ranged_kills_tdr",
@@ -1148,6 +1453,10 @@
       "group_name": null,
       "x": 1205,
       "y": 1475,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_better_heavies",
@@ -1172,6 +1481,10 @@
       "group_name": null,
       "x": 830.0000184955021,
       "y": 1399.9999574603457,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_aura_weapon_improved",
@@ -1193,6 +1506,10 @@
       "group_name": null,
       "x": 545,
       "y": 815,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_shared_toughness",
@@ -1216,6 +1533,10 @@
       "group_name": null,
       "x": 1205,
       "y": 1355,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_stacking_melee_damage",
@@ -1243,6 +1564,10 @@
       "group_name": null,
       "x": 1070,
       "y": 1580,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_dissector",
@@ -1270,6 +1595,10 @@
       "group_name": null,
       "x": 335,
       "y": 1325,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_chordclaw_horizontal_swipe",
@@ -1290,6 +1619,10 @@
       "group_name": null,
       "x": 1835.000004605371,
       "y": 1325.0000018495502,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_precision_stance_fire_rate_increased",
@@ -1310,6 +1643,10 @@
       "group_name": null,
       "x": 1309.9999408143942,
       "y": 439.99999907522493,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_grenade_ability_arc_grenade",
@@ -1334,6 +1671,10 @@
       "group_name": null,
       "x": 1417.5,
       "y": 1507.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_force_field_arcs",
@@ -1354,6 +1695,10 @@
       "group_name": null,
       "x": 664.9999536237433,
       "y": 1054.9999869923206,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_stamina_increases_damage",
@@ -1381,6 +1726,10 @@
       "group_name": null,
       "x": 1324.9999408143942,
       "y": 575.0000295928031,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_corruption_resistance_doom",
@@ -1403,6 +1752,10 @@
       "group_name": null,
       "x": 1504.999988902699,
       "y": 814.9999926017991,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_ranged_stacking_toughness",
@@ -1430,6 +1783,10 @@
       "group_name": null,
       "x": 965,
       "y": 1625,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_dissector_crit_attack_speed",
@@ -1450,6 +1807,10 @@
       "group_name": null,
       "x": 1385,
       "y": 815,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_damage_on_ability",
@@ -1477,6 +1838,10 @@
       "group_name": null,
       "x": 1295,
       "y": 1145,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_weakspot_kills_grant_power",
@@ -1501,6 +1866,10 @@
       "group_name": null,
       "x": 1204.9999408143942,
       "y": 635.0000295928031,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_melee_crits_electrocute_first",
@@ -1528,6 +1897,10 @@
       "group_name": null,
       "x": 1295,
       "y": 725,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_increased_passive_cooldown_regen",
@@ -1552,6 +1925,10 @@
       "group_name": null,
       "x": 1625.000004605371,
       "y": 1385.0000018495502,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_precision_stance_damage_on_elite_kill",
@@ -1572,6 +1949,10 @@
       "group_name": null,
       "x": 395,
       "y": 545,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_redline_extra_max_stacks",
@@ -1592,6 +1973,10 @@
       "group_name": null,
       "x": 1265,
       "y": 935,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_elite_kills_toughness",
@@ -1616,6 +2001,10 @@
       "group_name": null,
       "x": 1745.000004605371,
       "y": 1415.0000018495502,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_precision_stance_crit_cleave",
@@ -1636,6 +2025,10 @@
       "group_name": null,
       "x": 425,
       "y": 1415,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_chordclaw_quick_stab_combo",
@@ -1656,6 +2049,10 @@
       "group_name": null,
       "x": 1447.5,
       "y": 1417.5,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_force_field_duration_increase",
@@ -1676,6 +2073,10 @@
       "group_name": null,
       "x": 1659.000004605371,
       "y": 1239.0000018495502,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_precision_stance",
@@ -1701,6 +2102,10 @@
       "group_name": null,
       "x": 427.50000171204795,
       "y": 1027.5000276824248,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_servo_skull_improved_tagging",
@@ -1721,6 +2126,10 @@
       "group_name": null,
       "x": 1085.0000628847067,
       "y": 514.999999075225,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_electrocution_toughness",
@@ -1748,6 +2157,10 @@
       "group_name": null,
       "x": 1085.0000756940558,
       "y": 1114.9999869923206,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_weakspot_kills_restore_toughness",
@@ -1772,6 +2185,10 @@
       "group_name": null,
       "x": 1205,
       "y": 1625,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_dissector_power",
@@ -1792,6 +2209,10 @@
       "group_name": null,
       "x": 965,
       "y": 1475,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_toughness_replenishment_on_kill_bonus",
@@ -1816,6 +2237,10 @@
       "group_name": null,
       "x": 965,
       "y": 215,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_discharge_toughness",
@@ -1836,6 +2261,10 @@
       "group_name": null,
       "x": 1357.4999408143942,
       "y": 337.49999907522493,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_arc_grenades_brittleness",
@@ -1856,6 +2285,10 @@
       "group_name": null,
       "x": 395,
       "y": 725,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_redline_toughness",
@@ -1876,6 +2309,10 @@
       "group_name": null,
       "x": 1324.9998964251895,
       "y": 1294.9999574603457,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_stun_suppression_immune",
@@ -1898,6 +2335,10 @@
       "group_name": null,
       "x": 1384.999988902699,
       "y": 1054.999992601799,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_ammo_reserve",
@@ -1925,6 +2366,10 @@
       "group_name": null,
       "x": 1025,
       "y": 1715,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_dissector_ability_stacks",
@@ -1945,6 +2390,10 @@
       "group_name": null,
       "x": 1145,
       "y": 1715,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_dissector_max_stacks",
@@ -1965,6 +2414,10 @@
       "group_name": null,
       "x": 965.0000628847066,
       "y": 394.99999907522493,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_electrocution_defense",
@@ -1989,6 +2442,10 @@
       "group_name": null,
       "x": 1085.0000628847067,
       "y": 394.99999907522493,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_damage_vs_electrocuted_scaling_on_charge",
@@ -2017,6 +2474,10 @@
       "group_name": null,
       "x": 1204.9999408143942,
       "y": 514.999999075225,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_afflicted_increased_damage",
@@ -2044,6 +2505,10 @@
       "group_name": null,
       "x": 830,
       "y": 440,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_coherency_regen_aura_improved",
@@ -2065,6 +2530,10 @@
       "group_name": null,
       "x": 1565,
       "y": 1175,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_passive_ammo_replenishment",
@@ -2088,6 +2557,10 @@
       "group_name": null,
       "x": 964.9999815044984,
       "y": 1234.999983354048,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_cleave_and_impact",
@@ -2115,6 +2588,10 @@
       "group_name": null,
       "x": 545.0000425396546,
       "y": 1054.999983354048,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_successful_dodge_stamina",
@@ -2138,6 +2615,10 @@
       "group_name": null,
       "x": 427.50000171204795,
       "y": 847.4999971648467,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_servo_skull_inject_ally",
@@ -2158,6 +2639,10 @@
       "group_name": null,
       "x": 725.0000425396546,
       "y": 695.0000138716262,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_revive_speed_and_dr",
@@ -2180,6 +2665,10 @@
       "group_name": null,
       "x": 965,
       "y": 1355,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_melee_attacks_give_melee_attack_speed",
@@ -2207,6 +2696,10 @@
       "group_name": null,
       "x": 605,
       "y": 695,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_ally_coherency_defenses",
@@ -2230,6 +2723,10 @@
       "group_name": null,
       "x": 1625,
       "y": 815,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_no_braced_movement_penalty",
@@ -2253,6 +2750,10 @@
       "group_name": null,
       "x": 1565,
       "y": 695,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_hybrid_damage",
@@ -2276,6 +2777,10 @@
       "group_name": null,
       "x": 725.0000425396546,
       "y": 1174.999983354048,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_disabled_allies_defense",
@@ -2299,6 +2804,10 @@
       "group_name": null,
       "x": 365,
       "y": 1205,
+      "connector_offset": [
+        0,
+        0
+      ],
       "cost": 1,
       "max_points": 1,
       "icon_key": "cryptic/cryptic_chordclaw_capacitance_restoration",

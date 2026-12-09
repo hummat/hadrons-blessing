@@ -21,6 +21,10 @@ return {
 \t\t\tx = 100,
 \t\t\ty = 200,
 \t\t\tchildren = {},
+\t\t\tconnector_offset = {
+\t\t\t\t0,
+\t\t\t\t42,
+\t\t\t},
 \t\t\tparents = {},
 \t\t},
 \t\t{
@@ -92,6 +96,12 @@ describe("parseLuaTree — positional and asset fields", () => {
     assert.ok(gamma);
     assert.equal(gamma.icon, null);
     assert.equal(gamma.gradient_color, null);
+  });
+
+  it("captures connector_offset, [0, 0] when absent", () => {
+    const nodes = parseLuaTree(SAMPLE_LUA);
+    assert.deepEqual(nodes.find((n) => n.widget_name === "node_aaaa")?.connector_offset, [0, 42]);
+    assert.deepEqual(nodes.find((n) => n.widget_name === "node_cccc")?.connector_offset, [0, 0]);
   });
 
   it("captures cost and max_points with defaults", () => {
