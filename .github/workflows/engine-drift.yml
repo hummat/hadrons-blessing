@@ -1,7 +1,7 @@
 name: Engine drift
 
-# All data here is generated from the pinned decompiled source, so a newer upstream revision means
-# the data needs regenerating: `make source-check` fails until the manifest pins it
+# All data here is generated from the pinned decompiled source. `make source-check` regenerates it
+# from the newest upstream revision and fails only when that changes the data or breaks `make check`
 # (darktide-devkit's darktide-engine-drift.yml keeps the engine-drift issue).
 on:
   schedule:
@@ -20,5 +20,6 @@ jobs:
   engine-drift:
     uses: hummat/darktide-devkit/.github/workflows/darktide-engine-drift.yml@main
     with:
+      setup: npm ci
       check: make source-check
       reproduce: git -C ../Darktide-Source-Code pull --ff-only && make source-check
