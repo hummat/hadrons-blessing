@@ -336,6 +336,43 @@ describe("generateBetterBotsArtifacts", () => {
     assert.equal(melee?.blessings[0]?.canonical_entity_id, "shared.name_family.blessing.relentless_strikes");
   });
 
+  it("slots Sister ability choices by talent_slots and fills the rest from base talents", () => {
+    const sister = (talentSlots: string, talents: string) => `
+      {
+        archetype = "dauntless",
+        loadout = {
+          slot_primary = "content/items/weapons/player/melee/maul_2h_p1_m1",
+          slot_secondary = "content/items/weapons/player/ranged/meltagun_p1_m1",
+        },
+        bot_gestalts = { melee = "linesman", ranged = "killshot" },
+        talent_slots = { ${talentSlots} },
+        talents = { ${talents} },
+      }`;
+    const profiles = parseBetterBotsProfileTemplates(`
+      local DEFAULT_PROFILE_TEMPLATES = {
+        dauntless_banner = ${sister(
+          `dauntless_ability_banner = "slot_combat_ability", dauntless_ability_holy_grenade = "slot_grenade_ability"`,
+          "dauntless_ability_banner = 1, dauntless_ability_holy_grenade = 1",
+        )},
+        dauntless_prayer = ${sister(`dauntless_ability_prayer = "slot_combat_ability"`, "dauntless_ability_prayer = 1")},
+      }
+    `);
+
+    const { builds } = generateBetterBotsArtifacts(profiles, { generatedAt: FIXED_GENERATED_AT });
+    const slots = (slug: string) => [builds[slug].ability, builds[slug].blitz, builds[slug].aura]
+      .map((selection) => selection?.canonical_entity_id);
+    assert.deepEqual(slots("bot-dauntless-banner"), [
+      "sister_novitiate.ability.dauntless_ability_banner",
+      "sister_novitiate.ability.dauntless_ability_holy_grenade",
+      "sister_novitiate.aura.dauntless_aura_base_02",
+    ], "talent_slots puts the holy grenade in the blitz slot; the aura is a base talent");
+    assert.deepEqual(slots("bot-dauntless-prayer"), [
+      "sister_novitiate.ability.dauntless_ability_prayer",
+      "sister_novitiate.ability.dauntless_dummy_grenade_ability_pool",
+      "sister_novitiate.aura.dauntless_aura_base_02",
+    ], "an empty blitz slot gets the archetype's base grenade talent");
+  });
+
   it("keeps checked-in bot artifacts in sync with BetterBots when the repo is present", { skip: !HAS_BETTERBOTS }, () => {
     const profiles = loadBetterBotsProfileTemplates(DEFAULT_BETTERBOTS_PROFILE_PATH);
     const artifacts = generateBetterBotsArtifacts(profiles, { generatedAt: FIXED_GENERATED_AT });

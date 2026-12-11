@@ -1,7 +1,8 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { TreeNode } from "./lua-tree-parser.js";
 import { classifySlugRole, normalizeClassName } from "./build-classification-registry.js";
+import { parseLuaTable, type LuaValue } from "./lua-data-reader.js";
 import { parseLuaTree } from "./lua-tree-parser.js";
 
 export interface ClassifiedClassSideNode {
@@ -18,6 +19,13 @@ export interface ClassSideManifestEntry extends ClassifiedClassSideNode {
   layout_ref: { path: string; line: number };
 }
 
+// A talent every operative of the archetype gets (`base_talents` in its archetype file).
+export interface ArchetypeBaseTalent {
+  archetype: string;
+  talent: string;
+  target_slot: string | null;
+}
+
 const LAYOUTS_DIR = "scripts/ui/views/talent_builder_view/layouts";
 // The Hive Scum stimm tree is a second, class-side tree with its own builder view.
 const BROKER_STIMM_LAYOUTS_DIR = "scripts/ui/views/broker_stimm_builder_view/layouts";
@@ -32,6 +40,7 @@ const SUPPORTED_LAYOUTS = [
   { className: "veteran", layoutsDir: LAYOUTS_DIR, layoutFile: "veteran_tree.lua" },
   { className: "zealot", layoutsDir: LAYOUTS_DIR, layoutFile: "zealot_tree.lua" },
 ] as const;
+const ARCHETYPES_DIR = "scripts/settings/archetype/archetypes";
 
 function slugFromInternalName(internalName: string): string {
   return internalName.replace(/_/g, "-");
@@ -140,4 +149,43 @@ export function buildClassSideManifest(sourceRoot: string): ClassSideManifestEnt
 
   manifest.sort((a, b) => a.entity_id.localeCompare(b.entity_id));
   return manifest;
+}
+
+// PlayerTalents.add_archetype_base_talents (scripts/utilities/player_talents/player_talents.lua)
+// adds these to the selected talents: one with a target_slot only when no selected talent fills
+// that slot, the others always. The Sister Novitiate's aura exists only here.
+export function buildArchetypeBaseTalents(sourceRoot: string): ArchetypeBaseTalent[] {
+  const baseTalents: ArchetypeBaseTalent[] = [];
+  const archetypeFiles = readdirSync(join(sourceRoot, ARCHETYPES_DIR))
+    .filter((file) => file.endsWith("_archetype.lua"))
+    .sort();
+
+  for (const file of archetypeFiles) {
+    const source = readFileSync(join(sourceRoot, ARCHETYPES_DIR, file), "utf8");
+    const marker = /\bbase_talents\s*=\s*\{/.exec(source);
+    if (!marker) {
+      throw new Error(`No base_talents table in ${ARCHETYPES_DIR}/${file}`);
+    }
+
+    const open = marker.index + marker[0].length - 1;
+    let depth = 0;
+    let close = open;
+    for (; close < source.length; close++) {
+      if (source[close] === "{") {
+        depth += 1;
+      } else if (source[close] === "}" && --depth === 0) {
+        break;
+      }
+    }
+
+    const archetype = file.slice(0, -"_archetype.lua".length);
+    const table = parseLuaTable(source.slice(open, close + 1)) as Record<string, LuaValue>;
+    for (const [talent, data] of Object.entries(table)) {
+      const targetSlot = (data as Record<string, LuaValue>).target_slot;
+      baseTalents.push({ archetype, talent, target_slot: typeof targetSlot === "string" ? targetSlot : null });
+    }
+  }
+
+  baseTalents.sort((a, b) => a.archetype.localeCompare(b.archetype) || a.talent.localeCompare(b.talent));
+  return baseTalents;
 }

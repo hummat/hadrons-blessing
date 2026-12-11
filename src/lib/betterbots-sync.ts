@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { assertValidCanonicalBuild } from "./build-shape.js";
+import type { ArchetypeBaseTalent } from "./class-side-manifest.js";
 import { resolveClassDomain } from "./class-domain.js";
 import { loadItemTraitMap } from "./item-trait-map.js";
 import { loadJsonFile, REPO_ROOT } from "./load.js";
@@ -45,6 +46,13 @@ export const DEFAULT_CLASS_TREE_MANIFEST_PATH = join(
   "generated",
   "class-tree-manifest.json",
 );
+export const DEFAULT_ARCHETYPE_BASE_TALENTS_PATH = join(
+  REPO_ROOT,
+  "data",
+  "ground-truth",
+  "generated",
+  "archetype-base-talents.json",
+);
 export const BOT_BUILD_SLUGS = [
   "bot-veteran",
   "bot-zealot",
@@ -60,6 +68,8 @@ export const BOT_BUILD_SLUGS = [
   "bot-broker-stimm",
   "bot-cryptic-discharge",
   "bot-cryptic-chordclaw",
+  "bot-dauntless-banner",
+  "bot-dauntless-prayer",
 ] as const;
 
 const BETTERBOTS_SOURCE_URL = "https://github.com/hummat/BetterBots";
@@ -73,6 +83,12 @@ const ALIAS_KIND_PRIORITY: Record<string, number> = {
   stale_name: 10,
   internal_name: 0,
   loc_key: 0,
+};
+
+// Engine names of the two ability slots, as `target_slot` and BetterBots `talent_slots` use them.
+const ABILITY_SLOT_BUILD_SLOTS: Record<string, "ability" | "blitz"> = {
+  slot_combat_ability: "ability",
+  slot_grenade_ability: "blitz",
 };
 
 type BetterBotsWeaponSlot = "melee" | "ranged";
@@ -103,6 +119,8 @@ export interface BetterBotsProfileTemplate {
   botGestalts: Record<BetterBotsWeaponSlot, string>;
   curios: BetterBotsCurioTemplate[];
   talents: string[];
+  // Talent -> engine ability slot, for Sister ability choice nodes that can fill either slot.
+  talentSlots: Record<string, string>;
   weaponOverrides: Partial<Record<BetterBotsWeaponSlot, BetterBotsWeaponOverride>>;
 }
 
@@ -150,6 +168,7 @@ interface RegistryContext {
   entityById: Map<string, EntityBaseSchemaJson>;
   aliasesByEntityId: Map<string, AliasSchemaJson[]>;
   edgesByFromEntityId: Map<string, EdgeSchemaJson[]>;
+  baseTalentsByArchetype: Map<string, ArchetypeBaseTalent[]>;
   classManifestByClassInternal: Map<string, Map<string, ManifestEntry>>;
   // Weapon perks, weapon blessings and curio traits share one internal-name space.
   modifierByInternalName: Map<string, EntityBaseSchemaJson>;
@@ -570,6 +589,10 @@ export function parseBetterBotsProfileTemplates(luaSource: string): Record<strin
       talents: Object.entries(talents)
         .filter(([, enabled]) => enabled === 1 || enabled === true)
         .map(([internalName]) => internalName),
+      talentSlots: Object.fromEntries(
+        Object.entries(profile.talent_slots == null ? {} : asRecord(profile.talent_slots, `${className}.talent_slots`))
+          .map(([internalName, slot]) => [internalName, asString(slot, `${className}.talent_slots.${internalName}`)]),
+      ),
       weaponOverrides: parseWeaponOverrides(profile.weapon_overrides),
     };
   }
@@ -612,6 +635,14 @@ function loadRegistryContext(): RegistryContext {
     classManifestByClassInternal.get(entry.class)!.set(entry.internal_name, entry);
   }
 
+  const baseTalentsByArchetype = new Map<string, ArchetypeBaseTalent[]>();
+  for (const baseTalent of loadJsonFile(DEFAULT_ARCHETYPE_BASE_TALENTS_PATH) as ArchetypeBaseTalent[]) {
+    if (!baseTalentsByArchetype.has(baseTalent.archetype)) {
+      baseTalentsByArchetype.set(baseTalent.archetype, []);
+    }
+    baseTalentsByArchetype.get(baseTalent.archetype)!.push(baseTalent);
+  }
+
   const modifierByInternalName = new Map<string, EntityBaseSchemaJson>();
   const weaponByInternalName = new Map<string, EntityBaseSchemaJson>();
 
@@ -632,6 +663,7 @@ function loadRegistryContext(): RegistryContext {
     aliasesByEntityId,
     edgesByFromEntityId,
     classManifestByClassInternal,
+    baseTalentsByArchetype,
     modifierByInternalName,
     traitByItemId: loadItemTraitMap(),
     weaponByInternalName,
@@ -786,6 +818,14 @@ function resolveClassSideSelection(
     slot: entry.slot,
     selection: selectionFromEntity(entity, context, registryContext),
   };
+}
+
+function abilityBuildSlot(targetSlot: string, label: string): "ability" | "blitz" {
+  const slot = ABILITY_SLOT_BUILD_SLOTS[targetSlot];
+  if (!slot) {
+    throw new Error(`Unknown ability slot ${targetSlot} for ${label}`);
+  }
+  return slot;
 }
 
 function templateIdFromContentPath(contentPath: string): string {
@@ -1007,16 +1047,40 @@ function buildBotBuild(
 
   for (const internalName of profile.talents) {
     const resolved = resolveClassSideSelection(classDomain, internalName, registryContext);
-    if (resolved.slot === "ability") {
+    const targetSlot = profile.talentSlots[internalName];
+    const slot = targetSlot ? abilityBuildSlot(targetSlot, `${className}.${internalName}`) : resolved.slot;
+    if (slot === "ability") {
       ability = resolved.selection;
-    } else if (resolved.slot === "blitz") {
+    } else if (slot === "blitz") {
       blitz = resolved.selection;
-    } else if (resolved.slot === "aura") {
+    } else if (slot === "aura") {
       aura = resolved.selection;
-    } else if (resolved.slot === "keystone") {
+    } else if (slot === "keystone") {
       keystone = resolved.selection;
     } else {
       talents.push(resolved.selection);
+    }
+  }
+
+  // The game adds the archetype's base talents (buildArchetypeBaseTalents): they fill an ability
+  // slot no selected talent fills, and give the Sister Novitiate its aura.
+  for (const baseTalent of registryContext.baseTalentsByArchetype.get(profile.archetype) ?? []) {
+    if (baseTalent.target_slot) {
+      const selection = () => selectionFromEntity(
+        requireEntity(`${classDomain}.ability.${baseTalent.talent}`, registryContext),
+        { class: classDomain, kind: "ability" },
+        registryContext,
+      );
+      if (abilityBuildSlot(baseTalent.target_slot, `${profile.archetype}.${baseTalent.talent}`) === "ability") {
+        ability ??= selection();
+      } else {
+        blitz ??= selection();
+      }
+    } else if (!aura) {
+      const auraEntity = registryContext.entityById.get(`${classDomain}.aura.${baseTalent.talent}`);
+      if (auraEntity) {
+        aura = selectionFromEntity(auraEntity, { class: classDomain, kind: "aura" }, registryContext);
+      }
     }
   }
 

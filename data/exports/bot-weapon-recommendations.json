@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T09:25:53.866Z",
+  "generated_at": "2026-12-11T08:22:02.138Z",
   "schema_version": 1,
   "assumes": "betterbots",
   "classes": {
@@ -133,6 +133,50 @@
           "bot-cryptic-discharge"
         ],
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for cryptic_discharge ranged."
+      }
+    },
+    "dauntless_banner": {
+      "melee": {
+        "template_id": "maul_2h_p1_m1",
+        "display_name": "Sanctified MkII Mace of the Righteous",
+        "canonical_entity_id": "shared.weapon.maul_2h_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-dauntless-banner"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for dauntless_banner melee."
+      },
+      "ranged": {
+        "template_id": "meltagun_p1_m1",
+        "display_name": "Kantrael MkIb Meltagun",
+        "canonical_entity_id": "shared.weapon.meltagun_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-dauntless-banner"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for dauntless_banner ranged."
+      }
+    },
+    "dauntless_prayer": {
+      "melee": {
+        "template_id": "combataxe_p2_m3",
+        "display_name": "Atrox Mk VII Tactical Axe",
+        "canonical_entity_id": "shared.weapon.combataxe_p2_m3",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-dauntless-prayer"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for dauntless_prayer melee."
+      },
+      "ranged": {
+        "template_id": "crossbow_p1_m1",
+        "display_name": "Banisher MkVII Stakethrower",
+        "canonical_entity_id": "shared.weapon.crossbow_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-dauntless-prayer"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for dauntless_prayer ranged."
       }
     },
     "ogryn": {
