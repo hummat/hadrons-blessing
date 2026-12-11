@@ -17,7 +17,7 @@ The shipped surface:
 - **Data:** 66 canonical build fixtures (eight classes, at least 8 each),
   3545 resolved / 0 unresolved / 200 non_canonical selections. Entity corpus
   and generated artifacts are pinned to the `Aussiemon/Darktide-Source-Code`
-  snapshot `53cc427` (game version 1.14.1), recorded in
+  snapshot `7c17251` (game version 1.14.2), recorded in
   `data/ground-truth/source-snapshots/manifest.json`. `.source-root` must point
   at a clean checkout of that revision.
 - **CLI:** `hb analyze` installed from the release tarball runs the full
@@ -149,7 +149,7 @@ Notes:
 
 ## Coverage snapshot
 
-Current entity coverage at `darktide-source.53cc427` (3261 total: 2475 non-tree + 786 tree_node):
+Current entity coverage at `darktide-source.7c17251` (3261 total: 2475 non-tree + 786 tree_node):
 
 | Domain    | Entities | Tree Nodes | Aliases | Edges | Notes |
 |-----------|----------|------------|---------|-------|-------|

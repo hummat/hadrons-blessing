@@ -26,7 +26,7 @@ make check                                           # reads from .source-root
 make test                                            # or set env: GROUND_TRUTH_SOURCE_ROOT=... npm test
 ```
 
-Current pin: `darktide-source.53cc427` (game version 1.14.1, recorded in `data/ground-truth/source-snapshots/manifest.json`). Local clean checkout: `~/git/Darktide-Source-Code/.worktrees/hb-pin-1.14.1` (a detached worktree of `../Darktide-Source-Code` at `53cc427`).
+Current pin: `darktide-source.7c17251` (game version 1.14.2, recorded in `data/ground-truth/source-snapshots/manifest.json`). Local clean checkout: `~/git/Darktide-Source-Code/.worktrees/hb-pin-1.14.2` (a detached worktree of `../Darktide-Source-Code` at `7c17251`).
 
 CI checks out the revision the manifest pins (darktide-devkit's shared `darktide-source` action). An hourly `engine-drift` workflow runs `make source-check` against the newest upstream revision. When that revision differs from the pin, `scripts/source-check.sh` points the manifest at it (keeping the snapshot id), runs `make check` and fails if the check fails or a tracked file changes; the `engine-drift` issue stays open until a later run passes. A revision that changes no data passes, and the pin can stay until the next real change. Run it locally on a clean worktree; it leaves regenerated files in place for `git diff`. The cross-repo patch procedure is in darktide-devkit `docs/game-updates.md`.
 
