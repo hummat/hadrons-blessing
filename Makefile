@@ -2,7 +2,7 @@
 # Create .source-root once: echo /path/to/Darktide-Source-Code > .source-root
 GROUND_TRUTH_SOURCE_ROOT ?= $(shell cat .source-root 2>/dev/null)
 
-.PHONY: require-source-root source-check build test resolve audit class-side-build index-build index-check edges-build trees-build effects-build breeds-build profiles-build stagger-build dots-build perks-build check
+.PHONY: require-source-root source-check build test resolve audit class-side-build index-build index-check edges-build trees-build effects-build breeds-build profiles-build stagger-build dots-build perks-build data check
 
 require-source-root:
 	@if [ -z "$(GROUND_TRUTH_SOURCE_ROOT)" ]; then \
@@ -64,7 +64,10 @@ dots-build: require-source-root
 perks-build: require-source-root
 	GROUND_TRUTH_SOURCE_ROOT="$(GROUND_TRUTH_SOURCE_ROOT)" npm run perks:build
 
-check: require-source-root build class-side-build edges-build trees-build effects-build breeds-build profiles-build stagger-build dots-build perks-build
+# Everything hb analyze and betterbots:profile read, generated from the pinned source.
+data: require-source-root build class-side-build edges-build trees-build effects-build breeds-build profiles-build stagger-build dots-build perks-build
+
+check: data
 	GROUND_TRUTH_SOURCE_ROOT="$(GROUND_TRUTH_SOURCE_ROOT)" npm run check
 
 # Website
