@@ -23,6 +23,7 @@ All index builds and most tests require a pinned Darktide source checkout:
 ```bash
 echo /path/to/Darktide-Source-Code > .source-root   # one-time setup (gitignored)
 make check                                           # reads from .source-root
+make data                                            # only the generated data hb analyze reads, no tests
 make test                                            # or set env: GROUND_TRUTH_SOURCE_ROOT=... npm test
 ```
 
@@ -428,3 +429,7 @@ Issue `#4` resolved. `data/exports/` is the cross-repo handoff surface, and `dat
 ## No Unsourced Claims
 
 Every factual claim about Darktide mechanics must be sourced from a file you've actually read. If you haven't read the source, say so — never guess. Entity IDs, talent names, field names, buff values — all must be verified against the decompiled source before being added to ground-truth data.
+
+## Writing for readers
+
+Decide what each text must convey before writing it, and keep only that. The README does two jobs: say what Hadron's Blessing does for a player and why it is worth using, then get it running. Release notes and issue comments state the change or finding in a few plain sentences. Details a reader may want (scoring rules, coverage counts, maintainer commands, source citations) go into supporting docs under `docs/` ([development.md](docs/development.md) for maintainer material), linked once; no reader should need them. Write README, release and website text for players, not developers.
