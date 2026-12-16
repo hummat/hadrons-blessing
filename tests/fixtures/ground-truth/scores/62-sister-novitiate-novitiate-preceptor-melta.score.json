@@ -10,7 +10,7 @@
       "S": 33,
       "A": 29,
       "B": 25,
-      "C": 21
+      "C": 22
     },
     "corpus_size": 66
   },
@@ -201,8 +201,8 @@
       "breakdown": [
         {
           "label": "Two-hit Scab Rager head",
-          "met": false,
-          "best_htk": 3,
+          "met": true,
+          "best_htk": 2,
           "max_hits": 2,
           "weight": "high"
         },
@@ -313,8 +313,8 @@
         }
       ],
       "explanations": [
-        "9/16 breakpoints met (weighted 16/32)",
-        "Missed high-priority: Two-hit Scab Rager head, One-shot Scab Gunner head, Two-hit Mutant head"
+        "10/16 breakpoints met (weighted 19/32)",
+        "Missed high-priority: One-shot Scab Gunner head, Two-hit Mutant head"
       ]
     },
     "role_coverage": {
@@ -332,20 +332,20 @@
       "breakdown": {
         "havoc_rank": 40,
         "havoc_met": 0,
-        "damnation_met": 2,
+        "damnation_met": 3,
         "total": 5,
         "per_entry": [
           {
             "label": "Two-hit Scab Rager head",
-            "damnation_htk": 3,
-            "havoc_htk": 4,
-            "damnation_met": false,
+            "damnation_htk": 2,
+            "havoc_htk": 3,
+            "damnation_met": true,
             "havoc_met": false
           },
           {
             "label": "One-shot Scab Gunner head",
             "damnation_htk": 2,
-            "havoc_htk": 3,
+            "havoc_htk": 2,
             "damnation_met": false,
             "havoc_met": false
           },
@@ -373,8 +373,8 @@
         ]
       },
       "explanations": [
-        "High-priority: 2/5 at damnation, 0/5 at havoc 40",
-        "Degrades at havoc 40: One-shot Trapper body, One-shot Flamer head"
+        "High-priority: 3/5 at damnation, 0/5 at havoc 40",
+        "Degrades at havoc 40: Two-hit Scab Rager head, One-shot Trapper body, One-shot Flamer head"
       ]
     },
     "survivability": {
