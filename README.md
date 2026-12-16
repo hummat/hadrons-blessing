@@ -113,6 +113,21 @@ Source-root-free analysis commands:
 - `npm run list -- data/builds`
 - `npm run diff -- <a> <b>`
 - `npm run recommend -- analyze-gaps <build.json>`
+- `npm run betterbots:profile -- <build.json> --out <file>`
+
+BetterBots 2.0 reads custom bot profiles from `betterbots_profiles.json` in the
+Darktide config folder (`%APPDATA%/Fatshark/Darktide/`). `betterbots:profile`
+turns a canonical build into one profile and merges it into that file,
+replacing a profile with the same id. The id comes from the file name without
+its number (`--id` overrides it), and BetterBots lists the profile as
+`user_<id>`. Curios stay out, since the builds name curios rather than item
+ids, and the exporter warns about stat nodes it cannot place in the tree:
+
+```bash
+npm run build
+npm run betterbots:profile -- data/builds/07-zealot-hammer-flamer.json \
+  --out "$APPDATA/Fatshark/Darktide/betterbots_profiles.json"
+```
 
 Useful maintainer examples:
 
