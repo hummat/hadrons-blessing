@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "title": "Bot Hive Scum - Rampage + Adrenaline Frenzy + Catachan Mk VII \"Devil's Claw\" Sword + Branx MkVI Needle Pistol",
+  "class": {
+    "raw_label": "Hive Scum",
+    "canonical_entity_id": "shared.class.broker",
+    "resolution_status": "resolved"
+  },
+  "provenance": {
+    "source_kind": "curated",
+    "source_url": "https://github.com/hummat/BetterBots",
+    "author": "BetterBots",
+    "scraped_at": "2026-12-16T18:09:27.371Z"
+  },
+  "ability": {
+    "raw_label": "Rampage",
+    "canonical_entity_id": "hive_scum.ability.broker_ability_punk_rage",
+    "resolution_status": "resolved"
+  },
+  "blitz": {
+    "raw_label": "Chem Grenade",
+    "canonical_entity_id": "hive_scum.ability.broker_blitz_tox_grenade",
+    "resolution_status": "resolved"
+  },
+  "aura": {
+    "raw_label": "Ruffian",
+    "canonical_entity_id": "hive_scum.aura.broker_coherency_melee_damage",
+    "resolution_status": "resolved"
+  },
+  "keystone": {
+    "raw_label": "Adrenaline Frenzy",
+    "canonical_entity_id": "hive_scum.keystone.broker_keystone_adrenaline_junkie",
+    "resolution_status": "resolved"
+  },
+  "talents": [
+    {
+      "raw_label": "A Tertium Welcome",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_first_target_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Float Like a Butterfly",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_ninja_grants_crit_chance",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Swift Endurance",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_stamina_grants_atk_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Tis but a Scratch",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_replenish_toughness_on_ranged_toughness_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Hive City Brawler",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_dr_damage_tradeoff_on_stamina",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Battering Strikes",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_melee_cleave_on_melee_kill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Battering Momentum",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_cleave_on_cleave",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Hyper-Violence",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_melee_damage_carry_over",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Sample Collector",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_stimm_cd_on_kill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Hyper-Critical",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_melee_crit_instakill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Punching Above One's Weight",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_damage_vs_elites_monsters",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Long Lasting",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_stimm_increased_duration",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Burst of Energy",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_stun_immunity_on_toughness_broken",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Channelled Devastation",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_crit_grants_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Voice of Tertium",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_restore_toughness_on_close_ranged_kill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "In Your Face",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_close_ranged_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Unload",
+      "canonical_entity_id": "hive_scum.talent.broker_passive_damage_on_reload",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Stoked Rage",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_keystone_adrenaline_junkie_sub_3",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Adrenaline Unbound",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_keystone_adrenaline_junkie_sub_5",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Uncontrolled Aggression",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_keystone_adrenaline_junkie_sub_4",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Pulverising Strikes",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_ability_punk_rage_sub_2",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Channelled Aggression",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_ability_punk_rage_sub_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Boiling Blood",
+      "canonical_entity_id": "hive_scum.talent_modifier.broker_ability_punk_rage_sub_4",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_melee_damage_node_buff_medium_1",
+      "canonical_entity_id": "hive_scum.talent.base_melee_damage_node_buff_medium_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_crit_chance_node_buff_low_1",
+      "canonical_entity_id": "hive_scum.talent.base_crit_chance_node_buff_low_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_toughness_node_buff_medium_1",
+      "canonical_entity_id": "hive_scum.talent.base_toughness_node_buff_medium_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Wildfire I",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Wildfire IV",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_4a",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Wildfire II",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_2",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Wildfire III",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_3",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Wildfire V",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_combat_5a",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Spur I",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_celerity_1",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Spur II",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_celerity_2",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Spur III",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_celerity_3",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Spur IV",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_celerity_4",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Spur V",
+      "canonical_entity_id": "hive_scum.talent.broker_stimm_celerity_5a",
+      "resolution_status": "resolved"
+    }
+  ],
+  "weapons": [
+    {
+      "slot": "melee",
+      "name": {
+        "raw_label": "Catachan Mk VII \"Devil's Claw\" Sword",
+        "canonical_entity_id": "shared.weapon.combatsword_p1_m3",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "+5% Melee Critical Hit Chance",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_increase_crit_chance",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.05,
+            "max": 0.05,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+25% Damage (Unyielding Enemies)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_resistant_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Rampage",
+          "canonical_entity_id": "shared.name_family.blessing.rampage",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Shred",
+          "canonical_entity_id": "shared.name_family.blessing.shred",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "slot": "ranged",
+      "name": {
+        "raw_label": "Branx MkVI Needle Pistol",
+        "canonical_entity_id": "shared.weapon.needlepistol_p1_m1",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "+25% Damage (Unyielding Enemies)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_resistant_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+25% Damage (Carapace Armoured Enemies)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_super_armor_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Run 'n' Gun",
+          "canonical_entity_id": "shared.name_family.blessing.run_n_gun",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Stripped Down",
+          "canonical_entity_id": "shared.name_family.blessing.stripped_down",
+          "resolution_status": "resolved"
+        }
+      ]
+    }
+  ],
+  "curios": [
+    {
+      "name": {
+        "raw_label": "Blessed Bullet (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "Ferrocrete Hide",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Blessed Bullet (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "Ferrocrete Hide",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Damage Resistance (Gunners)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_damage_reduction_vs_gunners",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Blessed Bullet (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "Ferrocrete Hide",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Combat Ability Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_cooldown_reduction",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "resolution_status": "resolved"
+        }
+      ]
+    }
+  ]
+}

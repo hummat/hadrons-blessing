@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "title": "Bot Ogryn - Indomitable + Heavy Hitter + Krourk Mk IV Cleaver + Foe-Rend Mk VI Ripper Gun",
+  "class": {
+    "raw_label": "Ogryn",
+    "canonical_entity_id": "shared.class.ogryn",
+    "resolution_status": "resolved"
+  },
+  "provenance": {
+    "source_kind": "curated",
+    "source_url": "https://github.com/hummat/BetterBots",
+    "author": "BetterBots",
+    "scraped_at": "2026-12-16T18:09:27.371Z"
+  },
+  "ability": {
+    "raw_label": "Indomitable",
+    "canonical_entity_id": "ogryn.ability.ogryn_longer_charge",
+    "resolution_status": "resolved"
+  },
+  "blitz": {
+    "raw_label": "Big Friendly Rock",
+    "canonical_entity_id": "ogryn.ability.ogryn_grenade_friend_rock",
+    "resolution_status": "resolved"
+  },
+  "aura": {
+    "raw_label": "Bonebreaker's Aura",
+    "canonical_entity_id": "ogryn.aura.ogryn_melee_damage_coherency_improved",
+    "resolution_status": "resolved"
+  },
+  "keystone": {
+    "raw_label": "Heavy Hitter",
+    "canonical_entity_id": "ogryn.keystone.ogryn_passive_heavy_hitter",
+    "resolution_status": "resolved"
+  },
+  "talents": [
+    {
+      "raw_label": "The Best Defence",
+      "canonical_entity_id": "ogryn.talent.ogryn_multi_heavy_toughness",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Smash 'Em!",
+      "canonical_entity_id": "ogryn.talent.ogryn_single_heavy_toughness",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Heavyweight",
+      "canonical_entity_id": "ogryn.talent.ogryn_ogryn_killer",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Soften Them Up",
+      "canonical_entity_id": "ogryn.talent.ogryn_targets_recieve_damage_taken_increase_debuff",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Batter",
+      "canonical_entity_id": "ogryn.talent.ogryn_heavy_bleeds",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Delight in Destruction",
+      "canonical_entity_id": "ogryn.talent.ogryn_nearby_bleeds_reduce_damage_taken",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Bruiser",
+      "canonical_entity_id": "ogryn.talent.ogryn_ally_elite_kills_grant_cooldown",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Massacre",
+      "canonical_entity_id": "ogryn.talent.ogryn_kills_grant_crit_chance",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Unstoppable Momentum",
+      "canonical_entity_id": "ogryn.talent.ogryn_movement_speed_after_ranged_kills",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "No Hurting Friends!",
+      "canonical_entity_id": "ogryn.talent.ogryn_damage_taken_by_all_increases_strength_tdr",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Pumped Up",
+      "canonical_entity_id": "ogryn.talent.ogryn_damage_reduction_on_high_stamina",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Frenzied Blows",
+      "canonical_entity_id": "ogryn.talent.ogryn_stacking_attack_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Strongman",
+      "canonical_entity_id": "ogryn.talent.ogryn_damage_reduction_after_elite_kill",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Dedicated Practice",
+      "canonical_entity_id": "ogryn.talent.ogryn_wield_speed_increase",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Strike True",
+      "canonical_entity_id": "ogryn.talent.ogryn_weakspot_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Big Boom",
+      "canonical_entity_id": "ogryn.talent.ogryn_increase_explosion_radius",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Reloaded and Ready",
+      "canonical_entity_id": "ogryn.talent.ogryn_reloading_grants_damage",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Pacemaker",
+      "canonical_entity_id": "ogryn.talent.ogryn_multi_hits_grant_reload_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Just Getting Started!",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_max_stacks_improves_attack_speed",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Stomping Boots",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_charge_toughness",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "That One Didn't Count",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_replenish_rock_on_miss",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "Don't Feel a Thing",
+      "canonical_entity_id": "ogryn.talent_modifier.ogryn_heavy_hitter_tdr",
+      "resolution_status": "resolved"
+    },
+    {
+      "raw_label": "base_toughness_damage_reduction_node_buff_medium_1",
+      "canonical_entity_id": "ogryn.talent.base_toughness_damage_reduction_node_buff_medium_1",
+      "resolution_status": "resolved"
+    }
+  ],
+  "weapons": [
+    {
+      "slot": "melee",
+      "name": {
+        "raw_label": "Krourk Mk IV Cleaver",
+        "canonical_entity_id": "shared.weapon.ogryn_combatblade_p1_m3",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "+25% Damage (Flak Armoured Enemies)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_armored_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+25% Damage (Maniacs)",
+          "canonical_entity_id": "shared.weapon_perk.melee.weapon_trait_melee_common_wield_increased_berserker_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Tenderiser",
+          "canonical_entity_id": "shared.name_family.blessing.increased_power_on_weapon_special_follow_up_hits",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Slaughterer",
+          "canonical_entity_id": "shared.name_family.blessing.increase_power_on_kill",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "slot": "ranged",
+      "name": {
+        "raw_label": "Foe-Rend Mk VI Ripper Gun",
+        "canonical_entity_id": "shared.weapon.ogryn_rippergun_p1_m3",
+        "resolution_status": "resolved"
+      },
+      "perks": [
+        {
+          "raw_label": "+25% Damage (Maniacs)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_berserker_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        },
+        {
+          "raw_label": "+25% Damage (Flak Armoured Enemies)",
+          "canonical_entity_id": "shared.weapon_perk.ranged.weapon_trait_ranged_common_wield_increased_armored_damage",
+          "resolution_status": "resolved",
+          "value": {
+            "min": 0.25,
+            "max": 0.25,
+            "unit": "percent"
+          }
+        }
+      ],
+      "blessings": [
+        {
+          "raw_label": "Can Opener",
+          "canonical_entity_id": "shared.name_family.blessing.targets_receive_rending_debuff_on_weapon_special",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Blaze Away",
+          "canonical_entity_id": "shared.name_family.blessing.blaze_away",
+          "resolution_status": "resolved"
+        }
+      ]
+    }
+  ],
+  "curios": [
+    {
+      "name": {
+        "raw_label": "Blessed Bullet (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "Ferrocrete Hide",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Blessed Bullet (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "Ferrocrete Hide",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Stamina Regeneration",
+          "canonical_entity_id": "shared.gadget_trait.gadget_stamina_regeneration",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Sprint Efficiency",
+          "canonical_entity_id": "shared.gadget_trait.gadget_sprint_cost_reduction",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "resolution_status": "resolved"
+        }
+      ]
+    },
+    {
+      "name": {
+        "raw_label": "Blessed Bullet (Reliquary)",
+        "canonical_entity_id": null,
+        "resolution_status": "non_canonical"
+      },
+      "perks": [
+        {
+          "raw_label": "Ferrocrete Hide",
+          "canonical_entity_id": "shared.gadget_trait.gadget_innate_toughness_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Revive Speed (Ally)",
+          "canonical_entity_id": "shared.gadget_trait.gadget_revive_speed_increase",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Sprint Efficiency",
+          "canonical_entity_id": "shared.gadget_trait.gadget_sprint_cost_reduction",
+          "resolution_status": "resolved"
+        },
+        {
+          "raw_label": "Toughness",
+          "canonical_entity_id": "shared.gadget_trait.gadget_toughness_increase",
+          "resolution_status": "resolved"
+        }
+      ]
+    }
+  ]
+}

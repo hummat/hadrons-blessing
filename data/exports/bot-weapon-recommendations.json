@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T08:22:02.138Z",
+  "generated_at": "2026-12-16T18:09:27.371Z",
   "schema_version": 1,
   "assumes": "betterbots",
   "classes": {
@@ -25,6 +25,50 @@
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_charge ranged."
       }
     },
+    "adamant_grenade": {
+      "melee": {
+        "template_id": "powermaul_2h_p1_m1",
+        "display_name": "Indignatus Mk IVe Crusher",
+        "canonical_entity_id": "shared.weapon.powermaul_2h_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-adamant-grenade"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_grenade melee."
+      },
+      "ranged": {
+        "template_id": "boltpistol_p1_m1",
+        "display_name": "Godwyn-Branx Mk IV Bolt Pistol",
+        "canonical_entity_id": "shared.weapon.boltpistol_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-adamant-grenade"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_grenade ranged."
+      }
+    },
+    "adamant_nuncio": {
+      "melee": {
+        "template_id": "powermaul_shield_p1_m1",
+        "display_name": "Branx Mk VI Shock Maul and Suppression Shield",
+        "canonical_entity_id": "shared.weapon.powermaul_shield_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-adamant-nuncio"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_nuncio melee."
+      },
+      "ranged": {
+        "template_id": "shotpistol_shield_p1_m1",
+        "display_name": "Judgement Mk IV Subductor Shotpistol and Riot Shield",
+        "canonical_entity_id": "shared.weapon.shotpistol_shield_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-adamant-nuncio"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_nuncio ranged."
+      }
+    },
     "adamant_stance": {
       "melee": {
         "template_id": "powermaul_p2_m1",
@@ -45,6 +89,50 @@
           "bot-adamant-stance"
         ],
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for adamant_stance ranged."
+      }
+    },
+    "broker_adrenaline": {
+      "melee": {
+        "template_id": "combatsword_p1_m3",
+        "display_name": "Catachan Mk VII \"Devil's Claw\" Sword",
+        "canonical_entity_id": "shared.weapon.combatsword_p1_m3",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-broker-adrenaline"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_adrenaline melee."
+      },
+      "ranged": {
+        "template_id": "needlepistol_p1_m1",
+        "display_name": "Branx MkVI Needle Pistol",
+        "canonical_entity_id": "shared.weapon.needlepistol_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-broker-adrenaline"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_adrenaline ranged."
+      }
+    },
+    "broker_desperado": {
+      "melee": {
+        "template_id": "chainaxe_p1_m1",
+        "display_name": "Orestes Mk IV Assault Chainaxe",
+        "canonical_entity_id": "shared.weapon.chainaxe_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-broker-desperado"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_desperado melee."
+      },
+      "ranged": {
+        "template_id": "shotgun_p2_m1",
+        "display_name": "Crucis Mk XI Double-Barrelled Shotgun",
+        "canonical_entity_id": "shared.weapon.shotgun_p2_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-broker-desperado"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_desperado ranged."
       }
     },
     "broker_rage": {
@@ -91,6 +179,28 @@
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_stimm ranged."
       }
     },
+    "broker_vulture": {
+      "melee": {
+        "template_id": "dual_shivs_p1_m1",
+        "display_name": "Improvised Mk I Shivs",
+        "canonical_entity_id": "shared.weapon.dual_shivs_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-broker-vulture"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_vulture melee."
+      },
+      "ranged": {
+        "template_id": "dual_stubpistols_p1_m1",
+        "display_name": "Branx MkVIII Dual Stub Pistols",
+        "canonical_entity_id": "shared.weapon.dual_stubpistols_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-broker-vulture"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for broker_vulture ranged."
+      }
+    },
     "cryptic_chordclaw": {
       "melee": {
         "template_id": "transonic_sword_transonic_knife_p1_m1",
@@ -133,6 +243,28 @@
           "bot-cryptic-discharge"
         ],
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for cryptic_discharge ranged."
+      }
+    },
+    "cryptic_precision": {
+      "melee": {
+        "template_id": "powersword_p2_m2",
+        "display_name": "Lawbringer Mk IIb Power Falchion",
+        "canonical_entity_id": "shared.weapon.powersword_p2_m2",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-cryptic-precision"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for cryptic_precision melee."
+      },
+      "ranged": {
+        "template_id": "plasmagun_p1_m1",
+        "display_name": "M35 Magnacore Mk II Plasma Gun",
+        "canonical_entity_id": "shared.weapon.plasmagun_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-cryptic-precision"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for cryptic_precision ranged."
       }
     },
     "dauntless_banner": {
@@ -179,6 +311,50 @@
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for dauntless_prayer ranged."
       }
     },
+    "dauntless_syringe": {
+      "melee": {
+        "template_id": "maul_2h_p1_m1",
+        "display_name": "Sanctified MkII Mace of the Righteous",
+        "canonical_entity_id": "shared.weapon.maul_2h_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-dauntless-syringe"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for dauntless_syringe melee."
+      },
+      "ranged": {
+        "template_id": "crossbow_p1_m1",
+        "display_name": "Banisher MkVII Stakethrower",
+        "canonical_entity_id": "shared.weapon.crossbow_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-dauntless-syringe"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for dauntless_syringe ranged."
+      }
+    },
+    "dauntless_whip": {
+      "melee": {
+        "template_id": "chainsword_2h_p2_m1",
+        "display_name": "Gloriana MkIII Penitent Eviscerator",
+        "canonical_entity_id": "shared.weapon.chainsword_2h_p2_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-dauntless-whip"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for dauntless_whip melee."
+      },
+      "ranged": {
+        "template_id": "crossbow_p1_m1",
+        "display_name": "Banisher MkVII Stakethrower",
+        "canonical_entity_id": "shared.weapon.crossbow_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-dauntless-whip"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for dauntless_whip ranged."
+      }
+    },
     "ogryn": {
       "melee": {
         "template_id": "ogryn_pickaxe_2h_p1_m1",
@@ -199,6 +375,28 @@
           "bot-ogryn"
         ],
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for ogryn ranged."
+      }
+    },
+    "ogryn_carapace": {
+      "melee": {
+        "template_id": "ogryn_powermaul_slabshield_p1_m1",
+        "display_name": "Orox Mk II & Mk III Battle Maul & Slab Shield",
+        "canonical_entity_id": "shared.weapon.ogryn_powermaul_slabshield_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-ogryn-carapace"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for ogryn_carapace melee."
+      },
+      "ranged": {
+        "template_id": "ogryn_gauntlet_p1_m1",
+        "display_name": "Blastoom Mk III Grenadier Gauntlet",
+        "canonical_entity_id": "shared.weapon.ogryn_gauntlet_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-ogryn-carapace"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for ogryn_carapace ranged."
       }
     },
     "ogryn_gunlugger": {
@@ -223,6 +421,28 @@
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for ogryn_gunlugger ranged."
       }
     },
+    "ogryn_indomitable": {
+      "melee": {
+        "template_id": "ogryn_combatblade_p1_m3",
+        "display_name": "Krourk Mk IV Cleaver",
+        "canonical_entity_id": "shared.weapon.ogryn_combatblade_p1_m3",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-ogryn-indomitable"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for ogryn_indomitable melee."
+      },
+      "ranged": {
+        "template_id": "ogryn_rippergun_p1_m3",
+        "display_name": "Foe-Rend Mk VI Ripper Gun",
+        "canonical_entity_id": "shared.weapon.ogryn_rippergun_p1_m3",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-ogryn-indomitable"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for ogryn_indomitable ranged."
+      }
+    },
     "psyker": {
       "melee": {
         "template_id": "forcesword_2h_p1_m1",
@@ -243,6 +463,28 @@
           "bot-psyker"
         ],
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker ranged."
+      }
+    },
+    "psyker_assail": {
+      "melee": {
+        "template_id": "combatsword_p3_m2",
+        "display_name": "Maccabian Mk IV Duelling Sword",
+        "canonical_entity_id": "shared.weapon.combatsword_p3_m2",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-psyker-assail"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker_assail melee."
+      },
+      "ranged": {
+        "template_id": "forcestaff_p4_m1",
+        "display_name": "Equinox Mk IV Voidstrike Force Staff",
+        "canonical_entity_id": "shared.weapon.forcestaff_p4_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-psyker-assail"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker_assail ranged."
       }
     },
     "psyker_dome": {
@@ -289,6 +531,50 @@
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker_shriek ranged."
       }
     },
+    "psyker_smite": {
+      "melee": {
+        "template_id": "combatsword_p2_m1",
+        "display_name": "Turtolsky Mk VI Heavy Sword",
+        "canonical_entity_id": "shared.weapon.combatsword_p2_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-psyker-smite"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker_smite melee."
+      },
+      "ranged": {
+        "template_id": "autopistol_p1_m1",
+        "display_name": "Ius Mk IV Shredder Autopistol",
+        "canonical_entity_id": "shared.weapon.autopistol_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-psyker-smite"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker_smite ranged."
+      }
+    },
+    "psyker_voidblast": {
+      "melee": {
+        "template_id": "forcesword_p1_m2",
+        "display_name": "Deimos Mk IV Blaze Force Sword",
+        "canonical_entity_id": "shared.weapon.forcesword_p1_m2",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-psyker-voidblast"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker_voidblast melee."
+      },
+      "ranged": {
+        "template_id": "forcestaff_p1_m1",
+        "display_name": "Equinox Mk III Voidblast Force Staff",
+        "canonical_entity_id": "shared.weapon.forcestaff_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-psyker-voidblast"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for psyker_voidblast ranged."
+      }
+    },
     "veteran": {
       "melee": {
         "template_id": "powersword_p1_m2",
@@ -309,6 +595,72 @@
           "bot-veteran"
         ],
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for veteran ranged."
+      }
+    },
+    "veteran_executioner": {
+      "melee": {
+        "template_id": "combatsword_p1_m3",
+        "display_name": "Catachan Mk VII \"Devil's Claw\" Sword",
+        "canonical_entity_id": "shared.weapon.combatsword_p1_m3",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-veteran-executioner"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for veteran_executioner melee."
+      },
+      "ranged": {
+        "template_id": "lasgun_p1_m3",
+        "display_name": "Kantrael Mk IX Infantry Lasgun",
+        "canonical_entity_id": "shared.weapon.lasgun_p1_m3",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-veteran-executioner"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for veteran_executioner ranged."
+      }
+    },
+    "veteran_infiltrate": {
+      "melee": {
+        "template_id": "powersword_p1_m2",
+        "display_name": "Achlys Mk VI Power Sword",
+        "canonical_entity_id": "shared.weapon.powersword_p1_m2",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-veteran-infiltrate"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for veteran_infiltrate melee."
+      },
+      "ranged": {
+        "template_id": "shotgun_p1_m2",
+        "display_name": "Agripinaa Mk VII Combat Shotgun",
+        "canonical_entity_id": "shared.weapon.shotgun_p1_m2",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-veteran-infiltrate"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for veteran_infiltrate ranged."
+      }
+    },
+    "veteran_smoke": {
+      "melee": {
+        "template_id": "combatknife_p1_m2",
+        "display_name": "Catachan Mk VI Combat Blade",
+        "canonical_entity_id": "shared.weapon.combatknife_p1_m2",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-veteran-smoke"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for veteran_smoke melee."
+      },
+      "ranged": {
+        "template_id": "lasgun_p2_m1",
+        "display_name": "Lucius MK IIIa Helbore Lasgun",
+        "canonical_entity_id": "shared.weapon.lasgun_p2_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-veteran-smoke"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for veteran_smoke ranged."
       }
     },
     "zealot": {
@@ -353,6 +705,28 @@
           "bot-zealot-chorus"
         ],
         "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for zealot_chorus ranged."
+      }
+    },
+    "zealot_shroudfield": {
+      "melee": {
+        "template_id": "thunderhammer_2h_p1_m1",
+        "display_name": "Crucis Mk II Thunder Hammer",
+        "canonical_entity_id": "shared.weapon.thunderhammer_2h_p1_m1",
+        "gestalt": "linesman",
+        "source_builds": [
+          "bot-zealot-shroudfield"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for zealot_shroudfield melee."
+      },
+      "ranged": {
+        "template_id": "bolter_p1_m1",
+        "display_name": "Locke Mk IIb Spearhead Boltgun",
+        "canonical_entity_id": "shared.weapon.bolter_p1_m1",
+        "gestalt": "killshot",
+        "source_builds": [
+          "bot-zealot-shroudfield"
+        ],
+        "bot_notes": "Synced from BetterBots DEFAULT_PROFILE_TEMPLATES for zealot_shroudfield ranged."
       }
     }
   }
