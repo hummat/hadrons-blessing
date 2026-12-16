@@ -4,7 +4,7 @@
   "corpus": {
     "directory": "data/builds",
     "size": 66,
-    "source_snapshot_id": "darktide-source.7c17251",
+    "source_snapshot_id": "darktide-source.185d23f",
     "fingerprint": "sha256:977de5ff8588efd922ea05785a128f7426d05c621c50671572b243f97c545abc",
     "builds": [
       "01-veteran-havoc40-2026",
@@ -180,23 +180,23 @@
         0.2
       ],
       "cutoffs": [
-        0.23,
-        0.5,
-        0.67,
+        0.3,
+        0.52,
+        0.73,
         0.92
       ],
       "realised_metric_shares": [
-        0.1667,
+        0.2273,
+        0.2121,
+        0.1818,
         0.197,
-        0.2273,
-        0.2273,
         0.1818
       ],
       "realised_score_shares": [
-        0.1667,
+        0.2273,
+        0.2121,
+        0.1818,
         0.197,
-        0.2273,
-        0.2273,
         0.1818
       ]
     },
@@ -276,13 +276,13 @@
         "S": 33,
         "A": 29,
         "B": 25,
-        "C": 21
+        "C": 22
       },
       "realised_shares": {
-        "D": 0.0303,
-        "C": 0.197,
-        "B": 0.3788,
-        "A": 0.3182,
+        "D": 0.0606,
+        "C": 0.1818,
+        "B": 0.3939,
+        "A": 0.2879,
         "S": 0.0758
       }
     },
@@ -298,13 +298,13 @@
         "S": 30,
         "A": 26,
         "B": 22,
-        "C": 19
+        "C": 20
       },
       "realised_shares": {
-        "D": 0.0455,
-        "C": 0.2121,
-        "B": 0.3333,
-        "A": 0.3182,
+        "D": 0.1061,
+        "C": 0.197,
+        "B": 0.303,
+        "A": 0.303,
         "S": 0.0909
       }
     }
@@ -421,8 +421,8 @@
         "difficulty_scaling": 0.1,
         "survivability": 2.38808
       },
-      "composite_8": 27,
-      "composite_7": 22
+      "composite_8": 26,
+      "composite_7": 21
     },
     "07-zealot-hammer-flamer": {
       "metrics": {
@@ -481,8 +481,8 @@
         "difficulty_scaling": 0.3,
         "survivability": 2.00137
       },
-      "composite_8": 27,
-      "composite_7": 23
+      "composite_8": 26,
+      "composite_7": 22
     },
     "12-psyker-trauma-voidblast": {
       "metrics": {
@@ -541,8 +541,8 @@
         "difficulty_scaling": 0,
         "survivability": 1.5181107317073173
       },
-      "composite_8": 24,
-      "composite_7": 22
+      "composite_8": 23,
+      "composite_7": 21
     },
     "17-arbites-busted": {
       "metrics": {
@@ -565,8 +565,8 @@
         "difficulty_scaling": 0.2,
         "survivability": 1.633140625
       },
-      "composite_8": 29,
-      "composite_7": 26
+      "composite_8": 28,
+      "composite_7": 25
     },
     "19-arbites-arbitrator-meta": {
       "metrics": {
@@ -673,8 +673,8 @@
         "difficulty_scaling": 0.1,
         "survivability": 2.510009523809524
       },
-      "composite_8": 27,
-      "composite_7": 22
+      "composite_8": 26,
+      "composite_7": 21
     },
     "28-veteran-squad-leader": {
       "metrics": {
@@ -721,8 +721,8 @@
         "difficulty_scaling": 0.2,
         "survivability": 1.99809
       },
-      "composite_8": 29,
-      "composite_7": 25
+      "composite_8": 28,
+      "composite_7": 24
     },
     "32-psyker-electrodominance": {
       "metrics": {
@@ -793,8 +793,8 @@
         "difficulty_scaling": 0.3,
         "survivability": 2.1540625
       },
-      "composite_8": 25,
-      "composite_7": 20
+      "composite_8": 24,
+      "composite_7": 19
     },
     "38-arbites-allrounder-cc": {
       "metrics": {
@@ -865,8 +865,8 @@
         "difficulty_scaling": 0.1,
         "survivability": 1.80945
       },
-      "composite_8": 26,
-      "composite_7": 23
+      "composite_8": 25,
+      "composite_7": 22
     },
     "44-skitarii-alpha-primus": {
       "metrics": {
@@ -877,8 +877,8 @@
         "difficulty_scaling": 0.1,
         "survivability": 1.551725
       },
-      "composite_8": 26,
-      "composite_7": 24
+      "composite_8": 25,
+      "composite_7": 23
     },
     "45-skitarii-chudclaw": {
       "metrics": {
@@ -961,8 +961,8 @@
         "difficulty_scaling": 0,
         "survivability": 1.4119595121951218
       },
-      "composite_8": 19,
-      "composite_7": 18
+      "composite_8": 18,
+      "composite_7": 17
     },
     "52-arbites-op-melee": {
       "metrics": {
@@ -1021,8 +1021,8 @@
         "difficulty_scaling": 0.3,
         "survivability": 1.6117249999999999
       },
-      "composite_8": 30,
-      "composite_7": 28
+      "composite_8": 29,
+      "composite_7": 27
     },
     "57-skitarii-minmax-transonics": {
       "metrics": {
@@ -1089,8 +1089,8 @@
         "talent_coherence": 2.0555555555555554,
         "blessing_synergy": 4.75,
         "role_coverage": 8,
-        "breakpoint_relevance": 0.5,
-        "difficulty_scaling": 0.2,
+        "breakpoint_relevance": 0.59375,
+        "difficulty_scaling": 0.3,
         "survivability": 1.5356142857142856
       },
       "composite_8": 24,
