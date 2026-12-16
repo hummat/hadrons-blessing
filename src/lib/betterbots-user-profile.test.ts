@@ -43,6 +43,19 @@ describe("buildToUserProfile", () => {
     assert.ok(warnings.some((warning) => warning.startsWith("curios are not exported")));
   });
 
+  it("rejects disconnected legacy builds rather than writing a profile the mod skips", () => {
+    const build = loadJsonFile(join(REPO_ROOT, "data/builds/07-zealot-hammer-flamer.json")) as CanonicalBuild;
+    assert.throws(() => buildToUserProfile(build, { id: "hammer" }, ctx), /not connected.*zealot_martyrdom/);
+  });
+
+  it("connects the published Zealot knife build through both melee stat nodes", () => {
+    const build = loadJsonFile(join(REPO_ROOT, "data/builds/05-zealot-meta-havoc40.json")) as CanonicalBuild;
+    const { profile } = buildToUserProfile(build, { id: "knives" }, ctx);
+    assert.ok(profile.talents.includes("zealot_throwing_knives"));
+    assert.ok(profile.talents.includes("zealot_bolstering_prayer"));
+    assert.equal(new Set(profile.talents).size, 30);
+  });
+
   it("gives a Sisters ability-choice blitz its grenade slot", () => {
     const build: CanonicalBuild = {
       class: { canonical_entity_id: "shared.class.dauntless", resolution_status: "resolved" },

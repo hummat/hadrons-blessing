@@ -65,7 +65,7 @@ export interface ProfileExportContext {
   entities: Map<string, Entity>;
   /** name family id -> weapon_trait entity ids (instance_of edges) */
   familyTraits: Map<string, string[]>;
-  /** "<domain>.tree_node.<widget>" -> parent tree node ids (parent_of edges) */
+  /** Tree node id -> parent ids from the layout (including links back up the tree). */
   parents: Map<string, string[]>;
   /** trait template name -> item ids carrying it, sorted */
   traitItems: Map<string, string[]>;
@@ -115,20 +115,22 @@ export function loadProfileExportContext(): ProfileExportContext {
   const manifest = loadJsonFile(join(GENERATED_ROOT, "class-tree-manifest.json")) as ManifestEntry[];
 
   const entities = new Map<string, Entity>();
+  const parents = new Map<string, string[]>();
   for (const file of listJsonFiles(ENTITIES_ROOT)) {
     for (const entity of loadJsonFile(file) as Entity[]) {
       entities.set(entity.id, entity);
+      if (entity.kind === "tree_node" && Array.isArray(entity.attributes?.parents)) {
+        const prefix = entity.id.slice(0, entity.id.lastIndexOf(".") + 1);
+        parents.set(entity.id, entity.attributes.parents.map((widget) => prefix + widget));
+      }
     }
   }
 
   const familyTraits = new Map<string, string[]>();
-  const parents = new Map<string, string[]>();
   for (const file of listJsonFiles(EDGES_ROOT)) {
     for (const edge of loadJsonFile(file) as Edge[]) {
       if (edge.type === "instance_of") {
         pushTo(familyTraits, edge.to_entity_id, edge.from_entity_id);
-      } else if (edge.type === "parent_of") {
-        pushTo(parents, edge.to_entity_id, edge.from_entity_id);
       }
     }
   }
@@ -274,50 +276,59 @@ function exportTalents(
     }
   }
 
-  // Builds name stat nodes generically (shared.stat_node.toughness_boost); the tree has
-  // numbered copies (base_toughness_node_buff_medium_2). Each pick takes an unused copy,
-  // preferring one whose parent node is already chosen so the tree stays connected.
-  const statEntries = classEntries.filter((entry) => entry.tree_type === "stat");
-  const hasChosenParent = (entry: ManifestEntry): boolean =>
-    (ctx.parents.get(`${domain}.tree_node.${entry.widget_name}`) ?? []).some((parentId) =>
-      chosen.has(lastSegment(parentId))
-    );
-  const candidatesFor = (selection: Selection): ManifestEntry[] => {
-    const base = ctx.entities.get(selection.canonical_entity_id as string)?.internal_name;
-    if (!base) return [];
-    return statEntries.filter((entry) =>
-      !chosen.has(entry.widget_name)
-      && (entry.internal_name === base || entry.internal_name.startsWith(`${base}_`))
-    );
-  };
-  let pending = statSelections;
-  let progressed = true;
-  while (pending.length > 0 && progressed) {
-    progressed = false;
-    const next: Selection[] = [];
-    for (const selection of pending) {
-      const pick = candidatesFor(selection).find(hasChosenParent);
-      if (pick) {
-        chosen.set(pick.widget_name, pick);
-        progressed = true;
-      } else {
-        next.push(selection);
-      }
-    }
-    pending = next;
-  }
-  for (const selection of pending) {
-    const pick = candidatesFor(selection)[0];
-    if (pick) {
-      chosen.set(pick.widget_name, pick);
-      warnings.push(
-        `stat node "${label(selection)}" took ${pick.internal_name}, which no chosen node leads to; check the tree with /bb_profiles`,
-      );
+  // Generic stat labels can refer to several numbered copies. A chosen parent may
+  // itself be disconnected, so check the whole selection from the start node.
+  const stats = classEntries.filter((entry) => entry.tree_type === "stat");
+  const choices: ManifestEntry[][] = [];
+  for (const selection of statSelections) {
+    const base = ctx.entities.get(selection.canonical_entity_id!)?.internal_name;
+    const copies = stats.filter((entry) => base && !chosen.has(entry.widget_name)
+      && (entry.internal_name === base || entry.internal_name.startsWith(`${base}_`)));
+    if (choices.filter((group) => group[0] === copies[0]).length < copies.length) {
+      choices.push(copies);
     } else {
       warnings.push(`stat node "${label(selection)}" has no free ${domain} tree node, skipped`);
     }
   }
 
+  const prefix = `${domain}.tree_node.`;
+  function disconnected(): string[] {
+    // The stimm builder is a separate layout, absent from the class tree graph.
+    const pending = new Map<string, string>();
+    for (const entry of chosen.values()) {
+      if (entry.tree_type !== "broker_stimm") pending.set(prefix + entry.widget_name, entry.internal_name);
+    }
+    const reached = new Set<string>();
+    let previousSize;
+    do {
+      previousSize = pending.size;
+      for (const id of pending.keys()) {
+        if (ctx.parents.get(id)?.some((p) => reached.has(p) || ctx.entities.get(p)?.attributes?.tree_type === "start")) {
+          reached.add(id);
+          pending.delete(id);
+        }
+      }
+    } while (pending.size < previousSize);
+    return [...pending.values()];
+  }
+
+  let missing: string[] = [];
+  function connect(index: number): boolean {
+    if (index === choices.length) {
+      missing = disconnected();
+      return missing.length === 0;
+    }
+    for (const entry of choices[index]) {
+      if (chosen.has(entry.widget_name)) continue;
+      chosen.set(entry.widget_name, entry);
+      if (connect(index + 1)) return true;
+      chosen.delete(entry.widget_name);
+    }
+    return false;
+  }
+  if (!connect(0)) {
+    throw new Error(`Talents not connected to the start of the ${domain} tree: ${missing.join(", ")}`);
+  }
   return { talents: [...chosen.values()].map((entry) => entry.internal_name), talentSlots };
 }
 

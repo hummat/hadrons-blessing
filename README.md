@@ -121,11 +121,13 @@ turns a canonical build into one profile and merges it into that file,
 replacing a profile with the same id. The id comes from the file name without
 its number (`--id` overrides it), and BetterBots lists the profile as
 `user_<id>`. Curios stay out, since the builds name curios rather than item
-ids, and the exporter warns about stat nodes it cannot place in the tree:
+ids. The exporter warns about stat nodes it cannot place. If the remaining
+talents no longer connect to the start of the class tree, it lists the
+disconnected talents and leaves the output file alone.
 
 ```bash
 npm run build
-npm run betterbots:profile -- data/builds/07-zealot-hammer-flamer.json \
+npm run betterbots:profile -- data/builds/05-zealot-meta-havoc40.json \
   --out "$APPDATA/Fatshark/Darktide/betterbots_profiles.json"
 ```
 
