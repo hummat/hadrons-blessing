@@ -149,7 +149,7 @@ Notes:
 
 ## Coverage snapshot
 
-Current entity coverage at `darktide-source.7c17251` (3261 total: 2475 non-tree + 786 tree_node):
+Current entity coverage at `darktide-source.185d23f` (3261 total: 2475 non-tree + 786 tree_node):
 
 | Domain    | Entities | Tree Nodes | Aliases | Edges | Notes |
 |-----------|----------|------------|---------|-------|-------|
